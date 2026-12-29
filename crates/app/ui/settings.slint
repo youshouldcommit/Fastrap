@@ -52,10 +52,10 @@ export component SettingsWindow inherits Window {
     title: "Fastrap";
     icon: root.app-icon;
     background: Theme.background;
-    preferred-width: 1280px;
+    preferred-width: 1360px;
     preferred-height: 800px;
     // The first start asks its questions in a window of its own size.
-    min-width: root.welcome ? 400px : 760px;
+    min-width: root.welcome ? 400px : 900px;
     min-height: root.welcome ? 300px : 520px;
     default-font-family: Theme.font;
     default-font-size: Theme.s(14.5px);
@@ -362,9 +362,9 @@ export component SettingsWindow inherits Window {
                 if root.toast-action != "": VerticalLayout {
                     alignment: center;
                     Link {
-                        text: root.toast-action == "Redo" ? @tr("Redo") : @tr("Undo");
+                        text: root.toast-action == "Restart" ? @tr("Restart") : root.toast-action == "Redo" ? @tr("Redo") : @tr("Undo");
                         tint: Theme.text;
-                        clicked => { Ui.act(root.toast-action == "Redo" ? "redo" : "undo", "", ""); }
+                        clicked => { Ui.act(root.toast-action == "Restart" ? "restart" : root.toast-action == "Redo" ? "redo" : "undo", "", ""); }
                     }
                 }
                 VerticalLayout {

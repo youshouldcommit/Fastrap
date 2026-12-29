@@ -94,7 +94,7 @@ pub fn button_label(action: fastrap_core::settings::Action) -> &'static str {
         A::OpenFastrapFolder | A::OpenModsFolder | A::OpenRobloxFolder => "Open folder",
         A::OpenLogs => "Open log",
         A::AddMod => "Add pack",
-        A::CheckRobloxUpdate => "Check now",
+        A::CheckRobloxUpdate | A::CheckFastrapUpdate => "Check now",
         A::ReinstallRoblox => "Reinstall",
         A::CompatibilityWindow => "Open options",
         A::CleanNow => "Clean up",

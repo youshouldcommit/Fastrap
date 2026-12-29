@@ -155,6 +155,7 @@ Your own sky pictures are not drawn here
 The font file is gone
 
 # A short message at the bottom of the window. {t} is the name of a setting
+Fastrap {} is installed
 {t} changed
 {t} is back to default
 Undone
@@ -274,6 +275,9 @@ Making the shortcut.
 Made {}
 Asking Roblox which version is current.
 You have the current version, {}.
+Asking GitHub for a newer Fastrap.
+You have the newest Fastrap, {}.
+Fastrap {} is installed. It is used from the next start.
 Version {} is out. You have {}; the next start updates it.
 Version {} is current. The first start installs it.
 Roblox is running. Close it, then reinstall.
@@ -421,8 +425,9 @@ Fastrap will ask when the website wants another channel.
 Fastrap will stay on your channel when the website wants another.
 Following which game is running is off, and no history is kept.
 Fastrap will say where the server is when you join.
+Fastrap will not update itself.
 Showing Roblox on Discord is off.
-People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours.
+Roblox shows on your Discord profile, and people can join you from there.
 Old files are never deleted.
 Files older than 1 day are deleted.
 Files older than {n} days are deleted.
@@ -446,10 +451,18 @@ showing your account on Discord
 Discord invites
 closing Roblox instead of returning to its app
 updating Roblox in the background
-the choice about updating itself (Fastrap never does that alone)
 your custom launch screen
 
 # Something went wrong. A colon and the reason may follow
+Could not ask GitHub for a newer Fastrap
+GitHub's answer about Fastrap could not be read
+The new Fastrap could not be downloaded
+The download was damaged, so nothing was changed
+The file is too large to check
+Windows could not check the file
+Fastrap is busy with Roblox's files, so it updates later
+Fastrap's program file is gone, so it was not updated
+The new Fastrap could not be put in place
 The window could not be opened
 The window could not be shown
 The window stopped unexpectedly

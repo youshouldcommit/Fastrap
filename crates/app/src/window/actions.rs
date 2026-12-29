@@ -16,7 +16,7 @@ use fastrap_core::screen::Screen;
 use fastrap_core::settings::{self, Action, ITEMS, Item, Kind};
 use fastrap_core::share::{self, Shared};
 use fastrap_core::system::{self, Folder};
-use fastrap_core::{cleaner, deploy, history, mods, web};
+use fastrap_core::{cleaner, deploy, history, mods, update, web};
 use slint::{CloseRequestResponse, ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -27,7 +27,7 @@ use std::time::Duration;
 const ANSWER_WITHIN: Duration = Duration::from_secs(8);
 /// A server is likely still there this long after leaving it.
 const SERVER_LASTS: u64 = 2 * 3600 * 1000;
-pub const WELCOME_WIDTH: f32 = 480.0;
+pub const WELCOME_WIDTH: f32 = 540.0;
 const PROGRAMS: &[&str] = &["exe", "bat", "cmd", "lnk"];
 
 /// What the open dialog is waiting to do.
@@ -100,7 +100,7 @@ fn question(title: &str, body: &str, confirm: &str) -> ui::Dialog {
 }
 
 /// Starts this same program again with other arguments, without waiting for it.
-fn start_self(args: &[&str]) -> Result<(), String> {
+pub fn start_self(args: &[&str]) -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| format!("Could not find Fastrap's own program file: {e}"))?;
     std::process::Command::new(exe).args(args).spawn().map(drop).map_err(|e| format!("Could not start Fastrap again: {e}"))
 }
@@ -249,6 +249,10 @@ impl App {
             "undo" => self.undo(false),
             "redo" => self.undo(true),
             "toast" => self.hide_toast(),
+            "restart" => {
+                self.restart = true;
+                let _ = slint::quit_event_loop();
+            }
             "start" => self.start(),
             "dialog" => self.answer(id, arg),
             "welcome" => self.welcome(id, arg),
@@ -443,6 +447,10 @@ impl App {
                 self.ask(Pending::ModSource, dialog, Vec::new());
             }
             Action::CheckRobloxUpdate => self.check_version(id),
+            Action::CheckFastrapUpdate => {
+                self.note(id, "Asking GitHub for a newer Fastrap.", false);
+                self.update_fastrap(true);
+            }
             Action::ReinstallRoblox => {
                 let body = "Every file of Roblox is downloaded again. Your settings and mod packs stay.";
                 self.ask(Pending::Reinstall, question("Reinstall Roblox?", body, "Reinstall Roblox"), Vec::new());
@@ -598,6 +606,30 @@ impl App {
                     app.note(id, text, false);
                 }
                 Err(e) => app.note(id, e.0, true),
+            },
+        );
+    }
+
+    /// Gets a new Fastrap. Only somebody who asked hears that there is none.
+    pub fn update_fastrap(&mut self, asked: bool) {
+        const ID: &str = "fastrap.check";
+        if self.read_only {
+            return;
+        }
+        let paths = self.paths.clone();
+        later(
+            move || update::run(&paths, asked),
+            move |app, done| match done {
+                Ok(Some(version)) => {
+                    if asked {
+                        app.note(ID, format!("Fastrap {version} is installed. It is used from the next start."), false);
+                    }
+                    app.toast(format!("Fastrap {version} is installed"), "Restart");
+                }
+                Ok(None) if asked => app.note(ID, format!("You have the newest Fastrap, {}.", update::VERSION), false),
+                Ok(None) => {}
+                Err(e) if asked => app.note(ID, e.0, true),
+                Err(e) => fastrap_core::log::line(e),
             },
         );
     }
@@ -807,7 +839,9 @@ impl App {
                 self.refresh();
             }
             "fit" => {
-                let (Some(window), Ok(tall)) = (self.ui(), arg.parse::<f32>()) else { return };
+                // The setup measures itself once more while it is closing. That must not count,
+                // or the main window ends up as small as the setup was.
+                let (Some(window), Ok(tall)) = (self.ui().filter(ui::SettingsWindow::get_welcome), arg.parse::<f32>()) else { return };
                 let wide = WELCOME_WIDTH * self.scale();
                 platform::fit(window.window(), (wide, tall), !std::mem::replace(&mut self.placed, true));
             }
@@ -818,7 +852,7 @@ impl App {
     fn finish_welcome(&mut self) {
         let Some(window) = self.ui().filter(ui::SettingsWindow::get_welcome) else { return };
         window.set_welcome(false);
-        platform::fit(window.window(), (1280.0, 800.0), true);
+        platform::fit(window.window(), platform::MAIN, true);
         self.hide_toast();
         window.invoke_focus_keys();
         // The overlay was chosen, but this Windows account may not count frames yet.

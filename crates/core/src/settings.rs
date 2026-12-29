@@ -78,6 +78,7 @@ pub enum Action {
     OpenLogs,
     AddMod,
     CheckRobloxUpdate,
+    CheckFastrapUpdate,
     ReinstallRoblox,
     CompatibilityWindow,
     CleanNow,
@@ -745,7 +746,7 @@ fn build() -> Vec<Item> {
     section = "Discord";
     field!("discord", "Show Roblox on your profile", "Tells the Discord app on this PC what you are playing.", "rich presence status rpc", Kind::Switch, discord);
     shown!(ON_WHEN_FOLLOWING);
-    field!("discord_app_id", "Discord application ID", "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID.", "client id", Kind::Text { hint: "Numbers from Discord" }, discord_app_id);
+    field!("discord_app_id", "Discord application ID", "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead.", "client id", Kind::Text { hint: "Optional" }, discord_app_id);
     shown!(|c| c.follow_games && c.discord);
     field!("discord_show_game", "Show which game", "Off only says that you are playing Roblox.", "privacy", Kind::Switch, discord_show_game);
     shown!(|c| c.follow_games && c.discord);
@@ -839,6 +840,9 @@ fn build() -> Vec<Item> {
     shown!(|c| c.look.preview);
     look!("look.animate", "Animate", "Small movements when something changes.", "motion", Kind::Switch, animate);
     button!("look.save", "Save as your own look", "Adds the look as it is now to the ones above.", "theme preset", SaveLook);
+    section = "Updates";
+    field!("update_fastrap", "Keep Fastrap up to date", "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start.", "auto update upgrade itself version", Kind::Switch, update_fastrap);
+    button!("fastrap.check", "Check for a new Fastrap", "", "update version upgrade", CheckFastrapUpdate);
     section = "Your settings";
     button!("import.fishstrap", "Bring settings over from Fishstrap", "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone.", "bloxstrap migrate", ImportFishstrap);
     button!("export", "Save everything to a file", "One file with your setup and the pictures, sounds and fonts it uses. Helper programs and mod packs are left out.", "export backup share", ExportSetup);
@@ -903,7 +907,7 @@ impl Item {
                 Kind::Sound => "Roblox's own".into(),
                 // An example to copy is not what is in use.
                 Kind::Text { .. } if self.id == "window_size" => "Roblox decides".into(),
-                Kind::Text { .. } if self.id == "discord_app_id" => "None".into(),
+                Kind::Text { .. } if self.id == "discord_app_id" => "Fastrap's".into(),
                 Kind::Text { hint } => hint.into(),
                 _ => match (self.kind, self.id) {
                     (_, "screen.logo") => "Fastrap's",

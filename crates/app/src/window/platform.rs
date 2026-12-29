@@ -24,6 +24,11 @@ fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain([0]).collect()
 }
 
+/// The main window's size in logical pixels until the player picks another.
+pub const MAIN: (f32, f32) = (1360.0, 800.0);
+/// The window is never narrower, see `settings.slint`.
+const NARROWEST: u32 = 900;
+
 /// Window size and place. Uninstall can delete `window.json` and `window.goto` with the rest.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -53,7 +58,8 @@ pub fn load_geometry(paths: &Paths) -> Geometry {
 pub fn on_screen(g: &Geometry) -> bool {
     let rect = RECT { left: g.x + 40, top: g.y, right: g.x + g.width as i32 - 40, bottom: g.y + 40 };
     // SAFETY: the rectangle lives for the call.
-    g.width >= 400 && g.height >= 300 && !unsafe { MonitorFromRect(&rect, MONITOR_DEFAULTTONULL) }.is_null()
+    // A size from when the window could be narrower gives way to the usual one.
+    g.width >= NARROWEST && g.height >= 300 && !unsafe { MonitorFromRect(&rect, MONITOR_DEFAULTTONULL) }.is_null()
 }
 
 fn handle(window: &slint::Window) -> Option<*mut c_void> {

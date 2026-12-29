@@ -114,8 +114,7 @@ fn needed_only_when_something_is_on() {
     let following = Config { keep_history: false, tray_icon: false, hud_on: false, ..Default::default() };
     assert!(needed(&Config { hud_on: true, ..following.clone() }));
     assert!(!needed(&following));
-    assert!(!needed(&Config { discord: true, ..following.clone() }), "no application ID");
-    assert!(needed(&Config { discord: true, discord_app_id: "1".into(), ..following.clone() }));
+    assert!(needed(&Config { discord: true, ..following.clone() }));
     assert!(needed(&Config { show_server_location: true, ..following }));
     assert!(needed(&Config { clean_after: 7, ..off.clone() }));
     assert!(!needed(&Config { clean_after: 7, clean_roblox_logs: false, clean_own_logs: false, ..off.clone() }));

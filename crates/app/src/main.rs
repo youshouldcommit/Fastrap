@@ -8,7 +8,7 @@ mod pictures;
 mod speech;
 mod window;
 
-use fastrap_core::{Result, config::Config, lang, link::Link, log, paths::Paths};
+use fastrap_core::{Result, config::Config, lang, link::Link, log, paths::Paths, update};
 use std::process::ExitCode;
 
 mod ui {
@@ -31,6 +31,8 @@ enum Mode {
     Companion,
     /// Fetches a new Roblox while nobody waits for it.
     UpdateAhead,
+    /// Fetches a new Fastrap after a game.
+    UpdateFastrap,
     /// Lets this account count frames. Runs as administrator.
     AllowFrames(Option<String>),
     Uninstall,
@@ -45,6 +47,7 @@ fn mode(args: &[String]) -> Mode {
         Some("--try-screen") => Mode::TryScreen,
         Some("--companion") => Mode::Companion,
         Some("--update-ahead") => Mode::UpdateAhead,
+        Some("--update-fastrap") => Mode::UpdateFastrap,
         Some("--allow-frames") => Mode::AllowFrames(args.get(1).cloned()),
         Some("--uninstall") => Mode::Uninstall,
         // The text itself may hold a login ticket, so a bad one is dropped without a trace.
@@ -60,6 +63,15 @@ fn run(paths: Paths, mode: Mode) -> Result<()> {
         Mode::TryScreen => launch::try_screen(paths),
         Mode::Companion => companion::run(paths),
         Mode::UpdateAhead => launch::update_ahead(paths),
+        Mode::UpdateFastrap => {
+            // Nobody is waiting for it, so a problem goes to the log only.
+            match update::run(&paths, false) {
+                Ok(Some(version)) => log::line(format!("Fastrap {version} is installed")),
+                Ok(None) => {}
+                Err(e) => log::line(e),
+            }
+            Ok(())
+        }
         Mode::AllowFrames(account) => hud::allow(account.as_deref()),
         Mode::Uninstall => window::uninstall(paths),
     }
@@ -95,5 +107,6 @@ mod tests {
         assert!(matches!(pick(&["--game", "C:\\x.exe"]), Mode::Settings(None)));
         assert!(matches!(pick(&["C:\\x.exe"]), Mode::Settings(None)));
         assert!(matches!(pick(&["--companion"]), Mode::Companion));
+        assert!(matches!(pick(&["--update-fastrap"]), Mode::UpdateFastrap));
     }
 }

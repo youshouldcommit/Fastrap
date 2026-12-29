@@ -2,7 +2,7 @@
 //! to check the layout without clicking through it. Nothing is written or started, and no
 //! real window opens, so it cannot take the keyboard away from whatever is in use.
 //!
-//! `fastrap --capture out.png [--size 1280x800] [--page Graphics] [--search fps] [--scale 1.5]
+//! `fastrap --capture out.png [--size 1360x800] [--page Graphics] [--search fps] [--scale 1.5]
 //! [--look Paper] [--config file.json] [--select id] [--welcome] [--do "step;step"]`
 
 use super::app::{Options, with_app};
@@ -118,7 +118,7 @@ impl Capture {
         let size = value("--size")
             .and_then(|s| s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))))
             // The welcome page finds its own size.
-            .unwrap_or(if args.iter().any(|a| a == "--welcome") { (0.0, 0.0) } else { (1280.0, 800.0) });
+            .unwrap_or(if args.iter().any(|a| a == "--welcome") { (0.0, 0.0) } else { super::platform::MAIN });
         Ok(Some(Capture {
             to: to.into(),
             size,
@@ -195,7 +195,7 @@ impl Capture {
 }
 
 /// `click:x,y` `drag:x,y,x2,y2` `move:x,y` `wheel:x,y,dy` `text:abc` `key:ctrl+z|tab|enter|...`
-/// `act:verb|id|value`
+/// `act:verb|id|value` `updated:1.2.0`
 fn play(window: &ui::SettingsWindow, step: &str) {
     let send = |e: WindowEvent| window.window().dispatch_event(e);
     let button = PointerEventButton::Left;
@@ -240,6 +240,7 @@ fn play(window: &ui::SettingsWindow, step: &str) {
                 send(WindowEvent::KeyReleased { text: Key::Control.into() });
             }
         }
+        "updated" => with_app(|app| app.toast(format!("Fastrap {rest} is installed"), "Restart")),
         "act" => {
             let mut parts = rest.split('|');
             let (verb, id, value) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""), parts.next().unwrap_or(""));

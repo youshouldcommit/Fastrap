@@ -1465,12 +1465,13 @@ msgid "Discord application ID"
 msgstr "Discord 애플리케이션 ID"
 
 #. Explains "Discord application ID": page "While playing", section "Discord"
-msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
-msgstr "Discord에 상태를 표시하려면 애플리케이션이 필요해요. Discord 개발자 포털에서 만들고 ID를 붙여넣으세요."
+msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
+msgstr "비워 두면 Fastrap의 ID를 사용해요. 직접 만든 애플리케이션을 쓰면 프로필에 그 이름이 대신 표시돼요."
 
 #. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
-msgid "Numbers from Discord"
-msgstr "Discord에서 받은 숫자"
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "선택 사항"
 
 #. Name of a setting: page "While playing", section "Discord"
 msgid "Show which game"
@@ -1676,6 +1677,7 @@ msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own 
 msgstr "Roblox 설정 파일을 읽기 전용으로 만들어요. 그러면 Roblox 메뉴에서 바꾼 내용은 Roblox를 닫을 때 사라져요."
 
 #. Heading on the page "Roblox version"
+#. Heading on the page "Fastrap's look"
 msgid "Updates"
 msgstr "업데이트"
 
@@ -1938,6 +1940,18 @@ msgstr "내 테마로 저장"
 msgid "Adds the look as it is now to the ones above."
 msgstr "지금의 테마를 위쪽 목록에 추가해요."
 
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Keep Fastrap up to date"
+msgstr "Fastrap을 최신으로 유지"
+
+#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
+msgstr "Fastrap이 열려 있는 동안이나 플레이를 마친 뒤에 새 Fastrap을 설치해요. 다음에 시작할 때부터 사용돼요."
+
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Check for a new Fastrap"
+msgstr "새 Fastrap 확인"
+
 #. Heading on the page "Fastrap's look"
 msgid "Your settings"
 msgstr "내 설정"
@@ -2068,10 +2082,6 @@ msgstr "프로그램 파일 선택"
 #. In the window (lists.slint)
 msgid "Arguments"
 msgstr "인수"
-
-#. In the window (lists.slint)
-msgid "Optional"
-msgstr "선택 사항"
 
 #. In the window (lists.slint)
 msgid "Wait first"
@@ -2281,6 +2291,10 @@ msgstr "페이지"
 #. In the window (settings.slint)
 msgid "Search every setting"
 msgstr "모든 설정 검색"
+
+#. In the window (settings.slint)
+msgid "Restart"
+msgstr "다시 시작"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -2915,6 +2929,10 @@ msgid "The font file is gone"
 msgstr "글꼴 파일이 없어졌어요"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Fastrap {} is installed"
+msgstr "Fastrap {}이 설치되었어요"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "{t} 변경됨"
 
@@ -3318,6 +3336,18 @@ msgstr "Roblox에서 현재 버전을 확인하는 중이에요."
 #. After a button was pressed, below it
 msgid "You have the current version, {}."
 msgstr "현재 버전을 쓰고 있어요. 버전: {}."
+
+#. After a button was pressed, below it
+msgid "Asking GitHub for a newer Fastrap."
+msgstr "GitHub에서 더 새로운 Fastrap을 확인하는 중이에요."
+
+#. After a button was pressed, below it
+msgid "You have the newest Fastrap, {}."
+msgstr "최신 Fastrap({})을 사용하고 있어요."
+
+#. After a button was pressed, below it
+msgid "Fastrap {} is installed. It is used from the next start."
+msgstr "Fastrap {}이 설치되었어요. 다음에 시작할 때부터 사용돼요."
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -3798,12 +3828,16 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "게임에 들어가면 Fastrap이 서버 위치를 알려 줘요."
 
 #. What came over from Fishstrap or another launcher
+msgid "Fastrap will not update itself."
+msgstr "Fastrap이 스스로 업데이트하지 않아요."
+
+#. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
 msgstr "Discord에 Roblox를 표시하는 기능이 꺼져 있어요."
 
 #. What came over from Fishstrap or another launcher
-msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
-msgstr "다른 사람이 Discord에서 내 서버에 참가할 수 있어요. Discord에 Roblox를 표시하려면 직접 만든 Discord 애플리케이션 ID가 필요해요."
+msgid "Roblox shows on your Discord profile, and people can join you from there."
+msgstr "Discord 프로필에 Roblox가 표시되고, 다른 사람이 거기에서 참가할 수 있어요."
 
 #. What came over from Fishstrap or another launcher
 msgid "Old files are never deleted."
@@ -3894,12 +3928,44 @@ msgid "updating Roblox in the background"
 msgstr "백그라운드에서 Roblox 업데이트"
 
 #. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "the choice about updating itself (Fastrap never does that alone)"
-msgstr "자체 업데이트 설정(Fastrap은 절대 스스로 업데이트하지 않음)"
-
-#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
 msgid "your custom launch screen"
 msgstr "사용자 지정 시작 화면"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not ask GitHub for a newer Fastrap"
+msgstr "GitHub에서 더 새로운 Fastrap을 확인하지 못했어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "GitHub's answer about Fastrap could not be read"
+msgstr "Fastrap에 대한 GitHub의 응답을 읽지 못했어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be downloaded"
+msgstr "새 Fastrap을 다운로드하지 못했어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The download was damaged, so nothing was changed"
+msgstr "다운로드한 파일이 손상되어 아무것도 바꾸지 않았어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The file is too large to check"
+msgstr "파일이 너무 커서 확인할 수 없어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not check the file"
+msgstr "Windows가 파일을 확인하지 못했어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is busy with Roblox's files, so it updates later"
+msgstr "Fastrap이 Roblox 파일을 처리하는 중이라 나중에 업데이트해요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap's program file is gone, so it was not updated"
+msgstr "Fastrap 프로그램 파일이 없어서 업데이트하지 않았어요"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be put in place"
+msgstr "새 Fastrap으로 바꾸지 못했어요"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

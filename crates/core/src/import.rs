@@ -175,12 +175,17 @@ fn import_following(old: Old, config: &mut Config, notes: &mut Vec<String>) {
         config.show_server_location = true;
         notes.push("Fastrap will say where the server is when you join.".into());
     }
+    if old.is("CheckForUpdates") == Some(false) {
+        config.update_fastrap = false;
+        notes.push("Fastrap will not update itself.".into());
+    }
     if old.is("UseDiscordRichPresence") == Some(false) {
         config.discord = false;
         notes.push("Showing Roblox on Discord is off.".into());
     } else if old.is("HideRPCButtons") == Some(false) {
+        config.discord = true;
         config.discord_join_button = true;
-        notes.push("People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours.".into());
+        notes.push("Roblox shows on your Discord profile, and people can join you from there.".into());
     }
 }
 
@@ -215,7 +220,6 @@ fn missing(name: &str, old: Old, notes: &mut Vec<String>) {
         (old.is("AllowDiscordInvites") == Some(true), "Discord invites"),
         (old.is("UseDisableAppPatch") == Some(true), "closing Roblox instead of returning to its app"),
         (old.is("BackgroundUpdatesEnabled") == Some(true), "updating Roblox in the background"),
-        (old.is("CheckForUpdates") == Some(false), "the choice about updating itself (Fastrap never does that alone)"),
         (!old.text("SelectedCustomTheme").is_empty(), "your custom launch screen"),
     ];
     let gone: Vec<&str> = gone.into_iter().filter_map(|(had, what)| had.then_some(what)).collect();
@@ -425,7 +429,7 @@ mod tests {
         let mut config = Config::default();
         let notes = import(&paths, &from, &mut config).unwrap();
         assert!(!config.ask_before_second && !config.follow_games && !config.keep_history && config.show_server_location);
-        assert!(config.discord_join_button && !config.discord && config.discord_app_id.is_empty() && config.update_roblox);
+        assert!(config.discord_join_button && config.discord && config.discord_app_id.is_empty() && config.update_roblox && !config.update_fastrap);
         assert_eq!((config.channel.as_str(), config.channel_links.as_str(), config.clean_after), ("zlive-1", "ask", 30));
         assert!(config.clean_roblox_logs && !config.clean_roblox_cache && !config.clean_own_logs);
         assert_eq!((config.setup.app_theme.as_str(), config.setup.background_app, config.setup.force_language), ("dark", Some(true), true));

@@ -142,6 +142,8 @@ pub struct App {
     pub pending: Option<Pending>,
     /// Opened only to ask about uninstalling.
     pub quit_after_dialog: bool,
+    /// Opens the new Fastrap once this one has ended.
+    pub restart: bool,
     /// A file dialog is open.
     pub picking: bool,
     dirty: bool,
@@ -247,6 +249,7 @@ impl App {
             installed_fonts: Vec::new(),
             pending: None,
             quit_after_dialog: false,
+            restart: false,
             picking: false,
             dirty: false,
             save_timer: slint::Timer::default(),
@@ -352,7 +355,11 @@ impl App {
         let Some(window) = self.window.upgrade() else { return };
         window.set_toast(tr(&text).into());
         window.set_toast_action(action.into());
-        self.toast_timer.start(slint::TimerMode::SingleShot, TOAST_FOR, || with_app(|a| a.hide_toast()));
+        // An update is worth more than a glance, so that one stays until it is answered.
+        match action {
+            "Restart" => self.toast_timer.stop(),
+            _ => self.toast_timer.start(slint::TimerMode::SingleShot, TOAST_FOR, || with_app(|a| a.hide_toast())),
+        }
     }
 
     pub fn hide_toast(&mut self) {
@@ -372,9 +379,9 @@ impl App {
     }
 
     fn size(&self) -> (f32, f32) {
-        let Some(w) = self.window.upgrade() else { return (1280.0, 800.0) };
+        let Some(w) = self.window.upgrade() else { return platform::MAIN };
         let size = w.window().size().to_logical(w.window().scale_factor());
-        if size.width < 1.0 { (1280.0, 800.0) } else { (size.width, size.height) }
+        if size.width < 1.0 { platform::MAIN } else { (size.width, size.height) }
     }
 
     /// Sets every color and size from the look.

@@ -1462,11 +1462,12 @@ msgid "Discord application ID"
 msgstr ""
 
 #. Explains "Discord application ID": page "While playing", section "Discord"
-msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
+msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
 msgstr ""
 
 #. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
-msgid "Numbers from Discord"
+#. In the window (lists.slint)
+msgid "Optional"
 msgstr ""
 
 #. Name of a setting: page "While playing", section "Discord"
@@ -1673,6 +1674,7 @@ msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own 
 msgstr ""
 
 #. Heading on the page "Roblox version"
+#. Heading on the page "Fastrap's look"
 msgid "Updates"
 msgstr ""
 
@@ -1935,6 +1937,18 @@ msgstr ""
 msgid "Adds the look as it is now to the ones above."
 msgstr ""
 
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Keep Fastrap up to date"
+msgstr ""
+
+#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
+msgstr ""
+
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Check for a new Fastrap"
+msgstr ""
+
 #. Heading on the page "Fastrap's look"
 msgid "Your settings"
 msgstr ""
@@ -2064,10 +2078,6 @@ msgstr ""
 
 #. In the window (lists.slint)
 msgid "Arguments"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Optional"
 msgstr ""
 
 #. In the window (lists.slint)
@@ -2279,6 +2289,10 @@ msgstr ""
 
 #. In the window (settings.slint)
 msgid "Search every setting"
+msgstr ""
+
+#. In the window (settings.slint)
+msgid "Restart"
 msgstr ""
 
 #. In the window (settings.slint)
@@ -2915,6 +2929,10 @@ msgid "The font file is gone"
 msgstr ""
 
 #. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Fastrap {} is installed"
+msgstr ""
+
+#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr ""
 
@@ -3322,6 +3340,18 @@ msgstr ""
 
 #. After a button was pressed, below it
 msgid "You have the current version, {}."
+msgstr ""
+
+#. After a button was pressed, below it
+msgid "Asking GitHub for a newer Fastrap."
+msgstr ""
+
+#. After a button was pressed, below it
+msgid "You have the newest Fastrap, {}."
+msgstr ""
+
+#. After a button was pressed, below it
+msgid "Fastrap {} is installed. It is used from the next start."
 msgstr ""
 
 #. After a button was pressed, below it
@@ -3813,11 +3843,15 @@ msgid "Fastrap will say where the server is when you join."
 msgstr ""
 
 #. What came over from Fishstrap or another launcher
+msgid "Fastrap will not update itself."
+msgstr ""
+
+#. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
 msgstr ""
 
 #. What came over from Fishstrap or another launcher
-msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
+msgid "Roblox shows on your Discord profile, and people can join you from there."
 msgstr ""
 
 #. What came over from Fishstrap or another launcher
@@ -3909,11 +3943,43 @@ msgid "updating Roblox in the background"
 msgstr ""
 
 #. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "the choice about updating itself (Fastrap never does that alone)"
+msgid "your custom launch screen"
 msgstr ""
 
-#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "your custom launch screen"
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not ask GitHub for a newer Fastrap"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "GitHub's answer about Fastrap could not be read"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be downloaded"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The download was damaged, so nothing was changed"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The file is too large to check"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not check the file"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is busy with Roblox's files, so it updates later"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap's program file is gone, so it was not updated"
+msgstr ""
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be put in place"
 msgstr ""
 
 #. Something went wrong. A colon and the reason may follow

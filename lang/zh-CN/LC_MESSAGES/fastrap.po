@@ -1465,12 +1465,13 @@ msgid "Discord application ID"
 msgstr "Discord 应用 ID"
 
 #. Explains "Discord application ID": page "While playing", section "Discord"
-msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
-msgstr "Discord 需要一个应用才能显示状态。请在 Discord 开发者平台创建一个，然后粘贴它的 ID。"
+msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
+msgstr "留空则使用 Fastrap 的应用。使用你自己的应用时，个人资料会显示它的名称。"
 
 #. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
-msgid "Numbers from Discord"
-msgstr "Discord 给出的数字"
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "可选"
 
 #. Name of a setting: page "While playing", section "Discord"
 msgid "Show which game"
@@ -1676,6 +1677,7 @@ msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own 
 msgstr "把 Roblox 的设置文件设为只读。之后你在 Roblox 菜单里做的更改，关闭 Roblox 后就会丢失。"
 
 #. Heading on the page "Roblox version"
+#. Heading on the page "Fastrap's look"
 msgid "Updates"
 msgstr "更新"
 
@@ -1938,6 +1940,18 @@ msgstr "保存为你自己的主题"
 msgid "Adds the look as it is now to the ones above."
 msgstr "把现在的主题加到上面的主题里。"
 
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Keep Fastrap up to date"
+msgstr "让 Fastrap 保持最新"
+
+#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
+msgstr "在 Fastrap 打开时或你玩完后安装新版本。下次启动时开始使用。"
+
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Check for a new Fastrap"
+msgstr "检查新版 Fastrap"
+
 #. Heading on the page "Fastrap's look"
 msgid "Your settings"
 msgstr "你的设置"
@@ -2068,10 +2082,6 @@ msgstr "选择程序文件"
 #. In the window (lists.slint)
 msgid "Arguments"
 msgstr "启动参数"
-
-#. In the window (lists.slint)
-msgid "Optional"
-msgstr "可选"
 
 #. In the window (lists.slint)
 msgid "Wait first"
@@ -2281,6 +2291,10 @@ msgstr "页面"
 #. In the window (settings.slint)
 msgid "Search every setting"
 msgstr "搜索所有设置"
+
+#. In the window (settings.slint)
+msgid "Restart"
+msgstr "重新启动"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -2915,6 +2929,10 @@ msgid "The font file is gone"
 msgstr "字体文件不见了"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Fastrap {} is installed"
+msgstr "Fastrap {} 已安装"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "已更改：{t}"
 
@@ -3318,6 +3336,18 @@ msgstr "正在向 Roblox 查询当前版本。"
 #. After a button was pressed, below it
 msgid "You have the current version, {}."
 msgstr "你已经是最新版本 {}。"
+
+#. After a button was pressed, below it
+msgid "Asking GitHub for a newer Fastrap."
+msgstr "正在向 GitHub 查询是否有更新的 Fastrap。"
+
+#. After a button was pressed, below it
+msgid "You have the newest Fastrap, {}."
+msgstr "你使用的已是最新的 Fastrap {}。"
+
+#. After a button was pressed, below it
+msgid "Fastrap {} is installed. It is used from the next start."
+msgstr "Fastrap {} 已安装。下次启动时开始使用。"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -3798,12 +3828,16 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "你加入时，Fastrap 会提示服务器在哪里。"
 
 #. What came over from Fishstrap or another launcher
+msgid "Fastrap will not update itself."
+msgstr "Fastrap 不会自动更新自己。"
+
+#. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
 msgstr "在 Discord 上显示 Roblox 的功能已关闭。"
 
 #. What came over from Fishstrap or another launcher
-msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
-msgstr "别人可以从 Discord 加入你。要在那里显示 Roblox，Fastrap 需要你自己的 Discord 应用 ID。"
+msgid "Roblox shows on your Discord profile, and people can join you from there."
+msgstr "Roblox 会显示在你的 Discord 个人资料上，别人可以从那里加入你。"
 
 #. What came over from Fishstrap or another launcher
 msgid "Old files are never deleted."
@@ -3894,12 +3928,44 @@ msgid "updating Roblox in the background"
 msgstr "在后台更新 Roblox"
 
 #. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "the choice about updating itself (Fastrap never does that alone)"
-msgstr "关于自动更新自身的选项（Fastrap 从不擅自更新）"
-
-#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
 msgid "your custom launch screen"
 msgstr "你的自定义启动画面"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not ask GitHub for a newer Fastrap"
+msgstr "无法向 GitHub 查询更新的 Fastrap"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "GitHub's answer about Fastrap could not be read"
+msgstr "无法读取 GitHub 关于 Fastrap 的回复"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be downloaded"
+msgstr "无法下载新版 Fastrap"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The download was damaged, so nothing was changed"
+msgstr "下载的文件已损坏，因此未做任何更改"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The file is too large to check"
+msgstr "文件太大，无法检查"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not check the file"
+msgstr "Windows 无法检查该文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is busy with Roblox's files, so it updates later"
+msgstr "Fastrap 正在处理 Roblox 的文件，稍后再更新"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap's program file is gone, so it was not updated"
+msgstr "Fastrap 的程序文件不见了，因此没有更新"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be put in place"
+msgstr "无法换上新版 Fastrap"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

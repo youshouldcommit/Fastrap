@@ -29,6 +29,7 @@ pub mod sounds;
 pub mod speed;
 pub mod storage;
 pub mod system;
+pub mod update;
 pub mod web;
 
 pub type Result<T> = std::result::Result<T, Error>;

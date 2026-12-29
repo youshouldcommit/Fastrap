@@ -1465,12 +1465,13 @@ msgid "Discord application ID"
 msgstr "DiscordアプリケーションID"
 
 #. Explains "Discord application ID": page "While playing", section "Discord"
-msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
-msgstr "Discordにステータスを表示するにはアプリケーションが必要です。Discordの開発者ポータルで作成し、そのIDを貼り付けてください。"
+msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
+msgstr "空のままにするとFastrapのものを使います。自分のアプリケーションを使うと、プロフィールにはその名前が表示されます。"
 
 #. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
-msgid "Numbers from Discord"
-msgstr "Discordの数字のID"
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "省略可"
 
 #. Name of a setting: page "While playing", section "Discord"
 msgid "Show which game"
@@ -1676,6 +1677,7 @@ msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own 
 msgstr "Robloxの設定ファイルを読み取り専用にします。Robloxのメニューで変えた設定は、Robloxを閉じると元に戻ります。"
 
 #. Heading on the page "Roblox version"
+#. Heading on the page "Fastrap's look"
 msgid "Updates"
 msgstr "アップデート"
 
@@ -1938,6 +1940,18 @@ msgstr "自分のテーマとして保存"
 msgid "Adds the look as it is now to the ones above."
 msgstr "今のテーマを上の一覧に追加します。"
 
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Keep Fastrap up to date"
+msgstr "Fastrapを最新に保つ"
+
+#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
+msgstr "Fastrapを開いている間やゲームをやめたあとに、新しいFastrapをインストールします。次回の起動から使われます。"
+
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Check for a new Fastrap"
+msgstr "新しいFastrapを確認"
+
 #. Heading on the page "Fastrap's look"
 msgid "Your settings"
 msgstr "自分の設定"
@@ -2068,10 +2082,6 @@ msgstr "プログラムのファイルを選択"
 #. In the window (lists.slint)
 msgid "Arguments"
 msgstr "起動引数"
-
-#. In the window (lists.slint)
-msgid "Optional"
-msgstr "省略可"
 
 #. In the window (lists.slint)
 msgid "Wait first"
@@ -2281,6 +2291,10 @@ msgstr "ページ"
 #. In the window (settings.slint)
 msgid "Search every setting"
 msgstr "すべての設定を検索"
+
+#. In the window (settings.slint)
+msgid "Restart"
+msgstr "再起動"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -2915,6 +2929,10 @@ msgid "The font file is gone"
 msgstr "フォントファイルが見つかりません"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Fastrap {} is installed"
+msgstr "Fastrap {}をインストールしました"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "{t}を変更しました"
 
@@ -3318,6 +3336,18 @@ msgstr "Robloxに現在のバージョンを問い合わせています。"
 #. After a button was pressed, below it
 msgid "You have the current version, {}."
 msgstr "最新のバージョン{}を使用しています。"
+
+#. After a button was pressed, below it
+msgid "Asking GitHub for a newer Fastrap."
+msgstr "新しいFastrapがあるかGitHubに問い合わせています。"
+
+#. After a button was pressed, below it
+msgid "You have the newest Fastrap, {}."
+msgstr "最新のFastrap {}を使用しています。"
+
+#. After a button was pressed, below it
+msgid "Fastrap {} is installed. It is used from the next start."
+msgstr "Fastrap {}をインストールしました。次回の起動から使われます。"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -3798,12 +3828,16 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "参加したときに、Fastrapがサーバーの場所を知らせます。"
 
 #. What came over from Fishstrap or another launcher
+msgid "Fastrap will not update itself."
+msgstr "Fastrapは自動でアップデートされません。"
+
+#. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
 msgstr "DiscordへのRobloxの表示はオフです。"
 
 #. What came over from Fishstrap or another launcher
-msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
-msgstr "ほかの人がDiscordから参加できます。DiscordにRobloxを表示するには、自分のDiscordアプリケーションIDをFastrapに設定する必要があります。"
+msgid "Roblox shows on your Discord profile, and people can join you from there."
+msgstr "DiscordのプロフィールにRobloxが表示され、ほかの人がそこから参加できます。"
 
 #. What came over from Fishstrap or another launcher
 msgid "Old files are never deleted."
@@ -3894,12 +3928,44 @@ msgid "updating Roblox in the background"
 msgstr "バックグラウンドでのRobloxの更新"
 
 #. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "the choice about updating itself (Fastrap never does that alone)"
-msgstr "アプリ自体の更新についての設定（Fastrapが勝手に更新することはありません）"
-
-#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
 msgid "your custom launch screen"
 msgstr "自作の起動画面"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not ask GitHub for a newer Fastrap"
+msgstr "新しいFastrapがあるかGitHubに問い合わせできませんでした"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "GitHub's answer about Fastrap could not be read"
+msgstr "Fastrapに関するGitHubの応答を読み取れませんでした"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be downloaded"
+msgstr "新しいFastrapをダウンロードできませんでした"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The download was damaged, so nothing was changed"
+msgstr "ダウンロードしたファイルが壊れていたため、何も変更していません"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The file is too large to check"
+msgstr "ファイルが大きすぎて確認できません"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not check the file"
+msgstr "Windowsがファイルを確認できませんでした"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is busy with Roblox's files, so it updates later"
+msgstr "FastrapはRobloxのファイルを処理中のため、あとでアップデートします"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap's program file is gone, so it was not updated"
+msgstr "Fastrapのプログラムファイルが見つからないため、アップデートされませんでした"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be put in place"
+msgstr "新しいFastrapに置き換えられませんでした"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

@@ -22,7 +22,7 @@ use fastrap_core::config::Config;
 use fastrap_core::flags::Allowlist;
 use fastrap_core::paths::Paths;
 use fastrap_core::lang::tr;
-use fastrap_core::{Context as _, Result, import, settings, system};
+use fastrap_core::{Context as _, Result, import, settings, system, update};
 use slint::{ComponentHandle, Image, Rgba8Pixel, SharedPixelBuffer};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -85,6 +85,10 @@ fn start_background(app: &mut App) {
                 if app.config.update_roblox && app.config.update_ahead && fastrap_core::deploy::installed(&app.paths).is_some() {
                     app.fetch_ahead();
                 }
+                update::tidy();
+                if app.config.update_fastrap {
+                    app.update_fastrap(false);
+                }
             });
         });
         let paths = app.paths.clone();
@@ -113,7 +117,7 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
         Purpose::Settings(at) => at.as_deref().filter(|id| settings::find(id).is_some()),
         Purpose::Uninstall => None,
     };
-    let _only = match &purpose {
+    let only = match &purpose {
         Purpose::Settings(_) if !capturing => match platform::only_window(&paths, at) {
             Some(only) => Some(only),
             None => return Ok(()),
@@ -170,10 +174,14 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
     }
 
     let place = platform::load_geometry(&paths);
-    if !capturing && !welcome && platform::on_screen(&place) {
-        window.window().set_position(slint::PhysicalPosition::new(place.x, place.y));
-        window.window().set_size(slint::PhysicalSize::new(place.width, place.height));
-        window.window().set_maximized(place.maximized);
+    if !capturing && !welcome {
+        if platform::on_screen(&place) {
+            window.window().set_position(slint::PhysicalPosition::new(place.x, place.y));
+            window.window().set_size(slint::PhysicalSize::new(place.width, place.height));
+            window.window().set_maximized(place.maximized);
+        } else {
+            platform::fit(window.window(), platform::MAIN, true);
+        }
     }
     app.borrow_mut().refresh();
     window.show().context("The window could not be shown")?;
@@ -207,5 +215,10 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
     slint::run_event_loop().context("The window stopped unexpectedly")?;
     app.borrow_mut().save_now();
     app::set_current(None);
+    if app.borrow().restart {
+        // The new one would only wake this window while its name is still held.
+        drop(only);
+        actions::start_self(&[]).map_err(fastrap_core::Error)?;
+    }
     Ok(())
 }

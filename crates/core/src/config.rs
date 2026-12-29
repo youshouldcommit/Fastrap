@@ -265,10 +265,13 @@ pub struct Config {
     pub show_server_location: bool,
     pub keep_history: bool,
     pub discord: bool,
+    /// Empty uses Fastrap's own.
     pub discord_app_id: String,
     pub discord_show_game: bool,
     pub discord_join_button: bool,
 
+    /// Install new versions of Fastrap itself.
+    pub update_fastrap: bool,
     /// Install new Roblox versions when they come out.
     pub update_roblox: bool,
     /// Download them before they are needed.
@@ -312,6 +315,7 @@ impl Default for Config {
             discord_app_id: String::new(),
             discord_show_game: true,
             discord_join_button: false,
+            update_fastrap: true,
             update_roblox: true,
             update_ahead: true,
             channel: "production".into(),
@@ -325,7 +329,18 @@ impl Default for Config {
     }
 }
 
+/// Fastrap's Discord application. The number is public, not a secret.
+const DISCORD_APP: &str = "1587272997016829975";
+
 impl Config {
+    /// The Discord application whose name the profile shows.
+    pub fn discord_app(&self) -> &str {
+        match self.discord_app_id.trim() {
+            "" => DISCORD_APP,
+            own => own,
+        }
+    }
+
     pub fn load(path: &Path) -> crate::Result<Self> {
         load_json(path)
     }

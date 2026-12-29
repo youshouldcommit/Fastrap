@@ -97,8 +97,7 @@ fn pump() {
 
 /// Whether the log has to be followed.
 fn follows(config: &Config) -> bool {
-    let discord = config.discord && !config.discord_app_id.trim().is_empty();
-    config.follow_games && (config.keep_history || config.hud_on || config.show_server_location || config.tray_icon || discord)
+    config.follow_games && (config.keep_history || config.hud_on || config.show_server_location || config.tray_icon || config.discord)
 }
 
 fn cleans(config: &Config) -> bool {
@@ -217,12 +216,8 @@ impl Companion {
         games.retain(|g| g.pid != session.pid && system::is_running_since(g.pid, g.started));
         games.push(Game { pid: session.pid, started: session.started });
         let helpers = Helpers::new(&config.setup.apps, &session.apps, handover.helpers);
-        let app_id = config.discord_app_id.trim();
-        if config.discord && app_id.is_empty() {
-            log::line("Discord is switched on but has no application ID, so nothing is shown there");
-        }
         let follow = follows(&config).then(|| Follow::new(session.started));
-        let discord = (follow.is_some() && config.discord && !app_id.is_empty()).then(|| Discord::new(app_id, pipe, timing));
+        let discord = (follow.is_some() && config.discord).then(|| Discord::new(config.discord_app(), pipe, timing));
         let live = (follow.is_some() && hud::wanted(&config)).then(|| Live::start(&config, &home(&paths)));
         let tray = (follow.is_some() && config.tray_icon).then(|| Tray::new(window, "Fastrap"));
         Self {
@@ -625,12 +620,15 @@ impl Companion {
         true
     }
 
-    /// Roblox has ended. The last notification stays readable for a moment, and a new Roblox
-    /// is fetched now that nobody plays.
+    /// Roblox has ended. The last notification stays readable for a moment, and new versions
+    /// are fetched now that nobody plays.
     fn see_off(mut self) {
         self.live = None;
         if self.games.is_empty() && self.config.update_roblox && self.config.update_ahead {
             start_self(&["--update-ahead"]);
+        }
+        if self.games.is_empty() && self.config.update_fastrap {
+            start_self(&["--update-fastrap"]);
         }
         while let Some(left) = self.noted.and_then(|at| FLASH.checked_sub(at.elapsed())) {
             // SAFETY: waits on the message queue only.

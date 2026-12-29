@@ -326,6 +326,34 @@ pub mod tests {
         assert!(fake.heard.try_recv().is_err());
     }
 
+    /// Shows a game on the real profile of whoever is signed in to Discord here, then takes it down.
+    #[test]
+    #[ignore = "shows a status on your own Discord profile for 8 seconds"]
+    fn the_real_discord_shows_fastraps_application() {
+        use crate::companion::{presence, web::{Online, Source}};
+        use fastrap_core::{activity::Server, config::Config};
+        let game = Online.game(0, 17625359962, true);
+        assert!(!game.name.is_empty() && game.icon.is_some(), "{game:?}");
+        let since = std::time::SystemTime::UNIX_EPOCH.elapsed().unwrap().as_millis() as u64;
+        let server = Server { place: 17625359962, job: "00000000-0000-0000-0000-000000000000".into(), ..Default::default() };
+        let playing = presence::Playing { server, name: game.name, icon: game.icon, since, ..Default::default() };
+        let config = Config { discord_join_button: true, ..Default::default() };
+        let activity = presence::activity(&config, &playing, &Default::default());
+
+        let mut refused = false;
+        let mut open = Connection::open(config.discord_app(), PIPE, &mut refused).expect("no answer from Discord");
+        for shown in [activity, Value::Null] {
+            open.write(FRAME, &json!({ "cmd": "SET_ACTIVITY", "args": { "pid": std::process::id(), "activity": shown }, "nonce": "1" })).unwrap();
+            let (_, answer) = open.read(ANSWER_TIME).unwrap();
+            println!("{:#}", answer);
+            assert_ne!(answer["evt"], "ERROR");
+            if !shown.is_null() {
+                assert_eq!(answer["data"]["name"], "Fastrap");
+                std::thread::sleep(Duration::from_secs(8));
+            }
+        }
+    }
+
     #[test]
     fn discord_starting_late_or_restarting_is_picked_up() {
         let name = unused_name();

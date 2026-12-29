@@ -1465,12 +1465,13 @@ msgid "Discord application ID"
 msgstr "Discord-Anwendungs-ID"
 
 #. Explains "Discord application ID": page "While playing", section "Discord"
-msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
-msgstr "Discord braucht eine Anwendung, um einen Status zu zeigen. Erstell eine im Discord Developer Portal und füg ihre ID hier ein."
+msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
+msgstr "Leer lassen, um die Anwendung von Fastrap zu nutzen. Mit einer eigenen zeigt dein Profil deren Namen."
 
 #. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
-msgid "Numbers from Discord"
-msgstr "Zahlen von Discord"
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "Optional"
 
 #. Name of a setting: page "While playing", section "Discord"
 msgid "Show which game"
@@ -1676,6 +1677,7 @@ msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own 
 msgstr "Macht die Einstellungsdatei von Roblox schreibgeschützt. Was du im Roblox-Menü änderst, ist dann nach dem Schließen wieder weg."
 
 #. Heading on the page "Roblox version"
+#. Heading on the page "Fastrap's look"
 msgid "Updates"
 msgstr "Updates"
 
@@ -1938,6 +1940,18 @@ msgstr "Als eigenen Look speichern"
 msgid "Adds the look as it is now to the ones above."
 msgstr "Fügt den Look, wie er jetzt ist, zu denen oben hinzu."
 
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Keep Fastrap up to date"
+msgstr "Fastrap aktuell halten"
+
+#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
+msgstr "Installiert ein neues Fastrap, solange es offen ist oder nachdem du aufhörst zu spielen. Ab dem nächsten Start wird es benutzt."
+
+#. Name of a setting: page "Fastrap's look", section "Updates"
+msgid "Check for a new Fastrap"
+msgstr "Nach neuem Fastrap suchen"
+
 #. Heading on the page "Fastrap's look"
 msgid "Your settings"
 msgstr "Deine Einstellungen"
@@ -2068,10 +2082,6 @@ msgstr "Programmdatei auswählen"
 #. In the window (lists.slint)
 msgid "Arguments"
 msgstr "Argumente"
-
-#. In the window (lists.slint)
-msgid "Optional"
-msgstr "Optional"
 
 #. In the window (lists.slint)
 msgid "Wait first"
@@ -2283,6 +2293,10 @@ msgstr "Seiten"
 #. In the window (settings.slint)
 msgid "Search every setting"
 msgstr "Einstellungen durchsuchen"
+
+#. In the window (settings.slint)
+msgid "Restart"
+msgstr "Neu starten"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -2918,6 +2932,10 @@ msgid "The font file is gone"
 msgstr "Die Schriftdatei ist weg"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Fastrap {} is installed"
+msgstr "Fastrap {} ist installiert"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "Geändert: {t}"
 
@@ -3326,6 +3344,18 @@ msgstr "Roblox wird nach der aktuellen Version gefragt."
 #. After a button was pressed, below it
 msgid "You have the current version, {}."
 msgstr "Du hast die aktuelle Version, {}."
+
+#. After a button was pressed, below it
+msgid "Asking GitHub for a newer Fastrap."
+msgstr "GitHub wird nach einem neueren Fastrap gefragt."
+
+#. After a button was pressed, below it
+msgid "You have the newest Fastrap, {}."
+msgstr "Du hast das neueste Fastrap, {}."
+
+#. After a button was pressed, below it
+msgid "Fastrap {} is installed. It is used from the next start."
+msgstr "Fastrap {} ist installiert. Ab dem nächsten Start wird es benutzt."
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -3816,12 +3846,16 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "Fastrap meldet beim Beitreten, wo der Server steht."
 
 #. What came over from Fishstrap or another launcher
+msgid "Fastrap will not update itself."
+msgstr "Fastrap aktualisiert sich nicht selbst."
+
+#. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
 msgstr "Roblox wird nicht auf Discord gezeigt."
 
 #. What came over from Fishstrap or another launcher
-msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
-msgstr "Andere können dir über Discord beitreten. Um Roblox dort zu zeigen, braucht Fastrap eine Discord-Anwendungs-ID von dir."
+msgid "Roblox shows on your Discord profile, and people can join you from there."
+msgstr "Roblox wird in deinem Discord-Profil gezeigt, und andere können dir von dort beitreten."
 
 #. What came over from Fishstrap or another launcher
 msgid "Old files are never deleted."
@@ -3912,12 +3946,44 @@ msgid "updating Roblox in the background"
 msgstr "Roblox im Hintergrund aktualisieren"
 
 #. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
-msgid "the choice about updating itself (Fastrap never does that alone)"
-msgstr "die Einstellung für eigene Updates (Fastrap macht das nie von allein)"
-
-#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
 msgid "your custom launch screen"
 msgstr "dein eigener Startbildschirm"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not ask GitHub for a newer Fastrap"
+msgstr "GitHub konnte nicht nach einem neueren Fastrap gefragt werden"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "GitHub's answer about Fastrap could not be read"
+msgstr "Die Antwort von GitHub zu Fastrap konnte nicht gelesen werden"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be downloaded"
+msgstr "Das neue Fastrap konnte nicht heruntergeladen werden"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The download was damaged, so nothing was changed"
+msgstr "Der Download war beschädigt, deshalb wurde nichts geändert"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The file is too large to check"
+msgstr "Die Datei ist zu groß, um sie zu prüfen"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not check the file"
+msgstr "Windows konnte die Datei nicht prüfen"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is busy with Roblox's files, so it updates later"
+msgstr "Fastrap arbeitet gerade an Roblox-Dateien und aktualisiert sich deshalb später"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap's program file is gone, so it was not updated"
+msgstr "Die Programmdatei von Fastrap ist weg, deshalb wurde es nicht aktualisiert"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The new Fastrap could not be put in place"
+msgstr "Das neue Fastrap konnte nicht eingesetzt werden"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

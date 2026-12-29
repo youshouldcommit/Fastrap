@@ -46,6 +46,8 @@ pub struct State {
     pub exe_options: BTreeMap<String, exe_options::Changed>,
     /// What handled each Roblox link protocol before Fastrap took it.
     pub handlers: BTreeMap<String, String>,
+    /// When Fastrap last asked for a newer version of itself, in milliseconds since 1970.
+    pub fastrap_checked: u64,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
