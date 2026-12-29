@@ -1,0 +1,594 @@
+# Texts in the Rust code that a player can see. One text on each line.
+# A line that starts with # says where the texts below it are, for whoever translates them.
+# {n} is a number, {t} a piece that is translated as well, {} a name or anything else.
+# One text for 1 and one for more are written with | between them.
+# After a change here or in any other text, run: python tools/texts.py
+
+# Name of a page, in the sidebar
+Favorites
+Find a server
+Speed reports
+Changes
+Search results
+# What a page is about, in the panel on the right
+The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used.
+Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters.
+Click a setting to see what it does.
+# A message on a page: a title, then a sentence, then maybe a button
+No setting matches that
+Try another word for it, such as fps, font, sky, oof or Discord.
+Clear the search
+There are more matches
+Type a few more letters to narrow them down.
+No favorites yet
+Click any setting, then choose Add to favorites on the right. Your favorites stay here, one click away.
+Nothing is changed
+Roblox and Fastrap are as they come. Anything you change shows up here, with a way back.
+Everything that differs from the default
+Put back one at a time below, or everything at once. You can undo either.
+Put everything back
+
+# The value of a setting
+None
+On
+Off
+Roblox decides
+Roblox's own
+Fastrap's
+Where you put it
+Silent
+{n}%
+{n} studs
+{n} px
+{n} fps
+{n} s
+{n} ms
+{n} program|{n} programs
+{n} of {n} on
+{n} added by you
+{t}, with other files or values
+was {t}, now {t}
+# A color
+White
+Red
+Yellow
+Green
+Blue
+Purple
+# A sound, cursor, sky or font to choose
+Classic oof
+Your own file
+Your own image
+Your own font
+Mix your own
+Your own
+Arrow
+Dot
+Crosshair
+Ring
+Plus
+Your image
+# The name of a sky
+Roblox default
+Late sunset
+Clear day
+Deep night
+Overcast
+Vapor
+Mint morning
+Red planet
+Black void
+# The name of a look of Fastrap's window
+White on black
+True black
+Graphite
+Midnight blue
+Plum
+Crimson
+Paper
+High contrast
+# The name of a launch screen style
+Card
+Strip
+Corner
+Poster
+Curtain
+Quiet
+# The name of an overlay style
+Bar
+Numbers
+Just FPS
+Everything
+# What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+Launch screen
+Overlay
+Sky
+Cursor
+Look
+# One of the sound settings, such as "Death sound"
+{t} sound
+
+# Below a setting
+Plain gray sky is on in Graphics and covers this.
+Fonts that come with Roblox show up here once Roblox is installed.
+This file is gone. Choose it again.
+This folder has no {} picture, so the sky will not change.
+Show fewer fonts
+Show all {n} fonts
+Forget "{}"
+Go to page
+# A button beside a setting
+Bring over
+Save file
+Load file
+Open folder
+Open log
+Add pack
+Check now
+Reinstall
+Open options
+Clean up
+Show games
+Forget games
+Save style
+Try it
+Save look
+Add to desktop
+Add to Start
+Make shortcut
+Save icons
+Reset everything
+Uninstall
+Show
+Open
+Allow
+
+# In the panel on the right: what a setting is now, and what it is by default
+Now
+Default
+In this style
+In this look
+All off
+# On the preview picture
+Shown larger
+Your own sky pictures are not drawn here
+The font file is gone
+
+# A short message at the bottom of the window. {t} is the name of a setting
+{t} changed
+{t} is back to default
+Undone
+Redone
+Nothing to undo
+Nothing to redo
+Your changes could not be saved.
+Removed from favorites
+Added to favorites
+Starting Roblox
+Press Play on the page that opened. That signs Roblox in.
+Website Play buttons open Fastrap
+Website links are given back
+The file is applied
+Everything is back to default
+Added {n} flag|Added {n} flags
+Copied {n} flag|Copied {n} flags
+There are no flags to copy
+Removed the ignored flags
+Removed the program
+Removed "{}"
+# What changed, in "{t} changed"
+Measuring
+Import
+Loaded file
+Flags
+Programs
+Mod packs
+Cursor picture
+Launch screen style
+
+# A list of programs or mod packs
+Choose the program to start
+This program is not there any more
+{n} file|{n} files
+{n} bytes
+{n} KB
+{n} MB
+{n} GB
+{} also changes {t}, and wins
+# Adding a flag
+A flag name starts with FFlag, DFFlag, FInt, DFInt, FString or FLog and has only letters, numbers and underscores.
+Give the flag a value, such as True or 240.
+{} is already in the list. Change its value there.
+There are no FastFlags in that text.
+That is not a FastFlag list. It should look like {"FlagName": "value"}
+
+# A dialog: its title, what it says, and its buttons
+Close
+Cancel
+Done
+Stopping.
+Your settings could not be read
+Nothing is changed or saved until Fastrap can read them.
+Add a mod pack
+Is your pack a folder or a .zip file?
+Choose a folder
+Choose a .zip
+Reinstall Roblox?
+Reinstall Roblox
+Every file of Roblox is downloaded again. Your settings and mod packs stay.
+Clean up now?
+Delete the files
+The kinds of files switched on above are deleted, whatever their age.
+Forget played games?
+The list of games you played is emptied. This cannot be undone.
+Make a shortcut to a game
+Paste the link of a game or a private server from roblox.com.
+Put everything back?
+Every setting goes back to how it came. Favorites, saved styles and website links stay. You can undo this.
+Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license.
+Fastrap is not made by Roblox or connected with it.
+Uninstall Fastrap?
+Uninstall Fastrap
+Website links go back to what had them before, and Fastrap's files, including mod packs and its copy of Roblox, are removed.
+Reinstalling Roblox
+Asking Roblox for the current version.
+Downloading: {t} of {t}
+Games you played
+No games yet. They show up here after you play.
+Nothing is remembered. Switch on "Remember games you played" to keep a list.
+Place {n}
+Last played {t}, {t}
+played once
+played {n} time|played {n} times
+Roblox did not start
+Bring settings over from {}?
+Flags, mods, helper programs and window settings come over from {}. They replace yours where both have something, and you can undo it. {} is left as it is.
+Bring them over
+Bringing settings over from {}
+Brought over
+Nothing came over
+Fastrap was not removed
+The file could not be used
+Apply this file?
+This file changes {n} setting. Nothing changes until you apply it.|This file changes {n} settings. Nothing changes until you apply it.
+Apply the changes
+{t}: from {t} to {t}
+Paste flags
+Paste flags as JSON, such as {"FFlagName": "True"}. Flags you already have get the new value.
+Add flags
+Remove "{}"?
+Its files are deleted from Fastrap's mods folder. This cannot be undone.
+Remove the pack
+
+# After a button was pressed, below it
+Fastrap has not installed Roblox yet. It does the first time you start it.
+Nothing has been written to the log yet.
+Could not open the log
+It is at {}.
+Saved as "{}". It is with the styles at the top.
+Saved as "{}". It is with the looks at the top.
+Windows is asking for an administrator.
+Done. Sign out of Windows and back in, and the overlay counts frames.
+Windows was told no, so nothing changed.
+Making the shortcut.
+Made {}
+Asking Roblox which version is current.
+You have the current version, {}.
+Version {} is out. You have {}; the next start updates it.
+Version {} is current. The first start installs it.
+Roblox is running. Close it, then reinstall.
+Installed version {}.
+Cleaning up.
+There was nothing to delete.
+Deleted {n} file, {t}.|Deleted {n} files, {t}.
+The list is empty.
+Neither Fishstrap nor Bloxstrap is set up on this PC, so there is nothing to bring over.
+Saved {n} icon in {}|Saved {n} icons in {}
+Saved {}
+That file would change nothing: you already have all of it.
+Adding the pack.
+Added "{}".
+That is not a link to a Roblox game. Copy it from the game's page on roblox.com.
+# The name given to something the player saves, and in Windows' dialogs for choosing files
+My style
+My look
+My setup
+Roblox game
+Files that work here
+Pictures
+Fonts
+Sounds
+Mod pack
+Fastrap setup
+The folder with your six sky pictures
+The mod pack's folder
+Where to save the icons
+
+# How long ago
+just now
+{n} minute ago|{n} minutes ago
+{n} hour ago|{n} hours ago
+{n} day ago|{n} days ago
+# How long
+{n} second|{n} seconds
+{n} minute|{n} minutes
+{n} h
+{n} h {n} min
+{n} min
+{n} day|{n} days
+
+# The page "Find a server"
+{n} playing
+{n}% like it
+{n} of {n}
+Unknown
+Runs slowly, {n} of 60
+You were here. It is in {}
+Best pick
+No game by that name. Try other words, or paste the game's link.
+There is no public server with room right now. Look again in a moment.
+{n} with room
+{n} server with room|{n} servers with room
+That link does not say which game it is for
+Roblox does not know this game
+# The page "Speed reports"
+About the same
+Fewer stutters
+More stutters
+{n}% faster
+{n}% slower
+FPS at the slowest moments. On average {n} before and {n} now
+At the slowest moments {n} before and {n} now
+{t} measured, last played {t}
+Held at your frame cap
+
+# A label in the overlay in the game. It has to be short
+1% low
+Frame time
+Ping
+Lost pings
+Playing
+Server age
+Clock
+Processor
+Memory
+Server
+# A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+FPS
+ms
+low
+lost
+old
+CPU
+
+# The launch screen, while Roblox starts
+Downloading Roblox
+Waiting for another Fastrap to finish
+Getting your setup ready
+Checking for a new version
+Waiting to start {}
+Waiting to start a program
+{n} changes could not be made.
+The Roblox that was open did not close, so changes may not show yet
+Roblox has to be downloaded first, so connect to the internet and try again
+Roblox could not be updated, so the version you have is starting
+# The launch screen: a question or a failure
+You are in a game
+Opening another one closes it.
+Open anyway
+Switch Roblox channel?
+The website asks for the channel {}. You are on {}. Other channels can be broken.
+Switch
+Stay on mine
+Roblox could not start
+Try again
+Windows could not start the work
+You are in a game, and the launch screen could not open to ask about leaving it. Close Roblox and try again
+
+# The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+Server: {}
+Look up the server's location
+&Copy a link to this server
+&Open the game's page
+&Played games
+Nothing played yet
+&Fastrap settings
+&Stop following
+# A Windows notification
+How the game ran
+Server location
+The location could not be found
+{n} FPS on average, {n} at the slowest moments
+{n} FPS on average, {n} at the slowest moments, ping {n} ms
+
+# What came over from Fishstrap or another launcher
+{} has nothing to bring over.
+Window changes were switched off in {}, so its window title, icon and borderless choices did not come over.
+The window title "{}" came over.
+Borderless fullscreen is on.
+The window icon you picked is built into {} and did not come over. Pick a picture instead.
+Your window icon came over.
+Your window icon could not be copied.
+{n} helper program came over.|{n} helper programs came over.
+Fastrap will not ask before leaving a game for another one.
+Roblox may stay in the background.
+The light Roblox theme came over.
+The dark Roblox theme came over.
+Roblox will use the language of the website you start it from.
+Roblox still cannot change its settings back.
+The Roblox channel "{}" came over.
+Fastrap will ask when the website wants another channel.
+Fastrap will stay on your channel when the website wants another.
+Following which game is running is off, and no history is kept.
+Fastrap will say where the server is when you join.
+Showing Roblox on Discord is off.
+People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours.
+Old files are never deleted.
+Files older than 1 day are deleted.
+Files older than {n} days are deleted.
+Your choice of folders to clean came over. Fastrap never cleans Roblox Studio's cache.
+Not in Fastrap, so left in {}: {t}.
+The FastFlags file is damaged, so no flags came over.
+{n} FastFlags came over, and Roblox listens to all of them.
+{n} FastFlags came over. Roblox will ignore {n} of them.
+Your custom font came over.
+Your custom font could not be copied.
+Your emoji came over.
+Your emoji could not be copied.
+{n} modified files came over as the mod pack "{}".
+{n} files were left out because the mods are larger than 1 GB.
+{n} files could not be copied. Close {} and import again.
+Could not open {}'s settings
+Could not read {}'s settings, the file is damaged
+# Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+picking servers automatically
+showing your account on Discord
+Discord invites
+closing Roblox instead of returning to its app
+updating Roblox in the background
+the choice about updating itself (Fastrap never does that alone)
+your custom launch screen
+
+# Something went wrong. A colon and the reason may follow
+The window could not be opened
+The window could not be shown
+The window stopped unexpectedly
+Could not open the launch screen
+Could not show the launch screen
+Could not start the launch screen
+Could not find Fastrap's own program file
+Could not start Fastrap again
+Could not copy the link. Try again
+Could not open {}
+Could not read {}
+Close the program that is using it and try again
+Could not read {}, so it was not changed
+Pick an image for the cursor first
+Could not draw the cursor
+Could not save the cursor
+Could not open the cursor image
+The cursor image is empty
+The update channel may only hold letters, numbers and dashes
+Roblox sent a version name Fastrap does not accept
+Could not check the Roblox version
+the server did not answer in time
+no time left
+Roblox's list of files could not be read. Try again in a few minutes
+The installation was cancelled
+That is not a Roblox version Fastrap can install
+Roblox is running from this version. Close Roblox and try again
+Could not get Roblox's list of files
+Check your internet connection
+Could not create Fastrap's folder
+Roblox needs {n} MB of free space and only {n} MB is free. Make some room and try again
+Could not clear an earlier unfinished installation
+Roblox's download did not include {}. Try again later
+Could not switch to the new Roblox version
+Roblox is still running from this version. Close Roblox and try again
+a package is larger than Roblox said
+Could not download Roblox ({})
+Check your internet connection and try again
+the file arrived damaged
+the package could not be opened
+Could not change Windows' options for Roblox
+Could not read Roblox's settings file. Close Roblox and try again
+Could not save your play history
+Could not clear your play history
+This does not look like a mod pack. It should contain a content, PlatformContent, ExtraContent or shaders folder
+This pack has too many files to be a mod pack
+This pack is larger than 2 GB
+Could not read the zip
+Pick a folder or a .zip file
+Could not create the mods folder
+This pack has no files Fastrap can use. FastFlags are set on the flags page
+Could not move the pack into place
+Could not add the mod pack.
+That is not the name of a mod pack
+Could not remove {}
+{} is missing
+a folder is in the way
+could not keep a copy of Roblox's own file
+could not read {}
+Roblox is not installed where expected. Launch again to install it
+Skipped {}. Fastrap never changes programs, avatar meshes, Roblox's connection files or files outside Roblox
+could not read back the new file
+Could not change {}
+Close Roblox and try again
+Could not record the changes to Roblox's files
+the saved copy of the original is missing. Delete the version folder to install it again
+Could not restore {}
+{} is missing. Pick the font again
+Roblox no longer has {}. Pick another font
+Could not change the font list {}
+Roblox's font lists were not found, so the font stays as it is
+The sky folder {} is missing. Pick it again
+{} is not supported. Sky pictures must be DDS textures
+The sky folder has no {} picture
+Could not save the sky
+Could not draw the sky
+The emoji font {} is missing. Pick it again
+Could not open the picture {}
+{} is missing. Pick the avatar editor room again
+Fastrap does not know the sound {}
+{} is missing. Pick the {t} sound again
+Roblox no longer has {}. Pick another {t} sound
+The mod pack {} is missing
+That Roblox version is not installed. Launch again to install it
+Could not remember what was changed
+Could not change Roblox's settings
+This file is not a Fastrap setup, or it is damaged
+It is larger than {n} MB
+Could not keep a copy of {}
+This setup uses more than 300 MB of files, which is too large to share
+Pick it again, then export
+The sky folder {} has no {} picture
+Could not export the setup
+This setup is too large or damaged
+Could not open the setup file
+Could not read Roblox's app settings. Close Roblox and try again
+Could not change Roblox's app settings. Close Roblox and try again
+Could not change whether Roblox starts with Windows
+Could not remember what has the Roblox links now
+Could not point Roblox links at Fastrap
+Could not give the Roblox links back
+Windows did not say where the desktop or Start menu is
+Could not install Fastrap. Close it everywhere and try again
+Could not add Fastrap to the Start menu
+Could not add Fastrap to the list of installed apps
+Fastrap is starting or updating Roblox. Wait until it has finished, then uninstall again
+Roblox is running. Close it, then uninstall Fastrap
+Could not give Roblox its settings back, so nothing was removed
+Could not give Roblox its app settings back, so nothing was removed
+Some files are still in use. Close Roblox and Fastrap, then uninstall again
+Could not remove Fastrap's settings
+Could not remove the Start menu shortcut
+Could not finish removing Fastrap. Delete its folder by hand
+There are too many shortcuts with that name. Delete some and try again
+Could not make the shortcut
+Roblox is not installed. Start it from Fastrap to download it again
+Windows could not open the properties. Right-click the program in its folder instead
+Could not draw the icon
+Could not make the folder for the icons
+Could not save the icons
+Could not open the picture
+Could not save the icon
+Windows will only start Roblox as administrator. Turn that off in the properties of RobloxPlayerBeta.exe, under Compatibility
+Could not start Roblox
+{} was not found. Pick its program again
+Could not start {}
+Could not open the icon picture
+That file has no icon Windows can use. Pick a .png, .ico or .exe
+The Roblox window has closed
+That is not a public server address
+The location service
+{t} is busy, try again in a minute
+{t} could not be reached. Check your internet connection ({})
+Roblox sent an answer Fastrap could not read. Try again later
+Roblox does not know that place
+The server's location is not known
+No Windows account was named
+Windows has no group for counting frames
+Windows did not allow it (error {n})
+Windows did not say which account this is
+Windows did not start Fastrap as administrator (error {n})
+It did not work. The log in Fastrap's folder says why

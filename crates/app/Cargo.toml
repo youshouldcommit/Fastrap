@@ -1,0 +1,42 @@
+[package]
+name = "fastrap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fastrap-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+slint = { version = "1.19", default-features = false, features = ["compat-1-2", "std", "backend-winit", "renderer-software", "raw-window-handle-06", "unstable-winit-030", "unstable-fontique-012", "accessibility"] }
+# The window handle, to colour the title bar.
+raw-window-handle = "0.6"
+rfd = { version = "0.18", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+ab_glyph = "0.2"
+# Color emoji in the preview; ab_glyph already uses it underneath.
+ttf-parser = "0.25"
+# Draws the preview and tiles; the core already uses it.
+tiny-skia = "0.12"
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Security", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_Pipes",
+  "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Accessibility",
+  "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Storage_FileSystem", "Win32_UI_HiDpi", "Win32_Media_Audio",
+  # Copying a server link from the companion's menu.
+  "Win32_System_DataExchange", "Win32_System_Memory",
+  # The overlay: frames, ping, and what the PC is doing.
+  "Win32_System_Diagnostics_Etw", "Win32_System_Time", "Win32_NetworkManagement_IpHelper", "Win32_System_ProcessStatus", "Win32_Globalization",
+  "Win32_NetworkManagement_NetManagement", "Win32_System_Registry",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+# A launch in a test installs a small made-up Roblox into a temporary folder.
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+md-5 = "0.11"
+# For the stand-in Discord pipe in tests.
+windows-sys = { version = "0.61", features = ["Win32_System_IO"] }
+
+[build-dependencies]
+slint-build = "1.19"
+winresource = "0.1"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- A strap folded into an F. The dark edge only shows on light backgrounds. -->
+  <g transform="translate(512 512) scale(1.1063) rotate(12) translate(-512 -512)">
+    <path fill="#1B1B1F" d="M212 128H812Q896 128 896 212V812Q896 896 812 896H212Q128 896 128 812V212Q128 128 212 128Z"/>
+    <path fill="#FFFFFF" d="M219.2 146H804.8Q878 146 878 219.2V804.8Q878 878 804.8 878H219.2Q146 878 146 804.8V219.2Q146 146 219.2 146Z"/>
+    <path fill="#000000" d="M300 730V365Q300 310 354 296L766 190V365L409 457Q348 473 405 504L490 550V815L342 770Q300 757 300 730Z M490 550L735 455V612L490 660Z"/>
+  </g>
+</svg>

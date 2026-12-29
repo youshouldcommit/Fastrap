@@ -1,0 +1,440 @@
+import { ListView } from "std-widgets.slint";
+import { Theme, Keys } from "theme.slint";
+import { AppRow, ModRow, FlagRow } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Ring, Toggle, Button, Link, IconButton, Field } from "controls.slint";
+import { Icon } from "icons.slint";
+
+component Card inherits Rectangle {
+    background: Theme.card;
+    border-radius: Theme.round(9px, 16px);
+}
+
+component Quiet inherits Text {
+    color: Theme.muted;
+    font-size: Theme.s(13px);
+    overflow: elide;
+    min-width: 0px;
+    preferred-width: 0px;
+    horizontal-stretch: 1;
+}
+
+component Line inherits HorizontalLayout {
+    in property <string> label;
+    spacing: Theme.s(10px);
+    Label {
+        text: root.label;
+        width: Theme.s(96px);
+        color: Theme.muted;
+        font-size: Theme.s(13.5px);
+    }
+    @children
+}
+
+component Choice inherits HorizontalLayout {
+    in property <string> label;
+    in property <bool> on;
+    callback flipped();
+    spacing: Theme.s(10px);
+    Label {
+        text: root.label;
+        font-size: Theme.s(14px);
+        horizontal-stretch: 1;
+        overflow: elide;
+        min-width: 0px;
+    }
+    VerticalLayout {
+        alignment: center;
+        Toggle {
+            on: root.on;
+            name: root.label;
+            clicked => { root.flipped(); }
+        }
+    }
+}
+
+component AppCard inherits Card {
+    in property <AppRow> app;
+    property <string> id: app.index;
+    VerticalLayout {
+        padding: Theme.s(12px);
+        spacing: Theme.s(10px);
+        HorizontalLayout {
+            spacing: Theme.s(10px);
+            VerticalLayout {
+                alignment: center;
+                Toggle {
+                    on: app.on;
+                    name: @tr("Start {} with Roblox", app.name);
+                    clicked => { Ui.act("app-on", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                min-width: Theme.s(80px);
+                Label {
+                    text: app.name == "" ? @tr("Unnamed program") : app.name;
+                    font-weight: 650;
+                    overflow: elide;
+                    min-width: 0px;
+                    preferred-width: 0px;
+                }
+                Quiet {
+                    text: app.problem != "" ? app.problem : app.path;
+                    color: app.problem != "" ? Theme.warn : Theme.muted;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: "up";
+                    name: @tr("Move {} up", app.name);
+                    clicked => { Ui.act("app-up", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: "down";
+                    name: @tr("Move {} down", app.name);
+                    clicked => { Ui.act("app-down", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Button {
+                    text: app.open ? @tr("Close") : @tr("Edit");
+                    name: app.open ? @tr("Close {}", app.name) : @tr("Edit {}", app.name);
+                    clicked => { Ui.act("app-open", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: @tr("Remove");
+                    clicked => { Ui.act("app-remove", root.id, ""); }
+                }
+            }
+        }
+        if app.open: VerticalLayout {
+            spacing: Theme.s(8px);
+            Line {
+                label: @tr("Name");
+                Field {
+                    value: app.name;
+                    name: @tr("Program name");
+                    horizontal-stretch: 1;
+                    edited(t) => { Ui.act("app-name", root.id, t); }
+                }
+            }
+            Line {
+                label: @tr("Program");
+                Field {
+                    value: app.path;
+                    name: @tr("Program file");
+                    horizontal-stretch: 1;
+                    edited(t) => { Ui.act("app-path", root.id, t); }
+                }
+                Button {
+                    text: @tr("Choose");
+                    name: @tr("Choose the program file");
+                    clicked => { Ui.act("app-browse", root.id, ""); }
+                }
+            }
+            Line {
+                label: @tr("Arguments");
+                Field {
+                    value: app.args;
+                    name: @tr("Arguments");
+                    placeholder: @tr("Optional");
+                    horizontal-stretch: 1;
+                    edited(t) => { Ui.act("app-args", root.id, t); }
+                }
+            }
+            Line {
+                label: @tr("Wait first");
+                Field {
+                    value: app.delay;
+                    name: @tr("Seconds to wait before starting");
+                    width: Theme.s(80px);
+                    committed(t) => { Ui.act("app-delay", root.id, t); }
+                }
+                Label {
+                    text: @tr("seconds");
+                    color: Theme.muted;
+                }
+                Rectangle { }
+            }
+            Choice {
+                label: @tr("Start before Roblox opens");
+                on: app.before;
+                flipped => { Ui.act("app-before", root.id, ""); }
+            }
+            Choice {
+                label: @tr("Start minimized");
+                on: app.minimized;
+                flipped => { Ui.act("app-min", root.id, ""); }
+            }
+            Choice {
+                label: @tr("Close it when Roblox closes");
+                on: app.close;
+                flipped => { Ui.act("app-close", root.id, ""); }
+            }
+        }
+    }
+}
+
+export component AppsEditor inherits VerticalLayout {
+    spacing: Theme.s(8px);
+    padding-bottom: Theme.s(14px);
+    if Ui.apps.length == 0: Text {
+        text: @tr("No programs yet. Add one to have it start whenever Roblox starts.");
+        color: Theme.muted;
+        font-size: Theme.s(13.5px);
+        wrap: word-wrap;
+    }
+    for app in Ui.apps: AppCard { app: app; }
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            text: @tr("Add a program");
+            clicked => { Ui.act("app-add", "", ""); }
+        }
+    }
+}
+
+component ModCard inherits Rectangle {
+    in property <ModRow> pack;
+    property <string> id: pack.index;
+    property <length> drop;
+    height: Theme.s(pack.clash == "" ? 58px : 76px);
+    Card {
+        y: root.drop;
+        height: root.height;
+        width: root.width;
+        HorizontalLayout {
+            padding-left: Theme.s(6px);
+            padding-right: Theme.s(10px);
+            spacing: Theme.s(8px);
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    width: Theme.s(24px);
+                    height: Theme.s(30px);
+                    Icon {
+                        name: "grip";
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                    }
+                    grip := TouchArea {
+                        mouse-cursor: self.pressed ? MouseCursor.grabbing : MouseCursor.grab;
+                        moved => {
+                            if (self.pressed) {
+                                root.drop += self.mouse-y - self.pressed-y;
+                            }
+                        }
+                        pointer-event(event) => {
+                            if (event.kind == PointerEventKind.up) {
+                                Ui.act("mod-move", root.id, round(root.drop / (root.height + Theme.s(8px))));
+                                root.drop = 0px;
+                                Keys.releases += 1;
+                            }
+                        }
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Toggle {
+                    on: pack.on;
+                    name: @tr("Use {}", pack.name);
+                    clicked => { Ui.act("mod-on", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                min-width: Theme.s(90px);
+                Label {
+                    text: pack.name;
+                    font-weight: 650;
+                    overflow: elide;
+                    min-width: 0px;
+                    preferred-width: 0px;
+                }
+                Quiet { text: pack.info; }
+                if pack.clash != "": Quiet {
+                    text: pack.clash;
+                    color: Theme.text;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: "up";
+                    enabled: !pack.first;
+                    name: @tr("Move {} up", pack.name);
+                    clicked => { Ui.act("mod-up", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: "down";
+                    enabled: !pack.last;
+                    name: @tr("Move {} down", pack.name);
+                    clicked => { Ui.act("mod-down", root.id, ""); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: @tr("Remove");
+                    clicked => { Ui.act("mod-remove", root.id, ""); }
+                }
+            }
+        }
+    }
+}
+
+export component ModsEditor inherits VerticalLayout {
+    spacing: Theme.s(8px);
+    padding-bottom: Theme.s(14px);
+    if Ui.mods.length == 0: Text {
+        text: @tr("No mod packs yet. Add a folder or a .zip below, and it shows up here.");
+        color: Theme.muted;
+        font-size: Theme.s(13.5px);
+        wrap: word-wrap;
+    }
+    for pack in Ui.mods: ModCard { pack: pack; }
+}
+
+component FlagLine inherits Rectangle {
+    in property <FlagRow> flag;
+    height: Theme.s(42px);
+    accessible-role: list-item;
+    accessible-label: flag.name + ", " + flag.value + ", " + (flag.works ? @tr("Works") : @tr("Ignored by Roblox"));
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        spacing: Theme.s(10px);
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            min-width: Theme.s(100px);
+            Label {
+                text: flag.name;
+                font-size: Theme.s(13.5px);
+                overflow: elide;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            if flag.named: Quiet {
+                text: @tr("Also set on the Graphics page");
+                font-size: Theme.s(11.5px);
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Field {
+                width: Theme.s(110px);
+                value: flag.value;
+                name: @tr("Value of {}", flag.name);
+                edited(t) => { Ui.act("flag-value", flag.name, t); }
+            }
+        }
+        Label {
+            width: Theme.s(Ui.width < 520px ? 62px : 122px);
+            text: flag.works ? @tr("Works") : Ui.width < 520px ? @tr("Ignored") : @tr("Ignored by Roblox");
+            color: flag.works ? Theme.text : Theme.muted;
+            font-size: Theme.s(13px);
+            overflow: elide;
+        }
+        VerticalLayout {
+            alignment: center;
+            VerticalLayout {
+                alignment: center;
+                IconButton {
+                    icon: "close";
+                    name: @tr("Remove {}", flag.name);
+                    clicked => { Ui.act("flag-remove", flag.name, ""); }
+                }
+            }
+        }
+    }
+}
+
+export component FlagsEditor inherits VerticalLayout {
+    spacing: Theme.s(10px);
+    padding-top: Theme.s(8px);
+    padding-bottom: Theme.s(14px);
+    HorizontalLayout {
+        spacing: Theme.s(8px);
+        Field {
+            placeholder: @tr("Search your flags");
+            horizontal-stretch: 1;
+            preferred-width: 0px;
+            min-width: Theme.s(100px);
+            edited(t) => { Ui.act("flag-search", "", t); }
+        }
+        Button {
+            text: @tr("Paste JSON");
+            clicked => { Ui.act("flag-paste", "", ""); }
+        }
+        Button {
+            text: @tr("Copy as JSON");
+            clicked => { Ui.act("flag-copy", "", ""); }
+        }
+    }
+    HorizontalLayout {
+        spacing: Theme.s(8px);
+        name := Field {
+            placeholder: @tr("New flag name");
+            horizontal-stretch: 2;
+            preferred-width: 0px;
+            min-width: Theme.s(90px);
+            accepted => { root.add(); }
+        }
+        value := Field {
+            placeholder: @tr("Value");
+            horizontal-stretch: 1;
+            preferred-width: 0px;
+            min-width: Theme.s(60px);
+            accepted => { root.add(); }
+        }
+        Button {
+            text: @tr("Add");
+            name: @tr("Add the flag");
+            clicked => { root.add(); }
+        }
+    }
+    public function add() {
+        Ui.act("flag-add", name.text, value.text);
+        if (Ui.flag-problem == "") {
+            name.clear();
+            value.clear();
+        }
+    }
+    if Ui.flag-problem != "": Text {
+        text: Ui.flag-problem;
+        color: Theme.warn;
+        font-size: Theme.s(13px);
+        wrap: word-wrap;
+    }
+    HorizontalLayout {
+        spacing: Theme.s(10px);
+        Quiet {
+            text: Ui.flag-total == 0 ? @tr("No flags yet") : Ui.ignored == 0 ? @tr("{n} flag. Roblox listens to it." | "{n} flags. Roblox listens to all of them." % Ui.flag-total) :
+                @tr("{n} flag that Roblox ignores." | "{n} flags that Roblox ignores." % Ui.ignored);
+            vertical-alignment: center;
+        }
+        if Ui.ignored > 0: Link {
+            text: @tr("Remove all ignored");
+            clicked => { Ui.act("flag-prune", "", ""); }
+        }
+    }
+    if Ui.flags.length > 0: ListView {
+        height: min(Ui.flags.length * Theme.s(42px), max(Theme.s(230px), Ui.window-height - Theme.s(420px)));
+        for flag in Ui.flags: FlagLine { flag: flag; }
+    }
+}

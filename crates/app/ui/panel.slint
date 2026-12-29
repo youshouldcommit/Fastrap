@@ -1,0 +1,232 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme, Keys } from "theme.slint";
+import { Fact } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Button } from "controls.slint";
+import { Icon } from "icons.slint";
+import { Face, FaceData } from "face.slint";
+
+export struct Preview {
+    // Picture of the sky and village, at exactly the size it is shown.
+    scene: image,
+    chat: image,
+    chat-w: length,
+    chat-h: length,
+    pointer: image,
+    pointer-size: length,
+    overlay: image,
+    has-overlay: bool,
+    // It can be dragged to another place.
+    movable: bool,
+    overlay-x: length,
+    overlay-y: length,
+    overlay-w: length,
+    overlay-h: length,
+    // Its distance from the edges.
+    overlay-gap: length,
+    note: string,
+    launch: bool,
+    face-x: length,
+    face-y: length,
+    face-w: length,
+    face-h: length,
+}
+
+export component Panel inherits Rectangle {
+    in property <Preview> preview;
+    in property <FaceData> face;
+    in property <length> preview-height;
+    in property <string> title;
+    in property <string> body;
+    in property <[Fact]> facts;
+    in property <string> id;
+    in property <bool> favorite;
+    in property <bool> can-reset;
+    background: Theme.card;
+    // Two buttons side by side need this much; with less they go under each other.
+    property <bool> stacked: root.id != "" && root.width < Theme.s(340px);
+    property <length> buttons: Theme.s(root.stacked ? 92px : 42px);
+
+    scene-box := Rectangle {
+        x: Theme.s(20px);
+        y: Theme.s(20px);
+        width: parent.width - 2 * self.x;
+        height: root.preview-height;
+        border-radius: Theme.round(10px, 16px);
+        clip: true;
+        background: Theme.sidebar;
+        accessible-role: image;
+        accessible-label: root.preview.launch ? @tr("Preview of the launch screen") : @tr("Preview of Roblox with your choices");
+        if !root.preview.launch: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.preview.scene;
+        }
+        if !root.preview.launch: Rectangle {
+            x: 12px;
+            y: 12px;
+            width: root.preview.chat-w + 22px;
+            height: root.preview.chat-h + 14px;
+            background: #00000099;
+            border-radius: 6px;
+            Image {
+                x: 11px;
+                y: 7px;
+                width: root.preview.chat-w;
+                height: root.preview.chat-h;
+                source: root.preview.chat;
+            }
+        }
+        if !root.preview.launch: Image {
+            x: parent.width * 62% - self.width / 2;
+            y: parent.height * 36% - self.height / 2;
+            width: root.preview.pointer-size;
+            height: self.width;
+            source: root.preview.pointer;
+        }
+        if root.preview.has-overlay: Image {
+            x: root.preview.overlay-x;
+            y: root.preview.overlay-y;
+            width: root.preview.overlay-w;
+            height: root.preview.overlay-h;
+            source: root.preview.overlay;
+            if root.preview.movable: Rectangle {
+                border-radius: 6px;
+                border-width: hold.has-hover || hold.pressed ? 1.5px : 0px;
+                border-color: white;
+                hold := TouchArea {
+                    // The share of the free room to the left of it, or above it.
+                    function part(at: length, room: length, size: length) -> float {
+                        clamp((at - root.preview.overlay-gap) / max(1px, room - size - 2 * root.preview.overlay-gap), 0, 1)
+                    }
+                    mouse-cursor: self.pressed ? MouseCursor.grabbing : MouseCursor.grab;
+                    moved => {
+                        if (self.pressed) {
+                            Ui.act("drag", "hud.place",
+                                self.part(root.preview.overlay-x + self.mouse-x - self.pressed-x, scene-box.width, root.preview.overlay-w).to-string-unlocalized() + "," +
+                                self.part(root.preview.overlay-y + self.mouse-y - self.pressed-y, scene-box.height, root.preview.overlay-h).to-string-unlocalized());
+                        }
+                    }
+                    clicked => { Keys.releases += 1; }
+                }
+            }
+        }
+        if root.preview.launch: Face {
+            x: root.preview.face-x;
+            y: root.preview.face-y;
+            width: root.preview.face-w;
+            height: root.preview.face-h;
+            data: root.face;
+            done: 0.45;
+        }
+        if root.preview.note != "": Rectangle {
+            // On the side the overlay leaves free, or above one that takes the whole width.
+            property <bool> crowded: root.preview.has-overlay
+                && root.preview.overlay-w + self.width + 30px > parent.width
+                && root.preview.overlay-y + root.preview.overlay-h > parent.height - self.height - 14px;
+            x: root.preview.has-overlay && root.preview.overlay-x + root.preview.overlay-w / 2 <= parent.width / 2 ? parent.width - self.width - 10px : 10px;
+            y: self.crowded ? max(10px, root.preview.overlay-y - self.height - 8px) : parent.height - self.height - 10px;
+            width: note.preferred-width + 20px;
+            height: note.preferred-height + 10px;
+            background: #000000aa;
+            border-radius: 6px;
+            note := Text {
+                text: root.preview.note;
+                color: white;
+                font-size: Theme.s(12px);
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    scroll := Flickable {
+        x: Theme.s(20px);
+        y: scene-box.y + scene-box.height + Theme.s(18px);
+        width: parent.width - Theme.s(40px);
+        height: max(0px, parent.height - self.y - root.buttons - Theme.s(30px));
+        content-width: self.width;
+        content-height: info.preferred-height;
+        info := VerticalLayout {
+            width: scroll.width;
+            alignment: start;
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: Theme.s(19px);
+                font-weight: 700;
+                wrap: word-wrap;
+            }
+            if root.body != "": VerticalLayout {
+                padding-top: Theme.s(6px);
+                Text {
+                    text: root.body;
+                    color: Theme.muted;
+                    font-size: Theme.s(14.5px);
+                    wrap: word-wrap;
+                }
+            }
+            Rectangle { height: Theme.s(16px); }
+            for fact in root.facts: VerticalLayout {
+                Rectangle { height: 1px; background: Theme.line.mix(Theme.text, 0.96); }
+                HorizontalLayout {
+                    padding-top: Theme.s(10px);
+                    padding-bottom: Theme.s(10px);
+                    spacing: Theme.s(12px);
+                    Label { text: fact.label; }
+                    Label {
+                        text: fact.value;
+                        font-weight: 650;
+                        horizontal-alignment: right;
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        preferred-width: 0px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            if root.id != "": VerticalLayout {
+                Rectangle { height: 1px; background: Theme.line.mix(Theme.text, 0.96); }
+                Press {
+                    height: Theme.s(42px);
+                    name: root.favorite ? @tr("Remove from favorites") : @tr("Add to favorites");
+                    clicked => { Ui.act("favorite", root.id, ""); }
+                    Label {
+                        x: 0px;
+                        height: parent.height;
+                        text: root.favorite ? @tr("Remove from favorites") : @tr("Add to favorites");
+                        color: parent.hovered ? Theme.text : Theme.text;
+                    }
+                    Icon {
+                        name: "star";
+                        filled: root.favorite;
+                        tint: Theme.text;
+                        x: parent.width - self.width - 2px;
+                        y: (parent.height - self.height) / 2;
+                    }
+                }
+            }
+        }
+    }
+
+    Button {
+        x: Theme.s(20px);
+        y: parent.height - root.buttons - Theme.s(20px);
+        width: root.stacked || root.id == "" ? parent.width - Theme.s(40px) : (parent.width - Theme.s(48px)) / 2;
+        height: Theme.s(42px);
+        text: @tr("Start Roblox");
+        primary: true;
+        size: Theme.s(14.5px);
+        clicked => { Ui.act("start", "", ""); }
+    }
+    if root.id != "": Button {
+        x: root.stacked ? Theme.s(20px) : parent.width - self.width - Theme.s(20px);
+        y: parent.height - Theme.s(62px);
+        width: root.stacked ? parent.width - Theme.s(40px) : (parent.width - Theme.s(48px)) / 2;
+        height: Theme.s(42px);
+        text: @tr("Back to default");
+        enabled: root.can-reset;
+        size: Theme.s(14.5px);
+        clicked => { Ui.act("reset", root.id, ""); }
+    }
+}

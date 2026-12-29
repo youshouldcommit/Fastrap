@@ -1,0 +1,496 @@
+import { Theme, Keys } from "theme.slint";
+import { GameRow, ServerRow, FindingRow, SpeedRow, Choice } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Button, Link, Field, Segments } from "controls.slint";
+
+// What the two pages that are not settings show.
+export global Tools {
+    in property <[GameRow]> games;
+    in property <GameRow> chosen;
+    in property <bool> searching;
+    in property <string> query;
+    // What the shown games were searched with.
+    in property <string> searched;
+    in property <[ServerRow]> servers;
+    in property <string> order: "best";
+    in property <bool> waiting;
+    in property <string> problem;
+    in property <string> total;
+
+    in property <[FindingRow]> findings;
+    in property <[SpeedRow]> speeds;
+    in property <bool> speeds-loaded;
+    in property <bool> measuring;
+}
+
+component Quiet inherits Text {
+    color: Theme.muted;
+    font-size: Theme.s(13px);
+    overflow: elide;
+    vertical-alignment: center;
+}
+
+component Card inherits Rectangle {
+    background: Theme.card;
+    border-radius: Theme.round(9px, 16px);
+}
+
+// How much of a whole, as a thin line.
+component Share inherits Rectangle {
+    in property <float> share;
+    in property <color> fill: Theme.accent;
+    height: Theme.s(4px);
+    border-radius: self.height / 2;
+    background: Theme.line.mix(Theme.text, 0.94);
+    Rectangle {
+        x: 0px;
+        width: max(parent.height, parent.width * clamp(root.share, 0, 1));
+        border-radius: parent.border-radius;
+        background: root.fill;
+    }
+}
+
+component Cover inherits Rectangle {
+    in property <GameRow> game;
+    width: Theme.s(44px);
+    height: self.width;
+    border-radius: Theme.round(8px, 12px);
+    background: Theme.control;
+    clip: true;
+    if game.has-picture: Image {
+        width: parent.width;
+        height: parent.height;
+        source: game.picture;
+    }
+}
+
+component GameCard inherits Press {
+    in property <GameRow> game;
+    name: @tr("Servers of {}", game.name);
+    height: Theme.s(64px);
+    corner: Theme.round(9px, 16px);
+    Rectangle {
+        border-radius: root.corner;
+        background: root.hovered ? Theme.hover : Theme.card;
+    }
+    HorizontalLayout {
+        padding: Theme.s(10px);
+        spacing: Theme.s(12px);
+        Cover { game: root.game; }
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(2px);
+            horizontal-stretch: 1;
+            Label {
+                text: game.name;
+                font-weight: 650;
+                overflow: elide;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            if game.detail != "": Quiet {
+                text: game.detail;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+        }
+    }
+}
+
+component Head inherits Text {
+    color: Theme.muted;
+    font-size: Theme.s(12.5px);
+}
+
+component ServerLine inherits Rectangle {
+    in property <ServerRow> server;
+    height: Theme.s(server.note != "" && server.slow != "" ? 60px : 48px);
+    accessible-role: list-item;
+    accessible-label: @tr("{} players, ping {}", server.players, server.ping) + (server.slow == "" ? "" : ", " + server.slow) + (server.note == "" ? "" : ", " + server.note);
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        spacing: Theme.s(16px);
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(5px);
+            width: Theme.s(112px);
+            Label {
+                text: server.players;
+                font-weight: 650;
+            }
+            Share { share: server.share; }
+        }
+        Label {
+            width: Theme.s(88px);
+            text: server.ping;
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(2px);
+            horizontal-stretch: 1;
+            if server.note != "": Label {
+                text: server.note;
+                overflow: elide;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            if server.slow != "": Quiet {
+                text: server.slow;
+                color: Theme.warn;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: @tr("Join");
+                name: @tr("Join the server with {} players and a ping of {}", server.players, server.ping);
+                clicked => { Ui.act("server-join", server.job, ""); }
+            }
+        }
+    }
+}
+
+export component ServersView inherits VerticalLayout {
+    property <bool> narrow: Ui.width < Theme.s(520px);
+    property <int> columns: Ui.width < Theme.s(520px) ? 1 : 2;
+    property <length> gap: Theme.s(8px);
+    property <length> card-w: (Ui.width - (root.columns - 1) * root.gap) / root.columns;
+    property <[Choice]> orders: [
+        { id: "best", label: @tr("Best first"), selected: Tools.order == "best" },
+        { id: "ping", label: @tr("Lowest ping"), selected: Tools.order == "ping" },
+        { id: "few", label: @tr("Quietest"), selected: Tools.order == "few" },
+        { id: "many", label: @tr("Fullest"), selected: Tools.order == "many" },
+    ];
+    spacing: Theme.s(12px);
+
+    if Tools.chosen.place == "": VerticalLayout {
+        spacing: Theme.s(12px);
+        HorizontalLayout {
+            spacing: Theme.s(8px);
+            query := Field {
+                placeholder: @tr("A game's name, or its link from roblox.com");
+                name: @tr("Which game");
+                value: Tools.query;
+                height: Theme.s(36px);
+                horizontal-stretch: 1;
+                preferred-width: 0px;
+                min-width: Theme.s(100px);
+                edited(t) => { Ui.act("server-search", "", t); }
+                accepted(t) => { Ui.act("server-find", "", t); }
+            }
+            Button {
+                text: @tr("Search");
+                clicked => { Ui.act("server-find", "", query.text); }
+            }
+        }
+        if Tools.problem != "" || Tools.waiting: Text {
+            text: Tools.waiting ? @tr("Searching") : Tools.problem;
+            color: Theme.muted;
+            font-size: Theme.s(14px);
+            wrap: word-wrap;
+        }
+        if Tools.searching && !Tools.waiting && Tools.problem == "": HorizontalLayout {
+            spacing: Theme.s(8px);
+            Label {
+                text: @tr("Results for {}", Tools.searched);
+                font-size: Theme.s(15px);
+                font-weight: 700;
+                overflow: elide;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                preferred-width: 0px;
+                min-height: Theme.s(27px);
+            }
+            Link {
+                text: @tr("Clear");
+                name: @tr("Clear the search");
+                clicked => {
+                    query.put("");
+                    Ui.act("server-clear", "", "");
+                }
+            }
+        }
+        if !Tools.searching && !Tools.waiting && Tools.problem == "": Text {
+            text: Tools.games.length == 0 ? @tr("Games you play show up here, so you can get to their servers with one click.") : @tr("Games you played");
+            color: Tools.games.length == 0 ? Theme.muted : Theme.text;
+            font-size: Theme.s(Tools.games.length == 0 ? 14px : 15px);
+            font-weight: Tools.games.length == 0 ? 500 : 700;
+            vertical-alignment: center;
+            // As high as the heading above search results, so the games stay where they are.
+            min-height: Theme.s(27px);
+            wrap: word-wrap;
+        }
+        if Tools.games.length > 0: Rectangle {
+            property <int> lines: ceil(Tools.games.length / root.columns);
+            height: self.lines * Theme.s(64px) + (self.lines - 1) * root.gap;
+            for game[i] in Tools.games: GameCard {
+                game: game;
+                x: mod(i, root.columns) * (root.card-w + root.gap);
+                y: floor(i / root.columns) * (self.height + root.gap);
+                width: root.card-w;
+                clicked => { Ui.act("server-game", game.place, ""); }
+            }
+        }
+    }
+
+    if Tools.chosen.place != "": VerticalLayout {
+        spacing: Theme.s(14px);
+        Card {
+            HorizontalLayout {
+                padding: Theme.s(12px);
+                spacing: Theme.s(12px);
+                VerticalLayout {
+                    alignment: center;
+                    Cover { game: Tools.chosen; }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    spacing: Theme.s(2px);
+                    horizontal-stretch: 1;
+                    Label {
+                        text: Tools.chosen.name;
+                        font-size: Theme.s(16px);
+                        font-weight: 700;
+                        overflow: elide;
+                        min-width: 0px;
+                        preferred-width: 0px;
+                    }
+                    Quiet {
+                        text: Tools.waiting ? @tr("Asking Roblox for its servers") : Tools.total != "" ? Tools.total : Tools.chosen.detail;
+                        min-width: 0px;
+                        preferred-width: 0px;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Link {
+                        text: @tr("Other game");
+                        clicked => { Ui.act("server-back", "", ""); }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Button {
+                        text: root.narrow ? @tr("Join best") : @tr("Join the best one");
+                        primary: true;
+                        enabled: Tools.servers.length > 0;
+                        clicked => { Ui.act("server-best", "", ""); }
+                    }
+                }
+            }
+        }
+        if Tools.problem != "": Text {
+            text: Tools.problem;
+            color: Theme.muted;
+            font-size: Theme.s(14px);
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            alignment: start;
+            Segments {
+                choices: root.orders;
+                name: @tr("Order");
+                picked(id) => { Ui.act("server-order", id, ""); }
+            }
+        }
+        HorizontalLayout {
+            spacing: Theme.s(10px);
+            Text {
+                text: Tools.servers.length > 0 ? @tr("Players' ping is the average for the people on a server, not yours.") : "";
+                color: Theme.muted;
+                font-size: Theme.s(13px);
+                wrap: word-wrap;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: @tr("Look again");
+                    clicked => { Ui.act("server-again", "", ""); }
+                }
+            }
+        }
+        if Tools.servers.length > 0: VerticalLayout {
+            HorizontalLayout {
+                spacing: Theme.s(16px);
+                padding-bottom: Theme.s(6px);
+                Head { text: @tr("Players"); width: Theme.s(112px); }
+                Head { text: @tr("Players' ping"); width: Theme.s(88px); }
+                Rectangle { horizontal-stretch: 1; }
+            }
+            for server in Tools.servers: ServerLine {
+                server: server;
+            }
+        }
+    }
+}
+
+component Compared inherits HorizontalLayout {
+    in property <string> label;
+    in property <string> fps;
+    in property <float> share;
+    in property <bool> strong;
+    spacing: Theme.s(12px);
+    Quiet {
+        text: root.label;
+        width: Theme.s(76px);
+    }
+    VerticalLayout {
+        alignment: center;
+        horizontal-stretch: 1;
+        Share {
+            height: Theme.s(8px);
+            share: root.share;
+            fill: root.strong ? Theme.accent : Theme.edge;
+        }
+    }
+    Label {
+        width: Theme.s(66px);
+        horizontal-alignment: right;
+        text: @tr("{} FPS", root.fps);
+        font-weight: root.strong ? 700 : 500;
+        color: root.strong ? Theme.text : Theme.muted;
+    }
+}
+
+component FindingCard inherits Card {
+    in property <FindingRow> finding;
+    VerticalLayout {
+        padding: Theme.s(16px);
+        spacing: Theme.s(9px);
+        HorizontalLayout {
+            spacing: Theme.s(12px);
+            Label {
+                text: finding.changes;
+                font-weight: 700;
+                wrap: word-wrap;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            Label {
+                text: finding.verdict;
+                font-weight: finding.clear ? 700 : 500;
+                color: finding.clear ? Theme.text : Theme.muted;
+                vertical-alignment: top;
+            }
+        }
+        Quiet { text: @tr("Game: {}", finding.game); }
+        Compared { label: @tr("Before"); fps: finding.before; share: finding.before-share; }
+        Compared { label: @tr("Now"); fps: finding.after; share: finding.after-share; strong: true; }
+        Quiet { text: finding.lows; }
+    }
+}
+
+component SpeedLine inherits Rectangle {
+    in property <SpeedRow> speed;
+    height: Theme.s(62px);
+    accessible-role: list-item;
+    accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping);
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        spacing: Theme.s(16px);
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(2px);
+            horizontal-stretch: 1;
+            Label {
+                text: speed.name;
+                font-weight: 650;
+                overflow: elide;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            Quiet {
+                text: speed.detail;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+        }
+        Label {
+            width: Theme.s(64px);
+            text: speed.fps;
+            font-size: Theme.s(20px);
+            font-weight: 700;
+            horizontal-alignment: right;
+        }
+        Label {
+            width: Theme.s(72px);
+            text: speed.low;
+            color: speed.share < 0.4 ? Theme.warn : Theme.text;
+            horizontal-alignment: right;
+        }
+        Label {
+            width: Theme.s(72px);
+            text: speed.ping;
+            horizontal-alignment: right;
+        }
+    }
+}
+
+export component SpeedView inherits VerticalLayout {
+    spacing: Theme.s(10px);
+    if !Tools.measuring: Card {
+        HorizontalLayout {
+            padding: Theme.s(14px);
+            spacing: Theme.s(12px);
+            Label {
+                text: @tr("Measuring is off, so nothing new is added here.");
+                wrap: word-wrap;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            VerticalLayout {
+                alignment: center;
+                Button {
+                    text: @tr("Switch it on");
+                    clicked => { Ui.act("measure-on", "", ""); }
+                }
+            }
+        }
+    }
+    if Tools.speeds-loaded && Tools.speeds.length == 0: VerticalLayout {
+        spacing: Theme.s(8px);
+        Text {
+            text: @tr("No reports yet");
+            color: Theme.text;
+            font-size: Theme.s(16px);
+            font-weight: 650;
+        }
+        Text {
+            text: @tr("Play a game for a minute or longer. Its average FPS, its slowest moments and your ping then show up here. Change a graphics setting and play again, and you see what it did.");
+            color: Theme.muted;
+            font-size: Theme.s(14px);
+            wrap: word-wrap;
+        }
+    }
+    if Tools.findings.length > 0: Label {
+        text: @tr("What your changes did");
+        font-size: Theme.s(15px);
+        font-weight: 700;
+    }
+    for finding in Tools.findings: FindingCard { finding: finding; }
+    if Tools.speeds.length > 0: VerticalLayout {
+        padding-top: Theme.s(Tools.findings.length > 0 ? 12px : 0px);
+        HorizontalLayout {
+            spacing: Theme.s(16px);
+            padding-bottom: Theme.s(8px);
+            Label {
+                text: @tr("Games");
+                font-size: Theme.s(15px);
+                font-weight: 700;
+                horizontal-stretch: 1;
+            }
+            Head { text: @tr("FPS"); width: Theme.s(64px); horizontal-alignment: right; vertical-alignment: center; }
+            Head { text: @tr("1% low"); width: Theme.s(72px); horizontal-alignment: right; vertical-alignment: center; }
+            Head { text: @tr("Ping"); width: Theme.s(72px); horizontal-alignment: right; vertical-alignment: center; }
+        }
+        for speed in Tools.speeds: SpeedLine { speed: speed; }
+    }
+}

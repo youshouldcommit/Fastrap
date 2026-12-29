@@ -1,0 +1,371 @@
+import { ListView, AboutSlint, Palette } from "std-widgets.slint";
+import { Theme, Keys } from "theme.slint";
+import { Dialog, HistoryRow } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Ring, Button, Link, Field } from "controls.slint";
+
+component Sheet inherits Rectangle {
+    in property <length> wide: Theme.s(460px);
+    background: #000000a0;
+    TouchArea { }
+    card := Rectangle {
+        width: min(root.wide, root.width - 40px);
+        height: min(body.preferred-height, root.height - 40px);
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        background: Theme.card;
+        border-radius: Theme.round(12px, 20px);
+        border-width: 1px;
+        border-color: Theme.control;
+        clip: true;
+        body := VerticalLayout {
+            padding: Theme.s(22px);
+            spacing: Theme.s(14px);
+            @children
+        }
+    }
+}
+
+component Heading inherits Text {
+    color: Theme.text;
+    font-size: Theme.s(19px);
+    font-weight: 700;
+    wrap: word-wrap;
+}
+
+component Words inherits Text {
+    color: Theme.muted;
+    font-size: Theme.s(14.5px);
+    wrap: word-wrap;
+}
+
+export component DialogView inherits Rectangle {
+    in property <Dialog> dialog;
+    in property <[string]> lines;
+    in property <float> progress;
+
+    keys := FocusScope {
+        width: 0px;
+        init => { if (root.dialog.kind != 3 && root.dialog.kind != 4) { self.focus(); } }
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                Ui.act("dialog", "cancel", "");
+                return accept;
+            }
+            reject
+        }
+    }
+
+    if root.dialog.kind == 1 || root.dialog.kind == 2 || root.dialog.kind == 6: Sheet {
+        Heading { text: root.dialog.title; }
+        if root.dialog.body != "": Words { text: root.dialog.body; }
+        if root.dialog.kind == 2: ListView {
+            height: min(root.lines.length * Theme.s(44px), Theme.s(264px));
+            for line in root.lines: Rectangle {
+                height: Theme.s(44px);
+                Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                Label {
+                    width: parent.width - 8px;
+                    height: parent.height;
+                    text: line;
+                    font-size: Theme.s(13.5px);
+                    wrap: word-wrap;
+                    overflow: elide;
+                }
+            }
+        }
+        if root.dialog.kind == 6: Rectangle {
+            height: Theme.s(8px);
+            background: Theme.control;
+            border-radius: Theme.s(4px);
+            accessible-role: progress-indicator;
+            accessible-value: round(root.progress * 100);
+            Rectangle {
+                x: 0px;
+                width: parent.width * clamp(root.progress, 0, 1);
+                background: Theme.accent;
+                border-radius: parent.border-radius;
+            }
+        }
+        if root.dialog.error != "": Words {
+            text: root.dialog.error;
+            color: Theme.warn;
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: Theme.s(8px);
+            if root.dialog.cancel != "": Button {
+                text: root.dialog.cancel;
+                clicked => { Ui.act("dialog", "cancel", ""); }
+            }
+            if root.dialog.other != "": Button {
+                text: root.dialog.other;
+                clicked => { Ui.act("dialog", "other", ""); }
+            }
+            if root.dialog.confirm != "": Button {
+                text: root.dialog.confirm;
+                primary: true;
+                clicked => { Ui.act("dialog", "confirm", ""); }
+            }
+        }
+    }
+
+    if root.dialog.kind == 3: Sheet {
+        wide: Theme.s(520px);
+        Heading { text: root.dialog.title; }
+        Words { text: root.dialog.body; }
+        Rectangle {
+            height: Theme.s(180px);
+            background: Theme.control;
+            border-radius: Theme.round(8px, 16px);
+            border-width: area.has-focus ? 2px : 0px;
+            border-color: Theme.text;
+            Flickable {
+                x: 10px;
+                y: 10px;
+                width: parent.width - 20px;
+                height: parent.height - 20px;
+                content-width: self.width;
+                content-height: max(self.height, area.preferred-height);
+                area := TextInput {
+                    width: parent.width;
+                    height: parent.height;
+                    single-line: false;
+                    wrap: word-wrap;
+                    color: Theme.text;
+                    font-size: Theme.s(13px);
+                    accessible-label: @tr("Flags as JSON");
+                    init => { self.focus(); }
+                    key-pressed(event) => {
+                        if (event.text == Key.Escape) {
+                            Ui.act("dialog", "cancel", "");
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+            }
+        }
+        if root.dialog.error != "": Words {
+            text: root.dialog.error;
+            color: Theme.warn;
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: Theme.s(8px);
+            Button {
+                text: root.dialog.cancel;
+                clicked => { Ui.act("dialog", "cancel", ""); }
+            }
+            Button {
+                text: root.dialog.confirm;
+                primary: true;
+                clicked => { Ui.act("dialog", "confirm", area.text); }
+            }
+        }
+    }
+
+    if root.dialog.kind == 4: Sheet {
+        Heading { text: root.dialog.title; }
+        Words { text: root.dialog.body; }
+        link := Field {
+            placeholder: @tr("Link to the game or private server");
+            init => { self.grab(); }
+        }
+        title := Field { placeholder: @tr("Name of the shortcut (optional)"); }
+        if root.dialog.error != "": Words {
+            text: root.dialog.error;
+            color: Theme.warn;
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: Theme.s(8px);
+            Button {
+                text: root.dialog.cancel;
+                clicked => { Ui.act("dialog", "cancel", ""); }
+            }
+            Button {
+                text: root.dialog.confirm;
+                primary: true;
+                clicked => { Ui.act("dialog", "confirm", link.text + "\n" + title.text); }
+            }
+        }
+    }
+
+    if root.dialog.kind == 5: Sheet {
+        wide: Theme.s(560px);
+        Heading { text: root.dialog.title; }
+        if Ui.history.length == 0: Words { text: root.dialog.body; }
+        if Ui.history.length > 0: ListView {
+            height: min(Ui.history.length * Theme.s(54px), Theme.s(324px));
+            for game in Ui.history: Rectangle {
+                height: Theme.s(54px);
+                Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                HorizontalLayout {
+                    spacing: Theme.s(10px);
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        Label {
+                            text: game.name;
+                            font-weight: 650;
+                            overflow: elide;
+                            min-width: 0px;
+                            preferred-width: 0px;
+                        }
+                        Label {
+                            text: game.detail;
+                            color: Theme.muted;
+                            font-size: Theme.s(12.5px);
+                            overflow: elide;
+                            min-width: 0px;
+                            preferred-width: 0px;
+                        }
+                    }
+                    if game.job != "": VerticalLayout {
+                        alignment: center;
+                        Button {
+                            text: @tr("Rejoin server");
+                            name: @tr("Go back to the same server of {}", game.name);
+                            clicked => { Ui.act("rejoin", game.place, game.job); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Button {
+                            text: @tr("Play");
+                            name: @tr("Play {}", game.name);
+                            clicked => { Ui.act("rejoin", game.place, ""); }
+                        }
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: end;
+            Button {
+                text: root.dialog.cancel;
+                clicked => { Ui.act("dialog", "cancel", ""); }
+            }
+        }
+    }
+
+    if root.dialog.kind == 8: Sheet {
+        Heading { text: root.dialog.title; }
+        Words { text: root.dialog.body; }
+        // Slint's license asks for this credit in an About screen.
+        HorizontalLayout {
+            alignment: start;
+            AboutSlint {
+                init => { Palette.color-scheme = Theme.background.to-hsv().value < 0.5 ? ColorScheme.dark : ColorScheme.light; }
+            }
+        }
+        HorizontalLayout {
+            alignment: end;
+            Button {
+                text: root.dialog.cancel;
+                clicked => { Ui.act("dialog", "cancel", ""); }
+            }
+        }
+    }
+}
+
+export component Menu inherits Rectangle {
+    in property <length> area-width;
+    in property <length> area-height;
+    property <length> item: Theme.s(34px);
+    property <bool> searchable: Ui.menu.length > 12;
+    property <length> wanted: Ui.menu.length * self.item + 10px + (self.searchable ? self.item + 8px : 0px);
+    property <length> below: root.area-height - Ui.menu-y - 12px;
+    property <length> tall: min(root.wanted, max(min(root.wanted, Theme.s(320px)), root.below));
+    property <int> cursor: Ui.menu-at;
+
+    function pick(i: int) {
+        if (i >= 0 && i < Ui.menu.length) {
+            Ui.act("choose", Ui.menu-id, Ui.menu[i].id);
+        }
+        Ui.act("menu", "", "");
+    }
+
+    TouchArea {
+        clicked => { Ui.act("menu", "", ""); }
+        scroll-event(event) => { accept }
+    }
+    keys := FocusScope {
+        width: 0px;
+        init => {
+            self.focus();
+        }
+        key-pressed(event) => {
+            if (event.text == Key.Escape || event.text == Key.Tab) {
+                Ui.act("menu", "", "");
+                return accept;
+            }
+            if (event.text == Key.UpArrow) {
+                root.cursor = max(0, root.cursor - 1);
+                list.content-y = min(0px, max(list.height - list.content-height, list.height / 2 - root.cursor * root.item));
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                root.cursor = min(Ui.menu.length - 1, root.cursor + 1);
+                list.content-y = min(0px, max(list.height - list.content-height, list.height / 2 - root.cursor * root.item));
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == " ") {
+                root.pick(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+    Rectangle {
+        x: max(8px, min(Ui.menu-x, root.area-width - self.width - 8px));
+        y: max(8px, min(Ui.menu-y, root.area-height - root.tall - 8px));
+        width: max(Ui.menu-w, Theme.s(220px));
+        height: root.tall;
+        background: Theme.card;
+        border-radius: Theme.round(10px, 16px);
+        border-width: 1px;
+        border-color: Theme.control;
+        clip: true;
+        VerticalLayout {
+            padding: 5px;
+            spacing: 4px;
+            if root.searchable: Field {
+                placeholder: @tr("Type to search");
+                height: root.item;
+                init => { self.grab(); }
+                edited(t) => { Ui.act("menu-search", "", t); }
+                accepted => { root.pick(0); }
+            }
+            list := ListView {
+                for option[i] in Ui.menu: Rectangle {
+                    height: root.item;
+                    border-radius: Theme.round(7px, 14px);
+                    background: ta.has-hover || (keys.has-focus && root.cursor == i) ? Theme.control : transparent;
+                    accessible-role: list-item;
+                    accessible-label: option.label;
+                    accessible-item-selected: option.selected;
+                    accessible-action-default => { root.pick(i); }
+                    Label {
+                        x: Theme.s(10px);
+                        width: parent.width - Theme.s(20px);
+                        height: parent.height;
+                        text: option.label;
+                        font-size: Theme.s(14px);
+                        font-weight: option.selected ? 700 : 500;
+                        overflow: elide;
+                    }
+                    ta := TouchArea {
+                        mouse-cursor: MouseCursor.pointer;
+                        clicked => {
+                            Keys.releases += 1;
+                            root.pick(i);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

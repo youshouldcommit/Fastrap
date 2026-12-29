@@ -1,0 +1,4488 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Name of a page
+msgid "Cursor and sky"
+msgstr "İmleç ve gökyüzü"
+
+#. Name of a page
+msgid "Fonts and sounds"
+msgstr "Yazı tipleri ve sesler"
+
+#. Name of a page
+msgid "Graphics"
+msgstr "Grafikler"
+
+#. Name of a page
+#. Heading on the page "FastFlags"
+msgid "FastFlags"
+msgstr "FastFlags"
+
+#. Name of a page
+#. Name of a setting: page "Mod packs", section "Your packs"
+#. What changed, in "{t} changed"
+msgid "Mod packs"
+msgstr "Mod paketleri"
+
+#. Name of a page
+msgid "Launching"
+msgstr "Başlatma"
+
+#. Name of a page
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Overlay"
+msgstr "Gösterge"
+
+#. Name of a page
+msgid "While playing"
+msgstr "Oyun sırasında"
+
+#. Name of a page
+msgid "Roblox version"
+msgstr "Roblox sürümü"
+
+#. Name of a page
+msgid "Fastrap's look"
+msgstr "Fastrap görünümü"
+
+#. Heading on the page "Cursor and sky"
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Cursor"
+msgstr "İmleç"
+
+#. Explains "Cursor": page "Cursor and sky", section "Cursor"
+msgid "The mouse pointer inside Roblox. Pick a shape and make it yours, or use a picture."
+msgstr "Roblox içindeki fare işaretçisi. Bir şekil seçip kendine göre ayarla ya da bir resim kullan."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. What changed, in "{t} changed"
+msgid "Cursor picture"
+msgstr "İmleç resmi"
+
+#. Explains "Cursor picture": page "Cursor and sky", section "Cursor"
+msgid "A square picture works best. The middle of the picture is the point that clicks."
+msgstr "En iyisi kare bir resim. Tıklayan nokta resmin tam ortasıdır."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Size"
+msgstr "Boyut"
+
+#. Explains "Size": page "Cursor and sky", section "Cursor"
+msgid "How large the cursor is drawn. Roblox's own arrow is about 32 px."
+msgstr "İmlecin ne kadar büyük çizileceği. Roblox'un kendi oku yaklaşık 32 px."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Color"
+msgstr "Renk"
+
+#. Explains "Color": page "Cursor and sky", section "Cursor"
+msgid "The fill of the cursor."
+msgstr "İmlecin iç rengi."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Outline color"
+msgstr "Kenar rengi"
+
+#. Explains "Outline color": page "Cursor and sky", section "Cursor"
+msgid "A dark outline keeps a light cursor visible."
+msgstr "Koyu bir kenar, açık renkli imlecin görünür kalmasını sağlar."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Outline width"
+msgstr "Kenar kalınlığı"
+
+#. Explains "Outline width": page "Cursor and sky", section "Cursor"
+msgid "0 removes the outline."
+msgstr "0 yaparsan kenar kalkar."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Shift lock picture"
+msgstr "Shift kilidi resmi"
+
+#. Explains "Shift lock picture": page "Cursor and sky", section "Cursor"
+msgid "What appears in the middle of the screen while shift lock is on."
+msgstr "Shift kilidi açıkken ekranın ortasında görünen resim."
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Text cursor picture"
+msgstr "Metin imleci resmi"
+
+#. Explains "Text cursor picture": page "Cursor and sky", section "Cursor"
+msgid "What the mouse turns into over a text box."
+msgstr "Fare bir yazı kutusunun üstüne gelince aldığı şekil."
+
+#. Heading on the page "Cursor and sky"
+#. Name of a setting: page "Cursor and sky", section "Sky"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Sky"
+msgstr "Gökyüzü"
+
+#. Explains "Sky": page "Cursor and sky", section "Sky"
+msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
+msgstr "Roblox'un varsayılan gökyüzünü değiştirir. Kendi gökyüzü olan oyunlar onu korur."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Top of the sky"
+msgstr "Gökyüzünün üstü"
+
+#. Explains "Top of the sky": page "Cursor and sky", section "Sky"
+msgid "The color straight above you."
+msgstr "Tam tependeki renk."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Middle of the sky"
+msgstr "Gökyüzünün ortası"
+
+#. Explains "Middle of the sky": page "Cursor and sky", section "Sky"
+msgid "The color halfway up."
+msgstr "Yarı yükseklikteki renk."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Horizon"
+msgstr "Ufuk"
+
+#. Explains "Horizon": page "Cursor and sky", section "Sky"
+msgid "The color where the sky meets the ground."
+msgstr "Gökyüzünün yerle buluştuğu yerdeki renk."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Stars"
+msgstr "Yıldızlar"
+
+#. Explains "Stars": page "Cursor and sky", section "Sky"
+msgid "How many stars are drawn. 0% draws none."
+msgstr "Ne kadar yıldız çizileceği. %0 olursa hiç yıldız olmaz."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Your own sky pictures"
+msgstr "Kendi gökyüzü resimlerin"
+
+#. Explains "Your own sky pictures": page "Cursor and sky", section "Sky"
+msgid "A folder with the six files of a Roblox sky, named sky512_ft, bk, lf, rt, up and dn, as .tex or .dds textures."
+msgstr "Bir Roblox gökyüzünün altı dosyasını içeren klasör. Adları sky512_ft, bk, lf, rt, up ve dn olmalı, türleri .tex ya da .dds doku."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Sun picture"
+msgstr "Güneş resmi"
+
+#. Explains "Sun picture": page "Cursor and sky", section "Sky"
+msgid "Shown in games that use Roblox's default sun."
+msgstr "Roblox'un varsayılan güneşini kullanan oyunlarda görünür."
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Moon picture"
+msgstr "Ay resmi"
+
+#. Explains "Moon picture": page "Cursor and sky", section "Sky"
+msgid "Shown in games that use Roblox's default moon."
+msgstr "Roblox'un varsayılan ayını kullanan oyunlarda görünür."
+
+#. Heading on the page "Fonts and sounds"
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Fonts"
+msgstr "Yazı tipleri"
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Font"
+msgstr "Yazı tipi"
+
+#. Explains "Font": page "Fonts and sounds", section "Fonts"
+msgid "Used for chat, menus and names. Games that bring their own font keep it."
+msgstr "Sohbette, menülerde ve adlarda kullanılır. Kendi yazı tipi olan oyunlar onu korur."
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Emoji"
+msgstr "Emoji"
+
+#. Explains "Emoji": page "Fonts and sounds", section "Fonts"
+msgid "Roblox's emoji, or those of another font."
+msgstr "Roblox'un emojileri ya da başka bir yazı tipininkiler."
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. The value of a setting
+msgid "Roblox's own"
+msgstr "Roblox'unki"
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. Choice of "Language": page "Fastrap's look", section "Language"
+msgid "Windows"
+msgstr "Windows"
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+#. A sound, cursor, sky or font to choose
+msgid "Your own font"
+msgstr "Kendi yazı tipin"
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Text size"
+msgstr "Yazı boyutu"
+
+#. Explains "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Larger text in Roblox's menus and in games that support it."
+msgstr "Roblox menülerinde ve bunu destekleyen oyunlarda daha büyük yazı."
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Roblox decides"
+msgstr "Roblox karar versin"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Medium"
+msgstr "Orta"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Large"
+msgstr "Büyük"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Larger"
+msgstr "Daha büyük"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Largest"
+msgstr "En büyük"
+
+#. Heading on the page "Fonts and sounds"
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Sounds"
+msgstr "Sesler"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Death"
+msgstr "Ölüm"
+
+#. Explains "Death": page "Fonts and sounds", section "Sounds"
+msgid "Played when a character dies. The classic oof is still in Roblox's files."
+msgstr "Bir karakter ölünce çalar. Klasik oof hâlâ Roblox'un dosyalarında duruyor."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Footsteps"
+msgstr "Adım"
+
+#. Explains "Footsteps": page "Fonts and sounds", section "Sounds"
+msgid "Played while walking."
+msgstr "Yürürken çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Jump"
+msgstr "Zıplama"
+
+#. Explains "Jump": page "Fonts and sounds", section "Sounds"
+msgid "Played when jumping."
+msgstr "Zıplarken çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Landing"
+msgstr "Yere inme"
+
+#. Explains "Landing": page "Fonts and sounds", section "Sounds"
+msgid "Played when landing after a jump."
+msgstr "Zıpladıktan sonra yere inince çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Falling"
+msgstr "Düşme"
+
+#. Explains "Falling": page "Fonts and sounds", section "Sounds"
+msgid "Played while falling."
+msgstr "Düşerken çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Swimming"
+msgstr "Yüzme"
+
+#. Explains "Swimming": page "Fonts and sounds", section "Sounds"
+msgid "Played while swimming."
+msgstr "Yüzerken çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Splash"
+msgstr "Suya dalma"
+
+#. Explains "Splash": page "Fonts and sounds", section "Sounds"
+msgid "Played when falling into water."
+msgstr "Suya düşünce çalar."
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Explosion"
+msgstr "Patlama"
+
+#. Explains "Explosion": page "Fonts and sounds", section "Sounds"
+msgid "Played by Roblox's built-in explosion."
+msgstr "Roblox'un hazır patlama efektinde çalar."
+
+#. Heading on the page "Fonts and sounds"
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+#. Explains "Volume": page "Fonts and sounds", section "Volume"
+msgid "The volume in Roblox's own menu."
+msgstr "Roblox'un kendi menüsündeki ses düzeyi."
+
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Voice chat volume"
+msgstr "Sesli sohbet düzeyi"
+
+#. Explains "Voice chat volume": page "Fonts and sounds", section "Volume"
+msgid "How loud other players' voices are."
+msgstr "Diğer oyuncuların sesinin ne kadar yüksek olduğu."
+
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Party voice volume"
+msgstr "Parti sesi düzeyi"
+
+#. Explains "Party voice volume": page "Fonts and sounds", section "Volume"
+msgid "How loud the voices in your party are."
+msgstr "Partindeki seslerin ne kadar yüksek olduğu."
+
+#. Heading on the page "Graphics"
+msgid "Frames and quality"
+msgstr "Kareler ve kalite"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Frame cap"
+msgstr "FPS sınırı"
+
+#. Explains "Frame cap": page "Graphics", section "Frames and quality"
+msgid "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat."
+msgstr "Roblox'un saniyede en fazla kaç kare çizeceği. Ekranının yenileme hızını aşınca fare daha akıcı gelebilir ama bilgisayar daha çok ısınır."
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Graphics level"
+msgstr "Grafik düzeyi"
+
+#. Explains "Graphics level": page "Graphics", section "Frames and quality"
+msgid "The slider from Roblox's own menu. Lower levels run faster."
+msgstr "Roblox'un kendi menüsündeki kaydırıcı. Düşük düzeyler daha hızlı çalışır."
+
+#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
+msgid "Set to Auto"
+msgstr "Otomatiğe al"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "When your PC is slow, keep"
+msgstr "Bilgisayar yavaşlarsa koru"
+
+#. Explains "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "What Roblox protects when your PC cannot keep up."
+msgstr "Bilgisayarın yetişemediğinde Roblox'un neyi koruyacağı."
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Frames"
+msgstr "Kare hızı"
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Balance"
+msgstr "Denge"
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Looks"
+msgstr "Görüntü"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Force a quality level"
+msgstr "Kalite düzeyini sabitle"
+
+#. Explains "Force a quality level": page "Graphics", section "Frames and quality"
+msgid "Fixes the detail level from 1 to 21, whatever the graphics level says. This lets you see far with low effects, or the other way round."
+msgstr "Grafik düzeyi ne olursa olsun ayrıntıyı 1 ile 21 arasında sabitler. Böylece düşük efektlerle uzağı görebilirsin ya da tam tersini yapabilirsin."
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Smooth edges"
+msgstr "Kenar yumuşatma"
+
+#. Explains "Smooth edges": page "Graphics", section "Frames and quality"
+msgid "Anti-aliasing. 4x looks smoothest and costs the most."
+msgstr "Anti-aliasing. En pürüzsüz görünen ve en çok güç isteyen 4x."
+
+#. Choice of "Smooth edges": page "Graphics", section "Frames and quality"
+#. Choice of "Shift lock": page "While playing", section "Controls and menus"
+#. The value of a setting
+msgid "Off"
+msgstr "Kapalı"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Texture quality"
+msgstr "Doku kalitesi"
+
+#. Explains "Texture quality": page "Graphics", section "Frames and quality"
+msgid "How sharp surfaces are. Lower needs less graphics memory."
+msgstr "Yüzeylerin ne kadar net olduğu. Düşük kalite daha az ekran kartı belleği ister."
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Lowest"
+msgstr "En düşük"
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Low"
+msgstr "Düşük"
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "High"
+msgstr "Yüksek"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Keep detail on far objects"
+msgstr "Uzak nesnelerde ayrıntıyı koru"
+
+#. Explains "Keep detail on far objects": page "Graphics", section "Frames and quality"
+msgid "How far away built shapes keep their full detail. Higher looks better and runs slower."
+msgstr "İnşa edilmiş şekillerin ne kadar uzağa kadar tam ayrıntılı kalacağı. Yüksek değer daha iyi görünür ama daha yavaş çalışır."
+
+#. Heading on the page "Graphics"
+msgid "World"
+msgstr "Dünya"
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Grass distance"
+msgstr "Çim mesafesi"
+
+#. Explains "Grass distance": page "Graphics", section "World"
+msgid "How far away terrain grass is drawn. 0 removes it."
+msgstr "Arazideki çimin ne kadar uzağa kadar çizileceği. 0 yaparsan çim kalkar."
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Grass movement"
+msgstr "Çim hareketi"
+
+#. Explains "Grass movement": page "Graphics", section "World"
+msgid "How much grass sways while \"Reduce motion\" is on. 0 keeps it still."
+msgstr "\"Hareketi azalt\" açıkken çimin ne kadar sallanacağı. 0 olursa kıpırdamaz."
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Plain gray sky"
+msgstr "Düz gri gökyüzü"
+
+#. Explains "Plain gray sky": page "Graphics", section "World"
+msgid "Replaces every sky with flat gray, also in games that bring their own."
+msgstr "Bütün gökyüzlerini düz griyle değiştirir, kendi gökyüzü olan oyunlarda da."
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Freeze lighting updates"
+msgstr "Işık güncellemelerini dondur"
+
+#. Explains "Freeze lighting updates": page "Graphics", section "World"
+msgid "Stops older voxel lighting from updating. Faster, but shadows no longer follow changes."
+msgstr "Eski voksel ışıklandırmanın güncellenmesini durdurur. Daha hızlıdır ama gölgeler artık değişiklikleri izlemez."
+
+#. Heading on the page "Graphics"
+msgid "Graphics card"
+msgstr "Ekran kartı"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Renderer"
+msgstr "Grafik motoru"
+
+#. Explains "Renderer": page "Graphics", section "Graphics card"
+msgid "How Roblox talks to your graphics card. Try another one if you see glitches or stutter."
+msgstr "Roblox'un ekran kartınla nasıl konuştuğu. Görüntü bozuluyor ya da takılıyorsa başka birini dene."
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "Direct3D 11"
+msgstr "Direct3D 11"
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "OpenGL"
+msgstr "OpenGL"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Which graphics card"
+msgstr "Hangi ekran kartı"
+
+#. Explains "Which graphics card": page "Graphics", section "Graphics card"
+msgid "On laptops with two graphics cards, picks the one Windows gives Roblox."
+msgstr "İki ekran kartı olan dizüstülerde Windows'un Roblox'a hangisini vereceğini seçer."
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Windows decides"
+msgstr "Windows karar versin"
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Power saving"
+msgstr "Güç tasarrufu"
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Fastest"
+msgstr "En hızlı"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Priority"
+msgstr "Öncelik"
+
+#. Explains "Priority": page "Graphics", section "Graphics card"
+msgid "Lets Roblox go first when the processor is busy."
+msgstr "İşlemci yoğunken Roblox'un öne geçmesini sağlar."
+
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "Normal"
+msgstr "Normal"
+
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "Above normal"
+msgstr "Normalin üstünde"
+
+#. Heading on the page "Graphics"
+msgid "Window"
+msgstr "Pencere"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Start in fullscreen"
+msgstr "Tam ekran başlat"
+
+#. Explains "Start in fullscreen": page "Graphics", section "Window"
+msgid "Whether Roblox opens in fullscreen."
+msgstr "Roblox'un tam ekran açılıp açılmayacağı."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Start maximized"
+msgstr "Ekranı kaplayarak başlat"
+
+#. Explains "Start maximized": page "Graphics", section "Window"
+msgid "Whether the window fills the desktop when Roblox opens."
+msgstr "Roblox açılınca pencerenin masaüstünü kaplayıp kaplamayacağı."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Borderless window"
+msgstr "Kenarlıksız pencere"
+
+#. Explains "Borderless window": page "Graphics", section "Window"
+msgid "Fills the screen without a title bar, so switching to other windows is instant."
+msgstr "Başlık çubuğu olmadan ekranı doldurur, böylece başka pencerelere anında geçersin."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Turn off fullscreen optimizations"
+msgstr "Tam ekran iyileştirmelerini kapat"
+
+#. Explains "Turn off fullscreen optimizations": page "Graphics", section "Window"
+msgid "A Windows feature that can add input delay on some PCs."
+msgstr "Bazı bilgisayarlarda giriş gecikmesi yapabilen bir Windows özelliği."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Ignore display scaling"
+msgstr "Ekran ölçeklendirmesini yok say"
+
+#. Explains "Ignore display scaling": page "Graphics", section "Window"
+msgid "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower."
+msgstr "Windows %125 ya da üstüne ayarlıyken ekranının tam çözünürlüğünde çizer. Daha net ama daha yavaş."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window size"
+msgstr "Pencere boyutu"
+
+#. Explains "Window size": page "Graphics", section "Window"
+msgid "The size Roblox opens at, such as 1600x900. Leave it empty to keep Roblox's own."
+msgstr "Roblox'un açılacağı boyut, örneğin 1600x900. Roblox'un kendi boyutu için boş bırak."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Open on screen"
+msgstr "Açılacağı ekran"
+
+#. Explains "Open on screen": page "Graphics", section "Window"
+msgid "Which screen Roblox opens on. 0 leaves it to Windows."
+msgstr "Roblox'un hangi ekranda açılacağı. 0 seçimi Windows'a bırakır."
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window title"
+msgstr "Pencere başlığı"
+
+#. Explains "Window title": page "Graphics", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr "Roblox'un başlık çubuğunda ve görev çubuğunda yazan ad."
+
+#. Example in the empty box of "Window title": page "Graphics", section "Window"
+msgid "Roblox"
+msgstr "Roblox"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window icon"
+msgstr "Pencere simgesi"
+
+#. Explains "Window icon": page "Graphics", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr "Roblox çalışırken görev çubuğunda görünen resim."
+
+#. Name of a setting: page "FastFlags", section "FastFlags"
+msgid "Use FastFlags"
+msgstr "FastFlags kullan"
+
+#. Explains "Use FastFlags": page "FastFlags", section "FastFlags"
+msgid "Turn this off to start Roblox without any of your flags, without losing them."
+msgstr "Roblox'u flag'lerin olmadan başlatmak için bunu kapat. Flag'lerin silinmez."
+
+#. Name of a setting: page "FastFlags", section "FastFlags"
+msgid "Your flags"
+msgstr "Flag'lerin"
+
+#. Explains "Your flags": page "FastFlags", section "FastFlags"
+msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
+msgstr "Gizli Roblox ayarları. Roblox yalnızca kendi yayımladığı listedekileri dikkate alır, Fastrap diğerlerini yok sayılıyor diye işaretler."
+
+#. Heading on the page "Mod packs"
+msgid "Your packs"
+msgstr "Paketlerin"
+
+#. Explains "Mod packs": page "Mod packs", section "Your packs"
+msgid "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file."
+msgstr "Roblox'un üstüne konan dosya klasörleri. Sırayı değiştirmek için sürükle: iki paket aynı dosyayı değiştiriyorsa aşağıdaki geçerli olur."
+
+#. Name of a setting: page "Mod packs", section "Your packs"
+#. A dialog: its title, what it says, and its buttons
+msgid "Add a mod pack"
+msgstr "Mod paketi ekle"
+
+#. Explains "Add a mod pack": page "Mod packs", section "Your packs"
+msgid "Takes a folder or a .zip laid out like the Roblox folder."
+msgstr "Roblox klasörüyle aynı düzende bir klasör ya da .zip alır."
+
+#. Name of a setting: page "Mod packs", section "Your packs"
+msgid "Open the mods folder"
+msgstr "Mod klasörünü aç"
+
+#. Explains "Open the mods folder": page "Mod packs", section "Your packs"
+msgid "Every pack is a folder here. You can change files by hand."
+msgstr "Her paket burada bir klasör. Dosyaları elle değiştirebilirsin."
+
+#. Heading on the page "Mod packs"
+msgid "Single files"
+msgstr "Tek dosyalar"
+
+#. Name of a setting: page "Mod packs", section "Single files"
+msgid "Avatar editor room"
+msgstr "Avatar düzenleyici odası"
+
+#. Explains "Avatar editor room": page "Mod packs", section "Single files"
+msgid "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room."
+msgstr "Roblox uygulamasında avatarının arkasında görünen .rbxl dosyası. Kendi dosyanı kullan, örneğin eski odanın bir kopyasını."
+
+#. Heading on the page "Launching"
+#. Example in the empty box of "Text": page "Launching", section "Launch screen"
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Starting Roblox"
+msgstr "Roblox'u başlatma"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+#. In the window (welcome.slint)
+msgid "Use Fastrap for Play on roblox.com"
+msgstr "roblox.com'daki Oyna için Fastrap'i kullan"
+
+#. Explains "Use Fastrap for Play on roblox.com": page "Launching", section "Starting Roblox"
+msgid "Play on roblox.com starts Roblox through Fastrap. Turning this off gives the links back to whatever had them."
+msgstr "roblox.com'daki Oyna düğmesi Roblox'u Fastrap ile başlatır. Bunu kapatınca bağlantılar eskiden hangi uygulamadaysa ona döner."
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Sign in through your browser"
+msgstr "Tarayıcınla giriş yap"
+
+#. Explains "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "A game you start from Fastrap opens on roblox.com first. Press Play there, and Roblox is signed in with your browser's account. Fastrap never sees your login."
+msgstr "Fastrap'ten başlattığın oyun önce roblox.com'da açılır. Orada Oyna'ya bas, Roblox'ta tarayıcındaki hesapla giriş yapılır. Fastrap giriş bilgilerini asla görmez."
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "When signed out"
+msgstr "Giriş yapılmamışsa"
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "Always"
+msgstr "Her zaman"
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "Never"
+msgstr "Hiçbir zaman"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Ask before leaving a game"
+msgstr "Oyundan çıkmadan önce sor"
+
+#. Explains "Ask before leaving a game": page "Launching", section "Starting Roblox"
+msgid "Warns you when opening another game would close the one you are in."
+msgstr "Başka bir oyun açmak içinde olduğun oyunu kapatacaksa seni uyarır."
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "After pressing Start Roblox"
+msgstr "\"Roblox'u başlat\" düğmesinden sonra"
+
+#. Explains "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "What this window does."
+msgstr "Bu pencerenin ne yapacağı."
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "Stay open"
+msgstr "Açık kalsın"
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "Minimize"
+msgstr "Simge durumuna küçült"
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. In the window (lists.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Close"
+msgstr "Kapat"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Use the website's language"
+msgstr "Sitenin dilini kullan"
+
+#. Explains "Use the website's language": page "Launching", section "Starting Roblox"
+msgid "Starts Roblox in the language of roblox.com, also when Roblox does not officially support it."
+msgstr "Roblox'u roblox.com'un dilinde başlatır, Roblox o dili resmen desteklemese bile."
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Keep Roblox in the background"
+msgstr "Roblox'u arka planda tut"
+
+#. Explains "Keep Roblox in the background": page "Launching", section "Starting Roblox"
+msgid "Whether Roblox starts with Windows and stays in the tray."
+msgstr "Roblox'un Windows ile başlayıp sistem tepsisinde kalıp kalmayacağı."
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Roblox app theme"
+msgstr "Roblox uygulama teması"
+
+#. Explains "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "The colors of Roblox's own menus."
+msgstr "Roblox'un kendi menülerinin renkleri."
+
+#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "Dark"
+msgstr "Koyu"
+
+#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "Light"
+msgstr "Açık"
+
+#. Heading on the page "Launching"
+#. Name of a setting: page "Launching", section "Launch screen"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Launch screen"
+msgstr "Açılış ekranı"
+
+#. Explains "Launch screen": page "Launching", section "Launch screen"
+msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
+msgstr "Roblox başlarken gördüğün ekran. Bir stil seç, sonra aşağıda istediğin yerini değiştir."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "Dene"
+
+#. Explains "Try it": page "Launching", section "Launch screen"
+msgid "Shows the launch screen for a few seconds without starting Roblox."
+msgstr "Roblox'u başlatmadan açılış ekranını birkaç saniye gösterir."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Shape"
+msgstr "Şekil"
+
+#. Explains "Shape": page "Launching", section "Launch screen"
+msgid "The layout of the launch screen."
+msgstr "Açılış ekranının düzeni."
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. Choice of "Shape": page "Overlay", section "Style"
+#. The name of a launch screen style
+msgid "Card"
+msgstr "Kart"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. The name of a launch screen style
+msgid "Strip"
+msgstr "Şerit"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. The name of a launch screen style
+msgid "Poster"
+msgstr "Poster"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+msgid "Whole screen"
+msgstr "Tüm ekran"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Place"
+msgstr "Konum"
+
+#. Explains "Place": page "Launching", section "Launch screen"
+msgid "Where it appears."
+msgstr "Nerede görüneceği."
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Center"
+msgstr "Orta"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top"
+msgstr "Üst"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom"
+msgstr "Alt"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom left"
+msgstr "Sol alt"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+#. Explains "Size": page "Launching", section "Launch screen"
+#. Explains "Size": page "Overlay", section "Style"
+msgid "How large it is."
+msgstr "Ne kadar büyük olduğu."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Text"
+msgstr "Yazı"
+
+#. Explains "Text": page "Launching", section "Launch screen"
+msgid "Write {game} where the game's name should go."
+msgstr "Oyunun adı nereye gelecekse oraya {game} yaz."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show the text"
+msgstr "Yazıyı göster"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show what is happening"
+msgstr "Ne yapıldığını göster"
+
+#. Explains "Show what is happening": page "Launching", section "Launch screen"
+msgid "The line under the text, such as \"Downloading\"."
+msgstr "Yazının altındaki satır, örneğin \"İndiriliyor\"."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show the percentage"
+msgstr "Yüzdeyi göster"
+
+#. Explains "Show the percentage": page "Launching", section "Launch screen"
+msgid "Only appears while something is being downloaded."
+msgstr "Yalnızca bir şey indirilirken görünür."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show a Cancel button"
+msgstr "İptal düğmesini göster"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show a logo"
+msgstr "Logo göster"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Logo"
+msgstr "Logo"
+
+#. Explains "Logo": page "Launching", section "Launch screen"
+msgid "Your own picture instead of Fastrap's."
+msgstr "Fastrap'in logosu yerine kendi resmin."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Progress"
+msgstr "İlerleme"
+
+#. Explains "Progress": page "Launching", section "Launch screen"
+msgid "How progress is drawn."
+msgstr "İlerlemenin nasıl çizileceği."
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "Çubuk"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+msgid "Edge"
+msgstr "Kenar"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. A sound, cursor, sky or font to choose
+msgid "Ring"
+msgstr "Halka"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+msgid "Dots"
+msgstr "Noktalar"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+#. The value of a setting
+msgid "None"
+msgstr "Yok"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Background picture"
+msgstr "Arka plan resmi"
+
+#. Explains "Background picture": page "Launching", section "Launch screen"
+msgid "Fills the launch screen behind the text."
+msgstr "Açılış ekranında yazının arkasını doldurur."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Darken the picture"
+msgstr "Resmi karart"
+
+#. Explains "Darken the picture": page "Launching", section "Launch screen"
+msgid "Keeps the text readable on a busy picture."
+msgstr "Karışık bir resmin üstünde yazının okunmasını sağlar."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Background"
+msgstr "Arka plan"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Text color"
+msgstr "Yazı rengi"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Quiet text color"
+msgstr "Soluk yazı rengi"
+
+#. Explains "Quiet text color": page "Launching", section "Launch screen"
+msgid "Used for the status line."
+msgstr "Durum satırında kullanılır."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Progress color"
+msgstr "İlerleme rengi"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Empty progress color"
+msgstr "Boş ilerleme rengi"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Corner radius"
+msgstr "Köşe yuvarlaklığı"
+
+#. Explains "Corner radius": page "Launching", section "Launch screen"
+#. Explains "Overlay corners": page "Overlay", section "Colors and text"
+#. Explains "Corner radius": page "Fastrap's look", section "Size and shape"
+msgid "0 makes square corners."
+msgstr "0 olursa köşeler keskin olur."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Border"
+msgstr "Kenarlık"
+
+#. Explains "Border": page "Launching", section "Launch screen"
+msgid "A thin line around the launch screen."
+msgstr "Açılış ekranının çevresinde ince bir çizgi."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Launch screen font"
+msgstr "Açılış ekranı yazı tipi"
+
+#. Explains "Launch screen font": page "Launching", section "Launch screen"
+#. Explains "Window font": page "Fastrap's look", section "Size and shape"
+msgid "Any font installed in Windows."
+msgstr "Windows'ta yüklü herhangi bir yazı tipi."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Keep it above other windows"
+msgstr "Diğer pencerelerin üstünde tut"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Only when downloading"
+msgstr "Yalnızca indirirken"
+
+#. Explains "Only when downloading": page "Launching", section "Launch screen"
+msgid "Skips the launch screen when Roblox is already up to date."
+msgstr "Roblox zaten güncelse açılış ekranını atlar."
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Save as your own style"
+msgstr "Kendi stilin olarak kaydet"
+
+#. Explains "Save as your own style": page "Launching", section "Launch screen"
+msgid "Adds the launch screen as it is now to the styles above."
+msgstr "Açılış ekranının şu anki hâlini yukarıdaki stillere ekler."
+
+#. Heading on the page "Launching"
+msgid "Shortcuts"
+msgstr "Kısayollar"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Put Fastrap on the desktop"
+msgstr "Masaüstüne Fastrap ekle"
+
+#. Explains "Put Fastrap on the desktop": page "Launching", section "Shortcuts"
+#. Explains "Put Fastrap in the Start menu": page "Launching", section "Shortcuts"
+msgid "Opens these settings."
+msgstr "Bu ayarları açar."
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Put Fastrap in the Start menu"
+msgstr "Başlat menüsüne Fastrap ekle"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Make a Roblox shortcut"
+msgstr "Roblox kısayolu oluştur"
+
+#. Explains "Make a Roblox shortcut": page "Launching", section "Shortcuts"
+msgid "Starts the Roblox app through Fastrap, from the desktop."
+msgstr "Roblox uygulamasını masaüstünden Fastrap ile başlatır."
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+#. A dialog: its title, what it says, and its buttons
+msgid "Make a shortcut to a game"
+msgstr "Oyun kısayolu oluştur"
+
+#. Explains "Make a shortcut to a game": page "Launching", section "Shortcuts"
+msgid "Paste a game's link and get an icon on the desktop that opens it straight away."
+msgstr "Bir oyunun bağlantısını yapıştır, masaüstünde o oyunu doğrudan açan bir simgen olsun."
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Save Fastrap's icons"
+msgstr "Fastrap simgelerini kaydet"
+
+#. Explains "Save Fastrap's icons": page "Launching", section "Shortcuts"
+msgid "Writes the icons as .ico files, to use on your own shortcuts."
+msgstr "Simgeleri kendi kısayollarında kullanman için .ico dosyası olarak kaydeder."
+
+#. Heading on the page "Overlay"
+msgid "In the game"
+msgstr "Oyunun içinde"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Show the overlay"
+msgstr "Göstergeyi göster"
+
+#. Explains "Show the overlay": page "Overlay", section "In the game"
+msgid "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox."
+msgstr "FPS, ping ve sunucunun yeri oyunun üstünde görünür. Kareleri Windows sayar, Fastrap yalnızca üste bir pencere çizer, yani Roblox'a hiç dokunulmaz."
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Key to show and hide it"
+msgstr "Gösterme ve gizleme tuşu"
+
+#. Explains "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Works while Roblox is in front. The game does not see this key."
+msgstr "Roblox öndeyken çalışır. Oyun bu tuşu görmez."
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Insert"
+msgstr "Insert"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Shift + F6"
+msgstr "Shift + F6"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Shift + F8"
+msgstr "Shift + F8"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Ctrl + F8"
+msgstr "Ctrl + F8"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Alt + F8"
+msgstr "Alt + F8"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Leave it out of recordings"
+msgstr "Kayıtlarda gizle"
+
+#. Explains "Leave it out of recordings": page "Overlay", section "In the game"
+msgid "You see the overlay, but screenshots, recordings and streams do not."
+msgstr "Göstergeyi sen görürsün ama ekran görüntülerinde, kayıtlarda ve yayınlarda çıkmaz."
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Allow frame counting"
+msgstr "Kare saymaya izin ver"
+
+#. Explains "Allow frame counting": page "Overlay", section "In the game"
+msgid "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows."
+msgstr "Windows başka programların karelerini yalnızca bazı hesapların saymasına izin verir. Bunun için bir kez yönetici izni istenir, sonra Windows'ta bir dahaki oturum açışında geçerli olur."
+
+#. Heading on the page "Overlay"
+msgid "Style"
+msgstr "Stil"
+
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Overlay style"
+msgstr "Gösterge stili"
+
+#. Explains "Overlay style": page "Overlay", section "Style"
+msgid "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview."
+msgstr "Göstergenin nasıl göründüğü. Birini seç, sonra aşağıda istediğin yerini değiştir. Önizlemede sürükleyerek de taşıyabilirsin."
+
+#. Explains "Shape": page "Overlay", section "Style"
+msgid "A card, one line, or text without a background."
+msgstr "Bir kart, tek satır ya da arka plansız yazı."
+
+#. Choice of "Shape": page "Overlay", section "Style"
+msgid "One line"
+msgstr "Tek satır"
+
+#. Choice of "Shape": page "Overlay", section "Style"
+msgid "Text only"
+msgstr "Yalnızca yazı"
+
+#. Explains "Place": page "Overlay", section "Style"
+msgid "Where it sits in the game. Drag it in the preview to put it anywhere."
+msgstr "Oyunda nerede duracağı. İstediğin yere koymak için önizlemede sürükle."
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top left"
+msgstr "Sol üst"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top right"
+msgstr "Sağ üst"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Left"
+msgstr "Sol"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Right"
+msgstr "Sağ"
+
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Distance from the edge"
+msgstr "Kenara uzaklık"
+
+#. Heading on the page "Overlay"
+msgid "What it shows"
+msgstr "Neleri gösterir"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "FPS"
+msgstr "FPS"
+
+#. Explains "FPS": page "Overlay", section "What it shows"
+msgid "How many frames Roblox drew in the last second."
+msgstr "Son saniyede Roblox'un kaç kare çizdiği."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Frame graph"
+msgstr "Kare grafiği"
+
+#. Explains "Frame graph": page "Overlay", section "What it shows"
+msgid "A line of how long the slowest frames took. Peaks are the stutters you feel."
+msgstr "En yavaş karelerin ne kadar sürdüğünü gösteren çizgi. Tepeler hissettiğin takılmalardır."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A label in the overlay in the game. It has to be short
+msgid "1% low"
+msgstr "%1 low"
+
+#. Explains "1% low": page "Overlay", section "What it shows"
+msgid "FPS during the slowest hundredth of the frames. Close to the FPS means it runs smoothly."
+msgstr "Karelerin en yavaş yüzde birindeki FPS. FPS değerine yakınsa oyun akıcı çalışıyor demektir."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Frame time"
+msgstr "Kare süresi"
+
+#. Explains "Frame time": page "Overlay", section "What it shows"
+msgid "How many milliseconds one frame takes."
+msgstr "Bir karenin kaç milisaniye sürdüğü."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A label in the overlay in the game. It has to be short
+msgid "Ping"
+msgstr "Ping"
+
+#. Explains "Ping": page "Overlay", section "What it shows"
+msgid "The time to Roblox's data center and back. Roblox's own number adds the game's work on top."
+msgstr "Roblox'un veri merkezine gidiş dönüş süresi. Roblox'un kendi değeri buna oyunun işini de ekler."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Lost pings"
+msgstr "Kayıp ping"
+
+#. Explains "Lost pings": page "Overlay", section "What it shows"
+msgid "The share of pings that did not come back in the last minute. Anything above 0 can feel like rubber-banding."
+msgstr "Son bir dakikada geri dönmeyen pinglerin oranı. 0'ın üstündeki her değer, karakterin geri ışınlanıyormuş gibi hissettirebilir."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Server's city"
+msgstr "Sunucunun şehri"
+
+#. Explains "Server's city": page "Overlay", section "What it shows"
+msgid "Looks the server's address up at ipinfo.io."
+msgstr "Sunucunun adresini ipinfo.io'da arar."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Map"
+msgstr "Harita"
+
+#. Explains "Map": page "Overlay", section "What it shows"
+msgid "A small map with a dot where the server is. Only in the card."
+msgstr "Sunucunun olduğu yerde nokta bulunan küçük bir harita. Yalnızca kartta var."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Age of the server"
+msgstr "Sunucunun yaşı"
+
+#. Explains "Age of the server": page "Overlay", section "What it shows"
+msgid "How long the server has been running. Old servers can be slower."
+msgstr "Sunucunun ne kadar süredir çalıştığı. Eski sunucular daha yavaş olabilir."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Time played"
+msgstr "Oyun süresi"
+
+#. Explains "Time played": page "Overlay", section "What it shows"
+msgid "Since you joined the game."
+msgstr "Oyuna girdiğinden beri geçen süre."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Clock"
+msgstr "Saat"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Processor"
+msgstr "İşlemci"
+
+#. Explains "Processor": page "Overlay", section "What it shows"
+msgid "How busy the whole PC's processor is."
+msgstr "Bütün bilgisayarın işlemcisinin ne kadar yoğun olduğu."
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Memory"
+msgstr "Bellek"
+
+#. Explains "Memory": page "Overlay", section "What it shows"
+msgid "How much memory Roblox uses."
+msgstr "Roblox'un ne kadar bellek kullandığı."
+
+#. Heading on the page "Overlay"
+msgid "Colors and text"
+msgstr "Renkler ve yazı"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+#. The name of an overlay style
+msgid "Numbers"
+msgstr "Sayılar"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Labels"
+msgstr "Etiketler"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Graph"
+msgstr "Grafik"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay background"
+msgstr "Gösterge arka planı"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "How solid the background is"
+msgstr "Arka plan opaklığı"
+
+#. Explains "How solid the background is": page "Overlay", section "Colors and text"
+msgid "0% leaves only the text."
+msgstr "%0 olursa yalnızca yazı kalır."
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay corners"
+msgstr "Gösterge köşeleri"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay font"
+msgstr "Gösterge yazı tipi"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Heading on the page "Overlay"
+msgid "When something is wrong"
+msgstr "Bir sorun olunca"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Color numbers that are bad"
+msgstr "Kötü değerleri renklendir"
+
+#. Explains "Color numbers that are bad": page "Overlay", section "When something is wrong"
+msgid "FPS and ping change color past the limits below."
+msgstr "FPS ve ping aşağıdaki sınırları aşınca renk değiştirir."
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Warning color"
+msgstr "Uyarı rengi"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "FPS below"
+msgstr "FPS şunun altındaysa"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Ping above"
+msgstr "Ping şunun üstündeyse"
+
+#. Heading on the page "Overlay"
+#. Name of a page, in the sidebar
+msgid "Speed reports"
+msgstr "Hız raporları"
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "Measure how games run"
+msgstr "Oyunların hızını ölç"
+
+#. Explains "Measure how games run": page "Overlay", section "Speed reports"
+msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
+msgstr "Oynadığın her oyunun ortalama FPS değerini, en yavaş anlarını ve pingini oyun listenle birlikte saklar. Yalnızca bu bilgisayarda kalır."
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "Sum it up after each game"
+msgstr "Her oyundan sonra özetle"
+
+#. Explains "Sum it up after each game": page "Overlay", section "Speed reports"
+msgid "A notification with the FPS and ping when you leave a game."
+msgstr "Oyundan çıkınca FPS ve pingi gösteren bir bildirim."
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "See your speed reports"
+msgstr "Hız raporlarına bak"
+
+#. Explains "See your speed reports": page "Overlay", section "Speed reports"
+msgid "Which games run well, and whether a setting you changed made them faster."
+msgstr "Hangi oyunların iyi çalıştığı ve değiştirdiğin bir ayarın onları hızlandırıp hızlandırmadığı."
+
+#. Heading on the page "While playing"
+msgid "Follow the game"
+msgstr "Oyunu takip et"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Know which game is running"
+msgstr "Açık olan oyunu bil"
+
+#. Explains "Know which game is running": page "While playing", section "Follow the game"
+msgid "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it."
+msgstr "Roblox'un bu bilgisayara yazdığı günlüğü okur. Sunucunun yeri, oynanan oyunlar ve Discord için gerekli."
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Icon next to the clock"
+msgstr "Saatin yanındaki simge"
+
+#. Explains "Icon next to the clock": page "While playing", section "Follow the game"
+msgid "Shows the current server and lets you copy its link or stop following."
+msgstr "Şu anki sunucuyu gösterir, bağlantısını kopyalamanı ya da takibi durdurmanı sağlar."
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Say where the server is"
+msgstr "Sunucunun yerini söyle"
+
+#. Explains "Say where the server is": page "While playing", section "Follow the game"
+msgid "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io."
+msgstr "Oyuna girince sunucunun şehrini ve ülkesini bildirimle gösterir. Adresi ipinfo.io'da arar."
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Remember games you played"
+msgstr "Oynadığın oyunları hatırla"
+
+#. Explains "Remember games you played": page "While playing", section "Follow the game"
+msgid "Keeps a list on this PC only."
+msgstr "Listeyi yalnızca bu bilgisayarda tutar."
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Show played games"
+msgstr "Oynanan oyunları göster"
+
+#. Explains "Show played games": page "While playing", section "Follow the game"
+msgid "Lets you go back to a game, or to the server you just left."
+msgstr "Bir oyuna ya da az önce çıktığın sunucuya geri dönmeni sağlar."
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Forget played games"
+msgstr "Oynanan oyunları unut"
+
+#. Explains "Forget played games": page "While playing", section "Follow the game"
+msgid "Empties the list."
+msgstr "Listeyi boşaltır."
+
+#. Heading on the page "While playing"
+msgid "Discord"
+msgstr "Discord"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Show Roblox on your profile"
+msgstr "Roblox'u profilinde göster"
+
+#. Explains "Show Roblox on your profile": page "While playing", section "Discord"
+msgid "Tells the Discord app on this PC what you are playing."
+msgstr "Ne oynadığını bu bilgisayardaki Discord uygulamasına söyler."
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Discord application ID"
+msgstr "Discord uygulama kimliği"
+
+#. Explains "Discord application ID": page "While playing", section "Discord"
+msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
+msgstr "Discord'un durum gösterebilmesi için bir uygulama gerekir. Discord geliştirici portalında bir tane oluştur ve kimliğini yapıştır."
+
+#. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
+msgid "Numbers from Discord"
+msgstr "Discord'dan alınan sayılar"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Show which game"
+msgstr "Hangi oyun olduğunu göster"
+
+#. Explains "Show which game": page "While playing", section "Discord"
+msgid "Off only says that you are playing Roblox."
+msgstr "Kapalıysa yalnızca Roblox oynadığın yazar."
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Let people join you"
+msgstr "Sana katılmalarına izin ver"
+
+#. Explains "Let people join you": page "While playing", section "Discord"
+msgid "Adds a button that takes others to your server. Never shown for private servers."
+msgstr "Başkalarını senin sunucuna götüren bir düğme ekler. Özel sunucularda asla gösterilmez."
+
+#. Heading on the page "While playing"
+#. What changed, in "{t} changed"
+msgid "Programs"
+msgstr "Programlar"
+
+#. Name of a setting: page "While playing", section "Programs"
+msgid "Open with Roblox"
+msgstr "Roblox ile aç"
+
+#. Explains "Open with Roblox": page "While playing", section "Programs"
+msgid "Programs that start with Roblox, and can close with it."
+msgstr "Roblox ile başlayan programlar. İstersen onunla birlikte kapanırlar."
+
+#. Heading on the page "While playing"
+msgid "Controls and menus"
+msgstr "Kontroller ve menüler"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Mouse sensitivity"
+msgstr "Fare hassasiyeti"
+
+#. Explains "Mouse sensitivity": page "While playing", section "Controls and menus"
+msgid "The camera speed in Roblox's own menu."
+msgstr "Roblox'un kendi menüsündeki kamera hızı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Controller sensitivity"
+msgstr "Oyun kolu hassasiyeti"
+
+#. Explains "Controller sensitivity": page "While playing", section "Controls and menus"
+msgid "The camera speed with a controller."
+msgstr "Oyun koluyla kamera hızı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Vibration"
+msgstr "Titreşim"
+
+#. Explains "Vibration": page "While playing", section "Controls and menus"
+msgid "How strongly a controller shakes."
+msgstr "Oyun kolunun ne kadar güçlü titreyeceği."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Shift lock"
+msgstr "Shift kilidi"
+
+#. Explains "Shift lock": page "While playing", section "Controls and menus"
+msgid "Whether Shift locks the mouse in games that allow it."
+msgstr "İzin veren oyunlarda Shift'in fareyi kilitleyip kilitlemeyeceği."
+
+#. Choice of "Shift lock": page "While playing", section "Controls and menus"
+#. The value of a setting
+msgid "On"
+msgstr "Açık"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Camera"
+msgstr "Kamera"
+
+#. Explains "Camera": page "While playing", section "Controls and menus"
+msgid "How the camera follows you."
+msgstr "Kameranın seni nasıl izleyeceği."
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Set to Default"
+msgstr "Varsayılana al"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Classic"
+msgstr "Klasik"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Follow"
+msgstr "Takip"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Orbital"
+msgstr "Yörünge"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Toggle"
+msgstr "Geçişli"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Movement"
+msgstr "Hareket"
+
+#. Explains "Movement": page "While playing", section "Controls and menus"
+msgid "Walk with the keyboard or by clicking the ground."
+msgstr "Klavyeyle ya da yere tıklayarak yürü."
+
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Keyboard"
+msgstr "Klavye"
+
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Click to move"
+msgstr "Tıklayarak yürü"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Invert the camera"
+msgstr "Kamerayı ters çevir"
+
+#. Explains "Invert the camera": page "While playing", section "Controls and menus"
+msgid "Moving up looks down."
+msgstr "Yukarı hareket ettirince aşağı bakar."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show performance stats"
+msgstr "Performans bilgilerini göster"
+
+#. Explains "Show performance stats": page "While playing", section "Controls and menus"
+msgid "The bar with memory, processor and ping."
+msgstr "Bellek, işlemci ve pingi gösteren çubuk."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show chat"
+msgstr "Sohbeti göster"
+
+#. Explains "Show chat": page "While playing", section "Controls and menus"
+msgid "Whether the chat starts open."
+msgstr "Sohbetin baştan açık olup olmayacağı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show the player list"
+msgstr "Oyuncu listesini göster"
+
+#. Explains "Show the player list": page "While playing", section "Controls and menus"
+msgid "Whether the leaderboard starts open."
+msgstr "Skor tablosunun baştan açık olup olmayacağı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show player names"
+msgstr "Oyuncu adlarını göster"
+
+#. Explains "Show player names": page "While playing", section "Controls and menus"
+msgid "The names above characters."
+msgstr "Karakterlerin üstündeki adlar."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Menu background"
+msgstr "Menü arka planı"
+
+#. Explains "Menu background": page "While playing", section "Controls and menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Roblox menülerinin arka planının ne kadar opak olduğu."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+#. Explains "Reduce motion": page "While playing", section "Controls and menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "Roblox menülerinde daha az hareketli efekt."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Keyboard menu navigation"
+msgstr "Klavyeyle menüde gezinme"
+
+#. Explains "Keyboard menu navigation": page "While playing", section "Controls and menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "\\ tuşunun seçimi ekrandaki düğmelere taşıyıp taşımayacağı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "VR"
+msgstr "VR"
+
+#. Explains "VR": page "While playing", section "Controls and menus"
+msgid "Whether Roblox uses a headset when one is connected."
+msgstr "Bağlı bir VR başlığı varsa Roblox'un onu kullanıp kullanmayacağı."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "VR vignette"
+msgstr "VR'da kenar karartma"
+
+#. Explains "VR vignette": page "While playing", section "Controls and menus"
+msgid "Darkens the edges while moving in VR."
+msgstr "VR'da hareket ederken kenarları karartır."
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Stop Roblox changing these back"
+msgstr "Roblox bunları geri almasın"
+
+#. Explains "Stop Roblox changing these back": page "While playing", section "Controls and menus"
+msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes."
+msgstr "Roblox'un ayar dosyasını salt okunur yapar. O zaman Roblox'un kendi menüsünde yaptığın değişiklikler kapanınca unutulur."
+
+#. Heading on the page "Roblox version"
+msgid "Updates"
+msgstr "Güncellemeler"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Keep Roblox up to date"
+msgstr "Roblox'u güncel tut"
+
+#. Explains "Keep Roblox up to date": page "Roblox version", section "Updates"
+msgid "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it."
+msgstr "Başlatmadan önce yeni sürümleri indirir. Kapalıyken Fastrap, Roblox kabul ettiği sürece elindeki sürümde kalır."
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Get new versions ahead of time"
+msgstr "Yeni sürümleri önceden al"
+
+#. Explains "Get new versions ahead of time": page "Roblox version", section "Updates"
+msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
+msgstr "Yeni Roblox sürümünü oyunu bırakınca ya da Fastrap açıkken indirir, böylece oyuna girerken beklemezsin."
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Check for a new version"
+msgstr "Yeni sürüm var mı bak"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Channel"
+msgstr "Kanal"
+
+#. Explains "Channel": page "Roblox version", section "Updates"
+msgid "Keep production unless you know you need another. Test channels can be broken."
+msgstr "Başka birine ihtiyacın olduğundan emin değilsen production kalsın. Test kanalları bozuk olabilir."
+
+#. Example in the empty box of "Channel": page "Roblox version", section "Updates"
+msgid "production"
+msgstr "production"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "When the website asks for another channel"
+msgstr "Site başka bir kanal isteyince"
+
+#. Explains "When the website asks for another channel": page "Roblox version", section "Updates"
+msgid "Roblox sometimes sends people to a test channel through the Play button."
+msgstr "Roblox bazen Oyna düğmesiyle insanları bir test kanalına gönderir."
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Stay on mine"
+msgstr "Benimkinde kal"
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+msgid "Ask me"
+msgstr "Bana sor"
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Switch"
+msgstr "Değiştir"
+
+#. Heading on the page "Roblox version"
+msgid "Files"
+msgstr "Dosyalar"
+
+#. Name of a setting: page "Roblox version", section "Files"
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstall Roblox"
+msgstr "Roblox'u yeniden yükle"
+
+#. Explains "Reinstall Roblox": page "Roblox version", section "Files"
+msgid "Downloads every file again. Your settings and mod packs stay."
+msgstr "Bütün dosyaları yeniden indirir. Ayarların ve mod paketlerin kalır."
+
+#. Name of a setting: page "Roblox version", section "Files"
+msgid "Open Roblox's folder"
+msgstr "Roblox'un klasörünü aç"
+
+#. Explains "Open Roblox's folder": page "Roblox version", section "Files"
+msgid "Mod packs belong in the mods folder instead: this one is replaced on every update."
+msgstr "Mod paketlerini buraya değil mod klasörüne koy: bu klasör her güncellemede yenilenir."
+
+#. Name of a setting: page "Roblox version", section "Files"
+msgid "Windows' compatibility options"
+msgstr "Windows uyumluluk seçenekleri"
+
+#. Explains "Windows' compatibility options": page "Roblox version", section "Files"
+msgid "Opens the properties of Roblox's program."
+msgstr "Roblox programının özelliklerini açar."
+
+#. Heading on the page "Roblox version"
+msgid "Cleaning up"
+msgstr "Temizlik"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete old files after"
+msgstr "Eski dosyaları silme süresi"
+
+#. Explains "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "Runs quietly after Roblox has closed."
+msgstr "Roblox kapandıktan sonra sessizce çalışır."
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 day"
+msgstr "1 gün"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 week"
+msgstr "1 hafta"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "2 weeks"
+msgstr "2 hafta"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 month"
+msgstr "1 ay"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "2 months"
+msgstr "2 ay"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Roblox's logs"
+msgstr "Roblox günlüklerini sil"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Roblox's download cache"
+msgstr "Roblox'un indirme önbelleğini sil"
+
+#. Explains "Delete Roblox's download cache": page "Roblox version", section "Cleaning up"
+msgid "Games load a little slower the first time after this."
+msgstr "Bundan sonra oyunlar ilk seferde biraz daha yavaş yüklenir."
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Fastrap's cache"
+msgstr "Fastrap önbelleğini sil"
+
+#. Explains "Delete Fastrap's cache": page "Roblox version", section "Cleaning up"
+msgid "Icons and drawn skies. They are made again when needed."
+msgstr "Simgeler ve çizilmiş gökyüzleri. Gerekince yeniden oluşturulur."
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Clean up now"
+msgstr "Şimdi temizle"
+
+#. Explains "Clean up now": page "Roblox version", section "Cleaning up"
+msgid "Deletes the kinds of files chosen above, whatever their age."
+msgstr "Yukarıda seçilen türdeki dosyaları ne kadar eski olduklarına bakmadan siler."
+
+#. Heading on the page "Fastrap's look"
+#. Name of a setting: page "Fastrap's look", section "Language"
+#. In the window (welcome.slint)
+msgid "Language"
+msgstr "Dil"
+
+#. Explains "Language": page "Fastrap's look", section "Language"
+msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox."
+msgstr "Fastrap'in penceresi, açılış ekranı ve göstergesi. Roblox'un kendi dili Roblox'ta ayarlanır."
+
+#. Heading on the page "Fastrap's look"
+#. Name of a setting: page "Fastrap's look", section "Look"
+#. In the window (welcome.slint)
+msgid "Look"
+msgstr "Görünüm"
+
+#. Explains "Look": page "Fastrap's look", section "Look"
+msgid "Changes this window straight away. Pick one, then change any color below."
+msgstr "Bu pencereyi hemen değiştirir. Birini seç, sonra aşağıda istediğin rengi değiştir."
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Accent"
+msgstr "Vurgu rengi"
+
+#. Explains "Accent": page "Fastrap's look", section "Look"
+msgid "Switches that are on, sliders and the main button."
+msgstr "Açık olan anahtarlar, kaydırıcılar ve ana düğme."
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Text on the accent"
+msgstr "Vurgu üstündeki yazı"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Sidebar"
+msgstr "Kenar çubuğu"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Cards and fields"
+msgstr "Kartlar ve alanlar"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Controls that are off"
+msgstr "Kapalı anahtarlar"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Lines"
+msgstr "Çizgiler"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Quiet text"
+msgstr "Soluk yazı"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Changed dot"
+msgstr "Değişiklik noktası"
+
+#. Explains "Changed dot": page "Fastrap's look", section "Look"
+msgid "The dot beside settings you changed."
+msgstr "Değiştirdiğin ayarların yanındaki nokta."
+
+#. Heading on the page "Fastrap's look"
+msgid "Size and shape"
+msgstr "Boyut ve şekil"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Window font"
+msgstr "Pencere yazı tipi"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Size of everything"
+msgstr "Her şeyin boyutu"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Room between rows"
+msgstr "Satır aralığı"
+
+#. Explains "Room between rows": page "Fastrap's look", section "Size and shape"
+msgid "Smaller fits more settings on the screen."
+msgstr "Daraltınca ekrana daha çok ayar sığar."
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Sidebar width"
+msgstr "Kenar çubuğu genişliği"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Show the preview"
+msgstr "Önizlemeyi göster"
+
+#. Explains "Show the preview": page "Fastrap's look", section "Size and shape"
+msgid "The picture of Roblox beside your settings."
+msgstr "Ayarlarının yanındaki Roblox resmi."
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Preview width"
+msgstr "Önizleme genişliği"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Preview on the left"
+msgstr "Önizleme solda"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Animate"
+msgstr "Animasyonlar"
+
+#. Explains "Animate": page "Fastrap's look", section "Size and shape"
+msgid "Small movements when something changes."
+msgstr "Bir şey değişince küçük hareketler."
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Save as your own look"
+msgstr "Kendi görünümün olarak kaydet"
+
+#. Explains "Save as your own look": page "Fastrap's look", section "Size and shape"
+msgid "Adds the look as it is now to the ones above."
+msgstr "Şu anki görünümü yukarıdakilere ekler."
+
+#. Heading on the page "Fastrap's look"
+msgid "Your settings"
+msgstr "Ayarların"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Bring settings over from Fishstrap"
+msgstr "Fishstrap'ten ayarları aktar"
+
+#. Explains "Bring settings over from Fishstrap": page "Fastrap's look", section "Your settings"
+msgid "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone."
+msgstr "Bloxstrap'i de okur. Flag'leri, modları, yardımcı programları ve pencere ayarlarını kopyalar. Öbür uygulamaya dokunmaz."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Save everything to a file"
+msgstr "Her şeyi bir dosyaya kaydet"
+
+#. Explains "Save everything to a file": page "Fastrap's look", section "Your settings"
+msgid "One file with your setup and the pictures, sounds and fonts it uses. Helper programs and mod packs are left out."
+msgstr "Ayarların ve kullandıkları resimler, sesler ve yazı tipleri tek dosyada. Yardımcı programlar ve mod paketleri dahil değil."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Load a file"
+msgstr "Dosya yükle"
+
+#. Explains "Load a file": page "Fastrap's look", section "Your settings"
+msgid "Shows what is inside before anything changes."
+msgstr "Hiçbir şey değişmeden önce içinde ne olduğunu gösterir."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Open Fastrap's folder"
+msgstr "Fastrap'in klasörünü aç"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Open the log"
+msgstr "Günlüğü aç"
+
+#. Explains "Open the log": page "Fastrap's look", section "Your settings"
+msgid "Useful when something goes wrong."
+msgstr "Bir şey ters gidince işe yarar."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Put everything back to default"
+msgstr "Her şeyi varsayılana döndür"
+
+#. Explains "Put everything back to default": page "Fastrap's look", section "Your settings"
+msgid "You can undo this."
+msgstr "Bunu geri alabilirsin."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. A dialog: its title, what it says, and its buttons
+msgid "Uninstall Fastrap"
+msgstr "Fastrap'i kaldır"
+
+#. Explains "Uninstall Fastrap": page "Fastrap's look", section "Your settings"
+msgid "Gives website links back and removes its files."
+msgstr "Site bağlantılarını geri verir ve kendi dosyalarını siler."
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "About Fastrap"
+msgstr "Fastrap hakkında"
+
+#. Explains "About Fastrap": page "Fastrap's look", section "Your settings"
+msgid "Its version, and whose work it builds on."
+msgstr "Sürümü ve kimlerin çalışmasına dayandığı."
+
+#. In the window (controls.slint)
+msgid "Hue"
+msgstr "Renk tonu"
+
+#. In the window (lists.slint)
+msgid "Start {} with Roblox"
+msgstr "Roblox ile başlat: {}"
+
+#. In the window (lists.slint)
+msgid "Unnamed program"
+msgstr "Adsız program"
+
+#. In the window (lists.slint)
+msgid "Move {} up"
+msgstr "Yukarı taşı: {}"
+
+#. In the window (lists.slint)
+msgid "Move {} down"
+msgstr "Aşağı taşı: {}"
+
+#. In the window (lists.slint)
+msgid "Edit"
+msgstr "Düzenle"
+
+#. In the window (lists.slint)
+msgid "Close {}"
+msgstr "Kapat: {}"
+
+#. In the window (lists.slint)
+msgid "Edit {}"
+msgstr "Düzenle: {}"
+
+#. In the window (lists.slint)
+#. In the window (rows.slint)
+msgid "Remove"
+msgstr "Kaldır"
+
+#. In the window (lists.slint)
+msgid "Name"
+msgstr "Ad"
+
+#. In the window (lists.slint)
+msgid "Program name"
+msgstr "Program adı"
+
+#. In the window (lists.slint)
+msgid "Program"
+msgstr "Program"
+
+#. In the window (lists.slint)
+msgid "Program file"
+msgstr "Program dosyası"
+
+#. In the window (lists.slint)
+#. In the window (rows.slint)
+msgid "Choose"
+msgstr "Seç"
+
+#. In the window (lists.slint)
+msgid "Choose the program file"
+msgstr "Program dosyasını seç"
+
+#. In the window (lists.slint)
+msgid "Arguments"
+msgstr "Bağımsız değişkenler"
+
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#. In the window (lists.slint)
+msgid "Wait first"
+msgstr "Önce bekle"
+
+#. In the window (lists.slint)
+msgid "Seconds to wait before starting"
+msgstr "Başlatmadan önce beklenecek saniye"
+
+#. In the window (lists.slint)
+msgid "seconds"
+msgstr "saniye"
+
+#. In the window (lists.slint)
+msgid "Start before Roblox opens"
+msgstr "Roblox açılmadan önce başlat"
+
+#. In the window (lists.slint)
+msgid "Start minimized"
+msgstr "Simge durumunda başlat"
+
+#. In the window (lists.slint)
+msgid "Close it when Roblox closes"
+msgstr "Roblox kapanınca bunu da kapat"
+
+#. In the window (lists.slint)
+msgid "No programs yet. Add one to have it start whenever Roblox starts."
+msgstr "Henüz program yok. Roblox her başladığında açılması için bir tane ekle."
+
+#. In the window (lists.slint)
+msgid "Add a program"
+msgstr "Program ekle"
+
+#. In the window (lists.slint)
+msgid "Use {}"
+msgstr "Kullan: {}"
+
+#. In the window (lists.slint)
+msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
+msgstr "Henüz mod paketi yok. Aşağıdan bir klasör ya da .zip ekle, burada görünür."
+
+#. In the window (lists.slint)
+msgid "Works"
+msgstr "Çalışıyor"
+
+#. In the window (lists.slint)
+msgid "Ignored by Roblox"
+msgstr "Roblox yok sayıyor"
+
+#. In the window (lists.slint)
+msgid "Also set on the Graphics page"
+msgstr "Grafikler sayfasında da ayarlı"
+
+#. In the window (lists.slint)
+msgid "Value of {}"
+msgstr "Değer: {}"
+
+#. In the window (lists.slint)
+msgid "Ignored"
+msgstr "Yok sayılıyor"
+
+#. In the window (lists.slint)
+msgid "Remove {}"
+msgstr "Kaldır: {}"
+
+#. In the window (lists.slint)
+msgid "Search your flags"
+msgstr "Flag'lerinde ara"
+
+#. In the window (lists.slint)
+msgid "Paste JSON"
+msgstr "JSON yapıştır"
+
+#. In the window (lists.slint)
+msgid "Copy as JSON"
+msgstr "JSON olarak kopyala"
+
+#. In the window (lists.slint)
+msgid "New flag name"
+msgstr "Yeni flag adı"
+
+#. In the window (lists.slint)
+msgid "Value"
+msgstr "Değer"
+
+#. In the window (lists.slint)
+msgid "Add"
+msgstr "Ekle"
+
+#. In the window (lists.slint)
+msgid "Add the flag"
+msgstr "Flag'i ekle"
+
+#. In the window (lists.slint)
+msgid "No flags yet"
+msgstr "Henüz flag yok"
+
+#. In the window (lists.slint)
+msgid "{n} flag. Roblox listens to it."
+msgid_plural "{n} flags. Roblox listens to all of them."
+msgstr[0] "{n} flag. Roblox bunu dikkate alıyor."
+msgstr[1] "{n} flag. Roblox hepsini dikkate alıyor."
+
+#. In the window (lists.slint)
+msgid "{n} flag that Roblox ignores."
+msgid_plural "{n} flags that Roblox ignores."
+msgstr[0] "Roblox'un yok saydığı {n} flag."
+msgstr[1] "Roblox'un yok saydığı {n} flag."
+
+#. In the window (lists.slint)
+msgid "Remove all ignored"
+msgstr "Yok sayılanları kaldır"
+
+#. In the window (overlays.slint)
+msgid "Flags as JSON"
+msgstr "JSON biçiminde flag'ler"
+
+#. In the window (overlays.slint)
+msgid "Link to the game or private server"
+msgstr "Oyunun ya da özel sunucunun bağlantısı"
+
+#. In the window (overlays.slint)
+msgid "Name of the shortcut (optional)"
+msgstr "Kısayolun adı (isteğe bağlı)"
+
+#. In the window (overlays.slint)
+msgid "Rejoin server"
+msgstr "Sunucuya geri dön"
+
+#. In the window (overlays.slint)
+msgid "Go back to the same server of {}"
+msgstr "Aynı sunucuya geri dön: {}"
+
+#. In the window (overlays.slint)
+msgid "Play"
+msgstr "Oyna"
+
+#. In the window (overlays.slint)
+#. In the window (rows.slint)
+msgid "Play {}"
+msgstr "Oyna: {}"
+
+#. In the window (overlays.slint)
+msgid "Type to search"
+msgstr "Aramak için yaz"
+
+#. In the window (panel.slint)
+msgid "Preview of the launch screen"
+msgstr "Açılış ekranı önizlemesi"
+
+#. In the window (panel.slint)
+msgid "Preview of Roblox with your choices"
+msgstr "Seçimlerinle Roblox önizlemesi"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Remove from favorites"
+msgstr "Favorilerden çıkar"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Add to favorites"
+msgstr "Favorilere ekle"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Start Roblox"
+msgstr "Roblox'u başlat"
+
+#. In the window (panel.slint)
+#. In the window (rows.slint)
+#. In the window (settings.slint)
+msgid "Back to default"
+msgstr "Varsayılana dön"
+
+#. In the window (rows.slint)
+msgid "Changed"
+msgstr "Değiştirildi"
+
+#. In the window (rows.slint)
+msgid "{}, type a number"
+msgstr "{}, bir sayı yaz"
+
+#. In the window (rows.slint)
+msgid "Pick {}, now {}"
+msgstr "{} için seçim yap, şu an {}"
+
+#. In the window (rows.slint)
+msgid "Choose {}"
+msgstr "Seç: {}"
+
+#. In the window (rows.slint)
+msgid "Back to default, {}"
+msgstr "Varsayılana dön, {}"
+
+#. In the window (rows.slint)
+msgid "Color code"
+msgstr "Renk kodu"
+
+#. In the window (rows.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Done"
+msgstr "Bitti"
+
+#. In the window (settings.slint)
+msgid "Pages"
+msgstr "Sayfalar"
+
+#. In the window (settings.slint)
+msgid "Search every setting"
+msgstr "Bütün ayarlarda ara"
+
+#. In the window (settings.slint)
+msgid "Redo"
+msgstr "Yinele"
+
+#. In the window (settings.slint)
+msgid "Undo"
+msgstr "Geri al"
+
+#. In the window (settings.slint)
+msgid "Dismiss"
+msgstr "Kapat"
+
+#. In the window (tools.slint)
+msgid "Servers of {}"
+msgstr "Sunucular: {}"
+
+#. In the window (tools.slint)
+msgid "{} players, ping {}"
+msgstr "{} oyuncu, ping {}"
+
+#. In the window (tools.slint)
+msgid "Join"
+msgstr "Katıl"
+
+#. In the window (tools.slint)
+msgid "Join the server with {} players and a ping of {}"
+msgstr "{} oyunculu, pingi {} olan sunucuya katıl"
+
+#. In the window (tools.slint)
+msgid "Best first"
+msgstr "Önce en iyiler"
+
+#. In the window (tools.slint)
+msgid "Lowest ping"
+msgstr "En düşük ping"
+
+#. In the window (tools.slint)
+msgid "Quietest"
+msgstr "En sakin"
+
+#. In the window (tools.slint)
+msgid "Fullest"
+msgstr "En kalabalık"
+
+#. In the window (tools.slint)
+msgid "A game's name, or its link from roblox.com"
+msgstr "Bir oyunun adı ya da roblox.com bağlantısı"
+
+#. In the window (tools.slint)
+msgid "Which game"
+msgstr "Hangi oyun"
+
+#. In the window (tools.slint)
+msgid "Search"
+msgstr "Ara"
+
+#. In the window (tools.slint)
+msgid "Searching"
+msgstr "Aranıyor"
+
+#. In the window (tools.slint)
+msgid "Results for {}"
+msgstr "Sonuçlar: {}"
+
+#. In the window (tools.slint)
+msgid "Clear"
+msgstr "Temizle"
+
+#. In the window (tools.slint)
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Clear the search"
+msgstr "Aramayı temizle"
+
+#. In the window (tools.slint)
+msgid "Games you play show up here, so you can get to their servers with one click."
+msgstr "Oynadığın oyunlar burada görünür, böylece sunucularına tek tıkla ulaşırsın."
+
+#. In the window (tools.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Games you played"
+msgstr "Oynadığın oyunlar"
+
+#. In the window (tools.slint)
+msgid "Asking Roblox for its servers"
+msgstr "Sunucular Roblox'tan alınıyor"
+
+#. In the window (tools.slint)
+msgid "Other game"
+msgstr "Başka oyun"
+
+#. In the window (tools.slint)
+msgid "Join best"
+msgstr "En iyisine katıl"
+
+#. In the window (tools.slint)
+msgid "Join the best one"
+msgstr "En iyi sunucuya katıl"
+
+#. In the window (tools.slint)
+msgid "Order"
+msgstr "Sıralama"
+
+#. In the window (tools.slint)
+msgid "Players' ping is the average for the people on a server, not yours."
+msgstr "Oyuncu pingi senin değil, o sunucudaki kişilerin ortalamasıdır."
+
+#. In the window (tools.slint)
+msgid "Look again"
+msgstr "Yeniden bak"
+
+#. In the window (tools.slint)
+msgid "Players"
+msgstr "Oyuncular"
+
+#. In the window (tools.slint)
+msgid "Players' ping"
+msgstr "Oyuncu pingi"
+
+#. In the window (tools.slint)
+msgid "{} FPS"
+msgstr "{} FPS"
+
+#. In the window (tools.slint)
+msgid "Game: {}"
+msgstr "Oyun: {}"
+
+#. In the window (tools.slint)
+msgid "Before"
+msgstr "Önce"
+
+#. In the window (tools.slint)
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "Now"
+msgstr "Şimdi"
+
+#. In the window (tools.slint)
+msgid "{} FPS, slowest {}, ping {}"
+msgstr "{} FPS, en yavaş {}, ping {}"
+
+#. In the window (tools.slint)
+msgid "Measuring is off, so nothing new is added here."
+msgstr "Ölçüm kapalı, bu yüzden buraya yeni bir şey eklenmiyor."
+
+#. In the window (tools.slint)
+msgid "Switch it on"
+msgstr "Aç"
+
+#. In the window (tools.slint)
+msgid "No reports yet"
+msgstr "Henüz rapor yok"
+
+#. In the window (tools.slint)
+msgid "Play a game for a minute or longer. Its average FPS, its slowest moments and your ping then show up here. Change a graphics setting and play again, and you see what it did."
+msgstr "Bir oyunu en az bir dakika oyna. Ortalama FPS değeri, en yavaş anları ve pingin burada görünür. Bir grafik ayarını değiştirip yeniden oyna, ne işe yaradığını görürsün."
+
+#. In the window (tools.slint)
+msgid "What your changes did"
+msgstr "Değişikliklerin ne yaptı"
+
+#. In the window (tools.slint)
+msgid "Games"
+msgstr "Oyunlar"
+
+#. In the window (welcome.slint)
+msgid "Set up Fastrap"
+msgstr "Fastrap kurulumu"
+
+#. In the window (welcome.slint)
+msgid "Overlay in the game"
+msgstr "Oyun içi gösterge"
+
+#. In the window (welcome.slint)
+msgid "Shows FPS, ping and the city your server is in."
+msgstr "FPS, ping ve sunucunun bulunduğu şehri gösterir."
+
+#. In the window (welcome.slint)
+msgid "Bring my settings over from {}"
+msgstr "Ayarlarımı aktar: {}"
+
+#. In the window (welcome.slint)
+msgid "Copies flags, mods and window settings. {} stays as it is."
+msgstr "Flag'leri, modları ve pencere ayarlarını kopyalar. {} olduğu gibi kalır."
+
+#. In the window (welcome.slint)
+msgid "Changes which app Windows opens for that button."
+msgstr "Windows'un o düğme için hangi uygulamayı açacağını değiştirir."
+
+#. In the window (welcome.slint)
+msgid "Continue"
+msgstr "Devam"
+
+#. In the window (welcome.slint)
+msgid "You can change all of this later, and you never need to log in."
+msgstr "Hepsini sonra değiştirebilirsin, giriş gerekmez."
+
+#. Name of a page, in the sidebar
+msgid "Favorites"
+msgstr "Favoriler"
+
+#. Name of a page, in the sidebar
+msgid "Find a server"
+msgstr "Sunucu bul"
+
+#. Name of a page, in the sidebar
+msgid "Changes"
+msgstr "Değişiklikler"
+
+#. Name of a page, in the sidebar
+msgid "Search results"
+msgstr "Arama sonuçları"
+
+#. What a page is about, in the panel on the right
+msgid "The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."
+msgstr "Bir oyunun boş yeri olan herkese açık sunucuları. Ping, orada oynayanların ortalamasıdır, yani düşükse sunucuya yakınlar demektir. Bir sunucunun nerede olduğu ancak sen ona girdikten sonra bilinir. Giriş bilgisi kullanılmaz."
+
+#. What a page is about, in the panel on the right
+msgid "Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."
+msgstr "Fastrap, sen oynarken Windows'un Roblox için gösterdiği kareleri sayar ve sonucu bu bilgisayarda tutar. %1 low, karelerin en yavaş yüzde birindeki hızdır. Ortalamanın çok altındaysa takılma hissedersin."
+
+#. What a page is about, in the panel on the right
+msgid "Click a setting to see what it does."
+msgstr "Ne yaptığını görmek için bir ayara tıkla."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "No setting matches that"
+msgstr "Buna uyan bir ayar yok"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Try another word for it, such as fps, font, sky, oof or Discord."
+msgstr "Başka bir kelime dene, örneğin fps, yazı tipi, gökyüzü, oof ya da Discord."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "There are more matches"
+msgstr "Daha fazla sonuç var"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Type a few more letters to narrow them down."
+msgstr "Sonuçları azaltmak için birkaç harf daha yaz."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "No favorites yet"
+msgstr "Henüz favori yok"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Click any setting, then choose Add to favorites on the right. Your favorites stay here, one click away."
+msgstr "Herhangi bir ayara tıkla, sonra sağda \"Favorilere ekle\" düğmesine bas. Favorilerin burada, bir tık uzağında durur."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Nothing is changed"
+msgstr "Hiçbir şey değiştirilmedi"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Roblox and Fastrap are as they come. Anything you change shows up here, with a way back."
+msgstr "Roblox ve Fastrap ilk günkü gibi. Değiştirdiğin her şey burada görünür ve geri alınabilir."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Everything that differs from the default"
+msgstr "Varsayılandan farklı olan her şey"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Put back one at a time below, or everything at once. You can undo either."
+msgstr "Aşağıdan tek tek ya da hepsini birden eski hâline döndür. İkisini de geri alabilirsin."
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Put everything back"
+msgstr "Hepsini döndür"
+
+#. The value of a setting
+msgid "Fastrap's"
+msgstr "Fastrap'in kendisi"
+
+#. The value of a setting
+msgid "Where you put it"
+msgstr "Senin koyduğun yer"
+
+#. The value of a setting
+msgid "Silent"
+msgstr "Sessiz"
+
+#. The value of a setting
+msgid "{n}%"
+msgstr "%{n}"
+
+#. The value of a setting
+msgid "{n} studs"
+msgstr "{n} stud"
+
+#. The value of a setting
+msgid "{n} px"
+msgstr "{n} px"
+
+#. The value of a setting
+msgid "{n} fps"
+msgstr "{n} fps"
+
+#. The value of a setting
+msgid "{n} s"
+msgstr "{n} sn"
+
+#. The value of a setting
+msgid "{n} ms"
+msgstr "{n} ms"
+
+#. The value of a setting
+msgid "{n} program"
+msgid_plural "{n} programs"
+msgstr[0] "{n} program"
+msgstr[1] "{n} program"
+
+#. The value of a setting
+msgid "{n} of {n} on"
+msgstr "{n} / {n} açık"
+
+#. The value of a setting
+msgid "{n} added by you"
+msgstr "{n} tane ekledin"
+
+#. The value of a setting
+msgid "{t}, with other files or values"
+msgstr "{t}, dosyalar ya da değerler farklı"
+
+#. The value of a setting
+msgid "was {t}, now {t}"
+msgstr "önce {t}, şimdi {t}"
+
+#. A color
+msgid "White"
+msgstr "Beyaz"
+
+#. A color
+msgid "Red"
+msgstr "Kırmızı"
+
+#. A color
+msgid "Yellow"
+msgstr "Sarı"
+
+#. A color
+msgid "Green"
+msgstr "Yeşil"
+
+#. A color
+msgid "Blue"
+msgstr "Mavi"
+
+#. A color
+msgid "Purple"
+msgstr "Mor"
+
+#. A sound, cursor, sky or font to choose
+msgid "Classic oof"
+msgstr "Klasik oof"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own file"
+msgstr "Kendi dosyan"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own image"
+msgstr "Kendi resmin"
+
+#. A sound, cursor, sky or font to choose
+msgid "Mix your own"
+msgstr "Kendin oluştur"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr "Seninki"
+
+#. A sound, cursor, sky or font to choose
+msgid "Arrow"
+msgstr "Ok"
+
+#. A sound, cursor, sky or font to choose
+msgid "Dot"
+msgstr "Nokta"
+
+#. A sound, cursor, sky or font to choose
+msgid "Crosshair"
+msgstr "Nişangâh"
+
+#. A sound, cursor, sky or font to choose
+msgid "Plus"
+msgstr "Artı"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your image"
+msgstr "Senin resmin"
+
+#. The name of a sky
+msgid "Roblox default"
+msgstr "Roblox varsayılanı"
+
+#. The name of a sky
+msgid "Late sunset"
+msgstr "Geç gün batımı"
+
+#. The name of a sky
+msgid "Clear day"
+msgstr "Açık gündüz"
+
+#. The name of a sky
+msgid "Deep night"
+msgstr "Derin gece"
+
+#. The name of a sky
+msgid "Overcast"
+msgstr "Bulutlu"
+
+#. The name of a sky
+msgid "Vapor"
+msgstr "Vaporwave"
+
+#. The name of a sky
+msgid "Mint morning"
+msgstr "Nane sabahı"
+
+#. The name of a sky
+msgid "Red planet"
+msgstr "Kızıl gezegen"
+
+#. The name of a sky
+msgid "Black void"
+msgstr "Kara boşluk"
+
+#. The name of a look of Fastrap's window
+msgid "White on black"
+msgstr "Siyah beyaz"
+
+#. The name of a look of Fastrap's window
+msgid "True black"
+msgstr "Saf siyah"
+
+#. The name of a look of Fastrap's window
+msgid "Graphite"
+msgstr "Grafit"
+
+#. The name of a look of Fastrap's window
+msgid "Midnight blue"
+msgstr "Gece mavisi"
+
+#. The name of a look of Fastrap's window
+msgid "Plum"
+msgstr "Mürdüm"
+
+#. The name of a look of Fastrap's window
+msgid "Crimson"
+msgstr "Kızıl"
+
+#. The name of a look of Fastrap's window
+msgid "Paper"
+msgstr "Kâğıt"
+
+#. The name of a look of Fastrap's window
+msgid "High contrast"
+msgstr "Yüksek karşıtlık"
+
+#. The name of a launch screen style
+msgid "Corner"
+msgstr "Köşe"
+
+#. The name of a launch screen style
+msgid "Curtain"
+msgstr "Perde"
+
+#. The name of a launch screen style
+msgid "Quiet"
+msgstr "Sade"
+
+#. The name of an overlay style
+msgid "Just FPS"
+msgstr "Yalnızca FPS"
+
+#. The name of an overlay style
+msgid "Everything"
+msgstr "Her şey"
+
+#. One of the sound settings, such as "Death sound"
+msgid "{t} sound"
+msgstr "{t} sesi"
+
+#. Below a setting
+msgid "Plain gray sky is on in Graphics and covers this."
+msgstr "Grafikler sayfasında Düz gri gökyüzü açık ve bunu örtüyor."
+
+#. Below a setting
+msgid "Fonts that come with Roblox show up here once Roblox is installed."
+msgstr "Roblox ile gelen yazı tipleri, Roblox yüklenince burada görünür."
+
+#. Below a setting
+msgid "This file is gone. Choose it again."
+msgstr "Bu dosya artık yok. Yeniden seç."
+
+#. Below a setting
+msgid "This folder has no {} picture, so the sky will not change."
+msgstr "Bu klasörde {} resmi yok, bu yüzden gökyüzü değişmez."
+
+#. Below a setting
+msgid "Show fewer fonts"
+msgstr "Daha az yazı tipi göster"
+
+#. Below a setting
+msgid "Show all {n} fonts"
+msgstr "{n} yazı tipinin hepsini göster"
+
+#. Below a setting
+msgid "Forget \"{}\""
+msgstr "Unut: \"{}\""
+
+#. Below a setting
+msgid "Go to page"
+msgstr "Sayfaya git"
+
+#. A button beside a setting
+msgid "Bring over"
+msgstr "Aktar"
+
+#. A button beside a setting
+msgid "Save file"
+msgstr "Dosyaya kaydet"
+
+#. A button beside a setting
+msgid "Load file"
+msgstr "Dosya yükle"
+
+#. A button beside a setting
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+#. A button beside a setting
+msgid "Open log"
+msgstr "Günlüğü aç"
+
+#. A button beside a setting
+msgid "Add pack"
+msgstr "Paket ekle"
+
+#. A button beside a setting
+msgid "Check now"
+msgstr "Şimdi bak"
+
+#. A button beside a setting
+msgid "Reinstall"
+msgstr "Yeniden yükle"
+
+#. A button beside a setting
+msgid "Open options"
+msgstr "Seçenekleri aç"
+
+#. A button beside a setting
+msgid "Clean up"
+msgstr "Temizle"
+
+#. A button beside a setting
+msgid "Show games"
+msgstr "Oyunları göster"
+
+#. A button beside a setting
+msgid "Forget games"
+msgstr "Oyunları unut"
+
+#. A button beside a setting
+msgid "Save style"
+msgstr "Stili kaydet"
+
+#. A button beside a setting
+msgid "Save look"
+msgstr "Görünümü kaydet"
+
+#. A button beside a setting
+msgid "Add to desktop"
+msgstr "Masaüstüne ekle"
+
+#. A button beside a setting
+msgid "Add to Start"
+msgstr "Başlat'a ekle"
+
+#. A button beside a setting
+msgid "Make shortcut"
+msgstr "Kısayol oluştur"
+
+#. A button beside a setting
+msgid "Save icons"
+msgstr "Simgeleri kaydet"
+
+#. A button beside a setting
+msgid "Reset everything"
+msgstr "Hepsini sıfırla"
+
+#. A button beside a setting
+msgid "Uninstall"
+msgstr "Kaldır"
+
+#. A button beside a setting
+msgid "Show"
+msgstr "Göster"
+
+#. A button beside a setting
+msgid "Open"
+msgstr "Aç"
+
+#. A button beside a setting
+msgid "Allow"
+msgstr "İzin ver"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "Default"
+msgstr "Varsayılan"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "In this style"
+msgstr "Bu stilde"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "In this look"
+msgstr "Bu görünümde"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "All off"
+msgstr "Hepsi kapalı"
+
+#. On the preview picture
+msgid "Shown larger"
+msgstr "Büyütülmüş hâli"
+
+#. On the preview picture
+msgid "Your own sky pictures are not drawn here"
+msgstr "Kendi gökyüzü resimlerin burada çizilmez"
+
+#. On the preview picture
+msgid "The font file is gone"
+msgstr "Yazı tipi dosyası artık yok"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "{t} changed"
+msgstr "Değişti: {t}"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "{t} is back to default"
+msgstr "Varsayılana döndü: {t}"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Undone"
+msgstr "Geri alındı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Redone"
+msgstr "Yinelendi"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Nothing to undo"
+msgstr "Geri alınacak bir şey yok"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Nothing to redo"
+msgstr "Yinelenecek bir şey yok"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Your changes could not be saved."
+msgstr "Değişikliklerin kaydedilemedi."
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed from favorites"
+msgstr "Favorilerden çıkarıldı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Added to favorites"
+msgstr "Favorilere eklendi"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Press Play on the page that opened. That signs Roblox in."
+msgstr "Açılan sayfada Oyna'ya bas. Böylece Roblox'ta giriş yapılır."
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Website Play buttons open Fastrap"
+msgstr "Sitedeki Oyna düğmeleri Fastrap'i açıyor"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Website links are given back"
+msgstr "Site bağlantıları geri verildi"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "The file is applied"
+msgstr "Dosya uygulandı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Everything is back to default"
+msgstr "Her şey varsayılana döndü"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Added {n} flag"
+msgid_plural "Added {n} flags"
+msgstr[0] "{n} flag eklendi"
+msgstr[1] "{n} flag eklendi"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Copied {n} flag"
+msgid_plural "Copied {n} flags"
+msgstr[0] "{n} flag kopyalandı"
+msgstr[1] "{n} flag kopyalandı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "There are no flags to copy"
+msgstr "Kopyalanacak flag yok"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed the ignored flags"
+msgstr "Yok sayılan flag'ler kaldırıldı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed the program"
+msgstr "Program kaldırıldı"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed \"{}\""
+msgstr "Kaldırıldı: \"{}\""
+
+#. What changed, in "{t} changed"
+msgid "Measuring"
+msgstr "Ölçüm"
+
+#. What changed, in "{t} changed"
+msgid "Import"
+msgstr "Aktarma"
+
+#. What changed, in "{t} changed"
+msgid "Loaded file"
+msgstr "Yüklenen dosya"
+
+#. What changed, in "{t} changed"
+msgid "Flags"
+msgstr "Flag'ler"
+
+#. What changed, in "{t} changed"
+msgid "Launch screen style"
+msgstr "Açılış ekranı stili"
+
+#. A list of programs or mod packs
+msgid "Choose the program to start"
+msgstr "Başlatılacak programı seç"
+
+#. A list of programs or mod packs
+msgid "This program is not there any more"
+msgstr "Bu program artık yok"
+
+#. A list of programs or mod packs
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} dosya"
+msgstr[1] "{n} dosya"
+
+#. A list of programs or mod packs
+msgid "{n} bytes"
+msgstr "{n} bayt"
+
+#. A list of programs or mod packs
+msgid "{n} KB"
+msgstr "{n} KB"
+
+#. A list of programs or mod packs
+msgid "{n} MB"
+msgstr "{n} MB"
+
+#. A list of programs or mod packs
+msgid "{n} GB"
+msgstr "{n} GB"
+
+#. A list of programs or mod packs
+msgid "{} also changes {t}, and wins"
+msgstr "Çakışma: {1}. Geçerli olan: {0}"
+
+#. Adding a flag
+msgid "A flag name starts with FFlag, DFFlag, FInt, DFInt, FString or FLog and has only letters, numbers and underscores."
+msgstr "Flag adı FFlag, DFFlag, FInt, DFInt, FString ya da FLog ile başlar ve yalnızca harf, rakam ve alt çizgi içerir."
+
+#. Adding a flag
+msgid "Give the flag a value, such as True or 240."
+msgstr "Flag'e bir değer ver, örneğin True ya da 240."
+
+#. Adding a flag
+msgid "{} is already in the list. Change its value there."
+msgstr "{} zaten listede. Değerini orada değiştir."
+
+#. Adding a flag
+msgid "There are no FastFlags in that text."
+msgstr "Bu metinde FastFlag yok."
+
+#. Adding a flag
+msgid "That is not a FastFlag list. It should look like {\"FlagName\": \"value\"}"
+msgstr "Bu bir FastFlag listesi değil. Şöyle görünmeli: {\"FlagName\": \"value\"}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Cancel"
+msgstr "İptal"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Stopping."
+msgstr "Durduruluyor."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Your settings could not be read"
+msgstr "Ayarların okunamadı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing is changed or saved until Fastrap can read them."
+msgstr "Fastrap onları okuyana kadar hiçbir şey değiştirilmez ya da kaydedilmez."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Is your pack a folder or a .zip file?"
+msgstr "Paketin bir klasör mü yoksa .zip dosyası mı?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Choose a folder"
+msgstr "Klasör seç"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Choose a .zip"
+msgstr ".zip seç"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstall Roblox?"
+msgstr "Roblox yeniden yüklensin mi?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Every file of Roblox is downloaded again. Your settings and mod packs stay."
+msgstr "Roblox'un bütün dosyaları yeniden indirilir. Ayarların ve mod paketlerin kalır."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Clean up now?"
+msgstr "Şimdi temizlensin mi?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Delete the files"
+msgstr "Dosyaları sil"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The kinds of files switched on above are deleted, whatever their age."
+msgstr "Yukarıda açık olan türdeki dosyalar ne kadar eski olduklarına bakılmadan silinir."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Forget played games?"
+msgstr "Oynanan oyunlar unutulsun mu?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The list of games you played is emptied. This cannot be undone."
+msgstr "Oynadığın oyunların listesi boşaltılır. Bu geri alınamaz."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste the link of a game or a private server from roblox.com."
+msgstr "roblox.com'dan bir oyunun ya da özel sunucunun bağlantısını yapıştır."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Put everything back?"
+msgstr "Her şey eski hâline dönsün mü?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Every setting goes back to how it came. Favorites, saved styles and website links stay. You can undo this."
+msgstr "Bütün ayarlar ilk hâline döner. Favoriler, kayıtlı stiller ve site bağlantıları kalır. Bunu geri alabilirsin."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license."
+msgstr "Sıfırdan yazıldı. Fikirleri returnrqt'nin Fishstrap'i ile pizzaboxer'ın Bloxstrap'inden geliyor. İkisi de MIT lisanslı açık kaynak."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Fastrap is not made by Roblox or connected with it."
+msgstr "Fastrap, Roblox tarafından yapılmadı ve Roblox ile bir bağlantısı yok."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Uninstall Fastrap?"
+msgstr "Fastrap kaldırılsın mı?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Website links go back to what had them before, and Fastrap's files, including mod packs and its copy of Roblox, are removed."
+msgstr "Site bağlantıları eski uygulamasına döner. Mod paketleri ve Fastrap'in Roblox kopyası dahil bütün Fastrap dosyaları silinir."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstalling Roblox"
+msgstr "Roblox yeniden yükleniyor"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Asking Roblox for the current version."
+msgstr "Güncel sürüm Roblox'a soruluyor."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Downloading: {t} of {t}"
+msgstr "İndiriliyor: {t} / {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "No games yet. They show up here after you play."
+msgstr "Henüz oyun yok. Oynadıktan sonra burada görünürler."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing is remembered. Switch on \"Remember games you played\" to keep a list."
+msgstr "Hiçbir şey hatırlanmıyor. Liste tutmak için \"Oynadığın oyunları hatırla\" ayarını aç."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Place {n}"
+msgstr "Oyun {n}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}, {t}"
+msgstr "Son oynama: {t}, {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "played once"
+msgstr "1 kez oynandı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "played {n} time"
+msgid_plural "played {n} times"
+msgstr[0] "{n} kez oynandı"
+msgstr[1] "{n} kez oynandı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Roblox did not start"
+msgstr "Roblox başlamadı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bring settings over from {}?"
+msgstr "Ayarlar aktarılsın mı? Kaynak: {}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Flags, mods, helper programs and window settings come over from {}. They replace yours where both have something, and you can undo it. {} is left as it is."
+msgstr "Flag'ler, modlar, yardımcı programlar ve pencere ayarları şuradan gelir: {}. İkisinde de olanlarda seninkilerin yerini alırlar, bunu geri alabilirsin. {} olduğu gibi kalır."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bring them over"
+msgstr "Aktar"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bringing settings over from {}"
+msgstr "Ayarlar aktarılıyor: {}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Brought over"
+msgstr "Aktarıldı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing came over"
+msgstr "Hiçbir şey aktarılmadı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Fastrap was not removed"
+msgstr "Fastrap kaldırılmadı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The file could not be used"
+msgstr "Dosya kullanılamadı"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Apply this file?"
+msgstr "Bu dosya uygulansın mı?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "This file changes {n} setting. Nothing changes until you apply it."
+msgid_plural "This file changes {n} settings. Nothing changes until you apply it."
+msgstr[0] "Bu dosya {n} ayarı değiştirir. Sen uygulayana kadar hiçbir şey değişmez."
+msgstr[1] "Bu dosya {n} ayarı değiştirir. Sen uygulayana kadar hiçbir şey değişmez."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Apply the changes"
+msgstr "Değişiklikleri uygula"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "{t}: from {t} to {t}"
+msgstr "{t}: önce {t}, sonra {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste flags"
+msgstr "Flag yapıştır"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste flags as JSON, such as {\"FFlagName\": \"True\"}. Flags you already have get the new value."
+msgstr "Flag'leri JSON olarak yapıştır, örneğin {\"FFlagName\": \"True\"}. Zaten sende olan flag'ler yeni değeri alır."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Add flags"
+msgstr "Flag'leri ekle"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Remove \"{}\"?"
+msgstr "\"{}\" kaldırılsın mı?"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Its files are deleted from Fastrap's mods folder. This cannot be undone."
+msgstr "Dosyaları Fastrap'in mod klasöründen silinir. Bu geri alınamaz."
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Remove the pack"
+msgstr "Paketi kaldır"
+
+#. After a button was pressed, below it
+msgid "Fastrap has not installed Roblox yet. It does the first time you start it."
+msgstr "Fastrap henüz Roblox'u yüklemedi. Onu ilk başlattığında yükler."
+
+#. After a button was pressed, below it
+msgid "Nothing has been written to the log yet."
+msgstr "Günlüğe henüz bir şey yazılmadı."
+
+#. After a button was pressed, below it
+msgid "Could not open the log"
+msgstr "Günlük açılamadı"
+
+#. After a button was pressed, below it
+msgid "It is at {}."
+msgstr "Yeri: {}."
+
+#. After a button was pressed, below it
+msgid "Saved as \"{}\". It is with the styles at the top."
+msgstr "\"{}\" adıyla kaydedildi. Yukarıdaki stillerin yanında."
+
+#. After a button was pressed, below it
+msgid "Saved as \"{}\". It is with the looks at the top."
+msgstr "\"{}\" adıyla kaydedildi. Yukarıdaki görünümlerin yanında."
+
+#. After a button was pressed, below it
+msgid "Windows is asking for an administrator."
+msgstr "Windows yönetici izni istiyor."
+
+#. After a button was pressed, below it
+msgid "Done. Sign out of Windows and back in, and the overlay counts frames."
+msgstr "Tamam. Windows'ta oturumu kapatıp yeniden aç, gösterge kareleri saymaya başlar."
+
+#. After a button was pressed, below it
+msgid "Windows was told no, so nothing changed."
+msgstr "Windows'a izin verilmedi, bu yüzden hiçbir şey değişmedi."
+
+#. After a button was pressed, below it
+msgid "Making the shortcut."
+msgstr "Kısayol oluşturuluyor."
+
+#. After a button was pressed, below it
+msgid "Made {}"
+msgstr "Oluşturuldu: {}"
+
+#. After a button was pressed, below it
+msgid "Asking Roblox which version is current."
+msgstr "Roblox'a hangi sürümün güncel olduğu soruluyor."
+
+#. After a button was pressed, below it
+msgid "You have the current version, {}."
+msgstr "Güncel sürüm sende var, {}."
+
+#. After a button was pressed, below it
+msgid "Version {} is out. You have {}; the next start updates it."
+msgstr "Yeni sürüm çıktı: {}. Sendeki sürüm: {}. Bir sonraki başlatmada güncellenir."
+
+#. After a button was pressed, below it
+msgid "Version {} is current. The first start installs it."
+msgstr "Güncel sürüm: {}. İlk başlatmada yüklenir."
+
+#. After a button was pressed, below it
+msgid "Roblox is running. Close it, then reinstall."
+msgstr "Roblox çalışıyor. Onu kapat, sonra yeniden yükle."
+
+#. After a button was pressed, below it
+msgid "Installed version {}."
+msgstr "Yüklenen sürüm: {}."
+
+#. After a button was pressed, below it
+msgid "Cleaning up."
+msgstr "Temizleniyor."
+
+#. After a button was pressed, below it
+msgid "There was nothing to delete."
+msgstr "Silinecek bir şey yoktu."
+
+#. After a button was pressed, below it
+msgid "Deleted {n} file, {t}."
+msgid_plural "Deleted {n} files, {t}."
+msgstr[0] "{n} dosya silindi, {t}."
+msgstr[1] "{n} dosya silindi, {t}."
+
+#. After a button was pressed, below it
+msgid "The list is empty."
+msgstr "Liste boş."
+
+#. After a button was pressed, below it
+msgid "Neither Fishstrap nor Bloxstrap is set up on this PC, so there is nothing to bring over."
+msgstr "Bu bilgisayarda ne Fishstrap ne de Bloxstrap kurulu, yani aktarılacak bir şey yok."
+
+#. After a button was pressed, below it
+msgid "Saved {n} icon in {}"
+msgid_plural "Saved {n} icons in {}"
+msgstr[0] "{n} simge kaydedildi. Yeri: {}"
+msgstr[1] "{n} simge kaydedildi. Yeri: {}"
+
+#. After a button was pressed, below it
+msgid "Saved {}"
+msgstr "Kaydedildi: {}"
+
+#. After a button was pressed, below it
+msgid "That file would change nothing: you already have all of it."
+msgstr "Bu dosya hiçbir şeyi değiştirmez: içindekilerin hepsi sende zaten var."
+
+#. After a button was pressed, below it
+msgid "Adding the pack."
+msgstr "Paket ekleniyor."
+
+#. After a button was pressed, below it
+msgid "Added \"{}\"."
+msgstr "Eklendi: \"{}\"."
+
+#. After a button was pressed, below it
+msgid "That is not a link to a Roblox game. Copy it from the game's page on roblox.com."
+msgstr "Bu bir Roblox oyununun bağlantısı değil. Bağlantıyı oyunun roblox.com'daki sayfasından kopyala."
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My style"
+msgstr "Benim stilim"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My look"
+msgstr "Benim görünümüm"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My setup"
+msgstr "Benim ayarlarım"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Roblox game"
+msgstr "Roblox oyunu"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Files that work here"
+msgstr "Burada çalışan dosyalar"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Pictures"
+msgstr "Resimler"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Mod pack"
+msgstr "Mod paketi"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Fastrap setup"
+msgstr "Fastrap ayarları"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "The folder with your six sky pictures"
+msgstr "Altı gökyüzü resminin olduğu klasör"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "The mod pack's folder"
+msgstr "Mod paketinin klasörü"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Where to save the icons"
+msgstr "Simgelerin kaydedileceği yer"
+
+#. How long ago
+msgid "just now"
+msgstr "az önce"
+
+#. How long ago
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} dakika önce"
+msgstr[1] "{n} dakika önce"
+
+#. How long ago
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} saat önce"
+msgstr[1] "{n} saat önce"
+
+#. How long ago
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} gün önce"
+msgstr[1] "{n} gün önce"
+
+#. How long
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} saniye"
+msgstr[1] "{n} saniye"
+
+#. How long
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} dakika"
+msgstr[1] "{n} dakika"
+
+#. How long
+msgid "{n} h"
+msgstr "{n} sa"
+
+#. How long
+msgid "{n} h {n} min"
+msgstr "{n} sa {n} dk"
+
+#. How long
+msgid "{n} min"
+msgstr "{n} dk"
+
+#. How long
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün"
+msgstr[1] "{n} gün"
+
+#. The page "Find a server"
+msgid "{n} playing"
+msgstr "{n} kişi oynuyor"
+
+#. The page "Find a server"
+msgid "{n}% like it"
+msgstr "%{n} beğeniyor"
+
+#. The page "Find a server"
+msgid "{n} of {n}"
+msgstr "{n} / {n}"
+
+#. The page "Find a server"
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#. The page "Find a server"
+msgid "Runs slowly, {n} of 60"
+msgstr "Yavaş çalışıyor, {n} / 60"
+
+#. The page "Find a server"
+msgid "You were here. It is in {}"
+msgstr "Burada oynadın. Yeri: {}"
+
+#. The page "Find a server"
+msgid "Best pick"
+msgstr "En iyi seçim"
+
+#. The page "Find a server"
+msgid "No game by that name. Try other words, or paste the game's link."
+msgstr "Bu adda bir oyun yok. Başka kelimeler dene ya da oyunun bağlantısını yapıştır."
+
+#. The page "Find a server"
+msgid "There is no public server with room right now. Look again in a moment."
+msgstr "Şu anda boş yeri olan herkese açık bir sunucu yok. Birazdan yeniden bak."
+
+#. The page "Find a server"
+msgid "{n} with room"
+msgstr "{n} sunucuda yer var"
+
+#. The page "Find a server"
+msgid "{n} server with room"
+msgid_plural "{n} servers with room"
+msgstr[0] "{n} sunucuda yer var"
+msgstr[1] "{n} sunucuda yer var"
+
+#. The page "Find a server"
+msgid "That link does not say which game it is for"
+msgstr "Bu bağlantı hangi oyun için olduğunu söylemiyor"
+
+#. The page "Find a server"
+msgid "Roblox does not know this game"
+msgstr "Roblox bu oyunu tanımıyor"
+
+#. The page "Speed reports"
+msgid "About the same"
+msgstr "Hemen hemen aynı"
+
+#. The page "Speed reports"
+msgid "Fewer stutters"
+msgstr "Daha az takılma"
+
+#. The page "Speed reports"
+msgid "More stutters"
+msgstr "Daha çok takılma"
+
+#. The page "Speed reports"
+msgid "{n}% faster"
+msgstr "%{n} daha hızlı"
+
+#. The page "Speed reports"
+msgid "{n}% slower"
+msgstr "%{n} daha yavaş"
+
+#. The page "Speed reports"
+msgid "FPS at the slowest moments. On average {n} before and {n} now"
+msgstr "En yavaş anlardaki FPS. Ortalama önce {n}, şimdi {n}"
+
+#. The page "Speed reports"
+msgid "At the slowest moments {n} before and {n} now"
+msgstr "En yavaş anlarda önce {n}, şimdi {n}"
+
+#. The page "Speed reports"
+msgid "{t} measured, last played {t}"
+msgstr "Ölçülen süre: {t}, son oynama: {t}"
+
+#. The page "Speed reports"
+msgid "Held at your frame cap"
+msgstr "FPS sınırında kalıyor"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Playing"
+msgstr "Oyunda"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Server age"
+msgstr "Sunucu yaşı"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Server"
+msgstr "Sunucu"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "ms"
+msgstr "ms"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "low"
+msgstr "low"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "lost"
+msgstr "kayıp"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "old"
+msgstr "açık"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "CPU"
+msgstr "CPU"
+
+#. The launch screen, while Roblox starts
+msgid "Downloading Roblox"
+msgstr "Roblox indiriliyor"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting for another Fastrap to finish"
+msgstr "Başka bir Fastrap'in bitirmesi bekleniyor"
+
+#. The launch screen, while Roblox starts
+msgid "Getting your setup ready"
+msgstr "Ayarların hazırlanıyor"
+
+#. The launch screen, while Roblox starts
+msgid "Checking for a new version"
+msgstr "Yeni sürüm var mı bakılıyor"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting to start {}"
+msgstr "Başlatılması bekleniyor: {}"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting to start a program"
+msgstr "Bir programın başlatılması bekleniyor"
+
+#. The launch screen, while Roblox starts
+msgid "{n} changes could not be made."
+msgstr "{n} değişiklik yapılamadı."
+
+#. The launch screen, while Roblox starts
+msgid "The Roblox that was open did not close, so changes may not show yet"
+msgstr "Açık olan Roblox kapanmadı, bu yüzden değişiklikler henüz görünmeyebilir"
+
+#. The launch screen, while Roblox starts
+msgid "Roblox has to be downloaded first, so connect to the internet and try again"
+msgstr "Önce Roblox'un indirilmesi gerekiyor, internete bağlanıp yeniden dene"
+
+#. The launch screen, while Roblox starts
+msgid "Roblox could not be updated, so the version you have is starting"
+msgstr "Roblox güncellenemedi, bu yüzden sendeki sürüm başlatılıyor"
+
+#. The launch screen: a question or a failure
+msgid "You are in a game"
+msgstr "Şu anda bir oyundasın"
+
+#. The launch screen: a question or a failure
+msgid "Opening another one closes it."
+msgstr "Başka bir oyun açmak bunu kapatır."
+
+#. The launch screen: a question or a failure
+msgid "Open anyway"
+msgstr "Yine de aç"
+
+#. The launch screen: a question or a failure
+msgid "Switch Roblox channel?"
+msgstr "Roblox kanalı değişsin mi?"
+
+#. The launch screen: a question or a failure
+msgid "The website asks for the channel {}. You are on {}. Other channels can be broken."
+msgstr "Sitenin istediği kanal: {}. Senin kanalın: {}. Diğer kanallar bozuk olabilir."
+
+#. The launch screen: a question or a failure
+msgid "Roblox could not start"
+msgstr "Roblox başlatılamadı"
+
+#. The launch screen: a question or a failure
+msgid "Try again"
+msgstr "Yeniden dene"
+
+#. The launch screen: a question or a failure
+msgid "Windows could not start the work"
+msgstr "Windows işi başlatamadı"
+
+#. The launch screen: a question or a failure
+msgid "You are in a game, and the launch screen could not open to ask about leaving it. Close Roblox and try again"
+msgstr "Bir oyundasın ve oyundan çıkmayı soracak açılış ekranı açılamadı. Roblox'u kapatıp yeniden dene"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Server: {}"
+msgstr "Sunucu: {}"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Look up the server's location"
+msgstr "Sunucunun yerini bul"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Copy a link to this server"
+msgstr "Bu sunucunun bağlantısını &kopyala"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Open the game's page"
+msgstr "&Oyunun sayfasını aç"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Played games"
+msgstr "O&ynanan oyunlar"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Nothing played yet"
+msgstr "Henüz bir şey oynanmadı"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Fastrap settings"
+msgstr "&Fastrap ayarları"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Stop following"
+msgstr "&Takibi durdur"
+
+#. A Windows notification
+msgid "How the game ran"
+msgstr "Oyun nasıl çalıştı"
+
+#. A Windows notification
+msgid "Server location"
+msgstr "Sunucunun yeri"
+
+#. A Windows notification
+msgid "The location could not be found"
+msgstr "Sunucunun yeri bulunamadı"
+
+#. A Windows notification
+msgid "{n} FPS on average, {n} at the slowest moments"
+msgstr "Ortalama {n} FPS, en yavaş anlarda {n}"
+
+#. A Windows notification
+msgid "{n} FPS on average, {n} at the slowest moments, ping {n} ms"
+msgstr "Ortalama {n} FPS, en yavaş anlarda {n}, ping {n} ms"
+
+#. What came over from Fishstrap or another launcher
+msgid "{} has nothing to bring over."
+msgstr "Aktarılacak bir şey yok: {}."
+
+#. What came over from Fishstrap or another launcher
+msgid "Window changes were switched off in {}, so its window title, icon and borderless choices did not come over."
+msgstr "Pencere değişiklikleri kapalıydı: {}. Bu yüzden pencere başlığı, simgesi ve kenarlıksız seçimi aktarılmadı."
+
+#. What came over from Fishstrap or another launcher
+msgid "The window title \"{}\" came over."
+msgstr "Pencere başlığı aktarıldı: \"{}\"."
+
+#. What came over from Fishstrap or another launcher
+msgid "Borderless fullscreen is on."
+msgstr "Kenarlıksız tam ekran açık."
+
+#. What came over from Fishstrap or another launcher
+msgid "The window icon you picked is built into {} and did not come over. Pick a picture instead."
+msgstr "Seçtiğin pencere simgesi {} içinde hazır geliyor ve aktarılmadı. Onun yerine bir resim seç."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your window icon came over."
+msgstr "Pencere simgen aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your window icon could not be copied."
+msgstr "Pencere simgen kopyalanamadı."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} helper program came over."
+msgid_plural "{n} helper programs came over."
+msgstr[0] "{n} yardımcı program aktarıldı."
+msgstr[1] "{n} yardımcı program aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will not ask before leaving a game for another one."
+msgstr "Fastrap, başka bir oyun için oyundan çıkarken sormayacak."
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox may stay in the background."
+msgstr "Roblox arka planda kalabilir."
+
+#. What came over from Fishstrap or another launcher
+msgid "The light Roblox theme came over."
+msgstr "Açık Roblox teması aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "The dark Roblox theme came over."
+msgstr "Koyu Roblox teması aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox will use the language of the website you start it from."
+msgstr "Roblox, onu başlattığın sitenin dilini kullanacak."
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox still cannot change its settings back."
+msgstr "Roblox bu ayarları hâlâ geri alamıyor."
+
+#. What came over from Fishstrap or another launcher
+msgid "The Roblox channel \"{}\" came over."
+msgstr "Roblox kanalı aktarıldı: \"{}\"."
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will ask when the website wants another channel."
+msgstr "Site başka bir kanal isteyince Fastrap soracak."
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will stay on your channel when the website wants another."
+msgstr "Site başka bir kanal isteyince Fastrap senin kanalında kalacak."
+
+#. What came over from Fishstrap or another launcher
+msgid "Following which game is running is off, and no history is kept."
+msgstr "Açık olan oyunu takip etme kapalı ve geçmiş tutulmuyor."
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will say where the server is when you join."
+msgstr "Oyuna girince Fastrap sunucunun yerini söyleyecek."
+
+#. What came over from Fishstrap or another launcher
+msgid "Showing Roblox on Discord is off."
+msgstr "Roblox'u Discord'da gösterme kapalı."
+
+#. What came over from Fishstrap or another launcher
+msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
+msgstr "İnsanlar Discord'dan sana katılabilir. Fastrap'in orada Roblox'u göstermesi için sana ait bir Discord uygulama kimliği gerekiyor."
+
+#. What came over from Fishstrap or another launcher
+msgid "Old files are never deleted."
+msgstr "Eski dosyalar hiç silinmez."
+
+#. What came over from Fishstrap or another launcher
+msgid "Files older than 1 day are deleted."
+msgstr "1 günden eski dosyalar silinir."
+
+#. What came over from Fishstrap or another launcher
+msgid "Files older than {n} days are deleted."
+msgstr "{n} günden eski dosyalar silinir."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your choice of folders to clean came over. Fastrap never cleans Roblox Studio's cache."
+msgstr "Temizlenecek klasör seçimin aktarıldı. Fastrap, Roblox Studio'nun önbelleğini asla temizlemez."
+
+#. What came over from Fishstrap or another launcher
+msgid "Not in Fastrap, so left in {}: {t}."
+msgstr "Fastrap'te olmadığı için aktarılmayanlar ({}): {t}."
+
+#. What came over from Fishstrap or another launcher
+msgid "The FastFlags file is damaged, so no flags came over."
+msgstr "FastFlags dosyası bozuk, bu yüzden hiçbir flag aktarılmadı."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} FastFlags came over, and Roblox listens to all of them."
+msgstr "{n} FastFlag aktarıldı ve Roblox hepsini dikkate alıyor."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} FastFlags came over. Roblox will ignore {n} of them."
+msgstr "{n} FastFlag aktarıldı. Roblox'un yok sayacağı flag sayısı: {n}."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your custom font came over."
+msgstr "Özel yazı tipin aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your custom font could not be copied."
+msgstr "Özel yazı tipin kopyalanamadı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your emoji came over."
+msgstr "Emojilerin aktarıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "Your emoji could not be copied."
+msgstr "Emojilerin kopyalanamadı."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} modified files came over as the mod pack \"{}\"."
+msgstr "{n} değiştirilmiş dosya mod paketi olarak aktarıldı: \"{}\"."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} files were left out because the mods are larger than 1 GB."
+msgstr "Modlar 1 GB'den büyük olduğu için {n} dosya dışarıda bırakıldı."
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} files could not be copied. Close {} and import again."
+msgstr "{n} dosya kopyalanamadı. Şunu kapatıp yeniden aktar: {}."
+
+#. What came over from Fishstrap or another launcher
+msgid "Could not open {}'s settings"
+msgstr "Ayarlar açılamadı: {}"
+
+#. What came over from Fishstrap or another launcher
+msgid "Could not read {}'s settings, the file is damaged"
+msgstr "Ayarlar okunamadı, dosya bozuk: {}"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "picking servers automatically"
+msgstr "sunucuyu otomatik seçme"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "showing your account on Discord"
+msgstr "hesabını Discord'da gösterme"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "Discord invites"
+msgstr "Discord davetleri"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "closing Roblox instead of returning to its app"
+msgstr "uygulamasına dönmek yerine Roblox'u kapatma"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "updating Roblox in the background"
+msgstr "Roblox'u arka planda güncelleme"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "the choice about updating itself (Fastrap never does that alone)"
+msgstr "kendini güncelleme seçimi (Fastrap bunu asla kendi başına yapmaz)"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "your custom launch screen"
+msgstr "özel açılış ekranın"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window could not be opened"
+msgstr "Pencere açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window could not be shown"
+msgstr "Pencere gösterilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window stopped unexpectedly"
+msgstr "Pencere beklenmedik şekilde durdu"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the launch screen"
+msgstr "Açılış ekranı açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not show the launch screen"
+msgstr "Açılış ekranı gösterilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start the launch screen"
+msgstr "Açılış ekranı başlatılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not find Fastrap's own program file"
+msgstr "Fastrap'in kendi program dosyası bulunamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start Fastrap again"
+msgstr "Fastrap yeniden başlatılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not copy the link. Try again"
+msgstr "Bağlantı kopyalanamadı. Yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open {}"
+msgstr "Açılamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read {}"
+msgstr "Okunamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Close the program that is using it and try again"
+msgstr "Onu kullanan programı kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read {}, so it was not changed"
+msgstr "Okunamadığı için değiştirilmedi: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick an image for the cursor first"
+msgstr "Önce imleç için bir resim seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the cursor"
+msgstr "İmleç çizilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the cursor"
+msgstr "İmleç kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the cursor image"
+msgstr "İmleç resmi açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The cursor image is empty"
+msgstr "İmleç resmi boş"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The update channel may only hold letters, numbers and dashes"
+msgstr "Güncelleme kanalında yalnızca harf, rakam ve kısa çizgi olabilir"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox sent a version name Fastrap does not accept"
+msgstr "Roblox, Fastrap'in kabul etmediği bir sürüm adı gönderdi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not check the Roblox version"
+msgstr "Roblox sürümü denetlenemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the server did not answer in time"
+msgstr "sunucu zamanında yanıt vermedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "no time left"
+msgstr "süre doldu"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's list of files could not be read. Try again in a few minutes"
+msgstr "Roblox'un dosya listesi okunamadı. Birkaç dakika sonra yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The installation was cancelled"
+msgstr "Yükleme iptal edildi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not a Roblox version Fastrap can install"
+msgstr "Bu, Fastrap'in yükleyebileceği bir Roblox sürümü değil"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is running from this version. Close Roblox and try again"
+msgstr "Roblox bu sürümle çalışıyor. Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not get Roblox's list of files"
+msgstr "Roblox'un dosya listesi alınamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Check your internet connection"
+msgstr "İnternet bağlantını kontrol et"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not create Fastrap's folder"
+msgstr "Fastrap'in klasörü oluşturulamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox needs {n} MB of free space and only {n} MB is free. Make some room and try again"
+msgstr "Roblox için {n} MB boş alan gerekiyor ama yalnızca {n} MB boş. Biraz yer açıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not clear an earlier unfinished installation"
+msgstr "Yarım kalmış eski bir yükleme temizlenemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's download did not include {}. Try again later"
+msgstr "Roblox'un indirmesinde şu dosya yoktu: {}. Daha sonra yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not switch to the new Roblox version"
+msgstr "Yeni Roblox sürümüne geçilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is still running from this version. Close Roblox and try again"
+msgstr "Roblox hâlâ bu sürümle çalışıyor. Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "a package is larger than Roblox said"
+msgstr "bir paket Roblox'un söylediğinden daha büyük"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not download Roblox ({})"
+msgstr "Roblox indirilemedi ({})"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Check your internet connection and try again"
+msgstr "İnternet bağlantını kontrol edip yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the file arrived damaged"
+msgstr "dosya bozuk geldi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the package could not be opened"
+msgstr "paket açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Windows' options for Roblox"
+msgstr "Windows'un Roblox seçenekleri değiştirilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read Roblox's settings file. Close Roblox and try again"
+msgstr "Roblox'un ayar dosyası okunamadı. Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save your play history"
+msgstr "Oyun geçmişin kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not clear your play history"
+msgstr "Oyun geçmişin temizlenemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This does not look like a mod pack. It should contain a content, PlatformContent, ExtraContent or shaders folder"
+msgstr "Bu bir mod paketine benzemiyor. İçinde content, PlatformContent, ExtraContent ya da shaders klasörü olmalı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack has too many files to be a mod pack"
+msgstr "Bu pakette bir mod paketi için fazla dosya var"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack is larger than 2 GB"
+msgstr "Bu paket 2 GB'den büyük"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read the zip"
+msgstr "Zip okunamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick a folder or a .zip file"
+msgstr "Bir klasör ya da .zip dosyası seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not create the mods folder"
+msgstr "Mod klasörü oluşturulamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack has no files Fastrap can use. FastFlags are set on the flags page"
+msgstr "Bu pakette Fastrap'in kullanabileceği dosya yok. FastFlags ayarları FastFlags sayfasında yapılır"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not move the pack into place"
+msgstr "Paket yerine taşınamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add the mod pack."
+msgstr "Mod paketi eklenemedi."
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not the name of a mod pack"
+msgstr "Bu bir mod paketinin adı değil"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove {}"
+msgstr "Kaldırılamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing"
+msgstr "Bulunamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "a folder is in the way"
+msgstr "orada aynı adda bir klasör var"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not keep a copy of Roblox's own file"
+msgstr "Roblox'un kendi dosyasının kopyası saklanamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not read {}"
+msgstr "okunamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is not installed where expected. Launch again to install it"
+msgstr "Roblox beklenen yerde yüklü değil. Yüklemek için yeniden başlat"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Skipped {}. Fastrap never changes programs, avatar meshes, Roblox's connection files or files outside Roblox"
+msgstr "Atlandı: {}. Fastrap programları, avatar modellerini, Roblox'un bağlantı dosyalarını ve Roblox dışındaki dosyaları asla değiştirmez"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not read back the new file"
+msgstr "yeni dosya geri okunamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change {}"
+msgstr "Değiştirilemedi: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Close Roblox and try again"
+msgstr "Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not record the changes to Roblox's files"
+msgstr "Roblox dosyalarındaki değişiklikler kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the saved copy of the original is missing. Delete the version folder to install it again"
+msgstr "orijinalin saklanan kopyası yok. Yeniden yüklemek için sürüm klasörünü sil"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not restore {}"
+msgstr "Geri yüklenemedi: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the font again"
+msgstr "Bulunamadı: {}. Yazı tipini yeniden seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox no longer has {}. Pick another font"
+msgstr "Roblox'ta artık yok: {}. Başka bir yazı tipi seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change the font list {}"
+msgstr "Yazı tipi listesi değiştirilemedi: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's font lists were not found, so the font stays as it is"
+msgstr "Roblox'un yazı tipi listeleri bulunamadı, bu yüzden yazı tipi olduğu gibi kalıyor"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder {} is missing. Pick it again"
+msgstr "Gökyüzü klasörü bulunamadı: {}. Yeniden seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is not supported. Sky pictures must be DDS textures"
+msgstr "Desteklenmiyor: {}. Gökyüzü resimleri DDS doku olmalı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder has no {} picture"
+msgstr "Gökyüzü klasöründe {} resmi yok"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the sky"
+msgstr "Gökyüzü kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the sky"
+msgstr "Gökyüzü çizilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The emoji font {} is missing. Pick it again"
+msgstr "Emoji yazı tipi bulunamadı: {}. Yeniden seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the picture {}"
+msgstr "Resim açılamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the avatar editor room again"
+msgstr "Bulunamadı: {}. Avatar düzenleyici odasını yeniden seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap does not know the sound {}"
+msgstr "Fastrap bu sesi tanımıyor: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the {t} sound again"
+msgstr "Bulunamadı: {}. Şu sesi yeniden seç: {t}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox no longer has {}. Pick another {t} sound"
+msgstr "Roblox'ta artık yok: {}. Şunun için başka bir ses seç: {t}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The mod pack {} is missing"
+msgstr "Mod paketi bulunamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That Roblox version is not installed. Launch again to install it"
+msgstr "O Roblox sürümü yüklü değil. Yüklemek için yeniden başlat"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remember what was changed"
+msgstr "Nelerin değiştirildiği kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Roblox's settings"
+msgstr "Roblox'un ayarları değiştirilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This file is not a Fastrap setup, or it is damaged"
+msgstr "Bu dosya bir Fastrap ayar dosyası değil ya da bozuk"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "It is larger than {n} MB"
+msgstr "Boyutu {n} MB sınırını aşıyor"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not keep a copy of {}"
+msgstr "Kopyası saklanamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This setup uses more than 300 MB of files, which is too large to share"
+msgstr "Bu ayarlar 300 MB'den fazla dosya kullanıyor, bu da paylaşmak için çok büyük"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick it again, then export"
+msgstr "Yeniden seç, sonra dışa aktar"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder {} has no {} picture"
+msgstr "Gökyüzü klasöründe ({}) {} resmi yok"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not export the setup"
+msgstr "Ayarlar dışa aktarılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This setup is too large or damaged"
+msgstr "Bu ayar dosyası çok büyük ya da bozuk"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the setup file"
+msgstr "Ayar dosyası açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read Roblox's app settings. Close Roblox and try again"
+msgstr "Roblox'un uygulama ayarları okunamadı. Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Roblox's app settings. Close Roblox and try again"
+msgstr "Roblox'un uygulama ayarları değiştirilemedi. Roblox'u kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change whether Roblox starts with Windows"
+msgstr "Roblox'un Windows ile başlama ayarı değiştirilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remember what has the Roblox links now"
+msgstr "Roblox bağlantılarının şu an hangi uygulamada olduğu kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not point Roblox links at Fastrap"
+msgstr "Roblox bağlantıları Fastrap'e yönlendirilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give the Roblox links back"
+msgstr "Roblox bağlantıları geri verilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not say where the desktop or Start menu is"
+msgstr "Windows, masaüstünün ya da Başlat menüsünün yerini söylemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not install Fastrap. Close it everywhere and try again"
+msgstr "Fastrap yüklenemedi. Açık olan bütün Fastrap pencerelerini kapatıp yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add Fastrap to the Start menu"
+msgstr "Fastrap, Başlat menüsüne eklenemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add Fastrap to the list of installed apps"
+msgstr "Fastrap, yüklü uygulamalar listesine eklenemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is starting or updating Roblox. Wait until it has finished, then uninstall again"
+msgstr "Fastrap şu an Roblox'u başlatıyor ya da güncelliyor. Bitmesini bekle, sonra yeniden kaldır"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is running. Close it, then uninstall Fastrap"
+msgstr "Roblox çalışıyor. Onu kapat, sonra Fastrap'i kaldır"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give Roblox its settings back, so nothing was removed"
+msgstr "Roblox'un ayarları geri verilemedi, bu yüzden hiçbir şey kaldırılmadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give Roblox its app settings back, so nothing was removed"
+msgstr "Roblox'un uygulama ayarları geri verilemedi, bu yüzden hiçbir şey kaldırılmadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Some files are still in use. Close Roblox and Fastrap, then uninstall again"
+msgstr "Bazı dosyalar hâlâ kullanılıyor. Roblox'u ve Fastrap'i kapat, sonra yeniden kaldır"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove Fastrap's settings"
+msgstr "Fastrap'in ayarları kaldırılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove the Start menu shortcut"
+msgstr "Başlat menüsü kısayolu kaldırılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not finish removing Fastrap. Delete its folder by hand"
+msgstr "Fastrap tamamen kaldırılamadı. Klasörünü elle sil"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "There are too many shortcuts with that name. Delete some and try again"
+msgstr "Bu adda çok fazla kısayol var. Birkaçını silip yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not make the shortcut"
+msgstr "Kısayol oluşturulamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is not installed. Start it from Fastrap to download it again"
+msgstr "Roblox yüklü değil. Yeniden indirmek için onu Fastrap'ten başlat"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not open the properties. Right-click the program in its folder instead"
+msgstr "Windows özellikleri açamadı. Onun yerine klasöründe programa sağ tıkla"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the icon"
+msgstr "Simge çizilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not make the folder for the icons"
+msgstr "Simgeler için klasör oluşturulamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the icons"
+msgstr "Simgeler kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the picture"
+msgstr "Resim açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the icon"
+msgstr "Simge kaydedilemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows will only start Roblox as administrator. Turn that off in the properties of RobloxPlayerBeta.exe, under Compatibility"
+msgstr "Windows, Roblox'u yalnızca yönetici olarak başlatıyor. Bunu RobloxPlayerBeta.exe özelliklerindeki Uyumluluk bölümünden kapat"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start Roblox"
+msgstr "Roblox başlatılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} was not found. Pick its program again"
+msgstr "Bulunamadı: {}. Programını yeniden seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start {}"
+msgstr "Başlatılamadı: {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the icon picture"
+msgstr "Simge resmi açılamadı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That file has no icon Windows can use. Pick a .png, .ico or .exe"
+msgstr "Bu dosyada Windows'un kullanabileceği bir simge yok. Bir .png, .ico ya da .exe seç"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The Roblox window has closed"
+msgstr "Roblox penceresi kapandı"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not a public server address"
+msgstr "Bu, herkese açık bir sunucu adresi değil"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The location service"
+msgstr "Konum hizmeti"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{t} is busy, try again in a minute"
+msgstr "{t} şu an yoğun, bir dakika sonra yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{t} could not be reached. Check your internet connection ({})"
+msgstr "Ulaşılamadı: {t}. İnternet bağlantını kontrol et ({})"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox sent an answer Fastrap could not read. Try again later"
+msgstr "Roblox, Fastrap'in okuyamadığı bir yanıt gönderdi. Daha sonra yeniden dene"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox does not know that place"
+msgstr "Roblox bu oyunu tanımıyor"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The server's location is not known"
+msgstr "Sunucunun yeri bilinmiyor"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "No Windows account was named"
+msgstr "Bir Windows hesabı belirtilmedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows has no group for counting frames"
+msgstr "Windows'ta kare saymak için bir grup yok"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not allow it (error {n})"
+msgstr "Windows buna izin vermedi (hata {n})"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not say which account this is"
+msgstr "Windows bunun hangi hesap olduğunu söylemedi"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not start Fastrap as administrator (error {n})"
+msgstr "Windows, Fastrap'i yönetici olarak başlatmadı (hata {n})"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "It did not work. The log in Fastrap's folder says why"
+msgstr "İşe yaramadı. Nedeni Fastrap'in klasöründeki günlükte yazıyor"

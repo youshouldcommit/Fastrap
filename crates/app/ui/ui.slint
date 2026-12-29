@@ -1,0 +1,32 @@
+import { Choice, FlagRow, AppRow, ModRow, HistoryRow } from "types.slint";
+
+// What every part of the window reads and asks for, so nothing has to be passed down by hand.
+export global Ui {
+    // Width of the settings column, for wrapping tiles and stacking narrow rows.
+    in property <length> width: 632px;
+    in property <length> window-height: 800px;
+    // The screen's own scale, so pictures drawn in Rust stay sharp.
+    in property <float> dpi: 1;
+    // A setting to scroll to once its row exists.
+    in-out property <string> wanted;
+    in property <[FlagRow]> flags;
+    in property <[AppRow]> apps;
+    in property <[ModRow]> mods;
+    in property <[HistoryRow]> history;
+    in property <string> flag-problem;
+    in property <int> ignored;
+    in property <int> flag-total;
+
+    in-out property <string> menu-id;
+    // The row the keys start on, which is the one in use.
+    in property <int> menu-at;
+    in-out property <length> menu-x;
+    in-out property <length> menu-y;
+    in-out property <length> menu-w;
+    in property <[Choice]> menu;
+
+    // What the player did: a verb, the setting or thing, and a value. A number needs
+    // `to-string-unlocalized`, or half of the languages send it with a comma.
+    callback act(string, string, string);
+    callback hsv(string, float, float, float);
+}

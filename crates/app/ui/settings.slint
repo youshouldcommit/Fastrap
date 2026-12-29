@@ -1,0 +1,417 @@
+import { Theme, Keys } from "theme.slint";
+import { Row, Nav, Dialog, Fact } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Ring, Button, Link, Field, IconButton } from "controls.slint";
+import { Icon } from "icons.slint";
+import { RowView } from "rows.slint";
+import { Panel, Preview } from "panel.slint";
+import { DialogView, Menu } from "overlays.slint";
+import { Welcome } from "welcome.slint";
+import { FaceData } from "face.slint";
+
+component NavItem inherits Press {
+    in property <Nav> item;
+    name: item.label + (item.count == "" ? "" : ", " + item.count);
+    accessible-role: tab;
+    accessible-item-selected: item.active;
+    Rectangle {
+        border-radius: root.corner;
+        background: root.item.active ? Theme.control : root.hovered ? Theme.card : transparent;
+    }
+    HorizontalLayout {
+        padding-left: Theme.s(12px);
+        padding-right: Theme.s(12px);
+        spacing: Theme.s(12px);
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                name: root.item.icon;
+                tint: root.item.active ? Theme.text : Theme.muted;
+            }
+        }
+        Label {
+            text: root.item.label;
+            color: root.item.active ? Theme.text : Theme.muted;
+            font-weight: root.item.active ? 700 : 500;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            preferred-width: 0px;
+            overflow: elide;
+        }
+        if root.item.count != "": Label {
+            text: root.item.count;
+            color: Theme.muted;
+            font-size: Theme.s(13px);
+        }
+    }
+}
+
+export component SettingsWindow inherits Window {
+    in property <image> app-icon;
+    in property <image> logo;
+    title: "Fastrap";
+    icon: root.app-icon;
+    background: Theme.background;
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    // The first start asks its questions in a window of its own size.
+    min-width: root.welcome ? 400px : 760px;
+    min-height: root.welcome ? 300px : 520px;
+    default-font-family: Theme.font;
+    default-font-size: Theme.s(14.5px);
+    default-font-weight: 500;
+
+    in property <[Nav]> nav;
+    in property <[Row]> rows;
+    in property <string> heading;
+    in property <length> sidebar-width: 212px;
+    in property <length> panel-width: 380px;
+    in property <bool> show-panel: true;
+    in property <bool> panel-left;
+    in property <Preview> preview;
+    in property <FaceData> face;
+    in property <length> preview-height: 300px;
+    in property <string> about-title;
+    in property <string> about-body;
+    in property <[Fact]> about-facts;
+    in property <string> about-id;
+    in property <bool> about-favorite;
+    in property <bool> about-can-reset;
+    in property <string> search-note;
+    in property <string> toast;
+    in property <string> toast-action;
+    in property <Dialog> dialog;
+    in property <[string]> dialog-lines;
+    in property <float> progress;
+    in property <bool> welcome;
+
+    callback resized();
+    callback closed();
+
+    public function scroll-top() { flick.content-y = 0px; }
+    public function scroll-to(y: length) { flick.content-y = -y; }
+    public function clear-search() { search.clear(); }
+    public function set-search(t: string) { search.put(t); }
+    public function focus-search() { search.grab(); }
+    public function focus-keys() { keys.focus(); }
+    public function copy-text(t: string) {
+        clipboard.text = t;
+        clipboard.select-all();
+        clipboard.copy();
+        clipboard.text = "";
+    }
+
+    property <length> panel-room: root.show-panel ? root.panel-width : 0px;
+    property <length> main-x: root.sidebar-width + (root.panel-left ? root.panel-room : 0px);
+    property <length> main-w: root.width - root.sidebar-width - root.panel-room;
+    property <length> pad: Theme.s(28px);
+    // How far the highlight of a first heading reaches above it, with a little air.
+    property <length> above: Theme.s(10px);
+    property <bool> blocked: root.welcome || root.dialog.kind != 0;
+    // Very wide windows do not stretch the rows, or the title ends up far from its control.
+    property <length> column: min(root.main-w - 2 * root.pad, Theme.s(900px));
+    // Without the panel, its buttons move to a bar under the settings.
+    property <length> bar: root.show-panel ? 0px : Theme.s(62px);
+
+    changed width => { root.resized(); }
+    changed height => { root.resized(); }
+
+    clipboard := TextInput {
+        width: 0px;
+        height: 0px;
+        visible: false;
+    }
+
+    keys := FocusScope {
+        init => { self.focus(); }
+        capture-key-pressed(event) => {
+            if (root.blocked) {
+                return reject;
+            }
+            if (event.modifiers.control && (event.text == "f" || event.text == "F")) {
+                search.grab();
+                return accept;
+            }
+            if (event.text == Key.Escape && Ui.menu-id == "") {
+                search.clear();
+                Ui.act("escape", "", "");
+                self.focus();
+                return accept;
+            }
+            reject
+        }
+        key-pressed(event) => {
+            if (root.blocked || Ui.menu-id != "") {
+                return reject;
+            }
+            if (event.modifiers.control) {
+                if (event.text == "z" || event.text == "Z") {
+                    Ui.act(event.modifiers.shift ? "redo" : "undo", "", "");
+                    return accept;
+                }
+                if (event.text == "y" || event.text == "Y") {
+                    Ui.act("redo", "", "");
+                    return accept;
+                }
+                return reject;
+            }
+            // Typing anywhere starts a search.
+            if (!event.modifiers.alt && !event.modifiers.meta && event.text.character-count == 1 && event.text > " " && event.text < "\u{e000}" && event.text != Key.Delete) {
+                search.put(event.text);
+                Ui.act("search", "", event.text);
+                return accept;
+            }
+            reject
+        }
+
+        // Sidebar
+        side := Rectangle {
+            x: 0px;
+            width: root.sidebar-width;
+            height: parent.height;
+            background: Theme.sidebar;
+            property <length> item: min(Theme.s(38px), (self.height - Theme.s(96px)) / max(1, root.nav.length));
+            accessible-role: tab-list;
+            accessible-label: @tr("Pages");
+            HorizontalLayout {
+                x: Theme.s(20px);
+                y: Theme.s(18px);
+                height: Theme.s(32px);
+                spacing: Theme.s(11px);
+                VerticalLayout {
+                    alignment: center;
+                    Image {
+                        source: root.logo;
+                        width: self.source.width * 1px / Ui.dpi;
+                        height: self.width;
+                    }
+                }
+                Label {
+                    text: "Fastrap";
+                    font-size: Theme.s(18px);
+                    font-weight: 700;
+                }
+            }
+            VerticalLayout {
+                x: Theme.s(12px);
+                y: Theme.s(66px);
+                width: parent.width - Theme.s(24px);
+                height: parent.height - self.y - Theme.s(18px);
+                spacing: 2px;
+                for item in root.nav: VerticalLayout {
+                    vertical-stretch: item.id == "changes" ? 1 : 0;
+                    alignment: end;
+                    NavItem {
+                        item: item;
+                        height: side.item - 2px;
+                        clicked => { Ui.act("nav", item.id, ""); }
+                    }
+                }
+            }
+        }
+
+        // Settings
+        Rectangle {
+            x: root.main-x;
+            width: root.main-w;
+            height: parent.height;
+            clip: true;
+            search-box := Rectangle {
+                x: root.pad;
+                y: Theme.s(20px);
+                width: root.column;
+                height: Theme.s(40px);
+                background: Theme.card;
+                border-radius: Theme.round(9px, 20px);
+                border-width: search.focused ? 2px : 0px;
+                border-color: Theme.text;
+                Icon {
+                    name: "search";
+                    x: Theme.s(14px);
+                    y: (parent.height - self.height) / 2;
+                }
+                search := Field {
+                    x: Theme.s(39px);
+                    y: (parent.height - self.height) / 2;
+                    width: parent.width - Theme.s(50px);
+                    placeholder: @tr("Search every setting");
+                    boxed: false;
+                    background: transparent;
+                    border-width: 0px;
+                    size: Theme.s(14.5px);
+                    edited(t) => { Ui.act("search", "", t); }
+                    accepted(t) => { Ui.act("search", "", t); }
+                }
+            }
+            title-line := Label {
+                x: root.pad;
+                y: search-box.y + search-box.height + Theme.s(22px);
+                width: root.column;
+                height: Theme.s(36px);
+                text: root.heading;
+                font-size: Theme.s(27px);
+                font-weight: 700;
+                overflow: elide;
+                accessible-role: text;
+            }
+            flick := Flickable {
+                x: 0px;
+                // Starts above the first row, whose highlight reaches past it.
+                y: title-line.y + title-line.height + Theme.s(14px) - root.above;
+                width: parent.width;
+                height: parent.height - self.y - root.bar;
+                content-width: self.width;
+                // Room below the last row for the undo message to sit in.
+                content-height: root.above + list.preferred-height + Theme.s(92px);
+                list := VerticalLayout {
+                    x: root.pad;
+                    y: root.above;
+                    width: root.column;
+                    height: self.preferred-height;
+                    alignment: start;
+                    for row in root.rows: RowView { data: row; }
+                }
+                changed content-y => {
+                    if (Ui.menu-id != "") {
+                        Ui.act("menu", "", "");
+                    }
+                }
+            }
+            if !root.show-panel: Rectangle {
+                y: parent.height - self.height;
+                height: root.bar;
+                background: Theme.card;
+                HorizontalLayout {
+                    padding-left: root.pad;
+                    padding-right: root.pad;
+                    spacing: Theme.s(8px);
+                    // Names what the buttons beside it are for, where there is room for that.
+                    Label {
+                        text: root.about-id == "" || root.main-w < Theme.s(520px) ? "" : root.about-title;
+                        font-weight: 600;
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        preferred-width: 0px;
+                        overflow: elide;
+                    }
+                    if root.about-id != "": VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: "star";
+                            filled: root.about-favorite;
+                            tint: Theme.text;
+                            name: root.about-favorite ? @tr("Remove from favorites") : @tr("Add to favorites");
+                            clicked => { Ui.act("favorite", root.about-id, ""); }
+                        }
+                    }
+                    if root.about-id != "": VerticalLayout {
+                        alignment: center;
+                        Button {
+                            text: @tr("Back to default");
+                            enabled: root.about-can-reset;
+                            clicked => { Ui.act("reset", root.about-id, ""); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Button {
+                            text: @tr("Start Roblox");
+                            primary: true;
+                            clicked => { Ui.act("start", "", ""); }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Preview and explanation
+        if root.show-panel: Panel {
+            x: root.panel-left ? root.sidebar-width : root.width - root.panel-width;
+            width: root.panel-width;
+            height: parent.height;
+            preview: root.preview;
+            face: root.face;
+            preview-height: root.preview-height;
+            title: root.about-title;
+            body: root.about-body;
+            facts: root.about-facts;
+            id: root.about-id;
+            favorite: root.about-favorite;
+            can-reset: root.about-can-reset;
+        }
+
+        if root.toast != "" && !root.welcome: Rectangle {
+            x: root.main-x + root.pad + (root.column - self.width) / 2;
+            y: parent.height - self.height - root.bar - Theme.s(16px);
+            width: min(toast-row.preferred-width, root.main-w - 24px);
+            height: Theme.s(44px);
+            background: Theme.control;
+            border-radius: Theme.round(10px, 22px);
+            accessible-role: text;
+            accessible-label: root.toast;
+            toast-row := HorizontalLayout {
+                padding-left: Theme.s(16px);
+                padding-right: Theme.s(8px);
+                spacing: Theme.s(10px);
+                Label {
+                    text: root.toast;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                    min-width: 0px;
+                }
+                if root.toast-action != "": VerticalLayout {
+                    alignment: center;
+                    Link {
+                        text: root.toast-action == "Redo" ? @tr("Redo") : @tr("Undo");
+                        tint: Theme.text;
+                        clicked => { Ui.act(root.toast-action == "Redo" ? "redo" : "undo", "", ""); }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    IconButton {
+                        icon: "close";
+                        name: @tr("Dismiss");
+                        clicked => { Ui.act("toast", "", ""); }
+                    }
+                }
+            }
+        }
+
+        if root.welcome: Welcome {
+            logo: root.logo;
+        }
+        if Ui.menu-id != "": Menu {
+            area-width: root.width;
+            area-height: root.height;
+        }
+        if root.dialog.kind != 0: DialogView {
+            dialog: root.dialog;
+            lines: root.dialog-lines;
+            progress: root.progress;
+        }
+    }
+
+    // Lets Tab reach things below the fold.
+    changed-watcher := Rectangle {
+        width: 0px;
+        height: 0px;
+        property <int> tick: Keys.focus-tick;
+        changed tick => {
+            if (Keys.focus-x >= flick.absolute-position.x && Keys.focus-x < flick.absolute-position.x + flick.width) {
+                let top = flick.absolute-position.y;
+                if (Keys.focus-y < top) {
+                    flick.content-y = min(0px, flick.content-y + top - Keys.focus-y + 12px);
+                } else if (Keys.focus-y + Keys.focus-h > top + flick.height) {
+                    flick.content-y = min(0px, flick.content-y - (Keys.focus-y + Keys.focus-h - top - flick.height) - 40px);
+                }
+            }
+        }
+    }
+    property <int> releases: Keys.releases;
+    changed releases => {
+        if (!root.blocked && Ui.menu-id == "") {
+            keys.focus();
+        }
+    }
+}

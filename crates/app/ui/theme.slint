@@ -1,0 +1,39 @@
+// Every color, size and font of the settings window. Rust fills it from `config.look`.
+export global Theme {
+    in property <color> background: #131417;
+    in property <color> sidebar: #0d0e10;
+    in property <color> card: #1b1d21;
+    in property <color> control: #30333a;
+    in property <color> line: #25282e;
+    // Outlines what would otherwise vanish into the page: off switches and slider tracks.
+    in property <color> edge: #6b7079;
+    in property <color> text: #edeff3;
+    in property <color> muted: #9da3af;
+    in property <color> accent: #edeff3;
+    in property <color> on-accent: #131417;
+    in property <color> changed: #7fb2ff;
+    in property <color> warn: #ff8f8f;
+    in property <string> font: "Segoe UI Variable Text";
+    in property <length> radius: 8px;
+    in property <float> scale: 1;
+    in property <length> row: 50px;
+    in property <duration> quick: 130ms;
+
+    // Tiles under the pointer are a step above the cards.
+    out property <color> hover: self.card.mix(self.control, 0.4);
+    // Behind the row the panel describes: seen, but quieter than a hovered button.
+    out property <color> selected: self.background.mix(self.text, 0.935);
+
+    public pure function s(v: length) -> length { v * self.scale }
+    public pure function round(v: length, limit: length) -> length { min(v * self.radius / 8px, limit) }
+}
+
+// Gives the keyboard back to the window after a click, so undo works everywhere, and lets
+// the list scroll to whatever Tab lands on.
+export global Keys {
+    in-out property <int> releases;
+    in-out property <int> focus-tick;
+    in-out property <length> focus-x;
+    in-out property <length> focus-y;
+    in-out property <length> focus-h;
+}

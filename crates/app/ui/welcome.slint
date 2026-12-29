@@ -1,0 +1,176 @@
+import { Theme } from "theme.slint";
+import { Choice } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Button, Toggle, Dropdown } from "controls.slint";
+import { Tiles } from "rows.slint";
+
+// What the first start asks. Everything here is also in the settings.
+export global Setup {
+    in property <string> language;
+    in property <[Choice]> looks;
+    in property <[Choice]> overlays;
+    // Another launcher whose settings can come over, or empty.
+    in property <string> other-app;
+    in property <bool> links;
+    in property <string> problem;
+}
+
+component Heading inherits VerticalLayout {
+    in property <string> title;
+    in property <string> line;
+    spacing: Theme.s(1px);
+    Label { text: root.title; font-weight: 600; wrap: word-wrap; }
+    if root.line != "": Label { text: root.line; color: Theme.muted; font-size: Theme.s(13px); wrap: word-wrap; }
+}
+
+// Something that is done or not: its name, what it means, and a switch.
+component Offer inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> line;
+    in-out property <bool> on;
+    spacing: Theme.s(14px);
+    Heading {
+        horizontal-stretch: 1;
+        title: root.title;
+        line: root.line;
+    }
+    VerticalLayout {
+        alignment: center;
+        Toggle {
+            on: root.on;
+            name: root.title;
+            clicked => { root.on = !root.on; }
+        }
+    }
+}
+
+export component Welcome inherits Rectangle {
+    in property <image> logo;
+    background: Theme.background;
+    TouchArea { }
+
+    property <bool> import-on: true;
+    // Changes the PC, so it starts as Windows has it now, which is normally off.
+    property <bool> links-on: Setup.links;
+    property <bool> links: Setup.links;
+    property <bool> waiting;
+    property <length> pad: Theme.s(24px);
+    property <length> room: root.width - 2 * root.pad;
+
+    // The window is as tall as what it says, in every language.
+    property <length> tall: all.preferred-height;
+    changed tall => { Ui.act("welcome", "fit", (root.tall / 1px).to-string-unlocalized()); }
+    init => { Ui.act("welcome", "fit", (root.tall / 1px).to-string-unlocalized()); }
+
+    function go() {
+        Ui.act("welcome", "continue", (root.links-on ? "links," : "") + (Setup.other-app != "" && root.import-on ? "import" : ""));
+    }
+    // Windows has changed, so the rest can carry on.
+    changed links => {
+        if (root.waiting) {
+            root.waiting = false;
+            root.go();
+        }
+    }
+
+    // Scrolls only on a screen too low for all of it.
+    flick := Flickable {
+        content-width: self.width;
+        content-height: max(self.height, root.tall);
+        interactive: root.tall > self.height;
+        all := VerticalLayout {
+            width: flick.width;
+            alignment: start;
+            padding: root.pad;
+            padding-top: Theme.s(18px);
+            spacing: Theme.s(16px);
+            HorizontalLayout {
+                spacing: Theme.s(12px);
+                VerticalLayout {
+                    alignment: center;
+                    Image {
+                        source: root.logo;
+                        width: self.source.width * 1px / Ui.dpi;
+                        height: self.width;
+                    }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    Label {
+                        text: @tr("Set up Fastrap");
+                        font-size: Theme.s(20px);
+                        font-weight: 700;
+                        wrap: word-wrap;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Dropdown {
+                        id: "language";
+                        text: Setup.language;
+                        icon: "globe";
+                        name: @tr("Language") + ", " + self.text;
+                        width: Theme.s(182px);
+                    }
+                }
+            }
+            VerticalLayout {
+                spacing: Theme.s(8px);
+                Heading { title: @tr("Look"); }
+                Tiles {
+                    choices: Setup.looks;
+                    title: @tr("Look");
+                    room: root.room;
+                    least: Theme.s(96px);
+                    tile-h: Theme.s(58px);
+                    picked(id) => { Ui.act("choose", "look", id); }
+                }
+            }
+            VerticalLayout {
+                spacing: Theme.s(8px);
+                Heading {
+                    title: @tr("Overlay in the game");
+                    line: @tr("Shows FPS, ping and the city your server is in.");
+                }
+                Tiles {
+                    choices: Setup.overlays;
+                    title: @tr("Overlay in the game");
+                    room: root.room;
+                    least: Theme.s(96px);
+                    tile-h: Theme.s(82px);
+                    picked(id) => { Ui.act("welcome", "overlay", id); }
+                }
+            }
+            if Setup.other-app != "": Offer {
+                title: @tr("Bring my settings over from {}", Setup.other-app);
+                line: @tr("Copies flags, mods and window settings. {} stays as it is.", Setup.other-app);
+                on <=> root.import-on;
+            }
+            Offer {
+                title: @tr("Use Fastrap for Play on roblox.com");
+                line: @tr("Changes which app Windows opens for that button.");
+                on <=> root.links-on;
+            }
+            VerticalLayout {
+                spacing: Theme.s(8px);
+                Button {
+                    text: @tr("Continue");
+                    primary: true;
+                    height: Theme.s(42px);
+                    clicked => {
+                        root.waiting = root.links-on != Setup.links;
+                        root.go();
+                    }
+                }
+                Label {
+                    text: Setup.problem != "" ? Setup.problem : @tr("You can change all of this later, and you never need to log in.");
+                    color: Setup.problem != "" ? Theme.warn : Theme.muted;
+                    font-size: Theme.s(13px);
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

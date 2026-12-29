@@ -1,0 +1,38 @@
+import { Face, FaceData } from "face.slint";
+
+export component LaunchWindow inherits Window {
+    in property <FaceData> face;
+    in property <float> done: -1;
+    in property <length> face-width: 420px;
+    in property <length> face-height: 260px;
+    callback cancel();
+    callback proceed();
+
+    title: "Fastrap";
+    no-frame: true;
+    // The corners are cut off by the window's shape, so what lies under them never shows.
+    background: face.background;
+    preferred-width: root.face-width;
+    preferred-height: root.face-height;
+    forward-focus: keys;
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.cancel();
+                return accept;
+            }
+            if (event.text == Key.Return && root.face.primary != "") {
+                root.proceed();
+                return accept;
+            }
+            reject
+        }
+        Face {
+            data: root.face;
+            done: root.done;
+            cancel => { root.cancel(); }
+            proceed => { root.proceed(); }
+        }
+    }
+}

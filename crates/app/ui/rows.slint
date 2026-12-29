@@ -1,0 +1,671 @@
+import { Theme, Keys } from "theme.slint";
+import { Row, Choice, Sketch } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Ring, Toggle, Button, Link, IconButton, Slider, Field, Swatch, ColorSquare, Segments, Dropdown } from "controls.slint";
+import { Icon } from "icons.slint";
+import { AppsEditor, ModsEditor, FlagsEditor } from "lists.slint";
+import { ServersView, SpeedView } from "tools.slint";
+
+// Sits in the margin, so titles line up whether they have one or not.
+component Dot inherits Rectangle {
+    in property <bool> on;
+    width: 0px;
+    if root.on: Rectangle {
+        x: -1 * Theme.s(15px);
+        y: (parent.height - self.height) / 2;
+        width: Theme.s(7px);
+        height: self.width;
+        border-radius: self.width / 2;
+        background: Theme.changed;
+        accessible-role: text;
+        accessible-label: @tr("Changed");
+    }
+}
+
+component Titles inherits VerticalLayout {
+    in property <Row> data;
+    alignment: center;
+    padding-top: Theme.s(5px);
+    padding-bottom: Theme.s(5px);
+    horizontal-stretch: 1;
+    min-width: Theme.s(120px);
+    HorizontalLayout {
+        Dot { on: root.data.changed; }
+        Label {
+            text: root.data.title;
+            font-weight: 600;
+            overflow: elide;
+            min-width: 0px;
+            preferred-width: 0px;
+            horizontal-stretch: 1;
+        }
+    }
+    if root.data.help != "": HorizontalLayout {
+        Label {
+            text: root.data.help;
+            color: Theme.muted;
+            font-size: Theme.s(13px);
+            wrap: word-wrap;
+            min-width: 0px;
+            preferred-width: 0px;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+component Control inherits HorizontalLayout {
+    in property <Row> data;
+    alignment: end;
+    spacing: Theme.s(10px);
+
+    if data.kind == 1: VerticalLayout {
+        alignment: center;
+        Toggle {
+            on: data.value == "true";
+            name: data.title;
+            clicked => { Ui.act("set", data.id, self.on ? "false" : "true"); }
+        }
+    }
+    if data.kind == 2 || data.kind == 9: VerticalLayout {
+        alignment: center;
+        Segments {
+            choices: data.choices;
+            name: data.title;
+            picked(id) => { Ui.act("choose", data.id, id); }
+        }
+    }
+    if (data.kind == 9 || data.kind == 3) && data.playable: VerticalLayout {
+        alignment: center;
+        IconButton {
+            icon: "play";
+            name: @tr("Play {}", data.title);
+            clicked => { Ui.act("play", data.id, ""); }
+        }
+    }
+    if data.kind == 3: VerticalLayout {
+        alignment: center;
+        Dropdown {
+            id: data.id;
+            text: data.text;
+            name: data.title + ", " + data.text;
+        }
+    }
+    if data.kind == 4: VerticalLayout {
+        alignment: center;
+        Slider {
+            width: Theme.s(170px);
+            value: data.number;
+            minimum: data.min;
+            maximum: data.max;
+            step: data.step;
+            unset: data.unset;
+            name: data.title;
+            moved(v) => { Ui.act("drag", data.id, v.to-string-unlocalized()); }
+        }
+    }
+    if data.kind == 4: VerticalLayout {
+        alignment: center;
+        Field {
+            width: Theme.s(data.unset ? 138px : 86px);
+            value: data.text;
+            name: @tr("{}, type a number", data.title);
+            boxed: false;
+            right: true;
+            quiet: data.unset;
+            weight: 650;
+            committed(t) => { Ui.act("typed", data.id, t); }
+        }
+    }
+    if data.kind == 5: VerticalLayout {
+        alignment: center;
+        Field {
+            width: Theme.s(240px);
+            value: data.value;
+            placeholder: data.hint;
+            name: data.title;
+            edited(t) => { Ui.act("drag", data.id, t); }
+        }
+    }
+    if data.kind == 6: HorizontalLayout {
+        spacing: Theme.s(9px);
+        for choice in data.choices: VerticalLayout {
+            alignment: center;
+            Swatch {
+                fill: choice.c1;
+                selected: choice.selected;
+                name: choice.label;
+                clicked => { Ui.act("set", data.id, choice.id); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Press {
+                width: Theme.s(112px);
+                height: Theme.s(34px);
+                name: @tr("Pick {}, now {}", data.title, data.value);
+                clicked => { Ui.act("picker", data.id, ""); }
+                Rectangle {
+                    border-radius: parent.corner;
+                    background: parent.hovered || data.open ? Theme.control.mix(Theme.text, 0.9) : Theme.control;
+                }
+                Rectangle {
+                    x: Theme.s(8px);
+                    y: (parent.height - self.height) / 2;
+                    width: Theme.s(20px);
+                    height: self.width;
+                    border-radius: Theme.round(6px, 10px);
+                    background: data.tint;
+                    border-width: 1px;
+                    border-color: Theme.text.with-alpha(0.3);
+                }
+                Label {
+                    x: Theme.s(36px);
+                    width: parent.width - Theme.s(40px);
+                    height: parent.height;
+                    text: data.value;
+                    font-size: Theme.s(13.5px);
+                }
+            }
+        }
+    }
+    if data.kind == 7: VerticalLayout {
+        alignment: center;
+        Label {
+            text: data.text;
+            color: data.unset ? Theme.muted : Theme.text;
+            font-size: Theme.s(13.5px);
+            horizontal-alignment: right;
+            overflow: elide;
+            max-width: Theme.s(190px);
+            min-width: 0px;
+        }
+    }
+    if data.kind == 7 && !data.unset: VerticalLayout {
+        alignment: center;
+        Link {
+            text: @tr("Remove");
+            clicked => { Ui.act("set", data.id, ""); }
+        }
+    }
+    if data.kind == 7: VerticalLayout {
+        alignment: center;
+        Button {
+            text: @tr("Choose");
+            name: @tr("Choose {}", data.title);
+            clicked => { Ui.act("browse", data.id, ""); }
+        }
+    }
+    if data.kind == 10: VerticalLayout {
+        alignment: center;
+        Button {
+            text: data.text;
+            name: data.title;
+            clicked => { Ui.act("run", data.id, ""); }
+        }
+    }
+    if data.kind == 11: VerticalLayout {
+        alignment: center;
+        Button {
+            text: @tr("Back to default");
+            name: @tr("Back to default, {}", data.title);
+            clicked => { Ui.act("reset", data.id, ""); }
+        }
+    }
+}
+
+// A launch screen on a little screen of its own: where it sits and what it shows.
+component LaunchSketch inherits Rectangle {
+    in property <Choice> choice;
+    property <Sketch> s: root.choice.sketch;
+    property <color> ink: root.choice.c2;
+    property <color> fill: root.choice.c3;
+
+    background: Theme.background;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: Theme.line.mix(Theme.text, 0.85);
+
+    face := Rectangle {
+        property <length> gap: 4px;
+        width: root.s.wide >= 1 ? root.width - 2px : root.width * root.s.wide;
+        height: root.s.tall == 0 ? root.height - 2px : min(self.width * root.s.tall, root.height - 2 * self.gap);
+        x: root.s.wide >= 1 ? 1px : root.s.place == 3 ? self.gap : root.s.place == 4 ? root.width - self.width - self.gap : (root.width - self.width) / 2;
+        y: root.s.tall == 0 ? 1px : root.s.place == 1 ? self.gap : root.s.place >= 2 ? root.height - self.height - self.gap : (root.height - self.height) / 2;
+        background: root.choice.c1;
+        border-radius: root.s.tall == 0 ? 3px : 3px;
+        border-width: root.s.tall == 0 ? 0px : 1px;
+        border-color: Theme.edge;
+        clip: true;
+
+        property <int> shape: root.choice.shape;
+        property <bool> strip: self.shape == 1;
+        property <bool> poster: self.shape == 2;
+        property <bool> ring: root.s.progress == 2;
+        property <length> mark: self.strip ? self.height * 0.42 : self.poster ? self.height * 0.34 : self.height * 0.2;
+        property <length> middle: self.strip ? self.mark * 1.7 / 2 + 5px : self.poster ? self.width * 0.19 : self.width / 2;
+        property <length> top: self.strip ? self.height / 2 : self.poster ? self.height / 2 : self.height * 0.2;
+        // Where the words begin and how much room they have.
+        property <length> left: self.strip ? (root.s.logo || self.ring ? self.middle + self.mark * 1.7 / 2 + 5px : 6px) : self.poster ? self.width * 0.46 : self.width * 0.2;
+        property <length> room: self.strip ? self.width - self.left - (root.s.cancel ? 22px : 6px) : self.poster ? self.width * 0.46 : self.width * 0.6;
+
+        if self.poster: Rectangle {
+            x: 0px;
+            width: parent.width * 0.38;
+            background: root.ink.with-alpha(0.1);
+        }
+        if face.ring: Rectangle {
+            width: face.mark * 1.7;
+            height: self.width;
+            x: face.middle - self.width / 2;
+            y: face.top - self.height / 2;
+            border-radius: self.width / 2;
+            border-width: 1.5px;
+            border-color: root.fill;
+        }
+        if root.s.logo: Rectangle {
+            width: face.mark * (face.ring ? 0.8 : 1);
+            height: self.width;
+            x: face.middle - self.width / 2;
+            y: face.top - self.height / 2;
+            border-radius: 2px;
+            background: root.ink;
+        }
+        // Title, then the percentage or the status line.
+        Rectangle {
+            x: face.left;
+            y: face.height * (face.strip ? 0.18 : face.poster ? 0.24 : 0.39);
+            width: face.room * (face.strip || face.poster ? 0.8 : 1);
+            height: 2px;
+            background: root.ink;
+        }
+        if root.s.percent: Text {
+            x: face.left;
+            y: face.height * (face.strip ? 0.48 : face.poster ? 0.46 : 0.53) - self.height / 2;
+            width: face.room;
+            text: "45%";
+            color: root.ink;
+            font-size: 8px;
+            font-weight: 700;
+            horizontal-alignment: face.strip || face.poster ? TextHorizontalAlignment.left : TextHorizontalAlignment.center;
+        }
+        if !root.s.percent: Rectangle {
+            x: face.left + (face.strip || face.poster ? 0px : face.room * 0.15);
+            y: face.height * (face.strip ? 0.46 : face.poster ? 0.45 : 0.52);
+            width: face.room * 0.6;
+            height: 2px;
+            background: root.ink.with-alpha(0.5);
+        }
+        if root.s.progress == 0: Rectangle {
+            x: face.left;
+            y: face.height * (face.strip ? 0.8 : face.poster ? 0.65 : 0.66);
+            width: face.room;
+            height: 2px;
+            background: root.ink.with-alpha(0.25);
+            Rectangle { x: 0px; width: parent.width * 45%; background: root.fill; }
+        }
+        if root.s.progress == 1: Rectangle {
+            x: 0px;
+            y: parent.height - self.height;
+            height: 2px;
+            background: root.ink.with-alpha(0.25);
+            Rectangle { x: 0px; width: parent.width * 45%; background: root.fill; }
+        }
+        if root.s.progress == 3: Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: face.height * 0.66;
+            width: 19px;
+            height: 3px;
+            for i in 4: Rectangle {
+                x: i * 5px;
+                width: 3px;
+                border-radius: 1.5px;
+                background: i < 2 ? root.fill : root.ink.with-alpha(0.3);
+            }
+        }
+        if root.s.cancel: Rectangle {
+            width: 13px;
+            height: 6px;
+            x: face.strip || face.poster ? face.width - self.width - 5px : (face.width - self.width) / 2;
+            y: face.strip ? (face.height - self.height) / 2 : face.height - self.height - (face.shape == 3 ? 6px : 3px);
+            border-radius: 3px;
+            border-width: 1px;
+            border-color: root.ink.with-alpha(0.6);
+        }
+    }
+}
+
+component Tile inherits Rectangle {
+    in property <Choice> choice;
+    in property <bool> cursor;
+    callback picked();
+    border-radius: Theme.round(9px, 16px);
+    background: ta.has-hover ? Theme.hover : Theme.card;
+    accessible-role: list-item;
+    accessible-label: root.choice.label;
+    accessible-item-selectable: true;
+    accessible-item-selected: root.choice.selected;
+    accessible-action-default => { root.picked(); }
+
+    if choice.style == 2: Rectangle {
+        border-radius: parent.border-radius;
+        background: @linear-gradient(180deg, choice.c1 0%, choice.c2 55%, choice.c3 100%);
+        Text {
+            x: 6px;
+            y: parent.height - self.height - 7px;
+            width: parent.width - 12px;
+            horizontal-alignment: center;
+            text: choice.label;
+            color: choice.ink;
+            font-size: Theme.s(12px);
+            font-weight: 600;
+            overflow: elide;
+        }
+    }
+    // A small window in the colors of a look.
+    if choice.style == 3: Rectangle {
+        border-radius: parent.border-radius;
+        background: choice.c1;
+        border-width: 1px;
+        border-color: Theme.line;
+        Rectangle { x: 10px; y: 10px; width: parent.width * 44%; height: parent.height - 20px - Theme.s(26px); background: choice.c2; border-radius: 4px; }
+        Rectangle { x: parent.width * 62%; y: 10px; width: parent.width * 38% - 10px; height: parent.height - 20px - Theme.s(26px); background: choice.c3; border-radius: 4px; }
+    }
+    if choice.style == 4: LaunchSketch {
+        x: 8px;
+        y: 8px;
+        width: parent.width - 16px;
+        height: parent.height - 8px - Theme.s(24px);
+        choice: root.choice;
+    }
+    // A small game with the overlay where the style puts it.
+    if choice.style == 5: Rectangle {
+        x: 8px;
+        y: 8px;
+        width: parent.width - 16px;
+        height: parent.height - 8px - Theme.s(24px);
+        border-radius: 4px;
+        clip: true;
+        background: @linear-gradient(180deg, choice.c1 0%, choice.c2 55%, choice.c3 100%);
+        if choice.has-picture: Image {
+            width: self.source.width * 1px / Ui.dpi;
+            height: self.source.height * 1px / Ui.dpi;
+            x: 4px + (parent.width - self.width - 8px) * choice.x;
+            y: 4px + (parent.height - self.height - 8px) * choice.y;
+            source: choice.picture;
+        }
+    }
+    if choice.style >= 3: Text {
+        y: parent.height - self.height - 7px;
+        x: 4px;
+        width: parent.width - 8px;
+        horizontal-alignment: center;
+        text: choice.label;
+        color: choice.style == 3 ? choice.c3 : choice.selected ? Theme.text : Theme.muted;
+        font-size: Theme.s(12px);
+        overflow: elide;
+    }
+    if choice.has-picture && choice.style < 5: Image {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: min(parent.width - 12px, self.source.width * 1px / Ui.dpi);
+        height: min(parent.height - 12px, self.source.height * 1px / Ui.dpi);
+        source: choice.picture;
+        image-fit: contain;
+    }
+    if choice.style < 2 && !choice.has-picture: Label {
+        x: 6px;
+        width: parent.width - 12px;
+        text: choice.label;
+        color: choice.selected ? Theme.text : Theme.muted;
+        font-size: Theme.s(13px);
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+    ta := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => {
+            Keys.releases += 1;
+            root.picked();
+        }
+    }
+    if choice.selected: Rectangle {
+        border-width: 2px;
+        border-color: Theme.accent;
+        border-radius: parent.border-radius;
+    }
+    if root.cursor: Ring { corner: Theme.round(9px, 16px); }
+}
+
+// Picture tiles. Tab goes in once, arrows move, Space or Enter picks.
+export component Tiles inherits Rectangle {
+    in property <[Choice]> choices;
+    in property <string> title;
+    in property <length> room: Ui.width;
+    // The least width of a tile, and the height of all.
+    in property <length> least;
+    in property <length> tile-h;
+    callback picked(string);
+    property <length> gap: 8px;
+    property <int> count: root.choices.length;
+    property <int> fit: max(1, floor((root.room + root.gap) / (root.least + root.gap)));
+    property <int> lines: max(1, ceil(root.count / root.fit));
+    property <int> columns: max(1, ceil(root.count / root.lines));
+    property <length> tile-w: (root.room - (root.columns - 1) * root.gap) / root.columns;
+    property <int> cursor: 0;
+
+    height: root.lines * root.tile-h + (root.lines - 1) * root.gap;
+    accessible-role: list;
+    accessible-label: root.title;
+
+    fs := FocusScope {
+        width: 0px;
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) { root.cursor = max(0, root.cursor - 1); return accept; }
+            if (event.text == Key.RightArrow) { root.cursor = min(root.count - 1, root.cursor + 1); return accept; }
+            if (event.text == Key.UpArrow) { root.cursor = max(0, root.cursor - root.columns); return accept; }
+            if (event.text == Key.DownArrow) { root.cursor = min(root.count - 1, root.cursor + root.columns); return accept; }
+            if (event.text == " " || event.text == Key.Return) {
+                root.picked(root.choices[root.cursor].id);
+                return accept;
+            }
+            reject
+        }
+        changed has-focus => {
+            if (self.has-focus) {
+                Keys.focus-x = root.absolute-position.x;
+                Keys.focus-y = root.absolute-position.y;
+                Keys.focus-h = root.height;
+                Keys.focus-tick += 1;
+            }
+        }
+    }
+    for choice[i] in root.choices: Tile {
+        choice: choice;
+        x: mod(i, root.columns) * (root.tile-w + root.gap);
+        y: floor(i / root.columns) * (root.tile-h + root.gap);
+        width: root.tile-w;
+        height: root.tile-h;
+        cursor: fs.has-focus && root.cursor == i;
+        picked => {
+            root.cursor = i;
+            root.picked(choice.id);
+        }
+    }
+}
+
+export component RowView inherits Rectangle {
+    in property <Row> data;
+    property <bool> editor: data.kind >= 13;
+    property <bool> plain: (data.kind >= 1 && data.kind <= 7) || (data.kind >= 9 && data.kind <= 11);
+    property <bool> stacked: root.plain && Ui.width < Theme.s(data.wide * 1px + 210px);
+    property <bool> wanted: Ui.wanted != "" && Ui.wanted == data.id;
+
+    // Wider than the column, so nothing moves when it appears, and around the changed dot.
+    if data.selected: Rectangle {
+        x: -1 * Theme.s(22px);
+        y: data.divider ? 1px : data.kind == 0 && !data.open ? Theme.s(12px) : data.kind == 0 ? Theme.s(-8px) : 0px;
+        width: parent.width + Theme.s(32px);
+        // A heading runs on into the tiles below it, under their rounded corners.
+        height: parent.height - self.y + (data.kind == 0 && data.more ? Theme.s(20px) : 0px);
+        border-radius: Theme.round(8px, 12px);
+        background: Theme.selected;
+    }
+
+    TouchArea {
+        clicked => {
+            Keys.releases += 1;
+            if (data.kind >= 1 && data.kind != 12) {
+                Ui.act("select", data.id, "");
+            }
+        }
+    }
+    Timer {
+        interval: 60ms;
+        running: root.wanted;
+        triggered => {
+            Keys.focus-x = root.absolute-position.x;
+            Keys.focus-y = root.absolute-position.y;
+            Keys.focus-h = root.height;
+            Keys.focus-tick += 1;
+            Ui.wanted = "";
+        }
+    }
+
+    VerticalLayout {
+        if data.divider: Rectangle {
+            height: 1px;
+            background: Theme.line;
+        }
+        if data.kind == 0: HorizontalLayout {
+            padding-top: data.open ? 0px : Theme.s(20px);
+            padding-bottom: Theme.s(8px);
+            Dot { on: data.changed; }
+            Label {
+                text: data.title;
+                font-size: Theme.s(15px);
+                font-weight: 700;
+            }
+            Label {
+                text: data.help;
+                color: Theme.muted;
+                overflow: elide;
+                horizontal-stretch: 1;
+                min-width: 0px;
+            }
+            if data.link != "": Link {
+                text: data.link;
+                clicked => { Ui.act("nav", data.link-id, ""); }
+            }
+        }
+        if root.plain && !root.stacked: HorizontalLayout {
+            min-height: Theme.row;
+            spacing: Theme.s(14px);
+            padding-left: data.indent ? Theme.s(16px) : 0px;
+            Titles { data: root.data; }
+            Control {
+                data: root.data;
+                horizontal-stretch: 0;
+            }
+        }
+        if root.stacked: VerticalLayout {
+            padding-bottom: Theme.s(8px);
+            padding-left: data.indent ? Theme.s(16px) : 0px;
+            Titles { data: root.data; }
+            Control {
+                data: root.data;
+                alignment: start;
+                height: Theme.s(38px);
+            }
+        }
+        if data.kind == 8: VerticalLayout {
+            padding-bottom: Theme.s(12px);
+            spacing: Theme.s(4px);
+            if data.title != "": Titles { data: root.data; }
+            Tiles {
+                choices: data.choices;
+                title: data.title;
+                least: Theme.s(data.wide * 1px);
+                tile-h: Theme.s(data.choices[0].style >= 4 ? 112px : 72px);
+                picked(id) => { Ui.act("choose", data.id, id); }
+            }
+            if data.more: HorizontalLayout {
+                alignment: start;
+                Link {
+                    text: data.link;
+                    clicked => { Ui.act(data.link-id, data.id, ""); }
+                }
+            }
+        }
+        if data.open && data.kind == 6: HorizontalLayout {
+            alignment: end;
+            spacing: Theme.s(14px);
+            padding-bottom: Theme.s(14px);
+            ColorSquare {
+                width: Theme.s(260px);
+                hue: data.hue;
+                sat: data.sat;
+                val: data.val;
+                picked(h, s, v) => { Ui.hsv(data.id, h, s, v); }
+            }
+            VerticalLayout {
+                alignment: start;
+                spacing: Theme.s(8px);
+                width: Theme.s(112px);
+                Field {
+                    value: data.value;
+                    placeholder: "#RRGGBB";
+                    name: @tr("Color code");
+                    width: Theme.s(112px);
+                    committed(t) => { Ui.act("typed", data.id, t); }
+                }
+                Button {
+                    text: @tr("Done");
+                    clicked => { Ui.act("picker", data.id, ""); }
+                }
+            }
+        }
+        if data.kind == 12: VerticalLayout {
+            padding-top: Theme.s(4px);
+            padding-bottom: Theme.s(20px);
+            spacing: Theme.s(8px);
+            Text {
+                text: data.title;
+                color: Theme.text;
+                font-size: Theme.s(16px);
+                font-weight: 650;
+                wrap: word-wrap;
+            }
+            if data.help != "": Text {
+                text: data.help;
+                color: Theme.muted;
+                font-size: Theme.s(14px);
+                wrap: word-wrap;
+            }
+            if data.link != "": HorizontalLayout {
+                alignment: start;
+                padding-top: Theme.s(6px);
+                Button {
+                    text: data.link;
+                    clicked => { Ui.act("run", data.link-id, ""); }
+                }
+            }
+        }
+        if data.kind == 13: AppsEditor { }
+        if data.kind == 14: ModsEditor { }
+        if data.kind == 15: FlagsEditor { }
+        if data.kind == 16: ServersView { }
+        if data.kind == 17: SpeedView { }
+        if data.note != "": HorizontalLayout {
+            padding-bottom: Theme.s(10px);
+            Text {
+                text: data.note;
+                color: data.bad ? Theme.warn : Theme.muted;
+                font-size: Theme.s(13px);
+                wrap: word-wrap;
+                horizontal-stretch: 1;
+                min-width: 0px;
+            }
+        }
+    }
+}

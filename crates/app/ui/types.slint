@@ -1,0 +1,173 @@
+// A launch style's layout, for its tile.
+export struct Sketch {
+    // Width as a share of the screen, and height over width. The whole screen has no height.
+    wide: float,
+    tall: float,
+    // Center, top, bottom, bottom left, bottom right.
+    place: int,
+    // Bar, edge, ring, dots, none.
+    progress: int,
+    percent: bool,
+    cancel: bool,
+    logo: bool,
+}
+
+export struct Choice {
+    id: string,
+    label: string,
+    selected: bool,
+    picture: image,
+    has-picture: bool,
+    c1: color,
+    c2: color,
+    c3: color,
+    // The words on a sky.
+    ink: color,
+    // Tiles only: 0 text, 1 picture, 2 sky gradient, 3 look, 4 launch screen, 5 overlay
+    style: int,
+    shape: int,
+    sketch: Sketch,
+    // Where an overlay sits in the game, as shares of the free room.
+    x: float,
+    y: float,
+}
+
+export struct Row {
+    id: string,
+    // 0 heading, 1 switch, 2 segments, 3 drop-down, 4 number, 5 text, 6 color, 7 file,
+    // 8 tiles, 9 sound, 10 button, 11 change, 12 message, 13 programs, 14 mod packs, 15 flags,
+    // 16 servers, 17 speed reports
+    kind: int,
+    title: string,
+    help: string,
+    value: string,
+    text: string,
+    hint: string,
+    note: string,
+    bad: bool,
+    changed: bool,
+    divider: bool,
+    // The row the panel on the right describes.
+    selected: bool,
+    indent: bool,
+    open: bool,
+    unset: bool,
+    playable: bool,
+    more: bool,
+    number: float,
+    // Rough width of the control, to know when it has to go below the title.
+    wide: float,
+    min: float,
+    max: float,
+    step: float,
+    hue: float,
+    sat: float,
+    val: float,
+    tint: color,
+    choices: [Choice],
+    link: string,
+    link-id: string,
+}
+
+export struct Nav {
+    id: string,
+    label: string,
+    icon: string,
+    count: string,
+    active: bool,
+    bottom: bool,
+}
+
+export struct Fact {
+    label: string,
+    value: string,
+}
+
+export struct FlagRow {
+    name: string,
+    value: string,
+    works: bool,
+    named: bool,
+}
+
+export struct AppRow {
+    index: int,
+    on: bool,
+    name: string,
+    path: string,
+    args: string,
+    before: bool,
+    delay: string,
+    minimized: bool,
+    close: bool,
+    open: bool,
+    problem: string,
+}
+
+export struct ModRow {
+    index: int,
+    on: bool,
+    name: string,
+    info: string,
+    clash: string,
+    first: bool,
+    last: bool,
+}
+
+export struct HistoryRow {
+    name: string,
+    detail: string,
+    place: string,
+    // The server left a short while ago, or empty.
+    job: string,
+}
+
+export struct GameRow {
+    place: string,
+    name: string,
+    detail: string,
+    picture: image,
+    has-picture: bool,
+}
+
+export struct ServerRow {
+    job: string,
+    players: string,
+    share: float,
+    ping: string,
+    // Empty for a server that keeps up.
+    slow: string,
+    note: string,
+}
+
+export struct FindingRow {
+    game: string,
+    changes: string,
+    before: string,
+    after: string,
+    before-share: float,
+    after-share: float,
+    lows: string,
+    verdict: string,
+    clear: bool,
+}
+
+export struct SpeedRow {
+    name: string,
+    detail: string,
+    fps: string,
+    low: string,
+    ping: string,
+    share: float,
+}
+
+export struct Dialog {
+    // 0 none, 1 question, 2 lines, 3 paste flags, 4 game link, 5 played games, 6 progress, 7 welcome, 8 about
+    kind: int,
+    title: string,
+    body: string,
+    confirm: string,
+    cancel: string,
+    other: string,
+    error: string,
+}

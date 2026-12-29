@@ -1,0 +1,4470 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Name of a page
+msgid "Cursor and sky"
+msgstr "光标和天空"
+
+#. Name of a page
+msgid "Fonts and sounds"
+msgstr "字体和音效"
+
+#. Name of a page
+msgid "Graphics"
+msgstr "画面"
+
+#. Name of a page
+#. Heading on the page "FastFlags"
+msgid "FastFlags"
+msgstr "FastFlags"
+
+#. Name of a page
+#. Name of a setting: page "Mod packs", section "Your packs"
+#. What changed, in "{t} changed"
+msgid "Mod packs"
+msgstr "模组包"
+
+#. Name of a page
+msgid "Launching"
+msgstr "启动"
+
+#. Name of a page
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Overlay"
+msgstr "悬浮窗"
+
+#. Name of a page
+msgid "While playing"
+msgstr "玩游戏时"
+
+#. Name of a page
+msgid "Roblox version"
+msgstr "Roblox 版本"
+
+#. Name of a page
+msgid "Fastrap's look"
+msgstr "Fastrap 外观"
+
+#. Heading on the page "Cursor and sky"
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Cursor"
+msgstr "光标"
+
+#. Explains "Cursor": page "Cursor and sky", section "Cursor"
+msgid "The mouse pointer inside Roblox. Pick a shape and make it yours, or use a picture."
+msgstr "Roblox 里的鼠标指针。选个形状，调成你喜欢的样子，也可以用图片。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. What changed, in "{t} changed"
+msgid "Cursor picture"
+msgstr "光标图片"
+
+#. Explains "Cursor picture": page "Cursor and sky", section "Cursor"
+msgid "A square picture works best. The middle of the picture is the point that clicks."
+msgstr "正方形图片效果最好。图片正中间就是点击的位置。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Size"
+msgstr "大小"
+
+#. Explains "Size": page "Cursor and sky", section "Cursor"
+msgid "How large the cursor is drawn. Roblox's own arrow is about 32 px."
+msgstr "光标显示的大小。Roblox 自带的箭头约为 32 px。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Color"
+msgstr "颜色"
+
+#. Explains "Color": page "Cursor and sky", section "Cursor"
+msgid "The fill of the cursor."
+msgstr "光标的填充颜色。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Outline color"
+msgstr "描边颜色"
+
+#. Explains "Outline color": page "Cursor and sky", section "Cursor"
+msgid "A dark outline keeps a light cursor visible."
+msgstr "深色描边能让浅色光标更容易看清。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Outline width"
+msgstr "描边粗细"
+
+#. Explains "Outline width": page "Cursor and sky", section "Cursor"
+msgid "0 removes the outline."
+msgstr "设为 0 则没有描边。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Shift lock picture"
+msgstr "Shift 锁定图片"
+
+#. Explains "Shift lock picture": page "Cursor and sky", section "Cursor"
+msgid "What appears in the middle of the screen while shift lock is on."
+msgstr "开启 Shift 锁定时显示在屏幕中间的图片。"
+
+#. Name of a setting: page "Cursor and sky", section "Cursor"
+msgid "Text cursor picture"
+msgstr "文本光标图片"
+
+#. Explains "Text cursor picture": page "Cursor and sky", section "Cursor"
+msgid "What the mouse turns into over a text box."
+msgstr "鼠标移到输入框上时变成的样子。"
+
+#. Heading on the page "Cursor and sky"
+#. Name of a setting: page "Cursor and sky", section "Sky"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Sky"
+msgstr "天空"
+
+#. Explains "Sky": page "Cursor and sky", section "Sky"
+msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
+msgstr "替换 Roblox 的默认天空。自带天空的游戏不受影响。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Top of the sky"
+msgstr "天空顶部"
+
+#. Explains "Top of the sky": page "Cursor and sky", section "Sky"
+msgid "The color straight above you."
+msgstr "你头顶正上方的颜色。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Middle of the sky"
+msgstr "天空中部"
+
+#. Explains "Middle of the sky": page "Cursor and sky", section "Sky"
+msgid "The color halfway up."
+msgstr "天空半高处的颜色。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Horizon"
+msgstr "地平线"
+
+#. Explains "Horizon": page "Cursor and sky", section "Sky"
+msgid "The color where the sky meets the ground."
+msgstr "天空与地面相接处的颜色。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Stars"
+msgstr "星星"
+
+#. Explains "Stars": page "Cursor and sky", section "Sky"
+msgid "How many stars are drawn. 0% draws none."
+msgstr "显示多少星星。0% 则不显示。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Your own sky pictures"
+msgstr "你自己的天空图片"
+
+#. Explains "Your own sky pictures": page "Cursor and sky", section "Sky"
+msgid "A folder with the six files of a Roblox sky, named sky512_ft, bk, lf, rt, up and dn, as .tex or .dds textures."
+msgstr "包含 Roblox 天空六个文件的文件夹，文件名为 sky512_ft、bk、lf、rt、up 和 dn，格式为 .tex 或 .dds 纹理。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Sun picture"
+msgstr "太阳图片"
+
+#. Explains "Sun picture": page "Cursor and sky", section "Sky"
+msgid "Shown in games that use Roblox's default sun."
+msgstr "在使用 Roblox 默认太阳的游戏中显示。"
+
+#. Name of a setting: page "Cursor and sky", section "Sky"
+msgid "Moon picture"
+msgstr "月亮图片"
+
+#. Explains "Moon picture": page "Cursor and sky", section "Sky"
+msgid "Shown in games that use Roblox's default moon."
+msgstr "在使用 Roblox 默认月亮的游戏中显示。"
+
+#. Heading on the page "Fonts and sounds"
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Fonts"
+msgstr "字体"
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Font"
+msgstr "字体"
+
+#. Explains "Font": page "Fonts and sounds", section "Fonts"
+msgid "Used for chat, menus and names. Games that bring their own font keep it."
+msgstr "用于聊天、菜单和名字。自带字体的游戏不受影响。"
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Emoji"
+msgstr "表情符号"
+
+#. Explains "Emoji": page "Fonts and sounds", section "Fonts"
+msgid "Roblox's emoji, or those of another font."
+msgstr "使用 Roblox 的表情符号，或其他字体的表情符号。"
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. The value of a setting
+msgid "Roblox's own"
+msgstr "Roblox 自带"
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. Choice of "Language": page "Fastrap's look", section "Language"
+msgid "Windows"
+msgstr "Windows"
+
+#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+#. A sound, cursor, sky or font to choose
+msgid "Your own font"
+msgstr "你自己的字体"
+
+#. Name of a setting: page "Fonts and sounds", section "Fonts"
+msgid "Text size"
+msgstr "文字大小"
+
+#. Explains "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Larger text in Roblox's menus and in games that support it."
+msgstr "放大 Roblox 菜单里的文字，支持的游戏也会生效。"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Roblox decides"
+msgstr "由 Roblox 决定"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Medium"
+msgstr "中"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Large"
+msgstr "大"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Larger"
+msgstr "特大"
+
+#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+msgid "Largest"
+msgstr "最大"
+
+#. Heading on the page "Fonts and sounds"
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Sounds"
+msgstr "音效"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Death"
+msgstr "死亡"
+
+#. Explains "Death": page "Fonts and sounds", section "Sounds"
+msgid "Played when a character dies. The classic oof is still in Roblox's files."
+msgstr "角色死亡时播放。经典的 oof 音效还在 Roblox 的文件里。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Footsteps"
+msgstr "脚步"
+
+#. Explains "Footsteps": page "Fonts and sounds", section "Sounds"
+msgid "Played while walking."
+msgstr "走路时播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Jump"
+msgstr "跳跃"
+
+#. Explains "Jump": page "Fonts and sounds", section "Sounds"
+msgid "Played when jumping."
+msgstr "跳起时播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Landing"
+msgstr "落地"
+
+#. Explains "Landing": page "Fonts and sounds", section "Sounds"
+msgid "Played when landing after a jump."
+msgstr "跳跃后落地时播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Falling"
+msgstr "坠落"
+
+#. Explains "Falling": page "Fonts and sounds", section "Sounds"
+msgid "Played while falling."
+msgstr "下落过程中播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Swimming"
+msgstr "游泳"
+
+#. Explains "Swimming": page "Fonts and sounds", section "Sounds"
+msgid "Played while swimming."
+msgstr "游泳时播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Splash"
+msgstr "落水"
+
+#. Explains "Splash": page "Fonts and sounds", section "Sounds"
+msgid "Played when falling into water."
+msgstr "掉进水里时播放。"
+
+#. Name of a setting: page "Fonts and sounds", section "Sounds"
+msgid "Explosion"
+msgstr "爆炸"
+
+#. Explains "Explosion": page "Fonts and sounds", section "Sounds"
+msgid "Played by Roblox's built-in explosion."
+msgstr "Roblox 内置的爆炸会播放这个音效。"
+
+#. Heading on the page "Fonts and sounds"
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Volume"
+msgstr "音量"
+
+#. Explains "Volume": page "Fonts and sounds", section "Volume"
+msgid "The volume in Roblox's own menu."
+msgstr "Roblox 自己菜单里的音量。"
+
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Voice chat volume"
+msgstr "语音聊天音量"
+
+#. Explains "Voice chat volume": page "Fonts and sounds", section "Volume"
+msgid "How loud other players' voices are."
+msgstr "其他玩家说话的音量。"
+
+#. Name of a setting: page "Fonts and sounds", section "Volume"
+msgid "Party voice volume"
+msgstr "组队语音音量"
+
+#. Explains "Party voice volume": page "Fonts and sounds", section "Volume"
+msgid "How loud the voices in your party are."
+msgstr "你队伍里的人说话的音量。"
+
+#. Heading on the page "Graphics"
+msgid "Frames and quality"
+msgstr "帧率和画质"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Frame cap"
+msgstr "帧率上限"
+
+#. Explains "Frame cap": page "Graphics", section "Frames and quality"
+msgid "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat."
+msgstr "Roblox 每秒最多绘制多少帧。超过屏幕刷新率后，鼠标可能还会更顺滑，但电脑会更热。"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Graphics level"
+msgstr "画质等级"
+
+#. Explains "Graphics level": page "Graphics", section "Frames and quality"
+msgid "The slider from Roblox's own menu. Lower levels run faster."
+msgstr "就是 Roblox 菜单里的那个滑块。等级越低越流畅。"
+
+#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
+msgid "Set to Auto"
+msgstr "设为自动"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "When your PC is slow, keep"
+msgstr "电脑卡时优先保证"
+
+#. Explains "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "What Roblox protects when your PC cannot keep up."
+msgstr "电脑跟不上时，Roblox 优先保证什么。"
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Frames"
+msgstr "帧率"
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Balance"
+msgstr "平衡"
+
+#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+msgid "Looks"
+msgstr "画质"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Force a quality level"
+msgstr "强制细节等级"
+
+#. Explains "Force a quality level": page "Graphics", section "Frames and quality"
+msgid "Fixes the detail level from 1 to 21, whatever the graphics level says. This lets you see far with low effects, or the other way round."
+msgstr "不管画质等级怎么设，都把细节固定在 1 到 21 级。这样可以特效低但看得远，或者反过来。"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Smooth edges"
+msgstr "平滑边缘"
+
+#. Explains "Smooth edges": page "Graphics", section "Frames and quality"
+msgid "Anti-aliasing. 4x looks smoothest and costs the most."
+msgstr "也就是抗锯齿。4x 最平滑，也最吃性能。"
+
+#. Choice of "Smooth edges": page "Graphics", section "Frames and quality"
+#. Choice of "Shift lock": page "While playing", section "Controls and menus"
+#. The value of a setting
+msgid "Off"
+msgstr "关闭"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Texture quality"
+msgstr "纹理质量"
+
+#. Explains "Texture quality": page "Graphics", section "Frames and quality"
+msgid "How sharp surfaces are. Lower needs less graphics memory."
+msgstr "物体表面的清晰程度。越低越省显存。"
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Lowest"
+msgstr "最低"
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+msgid "Low"
+msgstr "低"
+
+#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "High"
+msgstr "高"
+
+#. Name of a setting: page "Graphics", section "Frames and quality"
+msgid "Keep detail on far objects"
+msgstr "远处物体保持细节"
+
+#. Explains "Keep detail on far objects": page "Graphics", section "Frames and quality"
+msgid "How far away built shapes keep their full detail. Higher looks better and runs slower."
+msgstr "搭建的物体在多远之内保持完整细节。越高越好看，也越卡。"
+
+#. Heading on the page "Graphics"
+msgid "World"
+msgstr "世界"
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Grass distance"
+msgstr "草的显示距离"
+
+#. Explains "Grass distance": page "Graphics", section "World"
+msgid "How far away terrain grass is drawn. 0 removes it."
+msgstr "地形上的草能显示多远。设为 0 则不显示草。"
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Grass movement"
+msgstr "草的摆动"
+
+#. Explains "Grass movement": page "Graphics", section "World"
+msgid "How much grass sways while \"Reduce motion\" is on. 0 keeps it still."
+msgstr "开启“减少动态效果”时草的摆动幅度。设为 0 则静止不动。"
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Plain gray sky"
+msgstr "纯灰天空"
+
+#. Explains "Plain gray sky": page "Graphics", section "World"
+msgid "Replaces every sky with flat gray, also in games that bring their own."
+msgstr "把所有天空换成纯灰色，自带天空的游戏也一样。"
+
+#. Name of a setting: page "Graphics", section "World"
+msgid "Freeze lighting updates"
+msgstr "停止更新光照"
+
+#. Explains "Freeze lighting updates": page "Graphics", section "World"
+msgid "Stops older voxel lighting from updating. Faster, but shadows no longer follow changes."
+msgstr "不再更新旧版体素光照。更流畅，但阴影不会再跟着变化。"
+
+#. Heading on the page "Graphics"
+msgid "Graphics card"
+msgstr "显卡"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Renderer"
+msgstr "渲染方式"
+
+#. Explains "Renderer": page "Graphics", section "Graphics card"
+msgid "How Roblox talks to your graphics card. Try another one if you see glitches or stutter."
+msgstr "Roblox 使用显卡的方式。如果画面出错或卡顿，可以换一个试试。"
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "Direct3D 11"
+msgstr "Direct3D 11"
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#. Choice of "Renderer": page "Graphics", section "Graphics card"
+msgid "OpenGL"
+msgstr "OpenGL"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Which graphics card"
+msgstr "使用哪块显卡"
+
+#. Explains "Which graphics card": page "Graphics", section "Graphics card"
+msgid "On laptops with two graphics cards, picks the one Windows gives Roblox."
+msgstr "在有两块显卡的笔记本上，选择 Windows 分配给 Roblox 的那一块。"
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Windows decides"
+msgstr "由 Windows 决定"
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Power saving"
+msgstr "节能"
+
+#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+msgid "Fastest"
+msgstr "最快"
+
+#. Name of a setting: page "Graphics", section "Graphics card"
+msgid "Priority"
+msgstr "优先级"
+
+#. Explains "Priority": page "Graphics", section "Graphics card"
+msgid "Lets Roblox go first when the processor is busy."
+msgstr "CPU 繁忙时让 Roblox 优先运行。"
+
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "Normal"
+msgstr "正常"
+
+#. Choice of "Priority": page "Graphics", section "Graphics card"
+msgid "Above normal"
+msgstr "高于正常"
+
+#. Heading on the page "Graphics"
+msgid "Window"
+msgstr "窗口"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Start in fullscreen"
+msgstr "全屏启动"
+
+#. Explains "Start in fullscreen": page "Graphics", section "Window"
+msgid "Whether Roblox opens in fullscreen."
+msgstr "Roblox 打开时是否全屏。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Start maximized"
+msgstr "最大化启动"
+
+#. Explains "Start maximized": page "Graphics", section "Window"
+msgid "Whether the window fills the desktop when Roblox opens."
+msgstr "Roblox 打开时窗口是否占满桌面。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Borderless window"
+msgstr "无边框窗口"
+
+#. Explains "Borderless window": page "Graphics", section "Window"
+msgid "Fills the screen without a title bar, so switching to other windows is instant."
+msgstr "没有标题栏，铺满整个屏幕，切换到其他窗口不用等。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Turn off fullscreen optimizations"
+msgstr "禁用全屏优化"
+
+#. Explains "Turn off fullscreen optimizations": page "Graphics", section "Window"
+msgid "A Windows feature that can add input delay on some PCs."
+msgstr "这是 Windows 的一项功能，在部分电脑上可能增加输入延迟。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Ignore display scaling"
+msgstr "忽略显示缩放"
+
+#. Explains "Ignore display scaling": page "Graphics", section "Window"
+msgid "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower."
+msgstr "Windows 缩放设为 125% 或更高时，仍按屏幕的完整分辨率绘制。更清晰，但更慢。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window size"
+msgstr "窗口大小"
+
+#. Explains "Window size": page "Graphics", section "Window"
+msgid "The size Roblox opens at, such as 1600x900. Leave it empty to keep Roblox's own."
+msgstr "Roblox 打开时的窗口大小，例如 1600x900。留空则由 Roblox 决定。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Open on screen"
+msgstr "在哪个屏幕打开"
+
+#. Explains "Open on screen": page "Graphics", section "Window"
+msgid "Which screen Roblox opens on. 0 leaves it to Windows."
+msgstr "Roblox 在哪个屏幕上打开。0 表示由 Windows 决定。"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window title"
+msgstr "窗口标题"
+
+#. Explains "Window title": page "Graphics", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr "显示在 Roblox 标题栏和任务栏上的名字。"
+
+#. Example in the empty box of "Window title": page "Graphics", section "Window"
+msgid "Roblox"
+msgstr "Roblox"
+
+#. Name of a setting: page "Graphics", section "Window"
+msgid "Window icon"
+msgstr "窗口图标"
+
+#. Explains "Window icon": page "Graphics", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr "Roblox 运行时任务栏上的图标。"
+
+#. Name of a setting: page "FastFlags", section "FastFlags"
+msgid "Use FastFlags"
+msgstr "使用 FastFlags"
+
+#. Explains "Use FastFlags": page "FastFlags", section "FastFlags"
+msgid "Turn this off to start Roblox without any of your flags, without losing them."
+msgstr "关闭后，启动 Roblox 时不带任何 FastFlag，但 FastFlag 不会丢失。"
+
+#. Name of a setting: page "FastFlags", section "FastFlags"
+msgid "Your flags"
+msgstr "你的 FastFlag"
+
+#. Explains "Your flags": page "FastFlags", section "FastFlags"
+msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
+msgstr "Roblox 的隐藏设置。Roblox 只认它公开列表里的 FastFlag，其余的会被 Fastrap 标为已忽略。"
+
+#. Heading on the page "Mod packs"
+msgid "Your packs"
+msgstr "你的模组包"
+
+#. Explains "Mod packs": page "Mod packs", section "Your packs"
+msgid "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file."
+msgstr "覆盖在 Roblox 上的文件夹。拖动可以调整顺序：两个模组包改了同一个文件时，排在下面的生效。"
+
+#. Name of a setting: page "Mod packs", section "Your packs"
+#. A dialog: its title, what it says, and its buttons
+msgid "Add a mod pack"
+msgstr "添加模组包"
+
+#. Explains "Add a mod pack": page "Mod packs", section "Your packs"
+msgid "Takes a folder or a .zip laid out like the Roblox folder."
+msgstr "可以是文件夹或 .zip，里面的结构要和 Roblox 文件夹一样。"
+
+#. Name of a setting: page "Mod packs", section "Your packs"
+msgid "Open the mods folder"
+msgstr "打开模组文件夹"
+
+#. Explains "Open the mods folder": page "Mod packs", section "Your packs"
+msgid "Every pack is a folder here. You can change files by hand."
+msgstr "每个模组包都是这里的一个文件夹。你可以手动修改文件。"
+
+#. Heading on the page "Mod packs"
+msgid "Single files"
+msgstr "单个文件"
+
+#. Name of a setting: page "Mod packs", section "Single files"
+msgid "Avatar editor room"
+msgstr "虚拟形象编辑器房间"
+
+#. Explains "Avatar editor room": page "Mod packs", section "Single files"
+msgid "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room."
+msgstr "Roblox 应用里显示在虚拟形象背后的 .rbxl 场景。请使用你自己的文件，例如旧版房间的副本。"
+
+#. Heading on the page "Launching"
+#. Example in the empty box of "Text": page "Launching", section "Launch screen"
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Starting Roblox"
+msgstr "启动 Roblox"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+#. In the window (welcome.slint)
+msgid "Use Fastrap for Play on roblox.com"
+msgstr "用 Fastrap 打开 roblox.com 上的游戏"
+
+#. Explains "Use Fastrap for Play on roblox.com": page "Launching", section "Starting Roblox"
+msgid "Play on roblox.com starts Roblox through Fastrap. Turning this off gives the links back to whatever had them."
+msgstr "在 roblox.com 上点开始游戏时，会通过 Fastrap 启动 Roblox。关闭后，链接会还给原来的应用。"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Sign in through your browser"
+msgstr "通过浏览器登录"
+
+#. Explains "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "A game you start from Fastrap opens on roblox.com first. Press Play there, and Roblox is signed in with your browser's account. Fastrap never sees your login."
+msgstr "从 Fastrap 启动的游戏会先在 roblox.com 上打开。在那里点开始游戏，Roblox 就会用浏览器里的账号登录。Fastrap 看不到你的登录信息。"
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "When signed out"
+msgstr "未登录时"
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+msgid "Always"
+msgstr "总是"
+
+#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "Never"
+msgstr "从不"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Ask before leaving a game"
+msgstr "离开游戏前询问"
+
+#. Explains "Ask before leaving a game": page "Launching", section "Starting Roblox"
+msgid "Warns you when opening another game would close the one you are in."
+msgstr "打开另一个游戏会关掉当前游戏时，先提醒你。"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "After pressing Start Roblox"
+msgstr "点击“启动 Roblox”后"
+
+#. Explains "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "What this window does."
+msgstr "这个窗口会怎么做。"
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "Stay open"
+msgstr "保持打开"
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+msgid "Minimize"
+msgstr "最小化"
+
+#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. In the window (lists.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Close"
+msgstr "关闭"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Use the website's language"
+msgstr "使用网站的语言"
+
+#. Explains "Use the website's language": page "Launching", section "Starting Roblox"
+msgid "Starts Roblox in the language of roblox.com, also when Roblox does not officially support it."
+msgstr "用 roblox.com 的语言启动 Roblox，即使 Roblox 没有正式支持这种语言。"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Keep Roblox in the background"
+msgstr "让 Roblox 留在后台"
+
+#. Explains "Keep Roblox in the background": page "Launching", section "Starting Roblox"
+msgid "Whether Roblox starts with Windows and stays in the tray."
+msgstr "Roblox 是否随 Windows 启动并留在托盘中。"
+
+#. Name of a setting: page "Launching", section "Starting Roblox"
+msgid "Roblox app theme"
+msgstr "Roblox 应用主题"
+
+#. Explains "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "The colors of Roblox's own menus."
+msgstr "Roblox 自己菜单的颜色。"
+
+#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "Dark"
+msgstr "深色"
+
+#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
+msgid "Light"
+msgstr "浅色"
+
+#. Heading on the page "Launching"
+#. Name of a setting: page "Launching", section "Launch screen"
+#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
+msgid "Launch screen"
+msgstr "启动画面"
+
+#. Explains "Launch screen": page "Launching", section "Launch screen"
+msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
+msgstr "Roblox 启动时你看到的画面。先选一个样式，再在下面随意修改。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "试一试"
+
+#. Explains "Try it": page "Launching", section "Launch screen"
+msgid "Shows the launch screen for a few seconds without starting Roblox."
+msgstr "显示几秒启动画面，不会启动 Roblox。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Shape"
+msgstr "形状"
+
+#. Explains "Shape": page "Launching", section "Launch screen"
+msgid "The layout of the launch screen."
+msgstr "启动画面的布局。"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. Choice of "Shape": page "Overlay", section "Style"
+#. The name of a launch screen style
+msgid "Card"
+msgstr "卡片"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. The name of a launch screen style
+msgid "Strip"
+msgstr "横条"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+#. The name of a launch screen style
+msgid "Poster"
+msgstr "海报"
+
+#. Choice of "Shape": page "Launching", section "Launch screen"
+msgid "Whole screen"
+msgstr "整个屏幕"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Place"
+msgstr "位置"
+
+#. Explains "Place": page "Launching", section "Launch screen"
+msgid "Where it appears."
+msgstr "显示在哪里。"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Center"
+msgstr "居中"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top"
+msgstr "顶部"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom"
+msgstr "底部"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom left"
+msgstr "左下"
+
+#. Choice of "Place": page "Launching", section "Launch screen"
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Bottom right"
+msgstr "右下"
+
+#. Explains "Size": page "Launching", section "Launch screen"
+#. Explains "Size": page "Overlay", section "Style"
+msgid "How large it is."
+msgstr "显示得多大。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Text"
+msgstr "文字"
+
+#. Explains "Text": page "Launching", section "Launch screen"
+msgid "Write {game} where the game's name should go."
+msgstr "在想显示游戏名字的地方写上 {game}。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show the text"
+msgstr "显示文字"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show what is happening"
+msgstr "显示当前进展"
+
+#. Explains "Show what is happening": page "Launching", section "Launch screen"
+msgid "The line under the text, such as \"Downloading\"."
+msgstr "文字下面的那一行，例如“正在下载”。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show the percentage"
+msgstr "显示百分比"
+
+#. Explains "Show the percentage": page "Launching", section "Launch screen"
+msgid "Only appears while something is being downloaded."
+msgstr "只在下载时出现。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show a Cancel button"
+msgstr "显示取消按钮"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Show a logo"
+msgstr "显示徽标"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Logo"
+msgstr "徽标"
+
+#. Explains "Logo": page "Launching", section "Launch screen"
+msgid "Your own picture instead of Fastrap's."
+msgstr "用你自己的图片代替 Fastrap 的徽标。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Progress"
+msgstr "进度"
+
+#. Explains "Progress": page "Launching", section "Launch screen"
+msgid "How progress is drawn."
+msgstr "进度的显示方式。"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "长条"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+msgid "Edge"
+msgstr "边缘"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. A sound, cursor, sky or font to choose
+msgid "Ring"
+msgstr "圆环"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+msgid "Dots"
+msgstr "圆点"
+
+#. Choice of "Progress": page "Launching", section "Launch screen"
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+#. The value of a setting
+msgid "None"
+msgstr "无"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Background picture"
+msgstr "背景图片"
+
+#. Explains "Background picture": page "Launching", section "Launch screen"
+msgid "Fills the launch screen behind the text."
+msgstr "铺满启动画面，显示在文字后面。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Darken the picture"
+msgstr "调暗图片"
+
+#. Explains "Darken the picture": page "Launching", section "Launch screen"
+msgid "Keeps the text readable on a busy picture."
+msgstr "图片很花时也能看清文字。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Background"
+msgstr "背景"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Text color"
+msgstr "文字颜色"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Quiet text color"
+msgstr "次要文字颜色"
+
+#. Explains "Quiet text color": page "Launching", section "Launch screen"
+msgid "Used for the status line."
+msgstr "用于显示状态的那一行。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Progress color"
+msgstr "进度颜色"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Empty progress color"
+msgstr "进度空白部分颜色"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Corner radius"
+msgstr "圆角大小"
+
+#. Explains "Corner radius": page "Launching", section "Launch screen"
+#. Explains "Overlay corners": page "Overlay", section "Colors and text"
+#. Explains "Corner radius": page "Fastrap's look", section "Size and shape"
+msgid "0 makes square corners."
+msgstr "设为 0 则为直角。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Border"
+msgstr "边框"
+
+#. Explains "Border": page "Launching", section "Launch screen"
+msgid "A thin line around the launch screen."
+msgstr "启动画面四周的细线。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Launch screen font"
+msgstr "启动画面字体"
+
+#. Explains "Launch screen font": page "Launching", section "Launch screen"
+#. Explains "Window font": page "Fastrap's look", section "Size and shape"
+msgid "Any font installed in Windows."
+msgstr "可以用 Windows 里安装的任何字体。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Keep it above other windows"
+msgstr "显示在其他窗口上面"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Only when downloading"
+msgstr "仅在下载时显示"
+
+#. Explains "Only when downloading": page "Launching", section "Launch screen"
+msgid "Skips the launch screen when Roblox is already up to date."
+msgstr "Roblox 已是最新版本时，不显示启动画面。"
+
+#. Name of a setting: page "Launching", section "Launch screen"
+msgid "Save as your own style"
+msgstr "保存为你自己的样式"
+
+#. Explains "Save as your own style": page "Launching", section "Launch screen"
+msgid "Adds the launch screen as it is now to the styles above."
+msgstr "把现在的启动画面加到上面的样式里。"
+
+#. Heading on the page "Launching"
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Put Fastrap on the desktop"
+msgstr "把 Fastrap 放到桌面"
+
+#. Explains "Put Fastrap on the desktop": page "Launching", section "Shortcuts"
+#. Explains "Put Fastrap in the Start menu": page "Launching", section "Shortcuts"
+msgid "Opens these settings."
+msgstr "打开这些设置。"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Put Fastrap in the Start menu"
+msgstr "把 Fastrap 放到开始菜单"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Make a Roblox shortcut"
+msgstr "创建 Roblox 快捷方式"
+
+#. Explains "Make a Roblox shortcut": page "Launching", section "Shortcuts"
+msgid "Starts the Roblox app through Fastrap, from the desktop."
+msgstr "从桌面通过 Fastrap 启动 Roblox 应用。"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+#. A dialog: its title, what it says, and its buttons
+msgid "Make a shortcut to a game"
+msgstr "创建游戏快捷方式"
+
+#. Explains "Make a shortcut to a game": page "Launching", section "Shortcuts"
+msgid "Paste a game's link and get an icon on the desktop that opens it straight away."
+msgstr "粘贴游戏链接，桌面上就会有一个能直接打开它的图标。"
+
+#. Name of a setting: page "Launching", section "Shortcuts"
+msgid "Save Fastrap's icons"
+msgstr "保存 Fastrap 的图标"
+
+#. Explains "Save Fastrap's icons": page "Launching", section "Shortcuts"
+msgid "Writes the icons as .ico files, to use on your own shortcuts."
+msgstr "把图标存为 .ico 文件，可以用在你自己的快捷方式上。"
+
+#. Heading on the page "Overlay"
+msgid "In the game"
+msgstr "游戏内"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Show the overlay"
+msgstr "显示悬浮窗"
+
+#. Explains "Show the overlay": page "Overlay", section "In the game"
+msgid "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox."
+msgstr "在游戏上方显示 FPS、延迟和服务器位置。帧数由 Windows 统计，Fastrap 只是在上面显示一个窗口，完全不碰 Roblox。"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Key to show and hide it"
+msgstr "显示和隐藏的按键"
+
+#. Explains "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Works while Roblox is in front. The game does not see this key."
+msgstr "Roblox 在最前面时有效。游戏不会收到这个按键。"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Insert"
+msgstr "Insert"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Shift + F6"
+msgstr "Shift + F6"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Shift + F8"
+msgstr "Shift + F8"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Ctrl + F8"
+msgstr "Ctrl + F8"
+
+#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
+msgid "Alt + F8"
+msgstr "Alt + F8"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Leave it out of recordings"
+msgstr "录屏时不显示"
+
+#. Explains "Leave it out of recordings": page "Overlay", section "In the game"
+msgid "You see the overlay, but screenshots, recordings and streams do not."
+msgstr "你能看到悬浮窗，但截图、录屏和直播里不会出现。"
+
+#. Name of a setting: page "Overlay", section "In the game"
+msgid "Allow frame counting"
+msgstr "允许统计帧数"
+
+#. Explains "Allow frame counting": page "Overlay", section "In the game"
+msgid "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows."
+msgstr "Windows 只允许部分账户统计其他程序的帧数。这需要管理员同意一次，下次登录 Windows 后生效。"
+
+#. Heading on the page "Overlay"
+msgid "Style"
+msgstr "样式"
+
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Overlay style"
+msgstr "悬浮窗样式"
+
+#. Explains "Overlay style": page "Overlay", section "Style"
+msgid "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview."
+msgstr "悬浮窗的样子。先选一个，再在下面随意修改。也可以在预览里拖动它。"
+
+#. Explains "Shape": page "Overlay", section "Style"
+msgid "A card, one line, or text without a background."
+msgstr "卡片、单行，或没有背景的文字。"
+
+#. Choice of "Shape": page "Overlay", section "Style"
+msgid "One line"
+msgstr "单行"
+
+#. Choice of "Shape": page "Overlay", section "Style"
+msgid "Text only"
+msgstr "仅文字"
+
+#. Explains "Place": page "Overlay", section "Style"
+msgid "Where it sits in the game. Drag it in the preview to put it anywhere."
+msgstr "在游戏中的位置。在预览里拖动，可以放到任何地方。"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top left"
+msgstr "左上"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Top right"
+msgstr "右上"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Left"
+msgstr "左侧"
+
+#. Choice of "Place": page "Overlay", section "Style"
+msgid "Right"
+msgstr "右侧"
+
+#. Name of a setting: page "Overlay", section "Style"
+msgid "Distance from the edge"
+msgstr "与边缘的距离"
+
+#. Heading on the page "Overlay"
+msgid "What it shows"
+msgstr "显示内容"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "FPS"
+msgstr "FPS"
+
+#. Explains "FPS": page "Overlay", section "What it shows"
+msgid "How many frames Roblox drew in the last second."
+msgstr "Roblox 在过去一秒内绘制了多少帧。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Frame graph"
+msgstr "帧时间曲线"
+
+#. Explains "Frame graph": page "Overlay", section "What it shows"
+msgid "A line of how long the slowest frames took. Peaks are the stutters you feel."
+msgstr "显示最慢的几帧用了多久。尖峰就是你感觉到的卡顿。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A label in the overlay in the game. It has to be short
+msgid "1% low"
+msgstr "1% Low"
+
+#. Explains "1% low": page "Overlay", section "What it shows"
+msgid "FPS during the slowest hundredth of the frames. Close to the FPS means it runs smoothly."
+msgstr "最慢的 1% 帧对应的 FPS。越接近 FPS，说明越流畅。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Frame time"
+msgstr "帧时间"
+
+#. Explains "Frame time": page "Overlay", section "What it shows"
+msgid "How many milliseconds one frame takes."
+msgstr "一帧需要多少毫秒。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. In the window (tools.slint)
+#. A label in the overlay in the game. It has to be short
+msgid "Ping"
+msgstr "延迟"
+
+#. Explains "Ping": page "Overlay", section "What it shows"
+msgid "The time to Roblox's data center and back. Roblox's own number adds the game's work on top."
+msgstr "到 Roblox 数据中心来回一趟的时间。Roblox 自己显示的数字还包括游戏处理的时间。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Lost pings"
+msgstr "丢包"
+
+#. Explains "Lost pings": page "Overlay", section "What it shows"
+msgid "The share of pings that did not come back in the last minute. Anything above 0 can feel like rubber-banding."
+msgstr "过去一分钟内没有返回的数据包比例。只要高于 0，就可能感觉人物被拉回原处。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Server's city"
+msgstr "服务器所在城市"
+
+#. Explains "Server's city": page "Overlay", section "What it shows"
+msgid "Looks the server's address up at ipinfo.io."
+msgstr "通过 ipinfo.io 查询服务器地址。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Map"
+msgstr "地图"
+
+#. Explains "Map": page "Overlay", section "What it shows"
+msgid "A small map with a dot where the server is. Only in the card."
+msgstr "一张小地图，用圆点标出服务器的位置。仅在卡片中显示。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Age of the server"
+msgstr "开服时长"
+
+#. Explains "Age of the server": page "Overlay", section "What it shows"
+msgid "How long the server has been running. Old servers can be slower."
+msgstr "服务器已经运行了多久。开得太久的服务器可能会变卡。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+msgid "Time played"
+msgstr "游玩时长"
+
+#. Explains "Time played": page "Overlay", section "What it shows"
+msgid "Since you joined the game."
+msgstr "从你加入游戏算起。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Clock"
+msgstr "时钟"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Processor"
+msgstr "CPU"
+
+#. Explains "Processor": page "Overlay", section "What it shows"
+msgid "How busy the whole PC's processor is."
+msgstr "整台电脑的 CPU 有多忙。"
+
+#. Name of a setting: page "Overlay", section "What it shows"
+#. A label in the overlay in the game. It has to be short
+msgid "Memory"
+msgstr "内存"
+
+#. Explains "Memory": page "Overlay", section "What it shows"
+msgid "How much memory Roblox uses."
+msgstr "Roblox 占用了多少内存。"
+
+#. Heading on the page "Overlay"
+msgid "Colors and text"
+msgstr "颜色和文字"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+#. The name of an overlay style
+msgid "Numbers"
+msgstr "数字"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Labels"
+msgstr "标签"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Graph"
+msgstr "曲线"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay background"
+msgstr "悬浮窗背景"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "How solid the background is"
+msgstr "背景不透明度"
+
+#. Explains "How solid the background is": page "Overlay", section "Colors and text"
+msgid "0% leaves only the text."
+msgstr "0% 则只剩文字。"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay corners"
+msgstr "悬浮窗圆角"
+
+#. Name of a setting: page "Overlay", section "Colors and text"
+msgid "Overlay font"
+msgstr "悬浮窗字体"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Heading on the page "Overlay"
+msgid "When something is wrong"
+msgstr "状态不好时"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Color numbers that are bad"
+msgstr "数值变差时变色"
+
+#. Explains "Color numbers that are bad": page "Overlay", section "When something is wrong"
+msgid "FPS and ping change color past the limits below."
+msgstr "FPS 和延迟超出下面的界限时会变色。"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Warning color"
+msgstr "警告颜色"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "FPS below"
+msgstr "FPS 低于"
+
+#. Name of a setting: page "Overlay", section "When something is wrong"
+msgid "Ping above"
+msgstr "延迟高于"
+
+#. Heading on the page "Overlay"
+#. Name of a page, in the sidebar
+msgid "Speed reports"
+msgstr "流畅度报告"
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "Measure how games run"
+msgstr "测量游戏流畅度"
+
+#. Explains "Measure how games run": page "Overlay", section "Speed reports"
+msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
+msgstr "为玩过的每个游戏记录平均 FPS、最慢的时刻和延迟，只保存在这台电脑上。"
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "Sum it up after each game"
+msgstr "每次玩完后总结"
+
+#. Explains "Sum it up after each game": page "Overlay", section "Speed reports"
+msgid "A notification with the FPS and ping when you leave a game."
+msgstr "离开游戏时，用通知显示 FPS 和延迟。"
+
+#. Name of a setting: page "Overlay", section "Speed reports"
+msgid "See your speed reports"
+msgstr "查看流畅度报告"
+
+#. Explains "See your speed reports": page "Overlay", section "Speed reports"
+msgid "Which games run well, and whether a setting you changed made them faster."
+msgstr "看看哪些游戏运行流畅，以及你改的设置有没有让它们更快。"
+
+#. Heading on the page "While playing"
+msgid "Follow the game"
+msgstr "跟踪游戏"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Know which game is running"
+msgstr "识别正在运行的游戏"
+
+#. Explains "Know which game is running": page "While playing", section "Follow the game"
+msgid "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it."
+msgstr "读取 Roblox 在这台电脑上写的日志。服务器位置、玩过的游戏和 Discord 都需要它。"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Icon next to the clock"
+msgstr "时钟旁边的图标"
+
+#. Explains "Icon next to the clock": page "While playing", section "Follow the game"
+msgid "Shows the current server and lets you copy its link or stop following."
+msgstr "显示当前服务器，还可以复制它的链接或停止跟踪。"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Say where the server is"
+msgstr "提示服务器位置"
+
+#. Explains "Say where the server is": page "While playing", section "Follow the game"
+msgid "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io."
+msgstr "加入时用通知显示服务器所在的城市和国家。通过 ipinfo.io 查询地址。"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Remember games you played"
+msgstr "记住玩过的游戏"
+
+#. Explains "Remember games you played": page "While playing", section "Follow the game"
+msgid "Keeps a list on this PC only."
+msgstr "列表只保存在这台电脑上。"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Show played games"
+msgstr "显示玩过的游戏"
+
+#. Explains "Show played games": page "While playing", section "Follow the game"
+msgid "Lets you go back to a game, or to the server you just left."
+msgstr "让你回到玩过的游戏，或刚离开的服务器。"
+
+#. Name of a setting: page "While playing", section "Follow the game"
+msgid "Forget played games"
+msgstr "清除玩过的游戏"
+
+#. Explains "Forget played games": page "While playing", section "Follow the game"
+msgid "Empties the list."
+msgstr "清空列表。"
+
+#. Heading on the page "While playing"
+msgid "Discord"
+msgstr "Discord"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Show Roblox on your profile"
+msgstr "在个人资料上显示 Roblox"
+
+#. Explains "Show Roblox on your profile": page "While playing", section "Discord"
+msgid "Tells the Discord app on this PC what you are playing."
+msgstr "告诉这台电脑上的 Discord 你在玩什么。"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Discord application ID"
+msgstr "Discord 应用 ID"
+
+#. Explains "Discord application ID": page "While playing", section "Discord"
+msgid "Discord needs an application to show a status. Make one in the Discord developer portal and paste its ID."
+msgstr "Discord 需要一个应用才能显示状态。请在 Discord 开发者平台创建一个，然后粘贴它的 ID。"
+
+#. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
+msgid "Numbers from Discord"
+msgstr "Discord 给出的数字"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Show which game"
+msgstr "显示在玩哪个游戏"
+
+#. Explains "Show which game": page "While playing", section "Discord"
+msgid "Off only says that you are playing Roblox."
+msgstr "关闭后只显示你在玩 Roblox。"
+
+#. Name of a setting: page "While playing", section "Discord"
+msgid "Let people join you"
+msgstr "允许别人加入你"
+
+#. Explains "Let people join you": page "While playing", section "Discord"
+msgid "Adds a button that takes others to your server. Never shown for private servers."
+msgstr "添加一个按钮，让别人进入你所在的服务器。私人服务器不会显示。"
+
+#. Heading on the page "While playing"
+#. What changed, in "{t} changed"
+msgid "Programs"
+msgstr "程序"
+
+#. Name of a setting: page "While playing", section "Programs"
+msgid "Open with Roblox"
+msgstr "随 Roblox 一起打开"
+
+#. Explains "Open with Roblox": page "While playing", section "Programs"
+msgid "Programs that start with Roblox, and can close with it."
+msgstr "随 Roblox 一起启动的程序，也可以随它一起关闭。"
+
+#. Heading on the page "While playing"
+msgid "Controls and menus"
+msgstr "操作和菜单"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Mouse sensitivity"
+msgstr "鼠标灵敏度"
+
+#. Explains "Mouse sensitivity": page "While playing", section "Controls and menus"
+msgid "The camera speed in Roblox's own menu."
+msgstr "Roblox 自己菜单里的镜头速度。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Controller sensitivity"
+msgstr "手柄灵敏度"
+
+#. Explains "Controller sensitivity": page "While playing", section "Controls and menus"
+msgid "The camera speed with a controller."
+msgstr "使用手柄时的镜头速度。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Vibration"
+msgstr "震动"
+
+#. Explains "Vibration": page "While playing", section "Controls and menus"
+msgid "How strongly a controller shakes."
+msgstr "手柄震动的强度。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Shift lock"
+msgstr "Shift 锁定"
+
+#. Explains "Shift lock": page "While playing", section "Controls and menus"
+msgid "Whether Shift locks the mouse in games that allow it."
+msgstr "在允许的游戏里，按 Shift 是否锁定鼠标。"
+
+#. Choice of "Shift lock": page "While playing", section "Controls and menus"
+#. The value of a setting
+msgid "On"
+msgstr "开启"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Camera"
+msgstr "镜头"
+
+#. Explains "Camera": page "While playing", section "Controls and menus"
+msgid "How the camera follows you."
+msgstr "镜头跟随你的方式。"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Set to Default"
+msgstr "设为默认"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Classic"
+msgstr "经典"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Follow"
+msgstr "跟随"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Orbital"
+msgstr "环绕"
+
+#. Choice of "Camera": page "While playing", section "Controls and menus"
+msgid "Toggle"
+msgstr "切换"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Movement"
+msgstr "移动方式"
+
+#. Explains "Movement": page "While playing", section "Controls and menus"
+msgid "Walk with the keyboard or by clicking the ground."
+msgstr "用键盘走路，或点击地面走路。"
+
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Keyboard"
+msgstr "键盘"
+
+#. Choice of "Movement": page "While playing", section "Controls and menus"
+msgid "Click to move"
+msgstr "点击移动"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Invert the camera"
+msgstr "反转镜头"
+
+#. Explains "Invert the camera": page "While playing", section "Controls and menus"
+msgid "Moving up looks down."
+msgstr "向上移动时往下看。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show performance stats"
+msgstr "显示性能数据"
+
+#. Explains "Show performance stats": page "While playing", section "Controls and menus"
+msgid "The bar with memory, processor and ping."
+msgstr "显示内存、CPU 和延迟的那一条。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show chat"
+msgstr "显示聊天"
+
+#. Explains "Show chat": page "While playing", section "Controls and menus"
+msgid "Whether the chat starts open."
+msgstr "进入游戏时是否打开聊天。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show the player list"
+msgstr "显示玩家列表"
+
+#. Explains "Show the player list": page "While playing", section "Controls and menus"
+msgid "Whether the leaderboard starts open."
+msgstr "进入游戏时是否打开排行榜。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Show player names"
+msgstr "显示玩家名字"
+
+#. Explains "Show player names": page "While playing", section "Controls and menus"
+msgid "The names above characters."
+msgstr "角色头顶上的名字。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Menu background"
+msgstr "菜单背景"
+
+#. Explains "Menu background": page "While playing", section "Controls and menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Roblox 菜单背景的不透明程度。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Reduce motion"
+msgstr "减少动态效果"
+
+#. Explains "Reduce motion": page "While playing", section "Controls and menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "减少 Roblox 菜单里会动的效果。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Keyboard menu navigation"
+msgstr "用键盘操作菜单"
+
+#. Explains "Keyboard menu navigation": page "While playing", section "Controls and menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "按 \\ 键时，是否可以选择屏幕上的按钮。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "VR"
+msgstr "VR"
+
+#. Explains "VR": page "While playing", section "Controls and menus"
+msgid "Whether Roblox uses a headset when one is connected."
+msgstr "连接了头显时，Roblox 是否使用它。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "VR vignette"
+msgstr "VR 暗角"
+
+#. Explains "VR vignette": page "While playing", section "Controls and menus"
+msgid "Darkens the edges while moving in VR."
+msgstr "在 VR 中移动时让画面边缘变暗。"
+
+#. Name of a setting: page "While playing", section "Controls and menus"
+msgid "Stop Roblox changing these back"
+msgstr "防止 Roblox 改回这些设置"
+
+#. Explains "Stop Roblox changing these back": page "While playing", section "Controls and menus"
+msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes."
+msgstr "把 Roblox 的设置文件设为只读。之后你在 Roblox 菜单里做的更改，关闭 Roblox 后就会丢失。"
+
+#. Heading on the page "Roblox version"
+msgid "Updates"
+msgstr "更新"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Keep Roblox up to date"
+msgstr "让 Roblox 保持最新"
+
+#. Explains "Keep Roblox up to date": page "Roblox version", section "Updates"
+msgid "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it."
+msgstr "启动前先下载新版本。关闭后，只要 Roblox 还接受，Fastrap 就一直使用你现有的版本。"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Get new versions ahead of time"
+msgstr "提前获取新版本"
+
+#. Explains "Get new versions ahead of time": page "Roblox version", section "Updates"
+msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
+msgstr "在你玩完游戏后，或 Fastrap 打开期间，下载 Roblox 的新版本，这样开始游戏时就不用等了。"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Check for a new version"
+msgstr "检查新版本"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "Channel"
+msgstr "频道"
+
+#. Explains "Channel": page "Roblox version", section "Updates"
+msgid "Keep production unless you know you need another. Test channels can be broken."
+msgstr "除非你确定需要别的频道，否则请保留 production。测试频道可能有问题。"
+
+#. Example in the empty box of "Channel": page "Roblox version", section "Updates"
+msgid "production"
+msgstr "production"
+
+#. Name of a setting: page "Roblox version", section "Updates"
+msgid "When the website asks for another channel"
+msgstr "网站要求换频道时"
+
+#. Explains "When the website asks for another channel": page "Roblox version", section "Updates"
+msgid "Roblox sometimes sends people to a test channel through the Play button."
+msgstr "Roblox 有时会通过开始游戏按钮把人带到测试频道。"
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Stay on mine"
+msgstr "不切换"
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+msgid "Ask me"
+msgstr "询问我"
+
+#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Switch"
+msgstr "切换"
+
+#. Heading on the page "Roblox version"
+msgid "Files"
+msgstr "文件"
+
+#. Name of a setting: page "Roblox version", section "Files"
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstall Roblox"
+msgstr "重新安装 Roblox"
+
+#. Explains "Reinstall Roblox": page "Roblox version", section "Files"
+msgid "Downloads every file again. Your settings and mod packs stay."
+msgstr "重新下载所有文件。你的设置和模组包会保留。"
+
+#. Name of a setting: page "Roblox version", section "Files"
+msgid "Open Roblox's folder"
+msgstr "打开 Roblox 文件夹"
+
+#. Explains "Open Roblox's folder": page "Roblox version", section "Files"
+msgid "Mod packs belong in the mods folder instead: this one is replaced on every update."
+msgstr "模组包请放到模组文件夹里，这个文件夹每次更新都会被替换。"
+
+#. Name of a setting: page "Roblox version", section "Files"
+msgid "Windows' compatibility options"
+msgstr "Windows 兼容性选项"
+
+#. Explains "Windows' compatibility options": page "Roblox version", section "Files"
+msgid "Opens the properties of Roblox's program."
+msgstr "打开 Roblox 程序的属性。"
+
+#. Heading on the page "Roblox version"
+msgid "Cleaning up"
+msgstr "清理"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete old files after"
+msgstr "多久后删除旧文件"
+
+#. Explains "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "Runs quietly after Roblox has closed."
+msgstr "Roblox 关闭后在后台悄悄进行。"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 day"
+msgstr "1 天"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 week"
+msgstr "1 周"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "2 weeks"
+msgstr "2 周"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "1 month"
+msgstr "1 个月"
+
+#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+msgid "2 months"
+msgstr "2 个月"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Roblox's logs"
+msgstr "删除 Roblox 的日志"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Roblox's download cache"
+msgstr "删除 Roblox 的下载缓存"
+
+#. Explains "Delete Roblox's download cache": page "Roblox version", section "Cleaning up"
+msgid "Games load a little slower the first time after this."
+msgstr "删除后第一次加载游戏会稍慢一些。"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Delete Fastrap's cache"
+msgstr "删除 Fastrap 的缓存"
+
+#. Explains "Delete Fastrap's cache": page "Roblox version", section "Cleaning up"
+msgid "Icons and drawn skies. They are made again when needed."
+msgstr "图标和绘制好的天空。需要时会重新生成。"
+
+#. Name of a setting: page "Roblox version", section "Cleaning up"
+msgid "Clean up now"
+msgstr "立即清理"
+
+#. Explains "Clean up now": page "Roblox version", section "Cleaning up"
+msgid "Deletes the kinds of files chosen above, whatever their age."
+msgstr "删除上面选中的几类文件，不管新旧。"
+
+#. Heading on the page "Fastrap's look"
+#. Name of a setting: page "Fastrap's look", section "Language"
+#. In the window (welcome.slint)
+msgid "Language"
+msgstr "语言"
+
+#. Explains "Language": page "Fastrap's look", section "Language"
+msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox."
+msgstr "Fastrap 的窗口、启动画面和悬浮窗的语言。Roblox 自己的语言要在 Roblox 里设置。"
+
+#. Heading on the page "Fastrap's look"
+#. Name of a setting: page "Fastrap's look", section "Look"
+#. In the window (welcome.slint)
+msgid "Look"
+msgstr "主题"
+
+#. Explains "Look": page "Fastrap's look", section "Look"
+msgid "Changes this window straight away. Pick one, then change any color below."
+msgstr "会立即改变这个窗口。先选一个，再在下面修改任意颜色。"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Accent"
+msgstr "强调色"
+
+#. Explains "Accent": page "Fastrap's look", section "Look"
+msgid "Switches that are on, sliders and the main button."
+msgstr "已开启的开关、滑块和主按钮的颜色。"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Text on the accent"
+msgstr "强调色上的文字"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Sidebar"
+msgstr "侧边栏"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Cards and fields"
+msgstr "卡片和输入框"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Controls that are off"
+msgstr "已关闭的控件"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Lines"
+msgstr "线条"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Quiet text"
+msgstr "次要文字"
+
+#. Name of a setting: page "Fastrap's look", section "Look"
+msgid "Changed dot"
+msgstr "更改标记"
+
+#. Explains "Changed dot": page "Fastrap's look", section "Look"
+msgid "The dot beside settings you changed."
+msgstr "你改过的设置旁边的圆点。"
+
+#. Heading on the page "Fastrap's look"
+msgid "Size and shape"
+msgstr "大小和形状"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Window font"
+msgstr "窗口字体"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Size of everything"
+msgstr "整体大小"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Room between rows"
+msgstr "行间距"
+
+#. Explains "Room between rows": page "Fastrap's look", section "Size and shape"
+msgid "Smaller fits more settings on the screen."
+msgstr "越小，屏幕上能显示的设置越多。"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Sidebar width"
+msgstr "侧边栏宽度"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Show the preview"
+msgstr "显示预览"
+
+#. Explains "Show the preview": page "Fastrap's look", section "Size and shape"
+msgid "The picture of Roblox beside your settings."
+msgstr "设置旁边的 Roblox 画面。"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Preview width"
+msgstr "预览宽度"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Preview on the left"
+msgstr "预览放在左边"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Animate"
+msgstr "动画效果"
+
+#. Explains "Animate": page "Fastrap's look", section "Size and shape"
+msgid "Small movements when something changes."
+msgstr "内容变化时的小动画。"
+
+#. Name of a setting: page "Fastrap's look", section "Size and shape"
+msgid "Save as your own look"
+msgstr "保存为你自己的主题"
+
+#. Explains "Save as your own look": page "Fastrap's look", section "Size and shape"
+msgid "Adds the look as it is now to the ones above."
+msgstr "把现在的主题加到上面的主题里。"
+
+#. Heading on the page "Fastrap's look"
+msgid "Your settings"
+msgstr "你的设置"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Bring settings over from Fishstrap"
+msgstr "从 Fishstrap 导入设置"
+
+#. Explains "Bring settings over from Fishstrap": page "Fastrap's look", section "Your settings"
+msgid "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone."
+msgstr "也支持 Bloxstrap。会复制 FastFlag、模组、辅助程序和窗口设置，不会改动原来的应用。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Save everything to a file"
+msgstr "全部保存到文件"
+
+#. Explains "Save everything to a file": page "Fastrap's look", section "Your settings"
+msgid "One file with your setup and the pictures, sounds and fonts it uses. Helper programs and mod packs are left out."
+msgstr "一个文件，包含你的配置以及用到的图片、音效和字体。不包括辅助程序和模组包。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Load a file"
+msgstr "加载文件"
+
+#. Explains "Load a file": page "Fastrap's look", section "Your settings"
+msgid "Shows what is inside before anything changes."
+msgstr "更改之前会先显示里面有什么。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Open Fastrap's folder"
+msgstr "打开 Fastrap 文件夹"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Open the log"
+msgstr "打开日志"
+
+#. Explains "Open the log": page "Fastrap's look", section "Your settings"
+msgid "Useful when something goes wrong."
+msgstr "出问题时很有用。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "Put everything back to default"
+msgstr "全部恢复默认"
+
+#. Explains "Put everything back to default": page "Fastrap's look", section "Your settings"
+msgid "You can undo this."
+msgstr "可以撤销。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. A dialog: its title, what it says, and its buttons
+msgid "Uninstall Fastrap"
+msgstr "卸载 Fastrap"
+
+#. Explains "Uninstall Fastrap": page "Fastrap's look", section "Your settings"
+msgid "Gives website links back and removes its files."
+msgstr "归还网站链接，并删除 Fastrap 的文件。"
+
+#. Name of a setting: page "Fastrap's look", section "Your settings"
+msgid "About Fastrap"
+msgstr "关于 Fastrap"
+
+#. Explains "About Fastrap": page "Fastrap's look", section "Your settings"
+msgid "Its version, and whose work it builds on."
+msgstr "它的版本，以及它借鉴了谁的作品。"
+
+#. In the window (controls.slint)
+msgid "Hue"
+msgstr "色相"
+
+#. In the window (lists.slint)
+msgid "Start {} with Roblox"
+msgstr "随 Roblox 启动 {}"
+
+#. In the window (lists.slint)
+msgid "Unnamed program"
+msgstr "未命名的程序"
+
+#. In the window (lists.slint)
+msgid "Move {} up"
+msgstr "上移 {}"
+
+#. In the window (lists.slint)
+msgid "Move {} down"
+msgstr "下移 {}"
+
+#. In the window (lists.slint)
+msgid "Edit"
+msgstr "编辑"
+
+#. In the window (lists.slint)
+msgid "Close {}"
+msgstr "关闭 {}"
+
+#. In the window (lists.slint)
+msgid "Edit {}"
+msgstr "编辑 {}"
+
+#. In the window (lists.slint)
+#. In the window (rows.slint)
+msgid "Remove"
+msgstr "移除"
+
+#. In the window (lists.slint)
+msgid "Name"
+msgstr "名称"
+
+#. In the window (lists.slint)
+msgid "Program name"
+msgstr "程序名称"
+
+#. In the window (lists.slint)
+msgid "Program"
+msgstr "程序"
+
+#. In the window (lists.slint)
+msgid "Program file"
+msgstr "程序文件"
+
+#. In the window (lists.slint)
+#. In the window (rows.slint)
+msgid "Choose"
+msgstr "选择"
+
+#. In the window (lists.slint)
+msgid "Choose the program file"
+msgstr "选择程序文件"
+
+#. In the window (lists.slint)
+msgid "Arguments"
+msgstr "启动参数"
+
+#. In the window (lists.slint)
+msgid "Optional"
+msgstr "可选"
+
+#. In the window (lists.slint)
+msgid "Wait first"
+msgstr "先等待"
+
+#. In the window (lists.slint)
+msgid "Seconds to wait before starting"
+msgstr "启动前等待的秒数"
+
+#. In the window (lists.slint)
+msgid "seconds"
+msgstr "秒"
+
+#. In the window (lists.slint)
+msgid "Start before Roblox opens"
+msgstr "在 Roblox 打开前启动"
+
+#. In the window (lists.slint)
+msgid "Start minimized"
+msgstr "最小化启动"
+
+#. In the window (lists.slint)
+msgid "Close it when Roblox closes"
+msgstr "Roblox 关闭时一起关闭"
+
+#. In the window (lists.slint)
+msgid "No programs yet. Add one to have it start whenever Roblox starts."
+msgstr "还没有程序。添加一个，每次启动 Roblox 时它都会一起启动。"
+
+#. In the window (lists.slint)
+msgid "Add a program"
+msgstr "添加程序"
+
+#. In the window (lists.slint)
+msgid "Use {}"
+msgstr "使用 {}"
+
+#. In the window (lists.slint)
+msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
+msgstr "还没有模组包。在下面添加文件夹或 .zip，就会显示在这里。"
+
+#. In the window (lists.slint)
+msgid "Works"
+msgstr "有效"
+
+#. In the window (lists.slint)
+msgid "Ignored by Roblox"
+msgstr "被 Roblox 忽略"
+
+#. In the window (lists.slint)
+msgid "Also set on the Graphics page"
+msgstr "画面页面上也设置了"
+
+#. In the window (lists.slint)
+msgid "Value of {}"
+msgstr "{} 的值"
+
+#. In the window (lists.slint)
+msgid "Ignored"
+msgstr "已忽略"
+
+#. In the window (lists.slint)
+msgid "Remove {}"
+msgstr "移除 {}"
+
+#. In the window (lists.slint)
+msgid "Search your flags"
+msgstr "搜索你的 FastFlag"
+
+#. In the window (lists.slint)
+msgid "Paste JSON"
+msgstr "粘贴 JSON"
+
+#. In the window (lists.slint)
+msgid "Copy as JSON"
+msgstr "复制为 JSON"
+
+#. In the window (lists.slint)
+msgid "New flag name"
+msgstr "新 FastFlag 的名称"
+
+#. In the window (lists.slint)
+msgid "Value"
+msgstr "值"
+
+#. In the window (lists.slint)
+msgid "Add"
+msgstr "添加"
+
+#. In the window (lists.slint)
+msgid "Add the flag"
+msgstr "添加这个 FastFlag"
+
+#. In the window (lists.slint)
+msgid "No flags yet"
+msgstr "还没有 FastFlag"
+
+#. In the window (lists.slint)
+msgid "{n} flag. Roblox listens to it."
+msgid_plural "{n} flags. Roblox listens to all of them."
+msgstr[0] "{n} 个 FastFlag。在 Roblox 中全部有效。"
+
+#. In the window (lists.slint)
+msgid "{n} flag that Roblox ignores."
+msgid_plural "{n} flags that Roblox ignores."
+msgstr[0] "{n} 个 FastFlag 被 Roblox 忽略。"
+
+#. In the window (lists.slint)
+msgid "Remove all ignored"
+msgstr "移除所有被忽略的"
+
+#. In the window (overlays.slint)
+msgid "Flags as JSON"
+msgstr "JSON 格式的 FastFlag"
+
+#. In the window (overlays.slint)
+msgid "Link to the game or private server"
+msgstr "游戏或私人服务器的链接"
+
+#. In the window (overlays.slint)
+msgid "Name of the shortcut (optional)"
+msgstr "快捷方式的名称（可选）"
+
+#. In the window (overlays.slint)
+msgid "Rejoin server"
+msgstr "重新加入服务器"
+
+#. In the window (overlays.slint)
+msgid "Go back to the same server of {}"
+msgstr "回到 {} 的同一个服务器"
+
+#. In the window (overlays.slint)
+msgid "Play"
+msgstr "开始游戏"
+
+#. In the window (overlays.slint)
+#. In the window (rows.slint)
+msgid "Play {}"
+msgstr "开始玩 {}"
+
+#. In the window (overlays.slint)
+msgid "Type to search"
+msgstr "输入以搜索"
+
+#. In the window (panel.slint)
+msgid "Preview of the launch screen"
+msgstr "启动画面预览"
+
+#. In the window (panel.slint)
+msgid "Preview of Roblox with your choices"
+msgstr "按你的选择显示的 Roblox 预览"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Remove from favorites"
+msgstr "取消收藏"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Add to favorites"
+msgstr "添加到收藏"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Start Roblox"
+msgstr "启动 Roblox"
+
+#. In the window (panel.slint)
+#. In the window (rows.slint)
+#. In the window (settings.slint)
+msgid "Back to default"
+msgstr "恢复默认"
+
+#. In the window (rows.slint)
+msgid "Changed"
+msgstr "已更改"
+
+#. In the window (rows.slint)
+msgid "{}, type a number"
+msgstr "{}，输入数字"
+
+#. In the window (rows.slint)
+msgid "Pick {}, now {}"
+msgstr "选择 {}，当前为 {}"
+
+#. In the window (rows.slint)
+msgid "Choose {}"
+msgstr "选择 {}"
+
+#. In the window (rows.slint)
+msgid "Back to default, {}"
+msgstr "恢复默认，{}"
+
+#. In the window (rows.slint)
+msgid "Color code"
+msgstr "颜色代码"
+
+#. In the window (rows.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Done"
+msgstr "完成"
+
+#. In the window (settings.slint)
+msgid "Pages"
+msgstr "页面"
+
+#. In the window (settings.slint)
+msgid "Search every setting"
+msgstr "搜索所有设置"
+
+#. In the window (settings.slint)
+msgid "Redo"
+msgstr "重做"
+
+#. In the window (settings.slint)
+msgid "Undo"
+msgstr "撤销"
+
+#. In the window (settings.slint)
+msgid "Dismiss"
+msgstr "关闭"
+
+#. In the window (tools.slint)
+msgid "Servers of {}"
+msgstr "{} 的服务器"
+
+#. In the window (tools.slint)
+msgid "{} players, ping {}"
+msgstr "{} 名玩家，延迟 {}"
+
+#. In the window (tools.slint)
+msgid "Join"
+msgstr "加入"
+
+#. In the window (tools.slint)
+msgid "Join the server with {} players and a ping of {}"
+msgstr "加入有 {} 名玩家、延迟为 {} 的服务器"
+
+#. In the window (tools.slint)
+msgid "Best first"
+msgstr "推荐优先"
+
+#. In the window (tools.slint)
+msgid "Lowest ping"
+msgstr "延迟最低"
+
+#. In the window (tools.slint)
+msgid "Quietest"
+msgstr "人最少"
+
+#. In the window (tools.slint)
+msgid "Fullest"
+msgstr "人最多"
+
+#. In the window (tools.slint)
+msgid "A game's name, or its link from roblox.com"
+msgstr "游戏名字，或它在 roblox.com 上的链接"
+
+#. In the window (tools.slint)
+msgid "Which game"
+msgstr "哪个游戏"
+
+#. In the window (tools.slint)
+msgid "Search"
+msgstr "搜索"
+
+#. In the window (tools.slint)
+msgid "Searching"
+msgstr "正在搜索"
+
+#. In the window (tools.slint)
+msgid "Results for {}"
+msgstr "{} 的搜索结果"
+
+#. In the window (tools.slint)
+msgid "Clear"
+msgstr "清除"
+
+#. In the window (tools.slint)
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Clear the search"
+msgstr "清除搜索"
+
+#. In the window (tools.slint)
+msgid "Games you play show up here, so you can get to their servers with one click."
+msgstr "你玩过的游戏会显示在这里，点一下就能找到它们的服务器。"
+
+#. In the window (tools.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Games you played"
+msgstr "玩过的游戏"
+
+#. In the window (tools.slint)
+msgid "Asking Roblox for its servers"
+msgstr "正在向 Roblox 查询服务器"
+
+#. In the window (tools.slint)
+msgid "Other game"
+msgstr "其他游戏"
+
+#. In the window (tools.slint)
+msgid "Join best"
+msgstr "加入最佳"
+
+#. In the window (tools.slint)
+msgid "Join the best one"
+msgstr "加入最佳服务器"
+
+#. In the window (tools.slint)
+msgid "Order"
+msgstr "排序"
+
+#. In the window (tools.slint)
+msgid "Players' ping is the average for the people on a server, not yours."
+msgstr "玩家延迟是服务器上所有人的平均值，不是你的延迟。"
+
+#. In the window (tools.slint)
+msgid "Look again"
+msgstr "重新查找"
+
+#. In the window (tools.slint)
+msgid "Players"
+msgstr "玩家"
+
+#. In the window (tools.slint)
+msgid "Players' ping"
+msgstr "玩家延迟"
+
+#. In the window (tools.slint)
+msgid "{} FPS"
+msgstr "{} FPS"
+
+#. In the window (tools.slint)
+msgid "Game: {}"
+msgstr "游戏：{}"
+
+#. In the window (tools.slint)
+msgid "Before"
+msgstr "之前"
+
+#. In the window (tools.slint)
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "Now"
+msgstr "现在"
+
+#. In the window (tools.slint)
+msgid "{} FPS, slowest {}, ping {}"
+msgstr "{} FPS，最慢 {}，延迟 {}"
+
+#. In the window (tools.slint)
+msgid "Measuring is off, so nothing new is added here."
+msgstr "测量已关闭，所以这里不会有新记录。"
+
+#. In the window (tools.slint)
+msgid "Switch it on"
+msgstr "开启"
+
+#. In the window (tools.slint)
+msgid "No reports yet"
+msgstr "还没有报告"
+
+#. In the window (tools.slint)
+msgid "Play a game for a minute or longer. Its average FPS, its slowest moments and your ping then show up here. Change a graphics setting and play again, and you see what it did."
+msgstr "玩一个游戏至少一分钟，这里就会显示它的平均 FPS、最慢的时刻和你的延迟。改一项画面设置再玩一次，就能看到它的效果。"
+
+#. In the window (tools.slint)
+msgid "What your changes did"
+msgstr "更改带来的效果"
+
+#. In the window (tools.slint)
+msgid "Games"
+msgstr "游戏"
+
+#. In the window (welcome.slint)
+msgid "Set up Fastrap"
+msgstr "设置 Fastrap"
+
+#. In the window (welcome.slint)
+msgid "Overlay in the game"
+msgstr "游戏内悬浮窗"
+
+#. In the window (welcome.slint)
+msgid "Shows FPS, ping and the city your server is in."
+msgstr "显示 FPS、延迟和服务器所在的城市。"
+
+#. In the window (welcome.slint)
+msgid "Bring my settings over from {}"
+msgstr "从 {} 导入我的设置"
+
+#. In the window (welcome.slint)
+msgid "Copies flags, mods and window settings. {} stays as it is."
+msgstr "会复制 FastFlag、模组和窗口设置。{} 保持原样。"
+
+#. In the window (welcome.slint)
+msgid "Changes which app Windows opens for that button."
+msgstr "更改点击那个按钮时 Windows 打开的应用。"
+
+#. In the window (welcome.slint)
+msgid "Continue"
+msgstr "继续"
+
+#. In the window (welcome.slint)
+msgid "You can change all of this later, and you never need to log in."
+msgstr "这些以后都可以改，而且你完全不用登录。"
+
+#. Name of a page, in the sidebar
+msgid "Favorites"
+msgstr "收藏"
+
+#. Name of a page, in the sidebar
+msgid "Find a server"
+msgstr "查找服务器"
+
+#. Name of a page, in the sidebar
+msgid "Changes"
+msgstr "已更改的设置"
+
+#. Name of a page, in the sidebar
+msgid "Search results"
+msgstr "搜索结果"
+
+#. What a page is about, in the panel on the right
+msgid "The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."
+msgstr "这个游戏里还有空位的公开服务器。延迟是正在那里玩的人的平均值，数字低说明他们离服务器近。只有去过一次，才知道服务器在哪里。不会用到你的登录信息。"
+
+#. What a page is about, in the panel on the right
+msgid "Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."
+msgstr "你玩的时候，Fastrap 会统计 Windows 为 Roblox 显示的帧数，结果只保存在这台电脑上。1% Low 是最慢的 1% 帧对应的速度。如果它比平均值低很多，你就会感到卡顿。"
+
+#. What a page is about, in the panel on the right
+msgid "Click a setting to see what it does."
+msgstr "点击一项设置，看看它有什么用。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "No setting matches that"
+msgstr "没有匹配的设置"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Try another word for it, such as fps, font, sky, oof or Discord."
+msgstr "换个词试试，例如 fps、字体、天空、oof 或 Discord。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "There are more matches"
+msgstr "还有更多结果"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Type a few more letters to narrow them down."
+msgstr "再多输入几个字来缩小范围。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "No favorites yet"
+msgstr "还没有收藏"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Click any setting, then choose Add to favorites on the right. Your favorites stay here, one click away."
+msgstr "点击任意设置，然后在右边选择“添加到收藏”。收藏会留在这里，点一下就能打开。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Nothing is changed"
+msgstr "没有任何更改"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Roblox and Fastrap are as they come. Anything you change shows up here, with a way back."
+msgstr "Roblox 和 Fastrap 都是最初的样子。你改过的内容会显示在这里，随时可以改回去。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Everything that differs from the default"
+msgstr "所有与默认不同的设置"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Put back one at a time below, or everything at once. You can undo either."
+msgstr "可以在下面逐个恢复，也可以一次全部恢复。两种都能撤销。"
+
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Put everything back"
+msgstr "全部恢复"
+
+#. The value of a setting
+msgid "Fastrap's"
+msgstr "Fastrap 自带"
+
+#. The value of a setting
+msgid "Where you put it"
+msgstr "你放的位置"
+
+#. The value of a setting
+msgid "Silent"
+msgstr "静音"
+
+#. The value of a setting
+msgid "{n}%"
+msgstr "{n}%"
+
+#. The value of a setting
+msgid "{n} studs"
+msgstr "{n} studs"
+
+#. The value of a setting
+msgid "{n} px"
+msgstr "{n} px"
+
+#. The value of a setting
+msgid "{n} fps"
+msgstr "{n} fps"
+
+#. The value of a setting
+msgid "{n} s"
+msgstr "{n} 秒"
+
+#. The value of a setting
+msgid "{n} ms"
+msgstr "{n} ms"
+
+#. The value of a setting
+msgid "{n} program"
+msgid_plural "{n} programs"
+msgstr[0] "{n} 个程序"
+
+#. The value of a setting
+msgid "{n} of {n} on"
+msgstr "已开启 {n}/{n}"
+
+#. The value of a setting
+msgid "{n} added by you"
+msgstr "你添加了 {n} 个"
+
+#. The value of a setting
+msgid "{t}, with other files or values"
+msgstr "{t}，但文件或数值不同"
+
+#. The value of a setting
+msgid "was {t}, now {t}"
+msgstr "之前是 {t}，现在是 {t}"
+
+#. A color
+msgid "White"
+msgstr "白色"
+
+#. A color
+msgid "Red"
+msgstr "红色"
+
+#. A color
+msgid "Yellow"
+msgstr "黄色"
+
+#. A color
+msgid "Green"
+msgstr "绿色"
+
+#. A color
+msgid "Blue"
+msgstr "蓝色"
+
+#. A color
+msgid "Purple"
+msgstr "紫色"
+
+#. A sound, cursor, sky or font to choose
+msgid "Classic oof"
+msgstr "经典 oof"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own file"
+msgstr "你自己的文件"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own image"
+msgstr "你自己的图片"
+
+#. A sound, cursor, sky or font to choose
+msgid "Mix your own"
+msgstr "自己调色"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr "自定义"
+
+#. A sound, cursor, sky or font to choose
+msgid "Arrow"
+msgstr "箭头"
+
+#. A sound, cursor, sky or font to choose
+msgid "Dot"
+msgstr "圆点"
+
+#. A sound, cursor, sky or font to choose
+msgid "Crosshair"
+msgstr "准星"
+
+#. A sound, cursor, sky or font to choose
+msgid "Plus"
+msgstr "加号"
+
+#. A sound, cursor, sky or font to choose
+msgid "Your image"
+msgstr "你的图片"
+
+#. The name of a sky
+msgid "Roblox default"
+msgstr "Roblox 默认"
+
+#. The name of a sky
+msgid "Late sunset"
+msgstr "落日余晖"
+
+#. The name of a sky
+msgid "Clear day"
+msgstr "晴天"
+
+#. The name of a sky
+msgid "Deep night"
+msgstr "深夜"
+
+#. The name of a sky
+msgid "Overcast"
+msgstr "阴天"
+
+#. The name of a sky
+msgid "Vapor"
+msgstr "蒸汽波"
+
+#. The name of a sky
+msgid "Mint morning"
+msgstr "薄荷清晨"
+
+#. The name of a sky
+msgid "Red planet"
+msgstr "红色星球"
+
+#. The name of a sky
+msgid "Black void"
+msgstr "漆黑虚空"
+
+#. The name of a look of Fastrap's window
+msgid "White on black"
+msgstr "黑底白字"
+
+#. The name of a look of Fastrap's window
+msgid "True black"
+msgstr "纯黑"
+
+#. The name of a look of Fastrap's window
+msgid "Graphite"
+msgstr "石墨"
+
+#. The name of a look of Fastrap's window
+msgid "Midnight blue"
+msgstr "午夜蓝"
+
+#. The name of a look of Fastrap's window
+msgid "Plum"
+msgstr "梅子紫"
+
+#. The name of a look of Fastrap's window
+msgid "Crimson"
+msgstr "绯红"
+
+#. The name of a look of Fastrap's window
+msgid "Paper"
+msgstr "纸白"
+
+#. The name of a look of Fastrap's window
+msgid "High contrast"
+msgstr "高对比度"
+
+#. The name of a launch screen style
+msgid "Corner"
+msgstr "角落"
+
+#. The name of a launch screen style
+msgid "Curtain"
+msgstr "幕布"
+
+#. The name of a launch screen style
+msgid "Quiet"
+msgstr "低调"
+
+#. The name of an overlay style
+msgid "Just FPS"
+msgstr "仅 FPS"
+
+#. The name of an overlay style
+msgid "Everything"
+msgstr "全部"
+
+#. One of the sound settings, such as "Death sound"
+msgid "{t} sound"
+msgstr "{t}音效"
+
+#. Below a setting
+msgid "Plain gray sky is on in Graphics and covers this."
+msgstr "“画面”中的“纯灰天空”已开启，会盖住这项设置。"
+
+#. Below a setting
+msgid "Fonts that come with Roblox show up here once Roblox is installed."
+msgstr "安装 Roblox 后，它自带的字体会显示在这里。"
+
+#. Below a setting
+msgid "This file is gone. Choose it again."
+msgstr "这个文件不见了。请重新选择。"
+
+#. Below a setting
+msgid "This folder has no {} picture, so the sky will not change."
+msgstr "这个文件夹里没有 {} 图片，所以天空不会改变。"
+
+#. Below a setting
+msgid "Show fewer fonts"
+msgstr "显示较少字体"
+
+#. Below a setting
+msgid "Show all {n} fonts"
+msgstr "显示全部 {n} 种字体"
+
+#. Below a setting
+msgid "Forget \"{}\""
+msgstr "从列表中去掉“{}”"
+
+#. Below a setting
+msgid "Go to page"
+msgstr "前往页面"
+
+#. A button beside a setting
+msgid "Bring over"
+msgstr "导入"
+
+#. A button beside a setting
+msgid "Save file"
+msgstr "保存文件"
+
+#. A button beside a setting
+msgid "Load file"
+msgstr "加载文件"
+
+#. A button beside a setting
+msgid "Open folder"
+msgstr "打开文件夹"
+
+#. A button beside a setting
+msgid "Open log"
+msgstr "打开日志"
+
+#. A button beside a setting
+msgid "Add pack"
+msgstr "添加模组包"
+
+#. A button beside a setting
+msgid "Check now"
+msgstr "立即检查"
+
+#. A button beside a setting
+msgid "Reinstall"
+msgstr "重新安装"
+
+#. A button beside a setting
+msgid "Open options"
+msgstr "打开选项"
+
+#. A button beside a setting
+msgid "Clean up"
+msgstr "清理"
+
+#. A button beside a setting
+msgid "Show games"
+msgstr "显示游戏"
+
+#. A button beside a setting
+msgid "Forget games"
+msgstr "清除记录"
+
+#. A button beside a setting
+msgid "Save style"
+msgstr "保存样式"
+
+#. A button beside a setting
+msgid "Save look"
+msgstr "保存主题"
+
+#. A button beside a setting
+msgid "Add to desktop"
+msgstr "添加到桌面"
+
+#. A button beside a setting
+msgid "Add to Start"
+msgstr "添加到开始菜单"
+
+#. A button beside a setting
+msgid "Make shortcut"
+msgstr "创建快捷方式"
+
+#. A button beside a setting
+msgid "Save icons"
+msgstr "保存图标"
+
+#. A button beside a setting
+msgid "Reset everything"
+msgstr "全部重置"
+
+#. A button beside a setting
+msgid "Uninstall"
+msgstr "卸载"
+
+#. A button beside a setting
+msgid "Show"
+msgstr "显示"
+
+#. A button beside a setting
+msgid "Open"
+msgstr "打开"
+
+#. A button beside a setting
+msgid "Allow"
+msgstr "允许"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "Default"
+msgstr "默认"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "In this style"
+msgstr "此样式中"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "In this look"
+msgstr "此主题中"
+
+#. In the panel on the right: what a setting is now, and what it is by default
+msgid "All off"
+msgstr "全部关闭"
+
+#. On the preview picture
+msgid "Shown larger"
+msgstr "已放大显示"
+
+#. On the preview picture
+msgid "Your own sky pictures are not drawn here"
+msgstr "这里不显示你自己的天空图片"
+
+#. On the preview picture
+msgid "The font file is gone"
+msgstr "字体文件不见了"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "{t} changed"
+msgstr "已更改：{t}"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "{t} is back to default"
+msgstr "已恢复默认：{t}"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Undone"
+msgstr "已撤销"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Redone"
+msgstr "已重做"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Nothing to undo"
+msgstr "没有可撤销的操作"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Nothing to redo"
+msgstr "没有可重做的操作"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Your changes could not be saved."
+msgstr "无法保存你的更改。"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed from favorites"
+msgstr "已取消收藏"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Added to favorites"
+msgstr "已添加到收藏"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Press Play on the page that opened. That signs Roblox in."
+msgstr "请在打开的页面上点开始游戏，这样 Roblox 就会登录。"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Website Play buttons open Fastrap"
+msgstr "网站上的开始游戏按钮现在会打开 Fastrap"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Website links are given back"
+msgstr "网站链接已归还"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "The file is applied"
+msgstr "文件已应用"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Everything is back to default"
+msgstr "已全部恢复默认"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Added {n} flag"
+msgid_plural "Added {n} flags"
+msgstr[0] "已添加 {n} 个 FastFlag"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Copied {n} flag"
+msgid_plural "Copied {n} flags"
+msgstr[0] "已复制 {n} 个 FastFlag"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "There are no flags to copy"
+msgstr "没有可复制的 FastFlag"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed the ignored flags"
+msgstr "已移除被忽略的 FastFlag"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed the program"
+msgstr "已移除程序"
+
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Removed \"{}\""
+msgstr "已移除“{}”"
+
+#. What changed, in "{t} changed"
+msgid "Measuring"
+msgstr "测量"
+
+#. What changed, in "{t} changed"
+msgid "Import"
+msgstr "导入的设置"
+
+#. What changed, in "{t} changed"
+msgid "Loaded file"
+msgstr "加载的文件"
+
+#. What changed, in "{t} changed"
+msgid "Flags"
+msgstr "FastFlag"
+
+#. What changed, in "{t} changed"
+msgid "Launch screen style"
+msgstr "启动画面样式"
+
+#. A list of programs or mod packs
+msgid "Choose the program to start"
+msgstr "选择要启动的程序"
+
+#. A list of programs or mod packs
+msgid "This program is not there any more"
+msgstr "这个程序已经不在了"
+
+#. A list of programs or mod packs
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} 个文件"
+
+#. A list of programs or mod packs
+msgid "{n} bytes"
+msgstr "{n} 字节"
+
+#. A list of programs or mod packs
+msgid "{n} KB"
+msgstr "{n} KB"
+
+#. A list of programs or mod packs
+msgid "{n} MB"
+msgstr "{n} MB"
+
+#. A list of programs or mod packs
+msgid "{n} GB"
+msgstr "{n} GB"
+
+#. A list of programs or mod packs
+msgid "{} also changes {t}, and wins"
+msgstr "{} 也会更改{t}，并以它为准"
+
+#. Adding a flag
+msgid "A flag name starts with FFlag, DFFlag, FInt, DFInt, FString or FLog and has only letters, numbers and underscores."
+msgstr "FastFlag 名称以 FFlag、DFFlag、FInt、DFInt、FString 或 FLog 开头，只能包含英文字母、数字和下划线。"
+
+#. Adding a flag
+msgid "Give the flag a value, such as True or 240."
+msgstr "请给 FastFlag 填一个值，例如 True 或 240。"
+
+#. Adding a flag
+msgid "{} is already in the list. Change its value there."
+msgstr "{} 已经在列表中。请在那里修改它的值。"
+
+#. Adding a flag
+msgid "There are no FastFlags in that text."
+msgstr "这段文本里没有 FastFlags。"
+
+#. Adding a flag
+msgid "That is not a FastFlag list. It should look like {\"FlagName\": \"value\"}"
+msgstr "这不是 FastFlags 列表。它应该类似于 {\"FlagName\": \"value\"}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Cancel"
+msgstr "取消"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Stopping."
+msgstr "正在停止。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Your settings could not be read"
+msgstr "无法读取你的设置"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing is changed or saved until Fastrap can read them."
+msgstr "在 Fastrap 能读取设置之前，不会更改或保存任何内容。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Is your pack a folder or a .zip file?"
+msgstr "你的模组包是文件夹还是 .zip 文件？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Choose a folder"
+msgstr "选择文件夹"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Choose a .zip"
+msgstr "选择 .zip"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstall Roblox?"
+msgstr "重新安装 Roblox？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Every file of Roblox is downloaded again. Your settings and mod packs stay."
+msgstr "会重新下载 Roblox 的所有文件。你的设置和模组包会保留。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Clean up now?"
+msgstr "立即清理？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Delete the files"
+msgstr "删除文件"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The kinds of files switched on above are deleted, whatever their age."
+msgstr "会删除上面开启的几类文件，不管新旧。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Forget played games?"
+msgstr "清除玩过的游戏？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The list of games you played is emptied. This cannot be undone."
+msgstr "会清空你玩过的游戏列表。此操作无法撤销。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste the link of a game or a private server from roblox.com."
+msgstr "请粘贴 roblox.com 上的游戏或私人服务器链接。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Put everything back?"
+msgstr "全部恢复？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Every setting goes back to how it came. Favorites, saved styles and website links stay. You can undo this."
+msgstr "所有设置都会回到最初的样子。收藏、保存的样式和网站链接会保留。你可以撤销此操作。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license."
+msgstr "代码从零编写。创意来自 returnrqt 的 Fishstrap 和 pizzaboxer 的 Bloxstrap，两者都是采用 MIT 许可证的开源项目。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Fastrap is not made by Roblox or connected with it."
+msgstr "Fastrap 不是 Roblox 制作的，也与 Roblox 没有关联。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Uninstall Fastrap?"
+msgstr "卸载 Fastrap？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Website links go back to what had them before, and Fastrap's files, including mod packs and its copy of Roblox, are removed."
+msgstr "网站链接会还给原来的应用，Fastrap 的文件会被删除，包括模组包和它的那份 Roblox。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstalling Roblox"
+msgstr "正在重新安装 Roblox"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Asking Roblox for the current version."
+msgstr "正在向 Roblox 查询当前版本。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Downloading: {t} of {t}"
+msgstr "正在下载：{t} / {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "No games yet. They show up here after you play."
+msgstr "还没有游戏。玩过之后会显示在这里。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing is remembered. Switch on \"Remember games you played\" to keep a list."
+msgstr "目前没有记录。开启“记住玩过的游戏”即可保留列表。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Place {n}"
+msgstr "场景 {n}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}, {t}"
+msgstr "上次玩：{t}，{t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "played once"
+msgstr "玩过 1 次"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "played {n} time"
+msgid_plural "played {n} times"
+msgstr[0] "玩过 {n} 次"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Roblox did not start"
+msgstr "Roblox 没有启动"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bring settings over from {}?"
+msgstr "从 {} 导入设置？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Flags, mods, helper programs and window settings come over from {}. They replace yours where both have something, and you can undo it. {} is left as it is."
+msgstr "会从 {} 导入 FastFlag、模组、辅助程序和窗口设置。两边都有的内容会替换成导入的，你可以撤销。{} 保持原样。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bring them over"
+msgstr "导入"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Bringing settings over from {}"
+msgstr "正在从 {} 导入设置"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Brought over"
+msgstr "已导入"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Nothing came over"
+msgstr "没有导入任何内容"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Fastrap was not removed"
+msgstr "Fastrap 没有被卸载"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "The file could not be used"
+msgstr "无法使用这个文件"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Apply this file?"
+msgstr "应用这个文件？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "This file changes {n} setting. Nothing changes until you apply it."
+msgid_plural "This file changes {n} settings. Nothing changes until you apply it."
+msgstr[0] "这个文件会更改 {n} 项设置。在你应用之前，什么都不会变。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Apply the changes"
+msgstr "应用更改"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "{t}: from {t} to {t}"
+msgstr "{t}：从{t}改为{t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste flags"
+msgstr "粘贴 FastFlag"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Paste flags as JSON, such as {\"FFlagName\": \"True\"}. Flags you already have get the new value."
+msgstr "粘贴 JSON 格式的 FastFlag，例如 {\"FFlagName\": \"True\"}。你已有的 FastFlag 会换成新的值。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Add flags"
+msgstr "添加 FastFlag"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Remove \"{}\"?"
+msgstr "移除“{}”？"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Its files are deleted from Fastrap's mods folder. This cannot be undone."
+msgstr "它的文件会从 Fastrap 的模组文件夹中删除。此操作无法撤销。"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Remove the pack"
+msgstr "移除模组包"
+
+#. After a button was pressed, below it
+msgid "Fastrap has not installed Roblox yet. It does the first time you start it."
+msgstr "Fastrap 还没有安装 Roblox。第一次启动时会安装。"
+
+#. After a button was pressed, below it
+msgid "Nothing has been written to the log yet."
+msgstr "日志里还没有内容。"
+
+#. After a button was pressed, below it
+msgid "Could not open the log"
+msgstr "无法打开日志"
+
+#. After a button was pressed, below it
+msgid "It is at {}."
+msgstr "它在 {}。"
+
+#. After a button was pressed, below it
+msgid "Saved as \"{}\". It is with the styles at the top."
+msgstr "已保存为“{}”，就在顶部的样式里。"
+
+#. After a button was pressed, below it
+msgid "Saved as \"{}\". It is with the looks at the top."
+msgstr "已保存为“{}”，就在顶部的主题里。"
+
+#. After a button was pressed, below it
+msgid "Windows is asking for an administrator."
+msgstr "Windows 正在请求管理员许可。"
+
+#. After a button was pressed, below it
+msgid "Done. Sign out of Windows and back in, and the overlay counts frames."
+msgstr "完成。注销 Windows 再重新登录，悬浮窗就能统计帧数了。"
+
+#. After a button was pressed, below it
+msgid "Windows was told no, so nothing changed."
+msgstr "没有获得许可，所以什么都没有改变。"
+
+#. After a button was pressed, below it
+msgid "Making the shortcut."
+msgstr "正在创建快捷方式。"
+
+#. After a button was pressed, below it
+msgid "Made {}"
+msgstr "已创建 {}"
+
+#. After a button was pressed, below it
+msgid "Asking Roblox which version is current."
+msgstr "正在向 Roblox 查询当前版本。"
+
+#. After a button was pressed, below it
+msgid "You have the current version, {}."
+msgstr "你已经是最新版本 {}。"
+
+#. After a button was pressed, below it
+msgid "Version {} is out. You have {}; the next start updates it."
+msgstr "版本 {} 已发布。你的版本是 {}，下次启动时会更新。"
+
+#. After a button was pressed, below it
+msgid "Version {} is current. The first start installs it."
+msgstr "当前版本是 {}。第一次启动时会安装。"
+
+#. After a button was pressed, below it
+msgid "Roblox is running. Close it, then reinstall."
+msgstr "Roblox 正在运行。请先关闭它，再重新安装。"
+
+#. After a button was pressed, below it
+msgid "Installed version {}."
+msgstr "已安装版本 {}。"
+
+#. After a button was pressed, below it
+msgid "Cleaning up."
+msgstr "正在清理。"
+
+#. After a button was pressed, below it
+msgid "There was nothing to delete."
+msgstr "没有需要删除的文件。"
+
+#. After a button was pressed, below it
+msgid "Deleted {n} file, {t}."
+msgid_plural "Deleted {n} files, {t}."
+msgstr[0] "已删除 {n} 个文件，共 {t}。"
+
+#. After a button was pressed, below it
+msgid "The list is empty."
+msgstr "列表是空的。"
+
+#. After a button was pressed, below it
+msgid "Neither Fishstrap nor Bloxstrap is set up on this PC, so there is nothing to bring over."
+msgstr "这台电脑上没有设置过 Fishstrap 或 Bloxstrap，所以没有可导入的内容。"
+
+#. After a button was pressed, below it
+msgid "Saved {n} icon in {}"
+msgid_plural "Saved {n} icons in {}"
+msgstr[0] "已将 {n} 个图标保存到 {}"
+
+#. After a button was pressed, below it
+msgid "Saved {}"
+msgstr "已保存 {}"
+
+#. After a button was pressed, below it
+msgid "That file would change nothing: you already have all of it."
+msgstr "这个文件不会改变任何内容：里面的设置你都已经有了。"
+
+#. After a button was pressed, below it
+msgid "Adding the pack."
+msgstr "正在添加模组包。"
+
+#. After a button was pressed, below it
+msgid "Added \"{}\"."
+msgstr "已添加“{}”。"
+
+#. After a button was pressed, below it
+msgid "That is not a link to a Roblox game. Copy it from the game's page on roblox.com."
+msgstr "这不是 Roblox 游戏的链接。请从 roblox.com 的游戏页面复制。"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My style"
+msgstr "我的样式"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My look"
+msgstr "我的主题"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "My setup"
+msgstr "我的配置"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Roblox game"
+msgstr "Roblox 游戏"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Files that work here"
+msgstr "可用的文件"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Pictures"
+msgstr "图片"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Mod pack"
+msgstr "模组包"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Fastrap setup"
+msgstr "Fastrap 配置"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "The folder with your six sky pictures"
+msgstr "放有六张天空图片的文件夹"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "The mod pack's folder"
+msgstr "模组包的文件夹"
+
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Where to save the icons"
+msgstr "图标的保存位置"
+
+#. How long ago
+msgid "just now"
+msgstr "刚刚"
+
+#. How long ago
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} 分钟前"
+
+#. How long ago
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} 小时前"
+
+#. How long ago
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} 天前"
+
+#. How long
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} 秒"
+
+#. How long
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} 分钟"
+
+#. How long
+msgid "{n} h"
+msgstr "{n} 小时"
+
+#. How long
+msgid "{n} h {n} min"
+msgstr "{n} 小时 {n} 分钟"
+
+#. How long
+msgid "{n} min"
+msgstr "{n} 分钟"
+
+#. How long
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} 天"
+
+#. The page "Find a server"
+msgid "{n} playing"
+msgstr "{n} 人在玩"
+
+#. The page "Find a server"
+msgid "{n}% like it"
+msgstr "{n}% 好评"
+
+#. The page "Find a server"
+msgid "{n} of {n}"
+msgstr "{n}/{n}"
+
+#. The page "Find a server"
+msgid "Unknown"
+msgstr "未知"
+
+#. The page "Find a server"
+msgid "Runs slowly, {n} of 60"
+msgstr "运行较慢，{n}/60"
+
+#. The page "Find a server"
+msgid "You were here. It is in {}"
+msgstr "你来过这里。它位于 {}"
+
+#. The page "Find a server"
+msgid "Best pick"
+msgstr "最佳选择"
+
+#. The page "Find a server"
+msgid "No game by that name. Try other words, or paste the game's link."
+msgstr "没有叫这个名字的游戏。换个词试试，或粘贴游戏链接。"
+
+#. The page "Find a server"
+msgid "There is no public server with room right now. Look again in a moment."
+msgstr "现在没有还有空位的公开服务器。过一会儿再看看。"
+
+#. The page "Find a server"
+msgid "{n} with room"
+msgstr "{n} 个有空位"
+
+#. The page "Find a server"
+msgid "{n} server with room"
+msgid_plural "{n} servers with room"
+msgstr[0] "{n} 个服务器有空位"
+
+#. The page "Find a server"
+msgid "That link does not say which game it is for"
+msgstr "从这个链接看不出是哪个游戏"
+
+#. The page "Find a server"
+msgid "Roblox does not know this game"
+msgstr "Roblox 找不到这个游戏"
+
+#. The page "Speed reports"
+msgid "About the same"
+msgstr "差不多"
+
+#. The page "Speed reports"
+msgid "Fewer stutters"
+msgstr "卡顿变少"
+
+#. The page "Speed reports"
+msgid "More stutters"
+msgstr "卡顿变多"
+
+#. The page "Speed reports"
+msgid "{n}% faster"
+msgstr "快了 {n}%"
+
+#. The page "Speed reports"
+msgid "{n}% slower"
+msgstr "慢了 {n}%"
+
+#. The page "Speed reports"
+msgid "FPS at the slowest moments. On average {n} before and {n} now"
+msgstr "最慢时刻的 FPS。平均值：之前 {n}，现在 {n}"
+
+#. The page "Speed reports"
+msgid "At the slowest moments {n} before and {n} now"
+msgstr "最慢时刻：之前 {n}，现在 {n}"
+
+#. The page "Speed reports"
+msgid "{t} measured, last played {t}"
+msgstr "已测量 {t}，上次玩：{t}"
+
+#. The page "Speed reports"
+msgid "Held at your frame cap"
+msgstr "已达到帧率上限"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Playing"
+msgstr "已玩"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Server age"
+msgstr "开服时长"
+
+#. A label in the overlay in the game. It has to be short
+msgid "Server"
+msgstr "服务器"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "ms"
+msgstr "ms"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "low"
+msgstr "Low"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "lost"
+msgstr "丢包"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "old"
+msgstr "前开服"
+
+#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
+msgid "CPU"
+msgstr "CPU"
+
+#. The launch screen, while Roblox starts
+msgid "Downloading Roblox"
+msgstr "正在下载 Roblox"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting for another Fastrap to finish"
+msgstr "正在等待另一个 Fastrap 完成"
+
+#. The launch screen, while Roblox starts
+msgid "Getting your setup ready"
+msgstr "正在准备你的配置"
+
+#. The launch screen, while Roblox starts
+msgid "Checking for a new version"
+msgstr "正在检查新版本"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting to start {}"
+msgstr "正在等待启动 {}"
+
+#. The launch screen, while Roblox starts
+msgid "Waiting to start a program"
+msgstr "正在等待启动程序"
+
+#. The launch screen, while Roblox starts
+msgid "{n} changes could not be made."
+msgstr "{n} 项更改未能完成。"
+
+#. The launch screen, while Roblox starts
+msgid "The Roblox that was open did not close, so changes may not show yet"
+msgstr "之前打开的 Roblox 没有关闭，所以更改可能还看不到"
+
+#. The launch screen, while Roblox starts
+msgid "Roblox has to be downloaded first, so connect to the internet and try again"
+msgstr "需要先下载 Roblox，请连接网络后重试"
+
+#. The launch screen, while Roblox starts
+msgid "Roblox could not be updated, so the version you have is starting"
+msgstr "无法更新 Roblox，将启动你现有的版本"
+
+#. The launch screen: a question or a failure
+msgid "You are in a game"
+msgstr "你正在游戏中"
+
+#. The launch screen: a question or a failure
+msgid "Opening another one closes it."
+msgstr "打开另一个游戏会关闭当前游戏。"
+
+#. The launch screen: a question or a failure
+msgid "Open anyway"
+msgstr "仍然打开"
+
+#. The launch screen: a question or a failure
+msgid "Switch Roblox channel?"
+msgstr "切换 Roblox 频道？"
+
+#. The launch screen: a question or a failure
+msgid "The website asks for the channel {}. You are on {}. Other channels can be broken."
+msgstr "网站要求使用频道 {}。你现在用的是 {}。其他频道可能有问题。"
+
+#. The launch screen: a question or a failure
+msgid "Roblox could not start"
+msgstr "Roblox 无法启动"
+
+#. The launch screen: a question or a failure
+msgid "Try again"
+msgstr "重试"
+
+#. The launch screen: a question or a failure
+msgid "Windows could not start the work"
+msgstr "Windows 无法开始这项工作"
+
+#. The launch screen: a question or a failure
+msgid "You are in a game, and the launch screen could not open to ask about leaving it. Close Roblox and try again"
+msgstr "你正在游戏中，但用来询问是否离开的启动画面无法打开。请关闭 Roblox 后重试"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Server: {}"
+msgstr "服务器：{}"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Look up the server's location"
+msgstr "查询服务器位置"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Copy a link to this server"
+msgstr "复制此服务器的链接(&C)"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Open the game's page"
+msgstr "打开游戏页面(&O)"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Played games"
+msgstr "玩过的游戏(&P)"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "Nothing played yet"
+msgstr "还没有玩过游戏"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Fastrap settings"
+msgstr "Fastrap 设置(&F)"
+
+#. The menu of the icon next to the clock. The letter after & works as a shortcut key: put & before a letter of your own, or add it as in (&C)
+msgid "&Stop following"
+msgstr "停止跟踪(&S)"
+
+#. A Windows notification
+msgid "How the game ran"
+msgstr "游戏运行情况"
+
+#. A Windows notification
+msgid "Server location"
+msgstr "服务器位置"
+
+#. A Windows notification
+msgid "The location could not be found"
+msgstr "找不到位置"
+
+#. A Windows notification
+msgid "{n} FPS on average, {n} at the slowest moments"
+msgstr "平均 {n} FPS，最慢时 {n}"
+
+#. A Windows notification
+msgid "{n} FPS on average, {n} at the slowest moments, ping {n} ms"
+msgstr "平均 {n} FPS，最慢时 {n}，延迟 {n} ms"
+
+#. What came over from Fishstrap or another launcher
+msgid "{} has nothing to bring over."
+msgstr "{} 没有可导入的内容。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Window changes were switched off in {}, so its window title, icon and borderless choices did not come over."
+msgstr "{} 里关闭了窗口更改，所以没有导入窗口标题、图标和无边框设置。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The window title \"{}\" came over."
+msgstr "已导入窗口标题“{}”。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Borderless fullscreen is on."
+msgstr "无边框全屏已开启。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The window icon you picked is built into {} and did not come over. Pick a picture instead."
+msgstr "你选的窗口图标是 {} 内置的，没有导入。请改选一张图片。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your window icon came over."
+msgstr "已导入你的窗口图标。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your window icon could not be copied."
+msgstr "无法复制你的窗口图标。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} helper program came over."
+msgid_plural "{n} helper programs came over."
+msgstr[0] "已导入 {n} 个辅助程序。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will not ask before leaving a game for another one."
+msgstr "离开游戏去玩另一个时，Fastrap 不会询问。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox may stay in the background."
+msgstr "Roblox 可以留在后台。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The light Roblox theme came over."
+msgstr "已导入 Roblox 浅色主题。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The dark Roblox theme came over."
+msgstr "已导入 Roblox 深色主题。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox will use the language of the website you start it from."
+msgstr "从网站启动时，Roblox 会使用该网站的语言。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Roblox still cannot change its settings back."
+msgstr "Roblox 仍然无法改回它的设置。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The Roblox channel \"{}\" came over."
+msgstr "已导入 Roblox 频道“{}”。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will ask when the website wants another channel."
+msgstr "网站要求换频道时，Fastrap 会询问你。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will stay on your channel when the website wants another."
+msgstr "网站要求换频道时，Fastrap 会留在你的频道。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Following which game is running is off, and no history is kept."
+msgstr "识别游戏的功能已关闭，也不会保留记录。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Fastrap will say where the server is when you join."
+msgstr "你加入时，Fastrap 会提示服务器在哪里。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Showing Roblox on Discord is off."
+msgstr "在 Discord 上显示 Roblox 的功能已关闭。"
+
+#. What came over from Fishstrap or another launcher
+msgid "People can join you from Discord. To show Roblox there, Fastrap needs a Discord application ID of yours."
+msgstr "别人可以从 Discord 加入你。要在那里显示 Roblox，Fastrap 需要你自己的 Discord 应用 ID。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Old files are never deleted."
+msgstr "旧文件永远不会被删除。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Files older than 1 day are deleted."
+msgstr "超过 1 天的文件会被删除。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Files older than {n} days are deleted."
+msgstr "超过 {n} 天的文件会被删除。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your choice of folders to clean came over. Fastrap never cleans Roblox Studio's cache."
+msgstr "已导入你选择的清理文件夹。Fastrap 不会清理 Roblox Studio 的缓存。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Not in Fastrap, so left in {}: {t}."
+msgstr "Fastrap 没有这些功能，所以留在了 {}：{t}。"
+
+#. What came over from Fishstrap or another launcher
+msgid "The FastFlags file is damaged, so no flags came over."
+msgstr "FastFlags 文件已损坏，所以没有导入任何 FastFlag。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} FastFlags came over, and Roblox listens to all of them."
+msgstr "已导入 {n} 个 FastFlags，在 Roblox 中全部有效。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} FastFlags came over. Roblox will ignore {n} of them."
+msgstr "已导入 {n} 个 FastFlags。其中 {n} 个会被 Roblox 忽略。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your custom font came over."
+msgstr "已导入你的自定义字体。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your custom font could not be copied."
+msgstr "无法复制你的自定义字体。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your emoji came over."
+msgstr "已导入你的表情符号。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Your emoji could not be copied."
+msgstr "无法复制你的表情符号。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} modified files came over as the mod pack \"{}\"."
+msgstr "已将 {n} 个修改过的文件导入为模组包“{}”。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} files were left out because the mods are larger than 1 GB."
+msgstr "模组超过 1 GB，所以有 {n} 个文件没有导入。"
+
+#. What came over from Fishstrap or another launcher
+msgid "{n} files could not be copied. Close {} and import again."
+msgstr "有 {n} 个文件无法复制。请关闭 {} 后重新导入。"
+
+#. What came over from Fishstrap or another launcher
+msgid "Could not open {}'s settings"
+msgstr "无法打开 {} 的设置"
+
+#. What came over from Fishstrap or another launcher
+msgid "Could not read {}'s settings, the file is damaged"
+msgstr "无法读取 {} 的设置，文件已损坏"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "picking servers automatically"
+msgstr "自动选择服务器"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "showing your account on Discord"
+msgstr "在 Discord 上显示你的账号"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "Discord invites"
+msgstr "Discord 邀请"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "closing Roblox instead of returning to its app"
+msgstr "直接关闭 Roblox 而不返回它的应用"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "updating Roblox in the background"
+msgstr "在后台更新 Roblox"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "the choice about updating itself (Fastrap never does that alone)"
+msgstr "关于自动更新自身的选项（Fastrap 从不擅自更新）"
+
+#. Something that did not come over, in a list after "Not in Fastrap, so left in Fishstrap:"
+msgid "your custom launch screen"
+msgstr "你的自定义启动画面"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window could not be opened"
+msgstr "无法打开窗口"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window could not be shown"
+msgstr "无法显示窗口"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The window stopped unexpectedly"
+msgstr "窗口意外停止"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the launch screen"
+msgstr "无法打开启动画面"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not show the launch screen"
+msgstr "无法显示启动画面"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start the launch screen"
+msgstr "启动画面无法开始运行"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not find Fastrap's own program file"
+msgstr "找不到 Fastrap 自己的程序文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start Fastrap again"
+msgstr "无法重新启动 Fastrap"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not copy the link. Try again"
+msgstr "无法复制链接。请重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open {}"
+msgstr "无法打开 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read {}"
+msgstr "无法读取 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Close the program that is using it and try again"
+msgstr "请关闭正在使用它的程序，然后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read {}, so it was not changed"
+msgstr "无法读取 {}，所以没有更改它"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick an image for the cursor first"
+msgstr "请先为光标选择一张图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the cursor"
+msgstr "无法绘制光标"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the cursor"
+msgstr "无法保存光标"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the cursor image"
+msgstr "无法打开光标图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The cursor image is empty"
+msgstr "光标图片是空的"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The update channel may only hold letters, numbers and dashes"
+msgstr "更新频道只能包含英文字母、数字和连字符"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox sent a version name Fastrap does not accept"
+msgstr "Roblox 发来了 Fastrap 不接受的版本名称"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not check the Roblox version"
+msgstr "无法检查 Roblox 版本"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the server did not answer in time"
+msgstr "服务器没有及时响应"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "no time left"
+msgstr "时间已用完"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's list of files could not be read. Try again in a few minutes"
+msgstr "无法读取 Roblox 的文件列表。请过几分钟再试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The installation was cancelled"
+msgstr "安装已取消"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not a Roblox version Fastrap can install"
+msgstr "这不是 Fastrap 能安装的 Roblox 版本"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is running from this version. Close Roblox and try again"
+msgstr "Roblox 正在使用这个版本运行。请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not get Roblox's list of files"
+msgstr "无法获取 Roblox 的文件列表"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Check your internet connection"
+msgstr "请检查网络连接"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not create Fastrap's folder"
+msgstr "无法创建 Fastrap 的文件夹"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox needs {n} MB of free space and only {n} MB is free. Make some room and try again"
+msgstr "Roblox 需要 {n} MB 可用空间，现在只有 {n} MB。请腾出一些空间后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not clear an earlier unfinished installation"
+msgstr "无法清除之前未完成的安装"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's download did not include {}. Try again later"
+msgstr "Roblox 的下载内容里没有 {}。请稍后再试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not switch to the new Roblox version"
+msgstr "无法切换到新的 Roblox 版本"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is still running from this version. Close Roblox and try again"
+msgstr "Roblox 仍在使用这个版本运行。请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "a package is larger than Roblox said"
+msgstr "安装包比 Roblox 给出的大小更大"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not download Roblox ({})"
+msgstr "无法下载 Roblox（{}）"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Check your internet connection and try again"
+msgstr "请检查网络连接后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the file arrived damaged"
+msgstr "收到的文件已损坏"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the package could not be opened"
+msgstr "无法打开安装包"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Windows' options for Roblox"
+msgstr "无法更改 Windows 中 Roblox 的选项"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read Roblox's settings file. Close Roblox and try again"
+msgstr "无法读取 Roblox 的设置文件。请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save your play history"
+msgstr "无法保存你的游玩记录"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not clear your play history"
+msgstr "无法清除你的游玩记录"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This does not look like a mod pack. It should contain a content, PlatformContent, ExtraContent or shaders folder"
+msgstr "这看起来不像模组包。里面应该有 content、PlatformContent、ExtraContent 或 shaders 文件夹"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack has too many files to be a mod pack"
+msgstr "文件太多，不可能是模组包"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack is larger than 2 GB"
+msgstr "这个模组包超过 2 GB"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read the zip"
+msgstr "无法读取 zip"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick a folder or a .zip file"
+msgstr "请选择文件夹或 .zip 文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not create the mods folder"
+msgstr "无法创建模组文件夹"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This pack has no files Fastrap can use. FastFlags are set on the flags page"
+msgstr "这个模组包里没有 Fastrap 能用的文件。FastFlags 请在FastFlags 页面上设置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not move the pack into place"
+msgstr "无法把模组包移到指定位置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add the mod pack."
+msgstr "无法添加模组包。"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not the name of a mod pack"
+msgstr "这不是模组包的名称"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove {}"
+msgstr "无法移除 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing"
+msgstr "缺少 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "a folder is in the way"
+msgstr "有一个文件夹挡在那里"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not keep a copy of Roblox's own file"
+msgstr "无法保留 Roblox 原文件的副本"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not read {}"
+msgstr "无法读取 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is not installed where expected. Launch again to install it"
+msgstr "Roblox 没有安装在预期的位置。重新启动即可安装"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Skipped {}. Fastrap never changes programs, avatar meshes, Roblox's connection files or files outside Roblox"
+msgstr "已跳过 {}。Fastrap 从不更改程序、虚拟形象网格、Roblox 的连接文件或 Roblox 以外的文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "could not read back the new file"
+msgstr "无法重新读取新文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change {}"
+msgstr "无法更改 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Close Roblox and try again"
+msgstr "请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not record the changes to Roblox's files"
+msgstr "无法记录对 Roblox 文件的更改"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "the saved copy of the original is missing. Delete the version folder to install it again"
+msgstr "找不到保存的原文件副本。删除版本文件夹即可重新安装"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not restore {}"
+msgstr "无法还原 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the font again"
+msgstr "找不到 {}。请重新选择字体"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox no longer has {}. Pick another font"
+msgstr "Roblox 里已经没有 {}。请选择其他字体"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change the font list {}"
+msgstr "无法更改字体列表 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox's font lists were not found, so the font stays as it is"
+msgstr "找不到 Roblox 的字体列表，所以字体保持不变"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder {} is missing. Pick it again"
+msgstr "找不到天空文件夹 {}。请重新选择"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is not supported. Sky pictures must be DDS textures"
+msgstr "不支持 {}。天空图片必须是 DDS 纹理"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder has no {} picture"
+msgstr "天空文件夹里没有 {} 图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the sky"
+msgstr "无法保存天空"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the sky"
+msgstr "无法绘制天空"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The emoji font {} is missing. Pick it again"
+msgstr "找不到表情符号字体 {}。请重新选择"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the picture {}"
+msgstr "无法打开图片 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the avatar editor room again"
+msgstr "找不到 {}。请重新选择虚拟形象编辑器房间"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap does not know the sound {}"
+msgstr "Fastrap 不认识音效 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} is missing. Pick the {t} sound again"
+msgstr "找不到 {}。请重新选择{t}音效"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox no longer has {}. Pick another {t} sound"
+msgstr "Roblox 里已经没有 {}。请选择其他{t}音效"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The mod pack {} is missing"
+msgstr "找不到模组包 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That Roblox version is not installed. Launch again to install it"
+msgstr "没有安装这个 Roblox 版本。重新启动即可安装"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remember what was changed"
+msgstr "无法记录更改了什么"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Roblox's settings"
+msgstr "无法更改 Roblox 的设置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This file is not a Fastrap setup, or it is damaged"
+msgstr "这个文件不是 Fastrap 配置，或者已损坏"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "It is larger than {n} MB"
+msgstr "它超过 {n} MB"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not keep a copy of {}"
+msgstr "无法保留 {} 的副本"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This setup uses more than 300 MB of files, which is too large to share"
+msgstr "这个配置用到的文件超过 300 MB，太大了，无法分享"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Pick it again, then export"
+msgstr "请重新选择，然后导出"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The sky folder {} has no {} picture"
+msgstr "天空文件夹 {} 里没有 {} 图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not export the setup"
+msgstr "无法导出配置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "This setup is too large or damaged"
+msgstr "这个配置太大或已损坏"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the setup file"
+msgstr "无法打开配置文件"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not read Roblox's app settings. Close Roblox and try again"
+msgstr "无法读取 Roblox 的应用设置。请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change Roblox's app settings. Close Roblox and try again"
+msgstr "无法更改 Roblox 的应用设置。请关闭 Roblox 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not change whether Roblox starts with Windows"
+msgstr "无法更改 Roblox 是否随 Windows 启动"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remember what has the Roblox links now"
+msgstr "无法记住现在由哪个应用打开 Roblox 链接"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not point Roblox links at Fastrap"
+msgstr "无法让 Fastrap 打开 Roblox 链接"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give the Roblox links back"
+msgstr "无法归还 Roblox 链接"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not say where the desktop or Start menu is"
+msgstr "Windows 没有给出桌面或开始菜单的位置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not install Fastrap. Close it everywhere and try again"
+msgstr "无法安装 Fastrap。请关闭所有 Fastrap 后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add Fastrap to the Start menu"
+msgstr "无法把 Fastrap 添加到开始菜单"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not add Fastrap to the list of installed apps"
+msgstr "无法把 Fastrap 添加到已安装的应用列表"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Fastrap is starting or updating Roblox. Wait until it has finished, then uninstall again"
+msgstr "Fastrap 正在启动或更新 Roblox。请等它完成后再卸载"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is running. Close it, then uninstall Fastrap"
+msgstr "Roblox 正在运行。请先关闭它，再卸载 Fastrap"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give Roblox its settings back, so nothing was removed"
+msgstr "无法还原 Roblox 的设置，所以没有删除任何内容"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not give Roblox its app settings back, so nothing was removed"
+msgstr "无法还原 Roblox 的应用设置，所以没有删除任何内容"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Some files are still in use. Close Roblox and Fastrap, then uninstall again"
+msgstr "有些文件仍在使用中。请关闭 Roblox 和 Fastrap，然后重新卸载"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove Fastrap's settings"
+msgstr "无法删除 Fastrap 的设置"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not remove the Start menu shortcut"
+msgstr "无法删除开始菜单快捷方式"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not finish removing Fastrap. Delete its folder by hand"
+msgstr "无法完全卸载 Fastrap。请手动删除它的文件夹"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "There are too many shortcuts with that name. Delete some and try again"
+msgstr "同名的快捷方式太多了。请删除一些后重试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not make the shortcut"
+msgstr "无法创建快捷方式"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox is not installed. Start it from Fastrap to download it again"
+msgstr "没有安装 Roblox。从 Fastrap 启动即可重新下载"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows could not open the properties. Right-click the program in its folder instead"
+msgstr "Windows 无法打开属性。请改为在文件夹中右键点击该程序"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not draw the icon"
+msgstr "无法绘制图标"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not make the folder for the icons"
+msgstr "无法创建图标文件夹"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the icons"
+msgstr "无法保存这些图标"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the picture"
+msgstr "无法打开图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not save the icon"
+msgstr "无法保存图标"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows will only start Roblox as administrator. Turn that off in the properties of RobloxPlayerBeta.exe, under Compatibility"
+msgstr "Windows 只会以管理员身份启动 Roblox。请在 RobloxPlayerBeta.exe 的属性中，在“兼容性”下关闭这一项"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start Roblox"
+msgstr "无法启动 Roblox"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{} was not found. Pick its program again"
+msgstr "找不到 {}。请重新选择它的程序"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not start {}"
+msgstr "无法启动 {}"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Could not open the icon picture"
+msgstr "无法打开图标图片"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That file has no icon Windows can use. Pick a .png, .ico or .exe"
+msgstr "这个文件里没有 Windows 能用的图标。请选择 .png、.ico 或 .exe"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The Roblox window has closed"
+msgstr "Roblox 窗口已关闭"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "That is not a public server address"
+msgstr "这不是公网服务器地址"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The location service"
+msgstr "位置查询服务"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{t} is busy, try again in a minute"
+msgstr "{t}繁忙，请过一分钟再试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "{t} could not be reached. Check your internet connection ({})"
+msgstr "无法连接{t}。请检查网络连接（{}）"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox sent an answer Fastrap could not read. Try again later"
+msgstr "Fastrap 无法读取 Roblox 的回复。请稍后再试"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Roblox does not know that place"
+msgstr "Roblox 找不到这个场景"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "The server's location is not known"
+msgstr "服务器的位置未知"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "No Windows account was named"
+msgstr "没有指定 Windows 账户"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows has no group for counting frames"
+msgstr "Windows 中没有用于统计帧数的用户组"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not allow it (error {n})"
+msgstr "Windows 不允许（错误 {n}）"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not say which account this is"
+msgstr "Windows 没有说明这是哪个账户"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "Windows did not start Fastrap as administrator (error {n})"
+msgstr "Windows 没有以管理员身份启动 Fastrap（错误 {n}）"
+
+#. Something went wrong. A colon and the reason may follow
+msgid "It did not work. The log in Fastrap's folder says why"
+msgstr "没有成功。原因写在 Fastrap 文件夹里的日志中"

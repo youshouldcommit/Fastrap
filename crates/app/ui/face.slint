@@ -1,0 +1,578 @@
+// The launch screen. The launch window and the preview in the settings both show this.
+export struct FaceData {
+    // 0 card, 1 strip, 2 poster, 3 whole screen
+    shape: int,
+    // 0 bar, 1 edge, 2 ring, 3 dots, 4 none
+    progress: int,
+    scale: float,
+    title: string,
+    status: string,
+    show-title: bool,
+    show-status: bool,
+    show-percent: bool,
+    show-cancel: bool,
+    has-logo: bool,
+    logo: image,
+    // How large the logo is drawn; `logo` holds it at exactly that size.
+    logo-size: length,
+    has-picture: bool,
+    picture: image,
+    dim: float,
+    background: color,
+    text: color,
+    muted: color,
+    bar: color,
+    track: color,
+    radius: length,
+    border: bool,
+    font: string,
+    // A second quiet line, such as something that could not be changed.
+    note: string,
+    // A question or a failure: `status` is the whole sentence and there is no progress.
+    message: bool,
+    // The button that goes on, or empty.
+    primary: string,
+    // What the other button says.
+    dismiss: string,
+}
+
+component PillButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> filled;
+    in property <FaceData> data;
+    property <length> u: data.scale * 1px;
+    callback clicked();
+
+    width: max(84 * u, words.preferred-width + 32 * u);
+    height: 30 * u;
+    border-radius: self.height / 2;
+    border-width: focus.has-focus ? max(2px, 2 * u) : filled ? 0px : 1px;
+    border-color: focus.has-focus ? (filled ? data.text : data.bar) : data.text.with-alpha(0.18);
+    background: filled ? (touch.has-hover ? data.bar.with-alpha(0.85) : data.bar)
+        : touch.has-hover ? data.track : data.has-picture ? data.background.with-alpha(0.7) : transparent;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.clicked(); }
+
+    words := Text {
+        text: root.label;
+        color: filled ? data.background.with-alpha(1.0) : touch.has-hover || data.has-picture ? data.text : data.muted;
+        font-family: data.font;
+        font-size: 12.5 * u;
+        font-weight: filled ? 600 : 400;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        width: parent.width;
+        height: parent.height;
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    focus := FocusScope {
+        x: 0;
+        width: 0;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+}
+
+// A straight progress line. While there is nothing to measure, a short piece glides to and fro.
+component Line inherits Rectangle {
+    in property <float> done;
+    in property <color> fill;
+    in property <color> rail;
+
+    background: rail;
+    border-radius: self.height / 2;
+    clip: true;
+    accessible-role: progress-indicator;
+    accessible-value: done < 0 ? "" : round(done * 100);
+
+    Rectangle {
+        property <float> at: root.done >= 0 ? 0 : 0.5 - 0.5 * cos(360deg * mod(animation-tick() / 2.6s, 1.0));
+        x: root.done >= 0 ? 0px : (root.width - self.width) * at;
+        width: root.done >= 0 ? root.width * clamp(root.done, 0.0, 1.0) : root.width * 0.3;
+        height: parent.height;
+        border-radius: self.height / 2;
+        background: root.fill;
+    }
+}
+
+component Ring inherits Rectangle {
+    in property <float> done;
+    in property <color> fill;
+    in property <color> rail;
+    in property <length> thickness;
+
+    property <angle> start: done >= 0 ? 0deg : 360deg * mod(animation-tick() / 1.8s, 1.0);
+    property <angle> sweep: done >= 0 ? max(0.5deg, 359.8deg * min(done, 1.0)) : 80deg;
+    accessible-role: progress-indicator;
+    accessible-value: done < 0 ? "" : round(done * 100);
+
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.rail;
+        stroke-width: root.thickness;
+        fill: transparent;
+        MoveTo { x: 50; y: 4; }
+        ArcTo { radius-x: 46; radius-y: 46; x: 50; y: 96; sweep: true; }
+        ArcTo { radius-x: 46; radius-y: 46; x: 50; y: 4; sweep: true; }
+    }
+    if done != 0: Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 100;
+        viewbox-height: 100;
+        stroke: root.fill;
+        stroke-width: root.thickness;
+        stroke-line-cap: round;
+        fill: transparent;
+        MoveTo { x: 50 + 46 * sin(root.start); y: 50 - 46 * cos(root.start); }
+        ArcTo {
+            radius-x: 46;
+            radius-y: 46;
+            x: 50 + 46 * sin(root.start + root.sweep);
+            y: 50 - 46 * cos(root.start + root.sweep);
+            large-arc: root.sweep > 180deg;
+            sweep: true;
+        }
+    }
+}
+
+component Dots inherits Rectangle {
+    in property <float> done;
+    in property <color> fill;
+    in property <color> rail;
+    in property <length> size;
+
+    width: size * 9;
+    height: size;
+    property <float> time: done >= 0 ? 0 : mod(animation-tick() / 1.6s, 1.0);
+    accessible-role: progress-indicator;
+    accessible-value: done < 0 ? "" : round(done * 100);
+
+    for i in 5: Rectangle {
+        x: i * root.size * 2;
+        width: root.size;
+        height: root.size;
+        border-radius: root.size / 2;
+        background: root.rail;
+        Rectangle {
+            border-radius: root.size / 2;
+            background: root.fill;
+            opacity: root.done >= 0 ? (i < root.done * 5 ? 1.0 : 0.0) : max(0.0, cos(360deg * (root.time - i * 0.11)));
+        }
+    }
+}
+
+// The logo, with the ring around it when that is how progress is drawn.
+component Mark inherits Rectangle {
+    in property <FaceData> data;
+    in property <float> done;
+    in property <bool> ring;
+    in property <length> ring-size;
+    property <length> logo-size: data.logo-size;
+    property <length> u: data.scale * 1px;
+
+    width: ring ? ring-size : logo-size;
+    height: self.width;
+
+    if ring: Ring {
+        width: parent.width;
+        height: parent.height;
+        done: root.done;
+        fill: data.bar;
+        rail: data.track;
+        thickness: max(2px, root.ring-size / 28);
+    }
+    if data.has-logo: Image {
+        width: root.logo-size;
+        height: root.logo-size;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        source: data.logo;
+        image-fit: contain;
+    }
+}
+
+component Words inherits Text {
+    in property <FaceData> data;
+    // Over a picture the quiet color would get lost.
+    color: data.has-picture ? data.text.with-alpha(0.85) : data.muted;
+    font-family: data.font;
+    overflow: elide;
+}
+
+// Text over several lines that never grows past `limit`; what does not fit ends in an ellipsis.
+component Paragraph inherits Rectangle {
+    in property <FaceData> data;
+    in property <string> text;
+    in property <color> ink;
+    in property <length> size;
+    in property <int> weight: 400;
+    in property <length> limit;
+    in property <bool> centered;
+
+    height: min(measure.preferred-height, root.limit);
+
+    measure := Words {
+        data: root.data;
+        text: root.text;
+        visible: false;
+        width: root.width;
+        font-size: root.size;
+        font-weight: root.weight;
+        wrap: word-wrap;
+    }
+    Words {
+        data: root.data;
+        text: root.text;
+        color: root.ink;
+        width: parent.width;
+        height: parent.height;
+        font-size: root.size;
+        font-weight: root.weight;
+        wrap: word-wrap;
+        horizontal-alignment: root.centered ? center : left;
+    }
+}
+
+export component Face inherits Rectangle {
+    in property <FaceData> data;
+    // 0 to 1, or below 0 while there is nothing to measure.
+    in property <float> done: -1;
+    callback cancel();
+    callback proceed();
+
+    property <length> u: data.scale * 1px;
+    property <bool> card: data.shape == 0;
+    property <bool> strip: data.shape == 1;
+    property <bool> poster: data.shape == 2;
+    property <bool> full: data.shape == 3;
+    property <bool> working: !data.message;
+    property <bool> ring: working && data.progress == 2;
+    property <bool> line: working && data.progress == 0;
+    property <bool> dots: working && data.progress == 3;
+    property <bool> percent: data.show-percent && done >= 0;
+    property <string> amount: percent ? round(clamp(done, 0.0, 1.0) * 100) + "%" : "";
+    // The last step says the same as the usual title; once is enough.
+    property <bool> said: data.show-title && data.status == data.title;
+    property <string> detail: !data.show-status || said ? amount : percent ? data.status + "  ·  " + amount : data.status;
+    // With nothing to put in it, the poster has no left side.
+    property <length> panel: data.has-picture || data.has-logo || ring ? 248 * u : 0px;
+    // Room kept free at the bottom for buttons.
+    property <length> foot: data.show-cancel || data.message ? (full ? 110 * u : 56 * u) : 0px;
+
+    background: data.background;
+    border-radius: data.radius;
+    clip: true;
+
+    if data.has-picture && !poster: Image {
+        width: 100%;
+        height: 100%;
+        source: data.picture;
+        image-fit: cover;
+    }
+    if data.has-picture && !poster: Rectangle {
+        background: data.background;
+        opacity: data.dim;
+    }
+
+    // Poster: the picture, or the logo on a faint panel.
+    if poster: Rectangle {
+        x: 0;
+        width: root.panel;
+        height: parent.height;
+        background: data.text.with-alpha(0.05);
+        clip: true;
+        if data.has-picture: Image {
+            width: 100%;
+            height: 100%;
+            source: data.picture;
+            image-fit: cover;
+        }
+        if data.has-picture: Rectangle {
+            background: data.background;
+            opacity: data.dim * 0.6;
+        }
+        if !data.has-picture: Mark {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            data: root.data;
+            done: root.done;
+            ring: root.ring;
+            ring-size: 172 * root.u;
+        }
+    }
+    if poster && root.panel > 0: Rectangle {
+        x: root.panel;
+        width: 1px;
+        height: parent.height;
+        background: data.text.with-alpha(0.1);
+    }
+
+    // Card and whole screen: everything down the middle.
+    if (card || full) && working: VerticalLayout {
+        x: (parent.width - self.width) / 2;
+        y: full ? (parent.height - self.height) / 2 : 0;
+        width: min(parent.width - 48 * u, full ? 720 * u : parent.width);
+        height: full ? self.preferred-height : parent.height - root.foot;
+        alignment: center;
+        spacing: (full ? 10 : 6) * u;
+
+        if data.has-logo || root.ring: HorizontalLayout {
+            alignment: center;
+            padding-bottom: (full ? 20 : 10) * u;
+            Mark {
+                data: root.data;
+                done: root.done;
+                ring: root.ring;
+                ring-size: (root.full ? 176 : 96) * root.u;
+            }
+        }
+        if data.show-title: Words {
+            data: root.data;
+            text: data.title;
+            color: data.text;
+            font-size: (root.full ? 32 : 18) * root.u;
+            font-weight: 600;
+            horizontal-alignment: center;
+        }
+        if root.detail != "": Words {
+            data: root.data;
+            text: root.detail;
+            font-size: (root.full ? 15 : 13) * root.u;
+            horizontal-alignment: center;
+        }
+        if data.note != "": Words {
+            data: root.data;
+            text: data.note;
+            font-size: (root.full ? 13 : 11.5) * root.u;
+            horizontal-alignment: center;
+        }
+        if root.line || root.dots: HorizontalLayout {
+            alignment: center;
+            padding-top: (full ? 18 : 10) * u;
+            if root.line: Line {
+                width: (root.full ? 360 : 240) * root.u;
+                height: 4 * root.u;
+                done: root.done;
+                fill: data.bar;
+                rail: data.track;
+            }
+            if root.dots: Dots {
+                size: (root.full ? 9 : 7) * root.u;
+                done: root.done;
+                fill: data.bar;
+                rail: data.track;
+            }
+        }
+    }
+
+    // Strip: logo, then the words, then Cancel.
+    if strip && working: Rectangle {
+        property <bool> marked: data.has-logo || root.ring;
+        property <length> left: marked ? mark.x + mark.width + 18 * u : 24 * u;
+        mark := Mark {
+            x: 20 * root.u;
+            y: (parent.height - self.height) / 2;
+            visible: parent.marked;
+            data: root.data;
+            done: root.done;
+            ring: root.ring;
+            ring-size: 68 * root.u;
+        }
+        VerticalLayout {
+            x: parent.left;
+            width: parent.width - parent.left - (data.show-cancel ? 122 * u : 24 * u);
+            alignment: center;
+            spacing: 4 * u;
+            if data.show-title: Words {
+                data: root.data;
+                text: data.title;
+                color: data.text;
+                font-size: 16 * root.u;
+                font-weight: 600;
+            }
+            if root.detail != "" || data.note != "": Words {
+                data: root.data;
+                text: data.note != "" ? data.note : root.detail;
+                font-size: 12.5 * root.u;
+            }
+            if root.line: VerticalLayout {
+                padding-top: 7 * u;
+                Line {
+                    height: 4 * root.u;
+                    done: root.done;
+                    fill: data.bar;
+                    rail: data.track;
+                }
+            }
+            if root.dots: HorizontalLayout {
+                alignment: start;
+                padding-top: 7 * u;
+                Dots {
+                    size: 6 * root.u;
+                    done: root.done;
+                    fill: data.bar;
+                    rail: data.track;
+                }
+            }
+        }
+    }
+
+    // Poster: the words beside the picture.
+    if poster && working: VerticalLayout {
+        x: root.panel + 36 * u;
+        // Without this it would be centred in the whole window, over the button.
+        y: 0;
+        width: parent.width - self.x - 36 * u;
+        height: parent.height - root.foot;
+        alignment: center;
+        spacing: 8 * u;
+
+        if data.has-picture && (data.has-logo || root.ring): HorizontalLayout {
+            alignment: start;
+            padding-bottom: 8 * u;
+            Mark {
+                data: root.data;
+                done: root.done;
+                ring: root.ring;
+                ring-size: 56 * root.u;
+            }
+        }
+        if data.show-title: Paragraph {
+            data: root.data;
+            text: data.title;
+            ink: data.text;
+            size: 26 * root.u;
+            weight: 600;
+            limit: 74 * root.u;
+        }
+        if root.detail != "": Words {
+            data: root.data;
+            text: root.detail;
+            font-size: 13.5 * root.u;
+        }
+        if data.note != "": Words {
+            data: root.data;
+            text: data.note;
+            font-size: 12 * root.u;
+        }
+        if root.line: VerticalLayout {
+            padding-top: 14 * u;
+            Line {
+                height: 4 * root.u;
+                done: root.done;
+                fill: data.bar;
+                rail: data.track;
+            }
+        }
+        if root.dots: HorizontalLayout {
+            alignment: start;
+            padding-top: 14 * u;
+            Dots {
+                size: 7 * root.u;
+                done: root.done;
+                fill: data.bar;
+                rail: data.track;
+            }
+        }
+    }
+
+    // A question or a failure.
+    if data.message: VerticalLayout {
+        x: root.poster ? root.panel + 36 * u : (parent.width - self.width) / 2;
+        y: 0;
+        width: root.poster ? parent.width - root.panel - 72 * u : min(parent.width - 56 * u, 440 * u);
+        height: parent.height - root.foot;
+        alignment: center;
+        spacing: 8 * u;
+
+        if data.has-logo && !root.poster: HorizontalLayout {
+            alignment: center;
+            padding-bottom: 6 * u;
+            Image {
+                width: data.logo-size;
+                height: self.width;
+                source: data.logo;
+                image-fit: contain;
+            }
+        }
+        Paragraph {
+            data: root.data;
+            text: data.title;
+            ink: data.text;
+            size: (root.full ? 26 : 17) * root.u;
+            weight: 600;
+            limit: (root.full ? 74 : 50) * root.u;
+            centered: !root.poster;
+        }
+        Paragraph {
+            data: root.data;
+            text: data.status;
+            ink: data.muted;
+            size: (root.full ? 15 : 12.5) * root.u;
+            limit: (root.full ? 200 : root.poster ? 120 : 90) * root.u;
+            centered: !root.poster;
+        }
+    }
+
+    if data.message: HorizontalLayout {
+        x: root.poster ? root.panel + 36 * u : 0;
+        y: root.full ? parent.height - 96 * u : parent.height - 48 * u;
+        width: root.poster ? parent.width - root.panel - 72 * u : parent.width;
+        height: 30 * u;
+        alignment: root.poster ? end : center;
+        spacing: 10 * u;
+        PillButton {
+            data: root.data;
+            label: data.dismiss;
+            clicked => { root.cancel(); }
+        }
+        if data.primary != "": PillButton {
+            data: root.data;
+            label: data.primary;
+            filled: true;
+            clicked => { root.proceed(); }
+        }
+    }
+
+    if data.show-cancel && working: PillButton {
+        x: root.strip ? parent.width - self.width - 20 * u
+            : root.poster ? parent.width - self.width - 24 * u
+            : (parent.width - self.width) / 2;
+        y: root.strip ? (parent.height - self.height) / 2
+            : root.full ? parent.height - 96 * u
+            : parent.height - self.height - 18 * u;
+        data: root.data;
+        label: data.dismiss;
+        clicked => { root.cancel(); }
+    }
+
+    if working && data.progress == 1: Line {
+        x: 0;
+        y: parent.height - self.height;
+        width: parent.width;
+        height: (root.full ? 5 : 3) * root.u;
+        border-radius: 0px;
+        done: root.done;
+        fill: data.bar;
+        rail: data.track;
+    }
+
+    if data.border: Rectangle {
+        border-width: max(1px, 1 * root.u);
+        border-color: data.text.with-alpha(0.16);
+        border-radius: data.radius;
+    }
+}
