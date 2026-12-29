@@ -765,10 +765,19 @@ impl App {
         }
     }
 
-    /// A process of its own, so closing the window does not stop it halfway.
-    pub fn fetch_ahead(&self) {
-        if let Err(e) = start_self(&["--update-ahead"]) {
-            fastrap_core::log::line(e);
+    /// Only while the window is open: closing it ends what is still being fetched, and the
+    /// next look or launch starts that again.
+    pub fn look_for_updates(&mut self) {
+        if self.config.update_roblox && self.config.update_ahead {
+            let (paths, channel) = (self.paths.clone(), self.config.channel.clone());
+            std::thread::spawn(move || {
+                if !system::players().iter().any(|p| p.stage == system::Stage::Open) {
+                    crate::launch::fetch_ahead(&paths, &channel, &AtomicBool::new(false));
+                }
+            });
+        }
+        if self.config.update_fastrap {
+            self.update_fastrap(false);
         }
     }
 

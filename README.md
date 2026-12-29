@@ -22,13 +22,11 @@ Fastrap never reads your login or cookies. It puts nothing into Roblox and never
 
 ## Get it
 
-There is no download yet. With [Rust](https://rustup.rs) installed, build it yourself:
+**[Download Fastrap.exe](https://github.com/youshouldcommit/Fastrap/releases/latest/download/Fastrap.exe)** for 64-bit Windows 10 or 11, and open it. It isn't signed yet, so Windows may say it doesn't know the publisher.
 
-```powershell
-powershell -File tools\release.ps1   # writes dist\Fastrap.exe
-```
+On the first start it can bring your settings over from Fishstrap or Bloxstrap. After that it keeps itself up to date.
 
-On the first start it can bring your settings over from Fishstrap or Bloxstrap.
+To build it yourself, install [Rust](https://rustup.rs) and run `powershell -File tools\release.ps1`.
 
 <details>
 <summary>Good to know about the overlay</summary>

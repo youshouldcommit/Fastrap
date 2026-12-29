@@ -855,7 +855,7 @@ fn build() -> Vec<Item> {
     page = Page::Version;
     section = "Updates";
     field!("update_roblox", "Keep Roblox up to date", "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it.", "auto update upgrade", Kind::Switch, update_roblox);
-    field!("update_ahead", "Get new versions ahead of time", "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it.", "background download preload faster", Kind::Switch, update_ahead);
+    field!("update_ahead", "Get new versions ahead of time", "Downloads a new Roblox version while Fastrap or Roblox is open, but not during a game, so starting a game does not have to wait for it.", "background download preload faster", Kind::Switch, update_ahead);
     shown!(|c| c.update_roblox);
     button!("version.check", "Check for a new version", "", "update", CheckRobloxUpdate);
     field!("channel", "Channel", "Keep production unless you know you need another. Test channels can be broken.", "deployment live zflag", Kind::Text { hint: "production" }, channel);
@@ -1048,7 +1048,7 @@ fn build() -> Vec<Item> {
     page = Page::General;
     section = "Language and updates";
     field!("language", "Language", "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox.", "translate idioma sprache langue język dil язык 言語 언어 语言", Kind::Choice(&LANGUAGES), language);
-    field!("update_fastrap", "Keep Fastrap up to date", "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start.", "auto update upgrade itself version", Kind::Switch, update_fastrap);
+    field!("update_fastrap", "Keep Fastrap up to date", "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start.", "auto update upgrade itself version", Kind::Switch, update_fastrap);
     button!("fastrap.check", "Check for a new Fastrap", "", "update version upgrade", CheckFastrapUpdate);
     button!("about", "About Fastrap", "Its version, and whose work it builds on.", "credits version license slint bloxstrap", About);
 

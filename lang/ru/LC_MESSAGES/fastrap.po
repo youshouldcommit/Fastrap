@@ -1496,8 +1496,8 @@ msgid "Get new versions ahead of time"
 msgstr "Скачивать новые версии заранее"
 
 #. Explains "Get new versions ahead of time": page "Updates and files", section "Updates"
-msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
-msgstr "Скачивает новую версию Roblox, когда вы заканчиваете играть или пока открыт Fastrap, чтобы не ждать её при запуске игры."
+msgid "Downloads a new Roblox version while Fastrap or Roblox is open, but not during a game, so starting a game does not have to wait for it."
+msgstr "Скачивает новую версию Roblox, пока открыт Fastrap или Roblox, но не во время игры, чтобы не ждать её при запуске игры."
 
 #. Name of a setting: page "Updates and files", section "Updates"
 msgid "Check for a new version"
@@ -2236,8 +2236,8 @@ msgid "Keep Fastrap up to date"
 msgstr "Обновлять Fastrap"
 
 #. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
-msgstr "Устанавливает новый Fastrap, пока он открыт или когда вы заканчиваете играть. Он заработает со следующего запуска."
+msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
+msgstr "Устанавливает новый Fastrap, пока открыт Fastrap или Roblox. Он заработает со следующего запуска."
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "Check for a new Fastrap"

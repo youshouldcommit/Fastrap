@@ -6,6 +6,7 @@ use serde::Deserialize;
 use std::fs;
 use std::io::Read;
 use std::path::Path;
+use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use windows_sys::Win32::Security::Cryptography::{BCRYPT_SHA256_ALG_HANDLE, BCryptHash};
 
@@ -48,6 +49,9 @@ struct New {
     size: u64,
     sha256: String,
 }
+
+/// Held while the program file is being replaced.
+static REPLACING: Mutex<()> = Mutex::new(());
 
 type Fetch<'a> = &'a dyn Fn(&str) -> Result<Vec<u8>>;
 type Open<'a> = &'a dyn Fn(&str) -> Result<Box<dyn Read + Send>>;
@@ -122,9 +126,16 @@ fn run_with(paths: &Paths, exe: &Path, have: &str, asked: bool, fetch: Fetch, op
         let bytes = download(&new, open).context("The new Fastrap could not be downloaded")?;
         // Taken only now, so that a game never waits for the download.
         let _turn = deploy::try_turn(paths).ok_or("Fastrap is busy with Roblox's files, so it updates later")?;
+        let _replacing = REPLACING.lock();
         system::replace_program(paths, exe, &bytes, &new.version)?;
     }
     Ok(Some(new.version))
+}
+
+/// Waits until the program file is whole. Fastrap ends while an update may still be running,
+/// which is fine at any other moment.
+pub fn settle() {
+    drop(REPLACING.lock());
 }
 
 /// Deletes the program an update replaced, once nothing runs it any more.

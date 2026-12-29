@@ -149,6 +149,8 @@ pub fn try_turn(paths: &Paths) -> Option<Turn> {
     }
     let name = format!("install-{}", hex(&Md5::digest(root.to_string_lossy().to_lowercase().as_bytes())));
     let only = Only::acquire(&name)?;
+    // Left behind when Fastrap was closed during a download.
+    let _ = fs::remove_file(ahead_file(paths));
     HELD.with(|held| held.borrow_mut().push(root.clone()));
     Some(Turn { held: Some((only, root)) })
 }
@@ -276,11 +278,11 @@ pub fn ahead_done(paths: &Paths) -> Option<f32> {
 
 /// Fetches a version newer than the installed one while nobody waits for it. `None` when
 /// there is nothing to do; a first install is left to the first launch.
-pub fn ahead(paths: &Paths, channel: &str) -> Result<Option<Installed>> {
-    ahead_with(paths, channel, &net::bytes, &|url| Ok(download(url)))
+pub fn ahead(paths: &Paths, channel: &str, cancel: &AtomicBool) -> Result<Option<Installed>> {
+    ahead_with(paths, channel, cancel, &net::bytes, &|url| Ok(download(url)))
 }
 
-fn ahead_with(paths: &Paths, channel: &str, fetch: &dyn Fn(&str, Duration) -> Result<Vec<u8>>, open: &Open) -> Result<Option<Installed>> {
+fn ahead_with(paths: &Paths, channel: &str, cancel: &AtomicBool, fetch: &dyn Fn(&str, Duration) -> Result<Vec<u8>>, open: &Open) -> Result<Option<Installed>> {
     let Some(_turn) = try_turn(paths) else { return Ok(None) };
     let Some(installed) = installed(paths) else { return Ok(None) };
     let latest = latest_with(paths, channel, Duration::from_secs(10), false, fetch)?;
@@ -296,7 +298,7 @@ fn ahead_with(paths: &Paths, channel: &str, fetch: &dyn Fn(&str, Duration) -> Re
     let file = Gone(ahead_file(paths));
     let _ = fs::write(&file.0, "0");
     let shown = std::sync::atomic::AtomicU64::new(0);
-    let done = install_with(paths, &latest, &AtomicBool::new(false), &|done, total| {
+    let done = install_with(paths, &latest, cancel, &|done, total| {
         let percent = (done * 100).checked_div(total).unwrap_or(0);
         if shown.swap(percent, Relaxed) != percent {
             let _ = fs::write(&file.0, percent.to_string());
@@ -1236,14 +1238,19 @@ mod tests {
             half.lock().unwrap().get_or_insert_with(|| ahead_done(&paths));
             new.open(url)
         };
-        assert!(ahead_with(&paths, "production", &answer("version-02"), &open).unwrap().is_none(), "the first install is not ours");
-        Server::new("version-01", &[("RobloxApp.zip", &app())], true).install(&paths, "version-01").unwrap();
-        let done = ahead_with(&paths, "production", &answer("version-02"), &open).unwrap().unwrap();
+        assert!(ahead_with(&paths, "production", &AtomicBool::new(false), &answer("version-02"), &open).unwrap().is_none(), "the first install is not ours");
+        let first = Server::new("version-01", &[("RobloxApp.zip", &app())], true).install(&paths, "version-01").unwrap();
+        assert!(ahead_with(&paths, "production", &AtomicBool::new(true), &answer("version-02"), &open).is_err(), "a game started");
+        assert_eq!((installed(&paths), staging_left(&paths), ahead_done(&paths)), (Some(first), false, None));
+        fs::write(ahead_file(&paths), "40").unwrap();
+        drop(try_turn(&paths).unwrap());
+        assert_eq!(ahead_done(&paths), None, "left behind by a Fastrap that was closed");
+        let done = ahead_with(&paths, "production", &AtomicBool::new(false), &answer("version-02"), &open).unwrap().unwrap();
         assert_eq!((done.guid.as_str(), installed(&paths).unwrap().guid.as_str()), ("version-02", "version-02"));
         assert_eq!(*half.lock().unwrap(), Some(Some(0.0)), "a launch can see that it is under way");
         assert_eq!(ahead_done(&paths), None);
         assert!(!version_dir(&paths, "version-01").exists());
-        assert!(ahead_with(&paths, "production", &answer("version-02"), &open).unwrap().is_none(), "nothing newer");
+        assert!(ahead_with(&paths, "production", &AtomicBool::new(false), &answer("version-02"), &open).unwrap().is_none(), "nothing newer");
     }
 
     #[test]

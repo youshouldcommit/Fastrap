@@ -481,21 +481,15 @@ pub fn game(paths: Paths, link: Link) -> Result<()> {
     Ok(())
 }
 
-/// Gets a new Roblox before anyone waits for it. Quiet: there is no window, and a problem
-/// is left to the next launch.
-pub fn update_ahead(paths: Paths) -> Result<()> {
-    let config = Config::load(&paths.config())?;
-    let playing = || system::players().iter().any(|p| p.stage == system::Stage::Open);
-    // A download would slow down the game being played.
-    if !config.update_roblox || !config.update_ahead || playing() {
-        return Ok(());
-    }
-    match deploy::ahead(&paths, &config.channel) {
+/// Gets a new Roblox before anyone waits for it. Quiet: a problem is left to the next launch.
+/// The caller makes sure that no game is being played, which a download would slow down.
+pub fn fetch_ahead(paths: &Paths, channel: &str, cancel: &AtomicBool) {
+    match deploy::ahead(paths, channel, cancel) {
         Ok(Some(new)) => log::line(format!("Roblox {} was fetched ahead of time", new.version)),
         Ok(None) => {}
+        Err(_) if cancel.load(Relaxed) => {}
         Err(e) => log::line(format!("Fetching a new Roblox ahead of time did not work: {e}")),
     }
-    Ok(())
 }
 
 pub fn try_screen(paths: Paths) -> Result<()> {

@@ -283,6 +283,42 @@ fn teleports_keep_the_start_time_and_a_newer_roblox_records_its_own_games() {
 }
 
 #[test]
+fn updates_wait_for_the_menus_and_end_with_roblox() {
+    let dir = tempfile::tempdir().unwrap();
+    let paths = Paths::at(dir.path());
+    let mut game = FakeGame::new();
+    let host = Host::new(&format!("Fastrap.UpdateTest.{}", std::process::id())).unwrap();
+    let config = Config { tray_icon: false, ..Default::default() };
+    let mut companion = Companion::new(paths.clone(), config, &session_for(&game), Handover::default(), host.0, Box::new(Canned), "unused", quick());
+    let server = Server { place: 77, job: "ab-1".into(), ..Default::default() };
+    let now = Instant::now();
+    companion.update(now);
+    assert!(companion.updates.0.is_some() && companion.fetching.is_none(), "not while Roblox starts");
+    companion.update(now + UPDATE_WAIT + SETTLE);
+    assert!(companion.updates.0.is_none(), "one look for a new Fastrap");
+
+    companion.event(Event::Left(server.clone()), now);
+    companion.update(now + MENU_WAIT / 2);
+    assert!(companion.fetching.is_none(), "it may be a teleport");
+    companion.event(Event::Joined(server.clone()), now);
+    companion.update(now + MENU_WAIT * 2);
+    assert!(companion.fetching.is_none(), "never during a game");
+
+    companion.event(Event::Left(server.clone()), now);
+    companion.update(now + MENU_WAIT * 2);
+    let stop = companion.fetching.clone().unwrap();
+    companion.event(Event::Joined(server.clone()), now);
+    assert!(stop.load(Relaxed), "the next game has the connection to itself");
+
+    companion.event(Event::Left(server), now);
+    companion.update(now + MENU_WAIT * 2);
+    let stop = companion.fetching.clone().unwrap();
+    game.end();
+    assert!(!companion.tick(Instant::now()));
+    assert!(stop.load(Relaxed), "nothing goes on without Roblox");
+}
+
+#[test]
 fn an_uninstall_can_ask_the_companion_to_end() {
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::at(dir.path());

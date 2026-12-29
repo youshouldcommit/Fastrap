@@ -18,12 +18,14 @@ use fastrap_core::paths::Paths;
 use fastrap_core::session::{self, Session};
 use fastrap_core::system::{self, Only};
 use fastrap_core::speed::{self, Speed};
-use fastrap_core::{Result, cleaner, history, link::Link, log};
+use fastrap_core::{Result, cleaner, history, link::Link, log, update};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::process::Command;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use windows_sys::Win32::Foundation::HWND;
 use windows_sys::Win32::System::Threading::{GetCurrentProcess, SetProcessWorkingSetSize};
@@ -51,6 +53,11 @@ const TELEPORT: Duration = Duration::from_secs(60);
 /// Start-up and web requests touch far more memory than waiting does, so it is given back
 /// this long afterwards.
 const SETTLE: Duration = Duration::from_secs(10);
+/// Roblox has finished starting by then, so looking for a new Fastrap does not slow it down.
+const UPDATE_WAIT: Duration = Duration::from_secs(60);
+/// This long after leaving a game the player is in Roblox's menus and not on the way to
+/// another server.
+const MENU_WAIT: Duration = Duration::from_secs(10);
 const FLASH: Duration = Duration::from_secs(10);
 const PLAYED_SHOWN: usize = 8;
 
@@ -207,6 +214,10 @@ struct Companion {
     saved: Option<SystemTime>,
     /// When to hand unused memory back to Windows.
     trim: Option<Instant>,
+    /// When to look for a new Fastrap, and for a new Roblox.
+    updates: (Option<Instant>, Option<Instant>),
+    /// Stops the Roblox download that is running.
+    fetching: Option<Arc<AtomicBool>>,
 }
 
 impl Companion {
@@ -246,6 +257,8 @@ impl Companion {
             started: Instant::now(),
             live,
             trim: Some(Instant::now() + SETTLE),
+            updates: (Some(Instant::now() + UPDATE_WAIT), None),
+            fetching: None,
         }
     }
 
@@ -277,6 +290,7 @@ impl Companion {
         self.follow_settings();
         self.show_live();
         self.publish(now);
+        self.update(now);
         if self.flash.as_ref().is_some_and(|(_, until)| now >= *until) {
             self.flash = None;
         }
@@ -288,6 +302,34 @@ impl Companion {
         self.follow.is_some() || self.helpers.busy() || cleans(&self.config) || !self.keeper.finished(now)
     }
 
+    /// Looks for new versions while Roblox is open. This process ends with Roblox, and
+    /// nothing is left running to finish them.
+    fn update(&mut self, now: Instant) {
+        let due = |at: &mut Option<Instant>| at.take_if(|at| now >= *at).is_some();
+        if due(&mut self.updates.0) && self.config.update_fastrap {
+            let paths = self.paths.clone();
+            std::thread::spawn(move || match update::run(&paths, false) {
+                Ok(Some(version)) => log::line(format!("Fastrap {version} is installed")),
+                Ok(None) => {}
+                Err(e) => log::line(e),
+            });
+        }
+        // Another Roblox may be in a game this one knows nothing about.
+        if due(&mut self.updates.1) && self.config.update_roblox && self.config.update_ahead && self.games.len() == 1 {
+            let (paths, channel, stop) = (self.paths.clone(), self.config.channel.clone(), Arc::new(AtomicBool::new(false)));
+            self.fetching = Some(stop.clone());
+            std::thread::spawn(move || crate::launch::fetch_ahead(&paths, &channel, &stop));
+        }
+    }
+
+    /// A game is starting or Roblox has ended, so a Roblox download must not go on.
+    fn stop_fetching(&mut self) {
+        self.updates.1 = None;
+        if let Some(stop) = self.fetching.take() {
+            stop.store(true, Relaxed);
+        }
+    }
+
     /// The followed Roblox has ended. True while another one is still running.
     fn game_over(&mut self) -> bool {
         // Its last lines say when the game was left.
@@ -296,6 +338,7 @@ impl Companion {
             self.answer(answer);
         }
         self.leave();
+        self.stop_fetching();
         self.publish(Instant::now());
         let gone = self.games.pop().map_or(0, |g| g.pid);
         self.games.retain(|g| system::is_running_since(g.pid, g.started));
@@ -341,6 +384,7 @@ impl Companion {
     fn event(&mut self, event: Event, now: Instant) {
         match event {
             Event::Joined(server) => {
+                self.stop_fetching();
                 // The way between two servers says nothing about either.
                 self.speed();
                 let teleported = self.left.is_some_and(|left| now.duration_since(left) < TELEPORT);
@@ -371,6 +415,7 @@ impl Companion {
                 let speed = self.speed();
                 self.record(server, speed);
                 self.left = Some(now);
+                self.updates.1 = Some(now + MENU_WAIT);
                 self.playing = None;
                 self.hold = None;
                 self.show_name();
@@ -622,16 +667,9 @@ impl Companion {
         true
     }
 
-    /// Roblox has ended. The last notification stays readable for a moment, and new versions
-    /// are fetched now that nobody plays.
+    /// Roblox has ended. The last notification stays readable for a moment.
     fn see_off(mut self) {
         self.live = None;
-        if self.games.is_empty() && self.config.update_roblox && self.config.update_ahead {
-            start_self(&["--update-ahead"]);
-        }
-        if self.games.is_empty() && self.config.update_fastrap {
-            start_self(&["--update-fastrap"]);
-        }
         while let Some(left) = self.noted.and_then(|at| FLASH.checked_sub(at.elapsed())) {
             // SAFETY: waits on the message queue only.
             unsafe { MsgWaitForMultipleObjects(0, std::ptr::null(), 0, left.as_millis() as u32 + 1, QS_ALLINPUT) };

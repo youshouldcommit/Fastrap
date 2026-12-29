@@ -66,6 +66,9 @@ fn connect(window: &ui::SettingsWindow) {
     actions::on_close(window);
 }
 
+/// Between two looks for updates while the window stays open.
+const LOOK_AGAIN: Duration = Duration::from_secs(30 * 60);
+
 /// Work that can wait until the window is on screen.
 fn start_background(app: &mut App) {
     app.open_view();
@@ -82,13 +85,9 @@ fn start_background(app: &mut App) {
         // Late enough not to slow down the window, or a quick change of one setting.
         slint::Timer::single_shot(Duration::from_secs(5), || {
             with_app(|app| {
-                if app.config.update_roblox && app.config.update_ahead && fastrap_core::deploy::installed(&app.paths).is_some() {
-                    app.fetch_ahead();
-                }
                 update::tidy();
-                if app.config.update_fastrap {
-                    app.update_fastrap(false);
-                }
+                app.look_for_updates();
+                app.update_timer.start(slint::TimerMode::Repeated, LOOK_AGAIN, || with_app(|app| app.look_for_updates()));
             });
         });
         let paths = app.paths.clone();

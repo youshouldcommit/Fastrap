@@ -1496,8 +1496,8 @@ msgid "Get new versions ahead of time"
 msgstr "새 버전 미리 받기"
 
 #. Explains "Get new versions ahead of time": page "Updates and files", section "Updates"
-msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
-msgstr "플레이를 마쳤을 때나 Fastrap이 열려 있는 동안 새 Roblox 버전을 다운로드해요. 그래서 게임을 시작할 때 기다리지 않아도 돼요."
+msgid "Downloads a new Roblox version while Fastrap or Roblox is open, but not during a game, so starting a game does not have to wait for it."
+msgstr "Fastrap이나 Roblox가 열려 있는 동안 새 Roblox 버전을 다운로드해요. 게임을 플레이하는 중에는 하지 않아요. 그래서 게임을 시작할 때 기다리지 않아도 돼요."
 
 #. Name of a setting: page "Updates and files", section "Updates"
 msgid "Check for a new version"
@@ -2236,8 +2236,8 @@ msgid "Keep Fastrap up to date"
 msgstr "Fastrap을 최신으로 유지"
 
 #. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
-msgstr "Fastrap이 열려 있는 동안이나 플레이를 마친 뒤에 새 Fastrap을 설치해요. 다음에 시작할 때부터 사용돼요."
+msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
+msgstr "Fastrap이나 Roblox가 열려 있는 동안 새 Fastrap을 설치해요. 다음에 시작할 때부터 사용돼요."
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "Check for a new Fastrap"
