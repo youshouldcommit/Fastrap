@@ -8,7 +8,7 @@ use crate::config::{Config, HelperApp, Look, ModChoice, Setup};
 use crate::cursor::{Shape as CursorShape, parse_color};
 use crate::flags;
 use crate::fonts::{Emoji, Font};
-use crate::hud::{self, Hud, Shape as HudShape};
+use crate::hud::{self, Dots, Map, Shape as HudShape, Where};
 use crate::lang;
 use crate::screen::{PLACES, Progress, Screen, Shape};
 use crate::sky::Sky;
@@ -17,38 +17,128 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Page {
-    CursorSky,
-    FontsSounds,
+/// What the sidebar lists.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tab {
+    Games,
+    Looks,
     Graphics,
     Flags,
-    Mods,
-    Launching,
+    Controls,
     Overlay,
-    Playing,
-    Version,
-    Look,
+    Launch,
+    Activity,
+    Mine,
+    Fastrap,
 }
 
-impl Page {
-    pub const ALL: [Page; 10] = [
-        Page::CursorSky, Page::FontsSounds, Page::Graphics, Page::Flags, Page::Mods, Page::Launching, Page::Overlay, Page::Playing, Page::Version,
-        Page::Look,
+/// The pages of a tab stand side by side above its settings.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Page {
+    Servers,
+    Played,
+    Speed,
+    Cursor,
+    Sky,
+    Fonts,
+    Sounds,
+    Mods,
+    Quality,
+    Window,
+    Flags,
+    Controls,
+    Shows,
+    Style,
+    Starting,
+    Screen,
+    Version,
+    Activity,
+    Changes,
+    Favorites,
+    Look,
+    General,
+}
+
+impl Tab {
+    pub const ALL: [Tab; 10] = [
+        Tab::Games, Tab::Looks, Tab::Graphics, Tab::Flags, Tab::Controls, Tab::Overlay, Tab::Launch, Tab::Activity, Tab::Mine, Tab::Fastrap,
     ];
 
     pub fn title(self) -> &'static str {
         match self {
-            Page::CursorSky => "Cursor and sky",
-            Page::FontsSounds => "Fonts and sounds",
-            Page::Graphics => "Graphics",
-            Page::Flags => "FastFlags",
+            Tab::Games => "Games",
+            Tab::Looks => "Look and sounds",
+            Tab::Graphics => "Graphics",
+            Tab::Flags => "FastFlags",
+            Tab::Controls => "Controls",
+            Tab::Overlay => "Overlay",
+            Tab::Launch => "Launch",
+            Tab::Activity => "Activity",
+            Tab::Mine => "My changes",
+            Tab::Fastrap => "Fastrap",
+        }
+    }
+
+    /// In order. The first one opens with the tab.
+    pub fn pages(self) -> &'static [Page] {
+        match self {
+            Tab::Games => &[Page::Servers, Page::Played, Page::Speed],
+            Tab::Looks => &[Page::Cursor, Page::Sky, Page::Fonts, Page::Sounds, Page::Mods],
+            Tab::Graphics => &[Page::Quality, Page::Window],
+            Tab::Flags => &[Page::Flags],
+            Tab::Controls => &[Page::Controls],
+            Tab::Overlay => &[Page::Shows, Page::Style],
+            Tab::Launch => &[Page::Starting, Page::Screen, Page::Version],
+            Tab::Activity => &[Page::Activity],
+            Tab::Mine => &[Page::Changes, Page::Favorites],
+            Tab::Fastrap => &[Page::Look, Page::General],
+        }
+    }
+
+    /// The setting that switches all of the tab on and off. It stands beside the title.
+    pub fn main(self) -> Option<&'static str> {
+        match self {
+            Tab::Flags => Some("flags_on"),
+            Tab::Overlay => Some("hud_on"),
+            Tab::Activity => Some("follow_games"),
+            _ => None,
+        }
+    }
+}
+
+impl Page {
+    pub fn all() -> impl Iterator<Item = Page> {
+        Tab::ALL.into_iter().flat_map(|t| t.pages().iter().copied())
+    }
+
+    pub fn tab(self) -> Tab {
+        Tab::ALL.into_iter().find(|t| t.pages().contains(&self)).unwrap_or(Tab::Games)
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Page::Servers => "Find a server",
+            Page::Played => "Played games",
+            Page::Speed => "Speed reports",
+            Page::Cursor => "Cursor",
+            Page::Sky => "Sky",
+            Page::Fonts => "Fonts",
+            Page::Sounds => "Sounds",
             Page::Mods => "Mod packs",
-            Page::Launching => "Launching",
-            Page::Overlay => "Overlay",
-            Page::Playing => "While playing",
-            Page::Version => "Roblox version",
-            Page::Look => "Fastrap's look",
+            Page::Quality => "Quality",
+            Page::Window => "Window",
+            Page::Flags => "FastFlags",
+            Page::Controls => "Controls",
+            Page::Shows => "What it shows",
+            Page::Style => "Style",
+            Page::Starting => "Starting Roblox",
+            Page::Screen => "Launch screen",
+            Page::Version => "Updates and files",
+            Page::Activity => "Activity",
+            Page::Changes => "Changed settings",
+            Page::Favorites => "Favorites",
+            Page::Look => "Look",
+            Page::General => "General",
         }
     }
 }
@@ -64,6 +154,7 @@ pub enum Unit {
     Seconds,
     Millis,
     Times,
+    Degrees,
 }
 
 /// Things a button does. The window carries them out.
@@ -82,8 +173,6 @@ pub enum Action {
     ReinstallRoblox,
     CompatibilityWindow,
     CleanNow,
-    ShowHistory,
-    ShowSpeed,
     AllowFrames,
     ClearHistory,
     SaveScreen,
@@ -131,6 +220,8 @@ pub enum Kind {
     Apps,
     Flags,
     Mods,
+    /// Setting ids of the overlay's lines from top to bottom, or empty for the usual order.
+    Order,
     Button(Action),
 }
 
@@ -147,6 +238,8 @@ pub struct Item {
     pub parent: &'static str,
     pub get: fn(&Config) -> String,
     pub set: fn(&mut Config, &str),
+    /// A small one, shown next to others like it on its page.
+    pub tile: bool,
     /// Whether it does anything with the other choices as they are.
     pub shown: fn(&Config) -> bool,
 }
@@ -272,10 +365,13 @@ macro_rules! names {
         }
     };
 }
-names!(CursorShape: Roblox Arrow Dot Cross Ring Plus Image);
+names!(CursorShape: Roblox Arrow Pointer Dot Cross Plus Tee X Target Image);
 names!(Shape: Card Strip Poster Full);
 names!(Progress: Bar Edge Ring Dots None);
 names!(HudShape: Card Bar Numbers);
+names!(Where: Off Country City);
+names!(Map: Off Region World);
+names!(Dots: Large Small Solid);
 
 fn number(text: &str) -> Option<f32> {
     text.trim().parse::<f32>().ok().filter(|v| v.is_finite())
@@ -375,7 +471,9 @@ const OWN: &str = "Your own";
 const PICTURES: &[&str] = &["png", "jpg", "jpeg"];
 const ON_WHEN_FOLLOWING: fn(&Config) -> bool = |c| c.follow_games;
 const WITH_HUD: fn(&Config) -> bool = |c| c.follow_games && c.hud_on;
-const LOW_TO_HIGH: &[(&str, &str)] = &[("", "Roblox decides"), ("0", "Lowest"), ("1", "Low"), ("2", "Medium"), ("3", "High")];
+const WITH_CARD: fn(&Config) -> bool = |c| WITH_HUD(c) && c.hud.shape == HudShape::Card;
+const WITH_MAP: fn(&Config) -> bool = |c| WITH_CARD(c) && c.hud.map != Map::Off;
+const LOW_TO_HIGH: &[(&str, &str)] = &[("", "Auto"), ("0", "Lowest"), ("1", "Low"), ("2", "Medium"), ("3", "High")];
 
 /// A slider that can also be left alone.
 const fn leave(min: f32, max: f32, step: f32, unit: Unit) -> Kind {
@@ -390,12 +488,12 @@ pub static ITEMS: LazyLock<Vec<Item>> = LazyLock::new(build);
 
 fn build() -> Vec<Item> {
     let mut all = Vec::with_capacity(210);
-    let mut page = Page::CursorSky;
+    let mut page = Page::Cursor;
     let mut section = "Cursor";
 
     macro_rules! add {
         ($id:expr, $title:expr, $help:expr, $words:expr, $kind:expr, $get:expr, $set:expr) => {
-            all.push(Item { id: $id, page, section, title: $title, help: $help, words: $words, kind: $kind, parent: "", get: $get, set: $set, shown: |_| true })
+            all.push(Item { id: $id, page, section, title: $title, help: $help, words: $words, kind: $kind, parent: "", tile: false, get: $get, set: $set, shown: |_| true })
         };
     }
     // A plain field of the config.
@@ -442,23 +540,77 @@ fn build() -> Vec<Item> {
     }
     // Changes the entry that was just added.
     macro_rules! part_of { ($parent:expr) => { if let Some(i) = all.last_mut() { i.parent = $parent } }; }
+    // A small one, shown side by side with others like it.
+    macro_rules! chip { () => { if let Some(i) = all.last_mut() { i.tile = true } }; }
     macro_rules! shown { ($when:expr) => { if let Some(i) = all.last_mut() { i.shown = $when } }; }
 
-    // ---- Cursor and sky
-    field!("cursor", "Cursor", "The mouse pointer inside Roblox. Pick a shape and make it yours, or use a picture.", "mouse pointer crosshair aim", Kind::CursorTiles, setup.cursor.shape);
-    field!("cursor.image", "Cursor picture", "A square picture works best. The middle of the picture is the point that clicks.", "custom image png", Kind::File(PICTURES), setup.cursor.image);
-    part_of!("cursor"); shown!(|c| c.setup.cursor.shape == CursorShape::Image);
-    field!("cursor.size", "Size", "How large the cursor is drawn. Roblox's own arrow is about 32 px.", "cursor bigger smaller", range(6.0, 64.0, 1.0, Unit::Pixels), setup.cursor.size);
+    // ---- Look and sounds
+    add!("cursor", "Cursor", "The mouse pointer inside Roblox. Pick a shape and make it yours, or use a picture.", "crosshair mouse pointer aim", Kind::CursorTiles,
+        |c| c.setup.cursor.shape.show(), |c, v| {
+            let mut shape = c.setup.cursor.shape;
+            shape.read(v);
+            c.setup.cursor.set_shape(shape);
+        });
+    // One that comes with the shape, and is only kept when the player wants another.
+    macro_rules! aim {
+        ($field:ident, $title:expr, $help:expr, $words:expr, $kind:expr, $when:expr) => {
+            add!(concat!("cursor.", stringify!($field)), $title, $help, $words, $kind, |c| plain(c.setup.cursor.$field()), |c, v| if let Some(v) = number(v) {
+                c.setup.cursor.$field = None;
+                c.setup.cursor.$field = Some(v).filter(|v| *v != c.setup.cursor.$field());
+            });
+            part_of!("cursor"); shown!(|c| { let when: fn(CursorShape) -> bool = $when; when(c.setup.cursor.shape) });
+        };
+    }
+    section = "Shape";
+    // Two sliders for one number, because an arrow cannot get as large as the rest.
+    macro_rules! size {
+        ($id:expr, $help:expr, $most:expr, $hangs:expr) => {
+            add!($id, "Size", $help, "cursor bigger smaller", range(4.0, $most, 1.0, Unit::Pixels), |c| {
+                // Only the one in use counts as changed.
+                plain(if c.setup.cursor.shape.hangs() == $hangs { c.setup.cursor.size() } else { 24.0 })
+            }, |c, v| if let Some(v) = number(v) {
+                c.setup.cursor.size = None;
+                c.setup.cursor.size = Some(v as u32).filter(|v| *v as f32 != c.setup.cursor.size());
+            });
+            part_of!("cursor"); shown!(|c| c.setup.cursor.shape != CursorShape::Roblox && c.setup.cursor.shape.hangs() == $hangs);
+        };
+    }
+    size!("cursor.size", "From one side to the other, with the outline.", 64.0, false);
+    size!("cursor.arrow_size", "How tall the arrow is. Roblox's own is 23 px.", 30.0, true);
+    aim!(thickness, "Thickness", "How thick the lines are.", "width bold crosshair", range(1.0, 12.0, 1.0, Unit::Pixels), CursorShape::lines);
+    aim!(gap, "Gap", "How far the lines stay from the middle. 0 closes them.", "space middle crosshair", range(0.0, 20.0, 1.0, Unit::Pixels), CursorShape::has_gap);
+    aim!(dot, "Middle dot", "How large the dot in the middle is. 0 removes it.", "center crosshair", range(0.0, 16.0, 1.0, Unit::Pixels), CursorShape::lines);
+    aim!(turn, "Turn", "45° makes an X out of a cross.", "rotate angle crosshair", range(0.0, 90.0, 5.0, Unit::Degrees), CursorShape::turns);
+    field!("cursor.round", "Round ends", "Rounds the ends of the lines and the corners.", "soft crosshair", Kind::Switch, setup.cursor.round);
+    part_of!("cursor"); shown!(|c| c.setup.cursor.shape.has_ends());
+    add!("cursor.on_lock", "Use it for shift lock", "Shows this cursor while shift lock is on too, unless you pick a shift lock picture.", "shiftlock crosshair", Kind::Switch, |c| c.setup.cursor.on_lock().to_string(), |c, v| if let Ok(on) = v.parse::<bool>() {
+        c.setup.cursor.on_lock = None;
+        c.setup.cursor.on_lock = Some(on).filter(|on| *on != c.setup.cursor.on_lock());
+    });
     part_of!("cursor"); shown!(|c| c.setup.cursor.shape != CursorShape::Roblox);
+    section = "Colors";
     color!("cursor.color", "Color", "The fill of the cursor.", setup.cursor.color);
     part_of!("cursor"); shown!(own_shape);
+    add!("cursor.dot_color", "Dot color", "The color of the dot in the middle.", "color colour crosshair center", Kind::Color, |c| c.setup.cursor.dot_color().into(), |c, v| if parse_color(v).is_some() {
+        // The same color again means it follows the rest.
+        c.setup.cursor.dot_color = (v != c.setup.cursor.color).then(|| v.into());
+    });
+    part_of!("cursor"); shown!(|c| c.setup.cursor.shape.lines() && c.setup.cursor.dot() > 0.0);
     color!("cursor.outline", "Outline color", "A dark outline keeps a light cursor visible.", setup.cursor.outline);
     part_of!("cursor"); shown!(own_shape);
     field!("cursor.outline_width", "Outline width", "0 removes the outline.", "border", range(0.0, 8.0, 0.5, Unit::Pixels), setup.cursor.outline_width);
     part_of!("cursor"); shown!(own_shape);
+    field!("cursor.glow", "Glow", "A soft light around the cursor, in its color.", "neon shine", range(0.0, 1.0, 0.05, Unit::Percent), setup.cursor.glow);
+    part_of!("cursor"); shown!(own_shape);
+    field!("cursor.opacity", "Opacity", "Lower lets the game show through the cursor.", "transparent see-through", range(0.05, 1.0, 0.05, Unit::Percent), setup.cursor.opacity);
+    part_of!("cursor"); shown!(|c| c.setup.cursor.shape != CursorShape::Roblox);
+    field!("cursor.image", "Cursor picture", "A square picture works best. The middle of the picture is the point that clicks.", "custom image png", Kind::File(PICTURES), setup.cursor.image);
+    part_of!("cursor"); shown!(|c| c.setup.cursor.shape == CursorShape::Image);
+    section = "Other pictures";
     field!("lock_cursor", "Shift lock picture", "What appears in the middle of the screen while shift lock is on.", "shiftlock mouse locked crosshair", Kind::File(PICTURES), setup.lock_cursor);
     field!("text_cursor", "Text cursor picture", "What the mouse turns into over a text box.", "ibeam typing", Kind::File(PICTURES), setup.text_cursor);
 
+    page = Page::Sky;
     section = "Sky";
     add!("sky", "Sky", "Replaces Roblox's default sky. Games that bring their own sky keep it.", "skybox background", Kind::SkyTiles,
         |c| c.setup.sky.name.clone(), |c, v| if let Some(sky) = Sky::preset(v) { c.setup.sky = sky });
@@ -473,8 +625,9 @@ fn build() -> Vec<Item> {
             part_of!("sky"); shown!(|c| c.setup.sky.folder.is_none());
         };
     }
-    sky_color!("sky.top", "Top of the sky", "The color straight above you.", top);
-    sky_color!("sky.middle", "Middle of the sky", "The color halfway up.", middle);
+    section = "Mix your own";
+    sky_color!("sky.top", "Sky top", "The color straight above you.", top);
+    sky_color!("sky.middle", "Sky middle", "The color halfway up.", middle);
     sky_color!("sky.bottom", "Horizon", "The color where the sky meets the ground.", bottom);
     add!("sky.stars", "Stars", "How many stars are drawn. 0% draws none.", "night", range(0.0, 1.0, 0.05, Unit::Percent), |c| c.setup.sky.stars.show(), |c, v| {
         let before = c.setup.sky.stars;
@@ -492,20 +645,22 @@ fn build() -> Vec<Item> {
             }
         });
     part_of!("sky");
+    section = "Sun and moon";
     field!("sun", "Sun picture", "Shown in games that use Roblox's default sun.", "sky", Kind::File(PICTURES), setup.sun);
     field!("moon", "Moon picture", "Shown in games that use Roblox's default moon.", "sky night", Kind::File(PICTURES), setup.moon);
 
-    // ---- Fonts and sounds
-    page = Page::FontsSounds;
-    section = "Fonts";
+    page = Page::Fonts;
+    section = "Font";
     field!("font", "Font", "Used for chat, menus and names. Games that bring their own font keep it.", "text typeface ttf otf custom", Kind::FontTiles, setup.font);
+    section = "Text and emoji";
     field!("emoji", "Emoji", "Roblox's emoji, or those of another font.", "smiley twemoji catmoji", Kind::Choice(&[("", "Roblox's own"), ("windows", "Windows"), ("file", "Your own font")]), setup.emoji);
     if let Some(i) = all.last_mut() {
         // "file" only opens the picker; it is not a font.
         i.set = |c, v| if v != "file" { c.setup.emoji.read(v) };
     }
-    roblox!("PreferredTextSize", "Text size", "Larger text in Roblox's menus and in games that support it.", "font size bigger accessibility", Kind::Choice(&[("", "Roblox decides"), ("1", "Medium"), ("2", "Large"), ("3", "Larger"), ("4", "Largest")]));
+    roblox!("PreferredTextSize", "Text size", "Larger text in Roblox's menus and in games that support it.", "font size bigger accessibility", Kind::Choice(&[("", "Auto"), ("1", "Medium"), ("2", "Large"), ("3", "Larger"), ("4", "Largest")]));
 
+    page = Page::Sounds;
     section = "Sounds";
     sound!("sound.death", "Death", "Played when a character dies. The classic oof is still in Roblox's files.", "die oof ouch sound");
     sound!("sound.steps", "Footsteps", "Played while walking.", "walking running sound");
@@ -521,14 +676,23 @@ fn build() -> Vec<Item> {
     roblox!("VoiceChatVolume", "Voice chat volume", "How loud other players' voices are.", "mic", leave(0.0, 1.0, 0.05, Unit::Percent));
     roblox!("PartyVoiceVolume", "Party voice volume", "How loud the voices in your party are.", "mic friends", leave(0.0, 1.0, 0.05, Unit::Percent));
 
+    page = Page::Mods;
+    section = "Mod packs";
+    add!("mods", "Mod packs", "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file.", "modifications textures custom files", Kind::Mods,
+        |c| list(&c.setup.mods), |c, v| set_list::<ModChoice>(&mut c.setup.mods, v));
+    button!("mods.add", "Add a mod pack", "Takes a folder or a .zip laid out like the Roblox folder.", "import zip", AddMod);
+    button!("mods.folder", "Open the mods folder", "Every pack is a folder here. You can change files by hand.", "modifications", OpenModsFolder);
+    section = "Single files";
+    field!("avatar_place", "Avatar editor room", "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room.", "old avatar editor background", Kind::File(&["rbxl"]), setup.avatar_place);
+
     // ---- Graphics
-    page = Page::Graphics;
-    section = "Frames and quality";
-    roblox!("FramerateCap", "Frame cap", "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat.", "fps unlocker limit framerate 144 240", leave(30.0, 1000.0, 1.0, Unit::Fps));
-    roblox!("SavedQualityLevel", "Graphics level", "The slider from Roblox's own menu. Lower levels run faster.", "quality performance", Kind::Choice(&[("", "Roblox decides"), ("0", "Set to Auto"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")]));
-    roblox!("GraphicsOptimizationMode", "When your PC is slow, keep", "What Roblox protects when your PC cannot keep up.", "optimization performance quality balanced", Kind::Choice(&[("", "Roblox decides"), ("0", "Frames"), ("1", "Balance"), ("2", "Looks")]));
+    page = Page::Quality;
+    section = "FPS and quality";
+    roblox!("FramerateCap", "FPS limit", "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat.", "fps unlocker limit framerate 144 240", leave(30.0, 1000.0, 1.0, Unit::Fps));
+    roblox!("SavedQualityLevel", "Graphics level", "The slider from Roblox's own menu. Lower levels run faster.", "quality performance", Kind::Choice(&[("", "Auto"), ("0", "Roblox's automatic mode"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")]));
+    roblox!("GraphicsOptimizationMode", "When your PC is slow, keep", "What Roblox protects when your PC cannot keep up.", "optimization performance quality balanced", Kind::Choice(&[("", "Auto"), ("0", "Frames"), ("1", "Balance"), ("2", "Looks")]));
     flag!("frm", FRM, "Force a quality level", "Fixes the detail level from 1 to 21, whatever the graphics level says. This lets you see far with low effects, or the other way round.", "frm render distance override", leave(1.0, 21.0, 1.0, Unit::None));
-    flag!("msaa", MSAA, "Smooth edges", "Anti-aliasing. 4x looks smoothest and costs the most.", "anti-aliasing msaa jagged", Kind::Choice(&[("", "Roblox decides"), ("1", "Off"), ("2", "2x"), ("4", "4x")]));
+    flag!("msaa", MSAA, "Smooth edges", "Anti-aliasing. 4x looks smoothest and costs the most.", "anti-aliasing msaa jagged", Kind::Choice(&[("", "Auto"), ("1", "Off"), ("2", "2x"), ("4", "4x")]));
     add!("texture", "Texture quality", "How sharp surfaces are. Lower needs less graphics memory.", "blurry vram", Kind::Choice(LOW_TO_HIGH),
         |c| if flag(c, TEXTURE_ON).eq_ignore_ascii_case("true") { flag(c, TEXTURE) } else { String::new() },
         |c, v| {
@@ -544,7 +708,17 @@ fn build() -> Vec<Item> {
             }
         });
 
-    section = "World";
+    section = "Graphics card";
+    add!("renderer", "Renderer", "How Roblox talks to your graphics card. Try another one if you see glitches or stutter.", "vulkan directx d3d11 opengl rendering mode",
+        Kind::Choice(&[("", "Auto"), ("d3d11", "Direct3D 11"), ("vulkan", "Vulkan"), ("opengl", "OpenGL")]),
+        |c| RENDERERS.iter().find(|(_, f)| flag(c, f).eq_ignore_ascii_case("true")).map(|(v, _)| v.to_string()).unwrap_or_default(),
+        |c, v| for (name, f) in RENDERERS {
+            put(&mut c.setup.flags, f, if name == v { "True" } else { "" });
+        });
+    field!("gpu", "Which graphics card", "On laptops with two graphics cards, picks the one Windows gives Roblox.", "gpu nvidia integrated laptop", Kind::Choice(&[("", "Windows decides"), ("saving", "Power saving"), ("fast", "Fastest")]), setup.gpu);
+    field!("priority", "Priority", "Lets Roblox go first when the processor is busy.", "cpu process fps", Kind::Choice(&[("", "Normal"), ("above", "Above normal"), ("high", "High")]), setup.priority);
+
+    section = "Grass and lighting";
     add!("grass", "Grass distance", "How far away terrain grass is drawn. 0 removes it.", "terrain", leave(0.0, 1000.0, 10.0, Unit::Studs), |c| flag(c, GRASS_MAX), |c, v| {
         put(&mut c.setup.flags, GRASS_MAX, v);
         put(&mut c.setup.flags, GRASS_MIN, v);
@@ -553,47 +727,58 @@ fn build() -> Vec<Item> {
     on_off!("sky_gray", SKY_GRAY, "Plain gray sky", "Replaces every sky with flat gray, also in games that bring their own.", "remove skybox");
     on_off!("voxels", VOXELS, "Freeze lighting updates", "Stops older voxel lighting from updating. Faster, but shadows no longer follow changes.", "shadows lights voxelizer");
 
-    section = "Graphics card";
-    add!("renderer", "Renderer", "How Roblox talks to your graphics card. Try another one if you see glitches or stutter.", "vulkan directx d3d11 opengl rendering mode",
-        Kind::Choice(&[("", "Roblox decides"), ("d3d11", "Direct3D 11"), ("vulkan", "Vulkan"), ("opengl", "OpenGL")]),
-        |c| RENDERERS.iter().find(|(_, f)| flag(c, f).eq_ignore_ascii_case("true")).map(|(v, _)| v.to_string()).unwrap_or_default(),
-        |c, v| for (name, f) in RENDERERS {
-            put(&mut c.setup.flags, f, if name == v { "True" } else { "" });
-        });
-    field!("gpu", "Which graphics card", "On laptops with two graphics cards, picks the one Windows gives Roblox.", "gpu nvidia integrated laptop", Kind::Choice(&[("", "Windows decides"), ("saving", "Power saving"), ("fast", "Fastest")]), setup.gpu);
-    field!("priority", "Priority", "Lets Roblox go first when the processor is busy.", "cpu process fps", Kind::Choice(&[("", "Normal"), ("above", "Above normal"), ("high", "High")]), setup.priority);
-
-    section = "Window";
+    page = Page::Window;
+    section = "How it opens";
     roblox!("Fullscreen", "Start in fullscreen", "Whether Roblox opens in fullscreen.", "", Kind::Maybe);
     roblox!("StartMaximized", "Start maximized", "Whether the window fills the desktop when Roblox opens.", "", Kind::Maybe);
     field!("borderless", "Borderless window", "Fills the screen without a title bar, so switching to other windows is instant.", "fullscreen fake alt tab", Kind::Switch, setup.borderless);
-    field!("no_fullscreen_optimizations", "Turn off fullscreen optimizations", "A Windows feature that can add input delay on some PCs.", "latency input lag fso", Kind::Switch, setup.no_fullscreen_optimizations);
-    on_off!("dpi", DPI, "Ignore display scaling", "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower.", "dpi blurry resolution");
     field!("window_size", "Window size", "The size Roblox opens at, such as 1600x900. Leave it empty to keep Roblox's own.", "resolution", Kind::Text { hint: "1600x900" }, setup.window_size);
     shown!(|c| !c.setup.borderless);
-    field!("monitor", "Open on screen", "Which screen Roblox opens on. 0 leaves it to Windows.", "monitor display second", range(0.0, 6.0, 1.0, Unit::None), setup.monitor);
+    field!("monitor", "Open on screen", "Which screen Roblox opens on.", "monitor display second", Kind::Choice(&[("0", "Windows decides"), ("1", "Screen 1"), ("2", "Screen 2"), ("3", "Screen 3"), ("4", "Screen 4"), ("5", "Screen 5"), ("6", "Screen 6")]), setup.monitor);
+    section = "Name and picture";
     field!("window_title", "Window title", "The name in Roblox's title bar and on the taskbar.", "rename", Kind::Text { hint: "Roblox" }, setup.window_title);
     field!("window_icon", "Window icon", "The picture on the taskbar while Roblox runs.", "logo", Kind::File(&["png", "jpg", "jpeg", "ico", "exe"]), setup.window_icon);
 
+    section = "Display";
+    field!("no_fullscreen_optimizations", "Turn off fullscreen optimizations", "A Windows feature that can add input delay on some PCs.", "latency input lag fso", Kind::Switch, setup.no_fullscreen_optimizations);
+    on_off!("dpi", DPI, "Ignore display scaling", "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower.", "dpi blurry resolution");
     // ---- FastFlags
     page = Page::Flags;
     section = "FastFlags";
     field!("flags_on", "Use FastFlags", "Turn this off to start Roblox without any of your flags, without losing them.", "allow fast flags ffl manager", Kind::Switch, setup.flags_on);
     add!("flags", "Your flags", "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored.", "fast flags fflag json editor paste", Kind::Flags, other_flags, set_other_flags);
 
-    // ---- Mod packs
-    page = Page::Mods;
-    section = "Your packs";
-    add!("mods", "Mod packs", "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file.", "modifications textures custom files", Kind::Mods,
-        |c| list(&c.setup.mods), |c, v| set_list::<ModChoice>(&mut c.setup.mods, v));
-    button!("mods.add", "Add a mod pack", "Takes a folder or a .zip laid out like the Roblox folder.", "import zip", AddMod);
-    button!("mods.folder", "Open the mods folder", "Every pack is a folder here. You can change files by hand.", "modifications", OpenModsFolder);
-    section = "Single files";
-    field!("avatar_place", "Avatar editor room", "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room.", "old avatar editor background", Kind::File(&["rbxl"]), setup.avatar_place);
+    // ---- Controls
+    page = Page::Controls;
+    section = "Mouse and camera";
+    roblox!("MouseSensitivity", "Mouse sensitivity", "The camera speed in Roblox's own menu.", "aim camera", leave(0.05, 4.0, 0.01, Unit::Times));
+    roblox!("ControlMode", "Shift lock", "Whether Shift locks the mouse in games that allow it.", "mouse lock switch", Kind::Choice(&[("", "Auto"), ("1", "On"), ("0", "Off")]));
+    roblox!("ComputerCameraMovementMode", "Camera", "How the camera follows you.", "follow classic orbital toggle", Kind::Choice(&[("", "Auto"), ("0", "Roblox's default"), ("1", "Classic"), ("2", "Follow"), ("3", "Orbital"), ("4", "Toggle")]));
+    roblox!("ComputerMovementMode", "Movement", "Walk with the keyboard or by clicking the ground.", "click to move", Kind::Choice(&[("", "Auto"), ("0", "Roblox's default"), ("1", "Keyboard"), ("2", "Click to move")]));
+    roblox!("CameraYInverted", "Invert the camera", "Moving up looks down.", "y axis", Kind::Maybe);
+    section = "Controller";
+    roblox!("GamepadCameraSensitivity", "Controller sensitivity", "The camera speed with a controller.", "gamepad stick", leave(0.05, 4.0, 0.05, Unit::Times));
+    roblox!("HapticStrength", "Vibration", "How strongly a controller shakes.", "rumble haptic gamepad", leave(0.0, 1.0, 0.05, Unit::Percent));
+    section = "VR";
+    roblox!("VREnabled", "VR", "Whether Roblox uses a headset when one is connected.", "headset virtual reality", Kind::Maybe);
+    roblox!("VignetteEnabled", "VR vignette", "Darkens the edges while moving in VR.", "comfort", Kind::Maybe);
 
-    // ---- Launching
-    page = Page::Launching;
-    section = "Starting Roblox";
+    section = "Roblox's menus";
+    field!("app_theme", "Roblox app theme", "The colors of Roblox's own menus.", "dark light mode", Kind::Choice(&[("", "Auto"), ("dark", "Dark"), ("light", "Light")]), setup.app_theme);
+    roblox!("PreferredTransparency", "Menu background", "How solid the background of Roblox's menus is.", "transparency opacity", leave(0.0, 1.0, 0.05, Unit::Percent));
+    roblox!("ReducedMotion", "Reduce motion", "Fewer moving effects in Roblox's menus.", "accessibility animation", Kind::Maybe);
+    roblox!("UiNavigationKeyBindEnabled", "Keyboard menu navigation", "Whether the \\ key moves the selection to on-screen buttons.", "ui navigation backslash", Kind::Maybe);
+    section = "On the screen in a game";
+    roblox!("ChatVisible", "Show chat", "Whether the chat starts open.", "", Kind::Maybe);
+    roblox!("PlayerListVisible", "Show the player list", "Whether the leaderboard starts open.", "leaderboard", Kind::Maybe);
+    roblox!("PlayerNamesEnabled", "Show player names", "The names above characters.", "nametags", Kind::Maybe);
+    roblox!("PerformanceStatsVisible", "Show performance stats", "The bar with memory, processor and ping.", "fps counter", Kind::Maybe);
+    section = "Roblox's settings file";
+    field!("lock_roblox", "Stop Roblox changing these back", "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes.", "read only lock global basic settings", Kind::Switch, setup.lock_roblox);
+
+    // ---- Launch
+    page = Page::Starting;
+    section = "Opening games";
     field!("handle_links", "Use Fastrap for Play on roblox.com", "Play on roblox.com starts Roblox through Fastrap. Turning this off gives the links back to whatever had them.", "browser protocol default launcher register", Kind::Switch, handle_links);
     field!("browser_login", "Sign in through your browser", "A game you start from Fastrap opens on roblox.com first. Press Play there, and Roblox is signed in with your browser's account. Fastrap never sees your login.", "auto login account session website cookie", Kind::Choice(&[("signed_out", "When signed out"), ("always", "Always"), ("never", "Never")]), browser_login);
     shown!(|c| c.handle_links);
@@ -601,8 +786,19 @@ fn build() -> Vec<Item> {
     field!("after_start", "After pressing Start Roblox", "What this window does.", "close minimize", Kind::Choice(&[("stay", "Stay open"), ("minimize", "Minimize"), ("close", "Close")]), after_start);
     field!("force_language", "Use the website's language", "Starts Roblox in the language of roblox.com, also when Roblox does not officially support it.", "locale translation unsupported", Kind::Switch, setup.force_language);
     field!("background_app", "Keep Roblox in the background", "Whether Roblox starts with Windows and stays in the tray.", "startup tray autostart", Kind::Maybe, setup.background_app);
-    field!("app_theme", "Roblox app theme", "The colors of Roblox's own menus.", "dark light mode", Kind::Choice(&[("", "Roblox decides"), ("dark", "Dark"), ("light", "Light")]), setup.app_theme);
 
+    section = "Shortcuts";
+    button!("shortcut.desktop", "Put Fastrap on the desktop", "Opens these settings.", "icon", ShortcutDesktop);
+    button!("shortcut.start", "Put Fastrap in the Start menu", "Opens these settings.", "icon", ShortcutStartMenu);
+    button!("shortcut.roblox", "Make a Roblox shortcut", "Starts the Roblox app through Fastrap, from the desktop.", "icon player", ShortcutRoblox);
+    button!("shortcut.game", "Make a shortcut to a game", "Paste a game's link and get an icon on the desktop that opens it straight away.", "icon place private server", ShortcutGame);
+    button!("shortcut.icons", "Save Fastrap's icons", "Writes the icons as .ico files, to use on your own shortcuts.", "extract", ExtractIcons);
+
+    section = "Open with Roblox";
+    add!("apps", "Open with Roblox", "Programs that start with Roblox, and can close with it.", "custom integrations launch extra autorun", Kind::Apps,
+        |c| list(&c.setup.apps), |c, v| set_list::<HelperApp>(&mut c.setup.apps, v));
+
+    page = Page::Screen;
     section = "Launch screen";
     add!("screen", "Launch screen", "What you see while Roblox starts. Pick a style, then change any part of it below.", "bootstrapper theme loading splash style", Kind::ScreenTiles,
         |c| c.setup.screen.name.clone(),
@@ -618,165 +814,44 @@ fn build() -> Vec<Item> {
         };
     }
     button!("screen.test", "Try it", "Shows the launch screen for a few seconds without starting Roblox.", "test preview", TestScreen);
+    button!("screen.save", "Save as your own style", "Adds the launch screen as it is now to the styles above.", "theme preset", SaveScreen);
+    section = "Size and place";
     part!("screen.shape", "Shape", "The layout of the launch screen.", "layout", Kind::Choice(&[("Card", "Card"), ("Strip", "Strip"), ("Poster", "Poster"), ("Full", "Whole screen")]), shape);
     part!("screen.place", "Place", "Where it appears.", "position corner", Kind::Choice(&PLACES), place);
     shown!(|c| c.setup.screen.shape != Shape::Full);
     part!("screen.size", "Size", "How large it is.", "scale", range(0.6, 2.0, 0.05, Unit::Percent), size);
-    part!("screen.title", "Text", "Write {game} where the game's name should go.", "title message", Kind::Text { hint: "Starting Roblox" }, title);
-    part!("screen.show_title", "Show the text", "", "title", Kind::Switch, show_title);
-    part!("screen.show_status", "Show what is happening", "The line under the text, such as \"Downloading\".", "status", Kind::Switch, show_status);
-    part!("screen.show_percent", "Show the percentage", "Only appears while something is being downloaded.", "progress", Kind::Switch, show_percent);
-    part!("screen.show_cancel", "Show a Cancel button", "", "stop", Kind::Switch, show_cancel);
-    part!("screen.show_logo", "Show a logo", "", "icon", Kind::Switch, show_logo);
-    part!("screen.logo", "Logo", "Your own picture instead of Fastrap's.", "icon image", Kind::File(PICTURES), logo);
-    shown!(|c| c.setup.screen.show_logo);
-    part!("screen.progress", "Progress", "How progress is drawn.", "bar ring spinner", Kind::Choice(&[("Bar", "Bar"), ("Edge", "Edge"), ("Ring", "Ring"), ("Dots", "Dots"), ("None", "None")]), progress);
-    part!("screen.picture", "Background picture", "Fills the launch screen behind the text.", "image wallpaper", Kind::File(PICTURES), picture);
-    part!("screen.dim", "Darken the picture", "Keeps the text readable on a busy picture.", "brightness", range(0.0, 1.0, 0.05, Unit::Percent), dim);
-    shown!(|c| c.setup.screen.picture.is_some());
+    part!("screen.radius", "Corner radius", "0 makes square corners.", "round", range(0.0, 40.0, 1.0, Unit::Pixels), radius);
+    shown!(|c| c.setup.screen.shape != Shape::Full);
+    part!("screen.border", "Border", "A thin line around the launch screen.", "outline", Kind::Switch, border);
+    section = "Colors and picture";
     part!(color "screen.background", "Background", "", background);
     part!(color "screen.text", "Text color", "", text);
     part!(color "screen.muted", "Quiet text color", "Used for the status line.", muted);
     part!(color "screen.bar", "Progress color", "", bar);
-    part!(color "screen.track", "Empty progress color", "", track);
-    part!("screen.radius", "Corner radius", "0 makes square corners.", "round", range(0.0, 40.0, 1.0, Unit::Pixels), radius);
-    shown!(|c| c.setup.screen.shape != Shape::Full);
-    part!("screen.border", "Border", "A thin line around the launch screen.", "outline", Kind::Switch, border);
-    part!("screen.font", "Launch screen font", "Any font installed in Windows.", "typeface", Kind::WindowsFont, font);
-    part!("screen.on_top", "Keep it above other windows", "", "topmost", Kind::Switch, on_top);
+    part!(color "screen.track", "Empty bar color", "", track);
+    part!("screen.picture", "Background picture", "Fills the launch screen behind the text.", "image wallpaper", Kind::File(PICTURES), picture);
+    part!("screen.dim", "Darken the picture", "Keeps the text readable on a busy picture.", "brightness", range(0.0, 1.0, 0.05, Unit::Percent), dim);
+    shown!(|c| c.setup.screen.picture.is_some());
+
+    section = "When it shows";
     part!("screen.only_downloads", "Only when downloading", "Skips the launch screen when Roblox is already up to date.", "hide quiet", Kind::Switch, only_downloads);
-    button!("screen.save", "Save as your own style", "Adds the launch screen as it is now to the styles above.", "theme preset", SaveScreen);
-
-    section = "Shortcuts";
-    button!("shortcut.desktop", "Put Fastrap on the desktop", "Opens these settings.", "icon", ShortcutDesktop);
-    button!("shortcut.start", "Put Fastrap in the Start menu", "Opens these settings.", "icon", ShortcutStartMenu);
-    button!("shortcut.roblox", "Make a Roblox shortcut", "Starts the Roblox app through Fastrap, from the desktop.", "icon player", ShortcutRoblox);
-    button!("shortcut.game", "Make a shortcut to a game", "Paste a game's link and get an icon on the desktop that opens it straight away.", "icon place private server", ShortcutGame);
-    button!("shortcut.icons", "Save Fastrap's icons", "Writes the icons as .ico files, to use on your own shortcuts.", "extract", ExtractIcons);
-
-    // ---- Overlay
-    page = Page::Overlay;
-    section = "In the game";
-    field!("hud_on", "Show the overlay", "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox.", "fps counter hud stats performance", Kind::Switch, hud_on);
-    shown!(ON_WHEN_FOLLOWING);
-    field!("hud_key", "Key to show and hide it", "Works while Roblox is in front. The game does not see this key.", "hotkey shortcut keybind toggle", Kind::Choice(&[("", "None"), ("F6", "F6"), ("F7", "F7"), ("F8", "F8"), ("F10", "F10"), ("Insert", "Insert"), ("Shift+F6", "Shift + F6"), ("Shift+F8", "Shift + F8"), ("Ctrl+F8", "Ctrl + F8"), ("Alt+F8", "Alt + F8")]), hud_key);
-    shown!(WITH_HUD);
-    field!("hud_private", "Leave it out of recordings", "You see the overlay, but screenshots, recordings and streams do not.", "obs capture stream hide screenshot", Kind::Switch, hud_private);
-    shown!(WITH_HUD);
-    button!("hud.allow", "Allow frame counting", "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows.", "fps permission administrator", AllowFrames);
-    shown!(WITH_HUD);
-
-    section = "Style";
-    add!("hud", "Overlay style", "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview.", "overlay theme preset layout", Kind::HudTiles,
-        |c| c.hud.name.clone(), |c, v| if let Some(h) = Hud::preset(v) { c.hud = h });
-    shown!(WITH_HUD);
-    macro_rules! hud {
-        ($id:expr, $title:expr, $help:expr, $words:expr, $kind:expr, $part:ident) => {
-            field!($id, $title, $help, $words, $kind, hud.$part);
-            part_of!("hud");
-        };
-        (color $id:expr, $title:expr, $help:expr, $part:ident) => {
-            color!($id, $title, $help, hud.$part);
-            part_of!("hud");
-        };
-    }
-    hud!("hud.shape", "Shape", "A card, one line, or text without a background.", "layout bar numbers", Kind::Choice(&[("Card", "Card"), ("Bar", "One line"), ("Numbers", "Text only")]), shape);
-    add!("hud.place", "Place", "Where it sits in the game. Drag it in the preview to put it anywhere.", "position corner move", Kind::Choice(&hud::PLACES), |c| c.hud.place(), |c, v| c.hud.set_place(v));
-    part_of!("hud");
-    hud!("hud.margin", "Distance from the edge", "", "margin gap", range(0.0, 120.0, 2.0, Unit::Pixels), margin);
-    hud!("hud.size", "Size", "How large it is.", "scale bigger smaller", range(0.6, 2.0, 0.05, Unit::Percent), size);
-
+    part!("screen.on_top", "Keep it above other windows", "", "topmost", Kind::Switch, on_top);
     section = "What it shows";
-    hud!("hud.fps", "FPS", "How many frames Roblox drew in the last second.", "frames per second counter", Kind::Switch, fps);
-    hud!("hud.graph", "Frame graph", "A line of how long the slowest frames took. Peaks are the stutters you feel.", "chart frametime stutter", Kind::Switch, graph);
-    hud!("hud.low", "1% low", "FPS during the slowest hundredth of the frames. Close to the FPS means it runs smoothly.", "worst stutter", Kind::Switch, low);
-    hud!("hud.frame_time", "Frame time", "How many milliseconds one frame takes.", "frametime latency", Kind::Switch, frame_time);
-    hud!("hud.ping", "Ping", "The time to Roblox's data center and back. Roblox's own number adds the game's work on top.", "latency lag ms", Kind::Switch, ping);
-    hud!("hud.loss", "Lost pings", "The share of pings that did not come back in the last minute. Anything above 0 can feel like rubber-banding.", "packet loss lag", Kind::Switch, loss);
-    hud!("hud.server", "Server's city", "Looks the server's address up at ipinfo.io.", "location region country", Kind::Switch, server);
-    hud!("hud.map", "Map", "A small map with a dot where the server is. Only in the card.", "world location region", Kind::Switch, map);
-    shown!(|c| WITH_HUD(c) && c.hud.shape == HudShape::Card);
-    hud!("hud.server_age", "Age of the server", "How long the server has been running. Old servers can be slower.", "uptime", Kind::Switch, server_age);
-    hud!("hud.played", "Time played", "Since you joined the game.", "session timer", Kind::Switch, played);
-    hud!("hud.clock", "Clock", "", "time", Kind::Switch, clock);
-    hud!("hud.cpu", "Processor", "How busy the whole PC's processor is.", "cpu usage", Kind::Switch, cpu);
-    hud!("hud.memory", "Memory", "How much memory Roblox uses.", "ram usage", Kind::Switch, memory);
-
-    section = "Colors and text";
-    hud!(color "hud.text", "Numbers", "", text);
-    hud!(color "hud.muted", "Labels", "", muted);
-    hud!(color "hud.line", "Graph", "", line);
-    hud!(color "hud.background", "Overlay background", "", background);
-    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
-    hud!("hud.shade", "How solid the background is", "0% leaves only the text.", "opacity transparency", range(0.0, 1.0, 0.02, Unit::Percent), shade);
-    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
-    hud!("hud.radius", "Overlay corners", "0 makes square corners.", "round radius", range(0.0, 30.0, 1.0, Unit::Pixels), radius);
-    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
-    hud!("hud.font", "Overlay font", "", "typeface", Kind::Choice(&hud::FONTS), font);
-
-    section = "When something is wrong";
-    hud!("hud.warn", "Color numbers that are bad", "FPS and ping change color past the limits below.", "warning alert", Kind::Switch, warn);
-    hud!(color "hud.warn_color", "Warning color", "", warn_color);
-    shown!(|c| WITH_HUD(c) && c.hud.warn);
-    hud!("hud.warn_fps", "FPS below", "", "warning limit", range(10.0, 240.0, 5.0, Unit::Fps), warn_fps);
-    shown!(|c| WITH_HUD(c) && c.hud.warn);
-    hud!("hud.warn_ping", "Ping above", "", "warning limit", range(30.0, 500.0, 10.0, Unit::Millis), warn_ping);
-    shown!(|c| WITH_HUD(c) && c.hud.warn);
-
-    section = "Speed reports";
-    field!("measure_speed", "Measure how games run", "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only.", "benchmark performance fps report", Kind::Switch, measure_speed);
-    shown!(|c| c.follow_games && c.keep_history);
-    field!("speed_note", "Sum it up after each game", "A notification with the FPS and ping when you leave a game.", "notification report", Kind::Switch, speed_note);
-    shown!(|c| c.follow_games && c.keep_history && c.measure_speed);
-    button!("speed.show", "See your speed reports", "Which games run well, and whether a setting you changed made them faster.", "benchmark compare", ShowSpeed);
-
-    // ---- While playing
-    page = Page::Playing;
-    section = "Follow the game";
-    field!("follow_games", "Know which game is running", "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it.", "activity tracking", Kind::Switch, follow_games);
-    field!("tray_icon", "Icon next to the clock", "Shows the current server and lets you copy its link or stop following.", "tray notification", Kind::Switch, tray_icon);
-    shown!(ON_WHEN_FOLLOWING);
-    field!("show_server_location", "Say where the server is", "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io.", "region ping query server details", Kind::Switch, show_server_location);
-    shown!(ON_WHEN_FOLLOWING);
-    field!("keep_history", "Remember games you played", "Keeps a list on this PC only.", "history recent", Kind::Switch, keep_history);
-    shown!(ON_WHEN_FOLLOWING);
-    button!("history.show", "Show played games", "Lets you go back to a game, or to the server you just left.", "history rejoin recent", ShowHistory);
-    button!("history.clear", "Forget played games", "Empties the list.", "delete history", ClearHistory);
-
-    section = "Discord";
-    field!("discord", "Show Roblox on your profile", "Tells the Discord app on this PC what you are playing.", "rich presence status rpc", Kind::Switch, discord);
-    shown!(ON_WHEN_FOLLOWING);
-    field!("discord_app_id", "Discord application ID", "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead.", "client id", Kind::Text { hint: "Optional" }, discord_app_id);
-    shown!(|c| c.follow_games && c.discord);
-    field!("discord_show_game", "Show which game", "Off only says that you are playing Roblox.", "privacy", Kind::Switch, discord_show_game);
-    shown!(|c| c.follow_games && c.discord);
-    field!("discord_join_button", "Let people join you", "Adds a button that takes others to your server. Never shown for private servers.", "invite", Kind::Switch, discord_join_button);
-    shown!(|c| c.follow_games && c.discord);
-
-    section = "Programs";
-    add!("apps", "Open with Roblox", "Programs that start with Roblox, and can close with it.", "custom integrations launch extra autorun", Kind::Apps,
-        |c| list(&c.setup.apps), |c, v| set_list::<HelperApp>(&mut c.setup.apps, v));
-
-    section = "Controls and menus";
-    roblox!("MouseSensitivity", "Mouse sensitivity", "The camera speed in Roblox's own menu.", "aim camera", leave(0.05, 4.0, 0.01, Unit::Times));
-    roblox!("GamepadCameraSensitivity", "Controller sensitivity", "The camera speed with a controller.", "gamepad stick", leave(0.05, 4.0, 0.05, Unit::Times));
-    roblox!("HapticStrength", "Vibration", "How strongly a controller shakes.", "rumble haptic gamepad", leave(0.0, 1.0, 0.05, Unit::Percent));
-    roblox!("ControlMode", "Shift lock", "Whether Shift locks the mouse in games that allow it.", "mouse lock switch", Kind::Choice(&[("", "Roblox decides"), ("1", "On"), ("0", "Off")]));
-    roblox!("ComputerCameraMovementMode", "Camera", "How the camera follows you.", "follow classic orbital toggle", Kind::Choice(&[("", "Roblox decides"), ("0", "Set to Default"), ("1", "Classic"), ("2", "Follow"), ("3", "Orbital"), ("4", "Toggle")]));
-    roblox!("ComputerMovementMode", "Movement", "Walk with the keyboard or by clicking the ground.", "click to move", Kind::Choice(&[("", "Roblox decides"), ("0", "Set to Default"), ("1", "Keyboard"), ("2", "Click to move")]));
-    roblox!("CameraYInverted", "Invert the camera", "Moving up looks down.", "y axis", Kind::Maybe);
-    roblox!("PerformanceStatsVisible", "Show performance stats", "The bar with memory, processor and ping.", "fps counter", Kind::Maybe);
-    roblox!("ChatVisible", "Show chat", "Whether the chat starts open.", "", Kind::Maybe);
-    roblox!("PlayerListVisible", "Show the player list", "Whether the leaderboard starts open.", "leaderboard", Kind::Maybe);
-    roblox!("PlayerNamesEnabled", "Show player names", "The names above characters.", "nametags", Kind::Maybe);
-    roblox!("PreferredTransparency", "Menu background", "How solid the background of Roblox's menus is.", "transparency opacity", leave(0.0, 1.0, 0.05, Unit::Percent));
-    roblox!("ReducedMotion", "Reduce motion", "Fewer moving effects in Roblox's menus.", "accessibility animation", Kind::Maybe);
-    roblox!("UiNavigationKeyBindEnabled", "Keyboard menu navigation", "Whether the \\ key moves the selection to on-screen buttons.", "ui navigation backslash", Kind::Maybe);
-    roblox!("VREnabled", "VR", "Whether Roblox uses a headset when one is connected.", "headset virtual reality", Kind::Maybe);
-    roblox!("VignetteEnabled", "VR vignette", "Darkens the edges while moving in VR.", "comfort", Kind::Maybe);
-    field!("lock_roblox", "Stop Roblox changing these back", "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes.", "read only lock global basic settings", Kind::Switch, setup.lock_roblox);
-
-    // ---- Roblox version
+    part!("screen.show_title", "Text", "", "title", Kind::Switch, show_title);
+    chip!();
+    part!("screen.show_status", "What is happening", "The line under the text, such as \"Downloading\".", "status", Kind::Switch, show_status);
+    chip!();
+    part!("screen.show_percent", "Percentage", "Only appears while something is being downloaded.", "progress", Kind::Switch, show_percent);
+    chip!();
+    part!("screen.show_cancel", "Cancel button", "", "stop", Kind::Switch, show_cancel);
+    chip!();
+    part!("screen.show_logo", "Logo", "", "icon", Kind::Switch, show_logo);
+    chip!();
+    part!("screen.title", "What the text says", "Write {game} where the game's name should go.", "title message", Kind::Text { hint: "Starting Roblox" }, title);
+    part!("screen.logo", "Logo picture", "Your own picture instead of Fastrap's.", "icon image", Kind::File(PICTURES), logo);
+    shown!(|c| c.setup.screen.show_logo);
+    part!("screen.progress", "Progress", "How progress is drawn.", "bar ring spinner", Kind::Choice(&[("Bar", "Bar"), ("Edge", "Edge"), ("Ring", "Ring"), ("Dots", "Dots"), ("None", "None")]), progress);
+    part!("screen.font", "Launch screen font", "Any font installed in Windows.", "typeface", Kind::WindowsFont, font);
     page = Page::Version;
     section = "Updates";
     field!("update_roblox", "Keep Roblox up to date", "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it.", "auto update upgrade", Kind::Switch, update_roblox);
@@ -799,11 +874,137 @@ fn build() -> Vec<Item> {
     field!("clean_own_logs", "Delete Fastrap's cache", "Icons and drawn skies. They are made again when needed.", "cleaner", Kind::Switch, clean_own_logs);
     button!("clean.now", "Clean up now", "Deletes the kinds of files chosen above, whatever their age.", "cleaner", CleanNow);
 
-    // ---- Fastrap's look
+    // ---- Overlay
+    page = Page::Shows;
+    section = "What it shows";
+    field!("hud_on", "Show the overlay", "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox.", "fps counter hud stats performance", Kind::Switch, hud_on);
+    shown!(ON_WHEN_FOLLOWING);
+    button!("hud.allow", "Allow frame counting", "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows.", "fps permission administrator", AllowFrames);
+    shown!(WITH_HUD);
+    macro_rules! hud {
+        ($id:expr, $title:expr, $help:expr, $words:expr, $kind:expr, $part:ident) => {
+            field!($id, $title, $help, $words, $kind, hud.$part);
+            part_of!("hud");
+        };
+        (color $id:expr, $title:expr, $help:expr, $part:ident) => {
+            color!($id, $title, $help, hud.$part);
+            part_of!("hud");
+        };
+    }
+    macro_rules! tick {
+        ($id:expr, $title:expr, $help:expr, $words:expr, $part:ident) => {
+            hud!($id, $title, $help, $words, Kind::Switch, $part);
+            chip!();
+        };
+    }
+    section = "On the overlay";
+    tick!("hud.fps", "FPS", "How many frames Roblox drew in the last second.", "frames per second counter", fps);
+    tick!("hud.graph", "Frame graph", "A line of how long the slowest frames took. Peaks are the stutters you feel.", "chart frametime stutter", graph);
+    tick!("hud.low", "1% low", "FPS during the slowest hundredth of the frames. Close to the FPS means it runs smoothly.", "worst stutter", low);
+    tick!("hud.frame_time", "Frame time", "How many milliseconds one frame takes.", "frametime latency", frame_time);
+    tick!("hud.ping", "Ping", "The time to Roblox's data center and back. Roblox's own number adds the game's work on top.", "latency lag ms", ping);
+    tick!("hud.loss", "Lost pings", "The share of pings that did not come back in the last minute. Anything above 0 can feel like rubber-banding.", "packet loss lag", loss);
+    tick!("hud.played", "Time played", "Since you joined the game.", "session timer", played);
+    tick!("hud.server_age", "Server age", "How long the server has been running. Old servers can be slower.", "uptime", server_age);
+    tick!("hud.clock", "Clock", "The time on this PC.", "time", clock);
+    tick!("hud.cpu", "Processor", "How busy the whole PC's processor is.", "cpu usage", cpu);
+    tick!("hud.memory", "Memory", "How much memory Roblox uses.", "ram usage", memory);
+    add!("hud.order", "What comes first", "Drag to change the order.", "arrange sort move lines", Kind::Order, |c| c.hud.order.clone(), |c, v| c.hud.set_order(v));
+    part_of!("hud");
+    section = "Location";
+    hud!("hud.server", "Server location", "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io.", "location region country city server hide privacy", Kind::Choice(&[("Off", "Off"), ("Country", "Country"), ("City", "City")]), server);
+    hud!("hud.map", "Map", "A dotted map with the server on it. Only the card has room for it.", "world location region hide privacy", Kind::Choice(&[("Off", "Off"), ("Region", "Region"), ("World", "World")]), map);
+    shown!(WITH_CARD);
+    hud!("hud.dots", "Map dots", "Small dots show more of the coast. Solid fills the land instead.", "detail resolution", Kind::Choice(&[("Large", "Large"), ("Small", "Small"), ("Solid", "Solid")]), dots);
+    shown!(WITH_MAP);
+    section = "While playing";
+    field!("hud_key", "Key to show and hide it", "Works while Roblox is in front. The game does not see this key.", "hotkey shortcut keybind toggle", Kind::Choice(&[("", "None"), ("F6", "F6"), ("F7", "F7"), ("F8", "F8"), ("F10", "F10"), ("Insert", "Insert"), ("Shift+F6", "Shift + F6"), ("Shift+F8", "Shift + F8"), ("Ctrl+F8", "Ctrl + F8"), ("Alt+F8", "Alt + F8")]), hud_key);
+    shown!(WITH_HUD);
+    field!("hud_private", "Leave it out of recordings", "You see the overlay, but screenshots, recordings and streams do not.", "obs capture stream hide screenshot", Kind::Switch, hud_private);
+    shown!(WITH_HUD);
+    hud!("hud.every", "Update speed", "Slower is calmer to look at. Faster shows short stutters sooner.", "refresh rate interval speed", Kind::Choice(&[("1000", "Every second"), ("500", "Twice a second"), ("250", "4 times a second")]), every);
+
+    section = "Warnings";
+    hud!("hud.warn", "Color numbers that are bad", "FPS and ping change color past the limits below.", "warning alert", Kind::Switch, warn);
+    hud!(color "hud.warn_color", "Warning color", "", warn_color);
+    shown!(|c| WITH_HUD(c) && c.hud.warn);
+    hud!("hud.warn_fps", "FPS below", "", "warning limit", range(10.0, 240.0, 5.0, Unit::Fps), warn_fps);
+    shown!(|c| WITH_HUD(c) && c.hud.warn);
+    hud!("hud.warn_ping", "Ping above", "", "warning limit", range(30.0, 500.0, 10.0, Unit::Millis), warn_ping);
+    shown!(|c| WITH_HUD(c) && c.hud.warn);
+
+    page = Page::Style;
+    section = "Style";
+    add!("hud", "Overlay style", "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview.", "overlay theme preset layout", Kind::HudTiles,
+        |c| c.hud.name.clone(), |c, v| c.hud.dress(v));
+    shown!(WITH_HUD);
+    section = "Place";
+    add!("hud.place", "Place", "Where it sits in the game. Drag it in the preview to put it anywhere.", "position corner move", Kind::Choice(&hud::PLACES), |c| c.hud.place(), |c, v| c.hud.set_place(v));
+    part_of!("hud");
+    hud!("hud.margin", "Distance from the edge", "", "margin gap", range(0.0, 120.0, 2.0, Unit::Pixels), margin);
+    section = "Size";
+    hud!("hud.size", "Size", "How large it is.", "scale bigger smaller", range(0.6, 2.0, 0.05, Unit::Percent), size);
+    hud!("hud.width", "Width of the card", "", "wide narrow", range(130.0, 300.0, 2.0, Unit::Pixels), width);
+    shown!(WITH_CARD);
+    hud!("hud.number", "Size of the large number", "The FPS at the top of the card.", "fps bigger text", range(20.0, 60.0, 1.0, Unit::Pixels), number);
+    shown!(|c| WITH_CARD(c) && c.hud.fps);
+    hud!("hud.spacing", "Room between lines", "", "compact dense spacing height", range(20.0, 34.0, 1.0, Unit::Pixels), spacing);
+    shown!(WITH_CARD);
+    section = "Shape and font";
+    hud!("hud.shape", "Shape", "A card, one line, or text without a background.", "layout bar numbers", Kind::Choice(&[("Card", "Card"), ("Bar", "One line"), ("Numbers", "Text only")]), shape);
+    hud!("hud.font", "Font", "", "typeface", Kind::Choice(&hud::FONTS), font);
+    hud!("hud.radius", "Corner radius", "0 makes square corners.", "round radius", range(0.0, 30.0, 1.0, Unit::Pixels), radius);
+    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
+
+    section = "Colors";
+    hud!(color "hud.text", "Numbers", "", text);
+    hud!(color "hud.muted", "Labels", "", muted);
+    hud!(color "hud.line", "Graph", "", line);
+    hud!(color "hud.background", "Background", "", background);
+    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
+    hud!(color "hud.land", "Land", "", land);
+    shown!(WITH_MAP);
+    hud!(color "hud.mark", "Server dot", "", mark);
+    shown!(WITH_MAP);
+    hud!("hud.shade", "How solid the background is", "0% leaves only the text.", "opacity transparency", range(0.0, 1.0, 0.02, Unit::Percent), shade);
+    shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
+
+    // ---- Games
+    page = Page::Played;
+    section = "Played games";
+    field!("keep_history", "Remember games you played", "Keeps a list on this PC only.", "history recent rejoin", Kind::Switch, keep_history);
+    shown!(ON_WHEN_FOLLOWING);
+    button!("history.clear", "Forget played games", "Empties the list.", "delete history", ClearHistory);
+
+    page = Page::Speed;
+    section = "Speed reports";
+    field!("measure_speed", "Measure how games run", "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only.", "benchmark performance fps report", Kind::Switch, measure_speed);
+    shown!(|c| c.follow_games && c.keep_history);
+    field!("speed_note", "Sum it up after each game", "A notification with the FPS and ping when you leave a game.", "notification report", Kind::Switch, speed_note);
+    shown!(|c| c.follow_games && c.keep_history && c.measure_speed);
+
+    // ---- Activity
+    page = Page::Activity;
+    section = "Follow the game";
+    field!("follow_games", "Know which game is running", "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it.", "activity tracking", Kind::Switch, follow_games);
+    field!("tray_icon", "Icon next to the clock", "Shows the current server and lets you copy its link or stop following.", "tray notification", Kind::Switch, tray_icon);
+    shown!(ON_WHEN_FOLLOWING);
+    field!("show_server_location", "Server location when you join", "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io.", "region ping query server details", Kind::Switch, show_server_location);
+    shown!(ON_WHEN_FOLLOWING);
+
+    section = "Discord";
+    field!("discord", "Show Roblox on your profile", "Tells the Discord app on this PC what you are playing.", "rich presence status rpc", Kind::Switch, discord);
+    shown!(ON_WHEN_FOLLOWING);
+    field!("discord_app_id", "Discord application ID", "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead.", "client id", Kind::Text { hint: "Optional" }, discord_app_id);
+    shown!(|c| c.follow_games && c.discord);
+    field!("discord_show_game", "Show which game", "Off only says that you are playing Roblox.", "privacy", Kind::Switch, discord_show_game);
+    shown!(|c| c.follow_games && c.discord);
+    field!("discord_join_button", "Let people join you", "Adds a button that takes others to your server. Never shown for private servers.", "invite", Kind::Switch, discord_join_button);
+    shown!(|c| c.follow_games && c.discord);
+
+    // ---- Fastrap
     page = Page::Look;
-    section = "Language";
-    field!("language", "Language", "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox.", "translate idioma sprache langue język dil язык 言語 언어 语言", Kind::Choice(&LANGUAGES), language);
-    section = "Look";
+    section = "Fastrap's look";
     add!("look", "Look", "Changes this window straight away. Pick one, then change any color below.", "theme dark light mode skin", Kind::LookTiles,
         |c| c.look.name.clone(),
         |c, v| if let Some(l) = c.saved_looks.iter().find(|l| l.name == v).cloned().or_else(|| Look::preset(v)) { c.look = l });
@@ -817,47 +1018,55 @@ fn build() -> Vec<Item> {
             part_of!("look");
         };
     }
+    button!("look.save", "Save as your own look", "Adds the look as it is now to the ones above.", "theme preset", SaveLook);
+    section = "Colors";
     look!(color "look.accent", "Accent", "Switches that are on, sliders and the main button.", accent);
     look!(color "look.on_accent", "Text on the accent", "", on_accent);
     look!(color "look.background", "Background", "", background);
     look!(color "look.sidebar", "Sidebar", "", sidebar);
     look!(color "look.card", "Cards and fields", "", card);
-    look!(color "look.control", "Controls that are off", "", control);
+    look!(color "look.control", "Switched off", "", control);
     look!(color "look.line", "Lines", "", line);
     look!(color "look.text", "Text", "", text);
     look!(color "look.muted", "Quiet text", "", muted);
     look!(color "look.changed", "Changed dot", "The dot beside settings you changed.", changed);
+
     section = "Size and shape";
-    look!("look.font", "Window font", "Any font installed in Windows.", "typeface", Kind::WindowsFont, font);
     look!("look.scale", "Size of everything", "", "zoom text bigger dpi", range(0.8, 1.6, 0.05, Unit::Percent), scale);
+    look!("look.font", "Window font", "Any font installed in Windows.", "typeface", Kind::WindowsFont, font);
     look!("look.radius", "Corner radius", "0 makes square corners.", "round", range(0.0, 20.0, 1.0, Unit::Pixels), radius);
-    look!("look.row_height", "Room between rows", "Smaller fits more settings on the screen.", "compact dense spacing", range(38.0, 72.0, 2.0, Unit::Pixels), row_height);
+    look!("look.row_height", "Row height", "Smaller fits more settings on the screen.", "compact dense spacing", range(32.0, 60.0, 2.0, Unit::Pixels), row_height);
+    look!("look.animate", "Animate", "Small movements when something changes.", "motion", Kind::Switch, animate);
+    section = "Sidebar and preview";
     look!("look.sidebar_width", "Sidebar width", "", "", range(170.0, 320.0, 2.0, Unit::Pixels), sidebar_width);
     look!("look.preview", "Show the preview", "The picture of Roblox beside your settings.", "panel hide", Kind::Switch, preview);
     look!("look.panel_width", "Preview width", "", "", range(300.0, 560.0, 5.0, Unit::Pixels), panel_width);
     shown!(|c| c.look.preview);
     look!("look.preview_left", "Preview on the left", "", "side swap", Kind::Switch, preview_left);
     shown!(|c| c.look.preview);
-    look!("look.animate", "Animate", "Small movements when something changes.", "motion", Kind::Switch, animate);
-    button!("look.save", "Save as your own look", "Adds the look as it is now to the ones above.", "theme preset", SaveLook);
-    section = "Updates";
+
+    page = Page::General;
+    section = "Language and updates";
+    field!("language", "Language", "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox.", "translate idioma sprache langue język dil язык 言語 언어 语言", Kind::Choice(&LANGUAGES), language);
     field!("update_fastrap", "Keep Fastrap up to date", "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start.", "auto update upgrade itself version", Kind::Switch, update_fastrap);
     button!("fastrap.check", "Check for a new Fastrap", "", "update version upgrade", CheckFastrapUpdate);
-    section = "Your settings";
-    button!("import.fishstrap", "Bring settings over from Fishstrap", "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone.", "bloxstrap migrate", ImportFishstrap);
+    button!("about", "About Fastrap", "Its version, and whose work it builds on.", "credits version license slint bloxstrap", About);
+
+    section = "Backup and reset";
     button!("export", "Save everything to a file", "One file with your setup and the pictures, sounds and fonts it uses. Helper programs and mod packs are left out.", "export backup share", ExportSetup);
     button!("import", "Load a file", "Shows what is inside before anything changes.", "import backup share", ImportSetup);
-    button!("folder", "Open Fastrap's folder", "", "location", OpenFastrapFolder);
-    button!("logs", "Open the log", "Useful when something goes wrong.", "debug", OpenLogs);
+    button!("import.fishstrap", "Bring settings over from Fishstrap", "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone.", "bloxstrap migrate", ImportFishstrap);
     button!("reset", "Put everything back to default", "You can undo this.", "reset", ResetEverything);
     button!("uninstall", "Uninstall Fastrap", "Gives website links back and removes its files.", "remove delete", Uninstall);
-    button!("about", "About Fastrap", "Its version, and whose work it builds on.", "credits version license slint bloxstrap", About);
+    section = "Files";
+    button!("folder", "Open Fastrap's folder", "", "location", OpenFastrapFolder);
+    button!("logs", "Open the log", "Useful when something goes wrong.", "debug", OpenLogs);
 
     all
 }
 
 fn own_shape(c: &Config) -> bool {
-    !matches!(c.setup.cursor.shape, CursorShape::Roblox | CursorShape::Image)
+    c.setup.cursor.shape.drawn()
 }
 
 pub fn find(id: &str) -> Option<&'static Item> {
@@ -877,6 +1086,11 @@ impl Item {
             base.saved_looks.clone_from(&config.saved_looks);
             base.saved_screens.clone_from(&config.saved_screens);
             (parent.set)(&mut base, &(parent.get)(config));
+            // The dot has the color of the rest until it gets its own.
+            base.setup.cursor.color.clone_from(&config.setup.cursor.color);
+            if self.id == "cursor.color" {
+                base.setup.cursor.color = Config::default().setup.cursor.color;
+            }
         }
         (self.get)(&base)
     }
@@ -901,12 +1115,15 @@ impl Item {
             if self.id == "language" {
                 return format!("{} (Windows)", lang::name(lang::resolve("")));
             }
+            if matches!(self.kind, Kind::Order) {
+                return "Usual order".into();
+            }
             return match self.kind {
                 Kind::Choice(options) => options.iter().find(|(v, _)| v.is_empty()).map_or("None", |(_, label)| label).into(),
-                Kind::Maybe | Kind::Number { .. } => "Roblox decides".into(),
+                Kind::Maybe | Kind::Number { .. } => "Auto".into(),
                 Kind::Sound => "Roblox's own".into(),
                 // An example to copy is not what is in use.
-                Kind::Text { .. } if self.id == "window_size" => "Roblox decides".into(),
+                Kind::Text { .. } if self.id == "window_size" => "Auto".into(),
                 Kind::Text { .. } if self.id == "discord_app_id" => "Fastrap's".into(),
                 Kind::Text { hint } => hint.into(),
                 _ => match (self.kind, self.id) {
@@ -929,6 +1146,7 @@ impl Item {
                 (Some(v), Unit::Studs) => format!("{} studs", plain(v)),
                 (Some(v), Unit::Seconds) => format!("{} s", plain(v)),
                 (Some(v), Unit::Millis) => format!("{} ms", plain(v)),
+                (Some(v), Unit::Degrees) => format!("{}°", plain(v)),
                 (Some(v), Unit::Times) => format!("{:.2}", v),
                 (Some(v), Unit::None) => plain(v),
                 (None, _) => value.into(),
@@ -946,6 +1164,7 @@ impl Item {
                 None => file(),
             },
             Kind::File(_) | Kind::SkyFolder => file(),
+            Kind::Order => "Your own order".into(),
             Kind::Apps => counted(value, "program", "programs"),
             Kind::Mods => {
                 let packs: Vec<ModChoice> = serde_json::from_str(value).unwrap_or_default();
@@ -1007,7 +1226,7 @@ pub fn search(query: &str) -> Vec<&'static Item> {
     let mut found: Vec<(u32, &Item)> = ITEMS
         .iter()
         .filter_map(|item| {
-            let fields = [(item.title, 0), (item.words, 4), (item.section, 6), (item.page.title(), 7), (item.help, 9)];
+            let fields = [(item.title, 0), (item.words, 4), (item.section, 6), (item.page.title(), 7), (item.page.tab().title(), 8), (item.help, 9)];
             // The English words find it too, for somebody following an English guide.
             let own = fields.iter().filter(|_| !lang::is_english()).map(|(t, c)| (lang::plain(&lang::tr(t)), *c));
             let fields: Vec<(String, u32)> = own.chain(fields.iter().map(|(t, c)| (t.to_lowercase(), *c))).collect();
@@ -1080,7 +1299,7 @@ mod tests {
             Kind::Text { .. } | Kind::WindowsFont => "something".into(),
             Kind::Color => "#123456".into(),
             Kind::File(_) | Kind::SkyFolder => "C:\\files\\a.png".into(),
-            Kind::CursorTiles => "Ring".into(),
+            Kind::CursorTiles => "Dot".into(),
             Kind::SkyTiles => "Vapor".into(),
             Kind::FontTiles => "Oswald.ttf".into(),
             Kind::ScreenTiles => "Poster".into(),
@@ -1090,6 +1309,7 @@ mod tests {
             Kind::Apps => list(&[HelperApp { name: "A".into(), ..Default::default() }]),
             Kind::Flags => "{\"FFlagX\":\"True\"}".into(),
             Kind::Mods => list(&[ModChoice { name: "A".into(), on: true }]),
+            Kind::Order => hud::Hud::default().moved(0, 2),
             Kind::Button(_) => return None,
         })
     }
@@ -1104,7 +1324,12 @@ mod tests {
             assert!(item.parent.is_empty() || find(item.parent).is_some_and(|p| p.parent.is_empty()), "{}", item.id);
             let Some(value) = other(item, &(item.get)(&clean)) else { continue };
             let mut c = clean.clone();
+            if item.id == "cursor.arrow_size" {
+                c.setup.cursor.set_shape(CursorShape::Arrow);
+            }
             (item.set)(&mut c, &value);
+            let sizes = ["cursor.size", "cursor.arrow_size"].into_iter().filter(|id| find(id).unwrap().changed(&c)).count();
+            assert!(sizes <= 1, "one size is one change");
             assert_eq!((item.get)(&c), value, "{} keeps what it is given", item.id);
             let top = if item.parent.is_empty() { item } else { find(item.parent).unwrap() };
             assert_eq!(changes(&c).iter().map(|i| i.id).collect::<Vec<_>>(), [top.id], "{}", item.id);
@@ -1112,6 +1337,35 @@ mod tests {
             top.reset(&mut c);
             assert_eq!(c, clean, "{} resets completely", item.id);
         }
+    }
+
+    #[test]
+    fn every_page_is_in_one_tab() {
+        let pages: Vec<Page> = Page::all().collect();
+        assert_eq!(pages.iter().collect::<HashSet<_>>().len(), pages.len());
+        for item in ITEMS.iter() {
+            assert!(pages.contains(&item.page), "{}", item.id);
+        }
+        for page in pages {
+            assert!(page.tab().pages().contains(&page));
+            let own_view = matches!(page, Page::Servers | Page::Changes | Page::Favorites);
+            assert_eq!(ITEMS.iter().any(|i| i.page == page), !own_view, "{page:?}");
+        }
+    }
+
+    #[test]
+    fn another_style_keeps_the_order_and_a_hidden_location() {
+        let mut c = Config::default();
+        let order = c.hud.moved(0, 2);
+        set(&mut c, "hud.order", &order);
+        set(&mut c, "hud.server", "Off");
+        set(&mut c, "hud.every", "250");
+        set(&mut c, "hud", "Bar");
+        assert_eq!((c.hud.server, c.hud.every, &c.hud.order), (Where::Off, 250, &order));
+        set(&mut c, "hud.server", "City");
+        set(&mut c, "hud", "Numbers");
+        set(&mut c, "hud", "Card");
+        assert_ne!(c.hud.server, Where::Off, "a style without a location hides it only while it is chosen");
     }
 
     #[test]
@@ -1195,7 +1449,7 @@ mod tests {
     fn unset_values_and_counts_read_the_same_everywhere() {
         let show = |id: &str, value: &str| find(id).unwrap().show(value);
         for id in ["roblox.FramerateCap", "roblox.ControlMode", "roblox.ChatVisible", "app_theme", "msaa", "window_size"] {
-            assert_eq!(show(id, ""), "Roblox decides", "{id}");
+            assert_eq!(show(id, ""), "Auto", "{id}");
         }
         for id in ["sound.death", "emoji", "sun"] {
             assert_eq!(show(id, ""), "Roblox's own", "{id}");

@@ -109,7 +109,6 @@ export component Welcome inherits Rectangle {
                     Dropdown {
                         id: "language";
                         text: Setup.language;
-                        icon: "globe";
                         name: @tr("Language") + ", " + self.text;
                         width: Theme.s(182px);
                     }
@@ -123,7 +122,7 @@ export component Welcome inherits Rectangle {
                     title: @tr("Look");
                     room: root.room;
                     least: Theme.s(96px);
-                    tile-h: Theme.s(58px);
+                    tile-h: Theme.s(86px);
                     picked(id) => { Ui.act("choose", "look", id); }
                 }
             }
@@ -138,7 +137,7 @@ export component Welcome inherits Rectangle {
                     title: @tr("Overlay in the game");
                     room: root.room;
                     least: Theme.s(96px);
-                    tile-h: Theme.s(82px);
+                    tile-h: Theme.s(100px);
                     picked(id) => { Ui.act("welcome", "overlay", id); }
                 }
             }
@@ -157,7 +156,9 @@ export component Welcome inherits Rectangle {
                 Button {
                     text: @tr("Continue");
                     primary: true;
-                    height: Theme.s(42px);
+                    height: Theme.s(46px);
+                    corner: Theme.round(12px, 23px);
+                    size: Theme.s(15px);
                     clicked => {
                         root.waiting = root.links-on != Setup.links;
                         root.go();

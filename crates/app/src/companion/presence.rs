@@ -19,6 +19,8 @@ pub struct Playing {
     pub server: Server,
     pub name: String,
     pub location: String,
+    /// Two letters, once the location is known.
+    pub country: String,
     /// Latitude and longitude of the server.
     pub at: Option<(f32, f32)>,
     pub icon: Option<String>,

@@ -1,7 +1,7 @@
 //! Public Roblox data. No login is ever sent.
 
 use crate::paths::{Paths, write_atomic};
-use crate::{Error, Result, link::encode, net};
+use crate::{Error, Result, countries, link::encode, net};
 use serde_json::Value;
 use std::fs;
 use std::net::Ipv4Addr;
@@ -109,6 +109,8 @@ pub fn servers(place: u64) -> Result<Vec<GameServer>> {
 pub struct Spot {
     /// City and country.
     pub name: String,
+    /// Two letters, such as `US`, or empty.
+    pub country: String,
     /// Latitude and longitude.
     pub at: Option<(f32, f32)>,
 }
@@ -249,12 +251,14 @@ fn parse_location(body: &[u8]) -> Result<Spot> {
     if place.is_empty() {
         place = string(&value, "region");
     }
-    let parts: Vec<String> = [place, string(&value, "country")].into_iter().filter(|p| !p.is_empty()).collect();
+    let country = string(&value, "country");
+    let parts: Vec<String> = [place, country.clone()].into_iter().filter(|p| !p.is_empty()).collect();
     if parts.is_empty() {
         return Err("The server's location is not known".into());
     }
     let at = string(&value, "loc").split_once(',').and_then(|(lat, lon)| Some((lat.parse().ok()?, lon.parse().ok()?)));
-    Ok(Spot { name: parts.join(", "), at: at.filter(|(lat, lon): &(f32, f32)| lat.abs() <= 90.0 && lon.abs() <= 180.0) })
+    let at = at.filter(|(lat, lon): &(f32, f32)| lat.abs() <= 90.0 && lon.abs() <= 180.0).or_else(|| countries::middle(&country));
+    Ok(Spot { name: parts.join(", "), country, at })
 }
 
 #[cfg(test)]
@@ -313,11 +317,13 @@ mod tests {
     #[test]
     fn location() {
         let body = br#"{"ip":"1.2.3.4","city":"Frankfurt am Main","region":"Hesse","country":"DE","loc":"50.11,8.68"}"#;
-        assert_eq!(parse_location(body).unwrap(), Spot { name: "Frankfurt am Main, DE".into(), at: Some((50.11, 8.68)) });
+        assert_eq!(parse_location(body).unwrap(), Spot { name: "Frankfurt am Main, DE".into(), country: "DE".into(), at: Some((50.11, 8.68)) });
         for odd in ["", "x,y", "91,0", "NaN,1"] {
             let body = format!(r#"{{"city":null,"region":"Hesse","loc":"{odd}"}}"#);
-            assert_eq!(parse_location(body.as_bytes()).unwrap(), Spot { name: "Hesse".into(), at: None });
+            assert_eq!(parse_location(body.as_bytes()).unwrap(), Spot { name: "Hesse".into(), ..Default::default() });
         }
+        let body = br#"{"city":"","region":"","country":"SG","loc":""}"#;
+        assert_eq!(parse_location(body).unwrap(), Spot { name: "SG".into(), country: "SG".into(), at: Some((1.4, 103.8)) }, "the country says enough");
         assert!(parse_location(br#"{"bogon":true}"#).is_err());
         for bad in ["10.0.0.1", "192.168.1.1", "127.0.0.1", "100.64.0.1", "0.0.0.0", "255.255.255.255", "1.2.3.4/../x", "::1", ""] {
             assert!(!bad.parse().is_ok_and(is_public), "{bad}");

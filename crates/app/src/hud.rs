@@ -41,8 +41,6 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::w;
 
-/// How often the numbers change. Faster is harder to read and costs more.
-const REDRAW: Duration = Duration::from_millis(500);
 /// How often the game's window is looked at while the overlay is over it.
 const LOOK: u32 = 125;
 const IDLE: u32 = 1000;
@@ -53,6 +51,7 @@ const HOTKEY: i32 = 1;
 pub struct Game {
     pub ip: String,
     pub server: String,
+    pub country: String,
     pub at: Option<(f32, f32)>,
     /// Milliseconds since 1970.
     pub joined: u64,
@@ -542,6 +541,7 @@ impl Runner {
             ping: ping.ms,
             loss: ping.loss,
             server: game.server.clone(),
+            country: game.country.clone(),
             at: game.at,
             server_age: game.server_started.map(since),
             played: Some(since(game.joined)),
@@ -567,7 +567,7 @@ impl Runner {
         let now = Instant::now();
         let moved = self.drawn.as_ref().is_none_or(|(_, s, r)| *s != scale || *r != room);
         if now >= self.due || moved {
-            self.due = now + REDRAW;
+            self.due = now + Duration::from_millis(self.config.hud.every.clamp(250, 5000).into());
             let reading = self.reading(pid, game);
             if moved || self.drawn.as_ref().is_none_or(|(old, ..)| *old != reading) {
                 let picture = paint::draw_inside(&self.config.hud, &reading, room, scale, &mut self.fonts);

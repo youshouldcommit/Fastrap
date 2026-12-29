@@ -2,10 +2,10 @@
 
 use super::app::{App, later, with_app};
 use super::format;
-use super::model::View;
 use crate::ui;
 use fastrap_core::lang::tr;
 use fastrap_core::link::Link;
+use fastrap_core::settings::Page;
 use fastrap_core::web::{self, GameServer, Hit};
 use fastrap_core::{Result, history};
 use slint::{ComponentHandle, Image, ModelRc, Rgba8Pixel, SharedPixelBuffer, VecModel};
@@ -42,7 +42,7 @@ pub struct Servers {
     order: String,
     /// Where servers the player was on stand, by their id.
     been: HashMap<String, String>,
-    icons: HashMap<u64, Image>,
+    pub icons: HashMap<u64, Image>,
     rest: slint::Timer,
 }
 
@@ -137,7 +137,11 @@ impl App {
 
     fn fetch_icons(&mut self) {
         let shown = self.servers.recent.iter().chain(self.servers.found.iter().flatten()).chain(&self.servers.game);
-        let wanted: Vec<u64> = shown.map(|h| h.universe).filter(|u| !self.servers.icons.contains_key(u)).collect();
+        self.fetch_icons_of(shown.map(|h| h.universe).collect());
+    }
+
+    pub fn fetch_icons_of(&mut self, mut wanted: Vec<u64>) {
+        wanted.retain(|u| *u != 0 && !self.servers.icons.contains_key(u));
         if wanted.is_empty() {
             return;
         }
@@ -276,7 +280,7 @@ impl App {
     }
 
     pub fn fill_servers(&self, window: &ui::SettingsWindow) {
-        if self.view != View::Servers {
+        if self.view != Page::Servers {
             return;
         }
         let page = &self.servers;

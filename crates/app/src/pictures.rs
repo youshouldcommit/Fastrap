@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use tiny_skia::{
-    Color, FillRule, FilterQuality, GradientStop, LinearGradient, Mask, Paint, PathBuilder, Pixmap, PixmapPaint, Point,
+    Color, FillRule, GradientStop, LinearGradient, Mask, Paint, PathBuilder, Pixmap, PixmapPaint, Point,
     Rect, SpreadMode, Transform,
 };
 
@@ -88,18 +88,13 @@ fn stars(map: &mut Pixmap, amount: f32, dot: f32) {
 }
 
 pub fn cursor(cursor: &Cursor, size: u32) -> Option<Pixmap> {
-    let source = cursor.render().ok()??;
-    let mut map = Pixmap::new(size.max(1), size.max(1))?;
-    let k = size as f32 / source.width() as f32;
-    let paint = PixmapPaint { quality: FilterQuality::Bicubic, ..Default::default() };
-    map.draw_pixmap(0, 0, source.as_ref(), &paint, Transform::from_scale(k, k), None);
-    Some(map)
+    cursor.render_at(size.max(1) as f32 / 64.0).ok()?
 }
 
 /// A cursor for a tile: Roblox's images hang the pointer off their centre, so the empty
 /// part is cut away to sit the shape in the middle.
 pub fn cursor_tile(cursor: &Cursor, size: u32) -> Option<Pixmap> {
-    let source = cursor.render().ok()??;
+    let source = self::cursor(cursor, size)?;
     let (mut left, mut top, mut right, mut bottom) = (source.width(), source.height(), 0, 0);
     for y in 0..source.height() {
         for x in 0..source.width() {
@@ -108,15 +103,7 @@ pub fn cursor_tile(cursor: &Cursor, size: u32) -> Option<Pixmap> {
             }
         }
     }
-    if right <= left || bottom <= top {
-        return None;
-    }
-    let k = size as f32 / source.width() as f32;
-    let mut map = Pixmap::new(((right - left) as f32 * k).ceil() as u32, ((bottom - top) as f32 * k).ceil() as u32)?;
-    let paint = PixmapPaint { quality: FilterQuality::Bicubic, ..Default::default() };
-    let place = Transform::from_row(k, 0.0, 0.0, k, -(left as f32) * k, -(top as f32) * k);
-    map.draw_pixmap(0, 0, source.as_ref(), &paint, place, None);
-    Some(map)
+    source.clone_rect(tiny_skia::IntRect::from_ltrb(left as i32, top as i32, right as i32, bottom as i32)?)
 }
 
 /// The preview's sky and village at one size, kept so color edits only redraw the sky.

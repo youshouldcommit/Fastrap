@@ -178,7 +178,7 @@ impl Default for Look {
 type LookColors = (&'static str, [&'static str; 10]);
 
 const LOOKS: [LookColors; 8] = [
-    ("White on black", ["#131417", "#0D0E10", "#1B1D21", "#30333A", "#25282E", "#EDEFF3", "#9DA3AF", "#EDEFF3", "#131417", "#7FB2FF"]),
+    ("White on black", ["#0F1012", "#0F1012", "#18191D", "#363A43", "#25282E", "#EDEFF3", "#9DA3AF", "#EDEFF3", "#131417", "#7FB2FF"]),
     ("True black", ["#000000", "#000000", "#0E0F11", "#2A2C31", "#1D1F23", "#F4F5F7", "#A0A5AF", "#F4F5F7", "#000000", "#8FBBFF"]),
     ("Graphite", ["#24262B", "#1C1E22", "#2E3137", "#464A53", "#383B42", "#F1F2F5", "#B0B5C0", "#F1F2F5", "#1C1E22", "#8FBBFF"]),
     ("Midnight blue", ["#10141F", "#0A0D16", "#181E2D", "#2C354B", "#222A3C", "#E9EEFA", "#98A5C2", "#6FA0FF", "#0A0D16", "#FFD479"]),
@@ -195,6 +195,15 @@ impl Look {
 
     pub fn preset(name: &str) -> Option<Look> {
         Look::presets().find(|l| l.name == name)
+    }
+
+    /// The first look came in lighter colors and with higher rows before 1.2. Somebody who never changed it gets the
+    /// new ones.
+    fn renew(&mut self) {
+        let old = Look::made(("White on black", ["#131417", "#0D0E10", "#1B1D21", "#30333A", "#25282E", "#EDEFF3", "#9DA3AF", "#EDEFF3", "#131417", "#7FB2FF"]));
+        if *self == (Look { sidebar_width: self.sidebar_width, row_height: 50.0, ..old }) {
+            *self = Look::default();
+        }
     }
 
     fn made((name, colors): LookColors) -> Look {
@@ -214,9 +223,9 @@ impl Look {
             font: "Segoe UI Variable Text".into(),
             radius: 8.0,
             scale: 1.0,
-            sidebar_width: 212.0,
+            sidebar_width: 228.0,
             panel_width: 380.0,
-            row_height: 50.0,
+            row_height: 38.0,
             preview: true,
             preview_left: false,
             animate: true,
@@ -298,14 +307,14 @@ impl Default for Config {
             hud_key: "F8".into(),
             hud_private: false,
             measure_speed: true,
-            speed_note: true,
+            speed_note: false,
             favorites: Vec::new(),
             saved_looks: Vec::new(),
             saved_screens: Vec::new(),
             handle_links: false,
             browser_login: "signed_out".into(),
             previous_handlers: BTreeMap::new(),
-            ask_before_second: true,
+            ask_before_second: false,
             after_start: "minimize".into(),
             follow_games: true,
             tray_icon: true,
@@ -342,7 +351,14 @@ impl Config {
     }
 
     pub fn load(path: &Path) -> crate::Result<Self> {
-        load_json(path)
+        let mut config: Config = load_json(path)?;
+        config.look.renew();
+        config.hud.renew();
+        // Not in use, so all it could do is give the next shape the thick outline of 1.1.0.
+        if config.setup.cursor == (Cursor { outline_width: 2.5, on_lock: config.setup.cursor.on_lock, ..Default::default() }) {
+            config.setup.cursor = Cursor::default();
+        }
+        Ok(config)
     }
 
     pub fn save(&self, path: &Path) -> crate::Result<()> {
@@ -410,6 +426,30 @@ mod tests {
         c.setup.flags.insert("A".into(), "True".into());
         c.setup.window_title = "Base".into();
         c
+    }
+
+    #[test]
+    fn an_unused_cursor_forgets_its_old_outline() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("fastrap.json");
+        let load = |shape: &str| {
+            fs::write(&path, format!(r##"{{"setup":{{"cursor":{{"shape":"{shape}","size":32,"outline_width":2.5}}}}}}"##)).unwrap();
+            Config::load(&path).unwrap().setup.cursor
+        };
+        assert_eq!(load("Roblox"), Cursor::default());
+        assert_eq!(load("Dot").outline_width, 2.5, "one in use stays");
+    }
+
+    #[test]
+    fn the_first_look_takes_its_new_colors() {
+        let old = Look { background: "#131417".into(), sidebar: "#0D0E10".into(), card: "#1B1D21".into(), control: "#30333A".into(), sidebar_width: 212.0, row_height: 50.0, ..Look::default() };
+        let mut look = old.clone();
+        look.renew();
+        assert_eq!(look, Look::default());
+        let mine = Look { accent: "#FF0000".into(), ..old };
+        let mut look = mine.clone();
+        look.renew();
+        assert_eq!(look, mine, "a look the player changed stays");
     }
 
     #[test]

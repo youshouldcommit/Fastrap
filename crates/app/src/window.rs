@@ -9,6 +9,7 @@ mod format;
 mod history;
 mod model;
 mod platform;
+mod played;
 mod preview;
 mod rows;
 mod servers;
@@ -17,7 +18,6 @@ mod tables;
 
 use crate::ui;
 use app::{App, Options, Shared, later, post, with_app};
-use model::View;
 use fastrap_core::config::Config;
 use fastrap_core::flags::Allowlist;
 use fastrap_core::paths::Paths;
@@ -139,7 +139,7 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
         capture.apply(&mut options)?;
     }
     if let Some(item) = at.and_then(settings::find) {
-        options.view = Some(View::Page(item.page));
+        options.view = Some(item.page);
         options.selected = item.id.into();
     }
     // The switch shows what Windows really does, whatever the file remembers.

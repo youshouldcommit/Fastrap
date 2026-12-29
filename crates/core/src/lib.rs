@@ -3,6 +3,7 @@
 pub mod activity;
 pub mod cleaner;
 pub mod config;
+pub mod countries;
 pub mod cursor;
 pub mod deploy;
 pub mod exe_options;

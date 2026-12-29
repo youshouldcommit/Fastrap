@@ -1,11 +1,12 @@
 // Every color, size and font of the settings window. Rust fills it from `config.look`.
 export global Theme {
-    in property <color> background: #131417;
-    in property <color> sidebar: #0d0e10;
-    in property <color> card: #1b1d21;
-    in property <color> control: #30333a;
+    in property <color> background: #0f1012;
+    in property <color> sidebar: #0f1012;
+    in property <color> card: #18191d;
+    // Switches that are off, and the filled part of a slider.
+    in property <color> control: #363a43;
     in property <color> line: #25282e;
-    // Outlines what would otherwise vanish into the page: off switches and slider tracks.
+    // Outlines what would otherwise vanish into the page.
     in property <color> edge: #6b7079;
     in property <color> text: #edeff3;
     in property <color> muted: #9da3af;
@@ -16,13 +17,23 @@ export global Theme {
     in property <string> font: "Segoe UI Variable Text";
     in property <length> radius: 8px;
     in property <float> scale: 1;
-    in property <length> row: 50px;
+    // The height of one setting.
+    in property <length> row: 38px;
+    // How long small movements take; 0 without them.
     in property <duration> quick: 130ms;
+    // Things that travel further.
+    out property <duration> glide: self.quick * 1.6;
 
-    // Tiles under the pointer are a step above the cards.
-    out property <color> hover: self.card.mix(self.control, 0.4);
-    // Behind the row the panel describes: seen, but quieter than a hovered button.
-    out property <color> selected: self.background.mix(self.text, 0.935);
+    // A setting on its card, the same under the pointer, and a button on either.
+    // On white the same step is harder to see.
+    property <bool> light: self.card.to-hsv().value > 0.6;
+    out property <color> box: self.card.mix(self.text, self.light ? 0.935 : 0.96);
+    out property <color> hover: self.card.mix(self.text, self.light ? 0.89 : 0.915);
+    out property <color> raised: self.card.mix(self.text, self.light ? 0.83 : 0.86);
+
+    out property <length> gap: self.s(12px);
+    out property <length> card-round: self.round(18px, 28px);
+    out property <length> box-round: self.round(10px, 19px);
 
     public pure function s(v: length) -> length { v * self.scale }
     public pure function round(v: length, limit: length) -> length { min(v * self.radius / 8px, limit) }
@@ -36,4 +47,11 @@ export global Keys {
     in-out property <length> focus-x;
     in-out property <length> focus-y;
     in-out property <length> focus-h;
+
+    public function reached(x: length, y: length, h: length) {
+        self.focus-x = x;
+        self.focus-y = y;
+        self.focus-h = h;
+        self.focus-tick += 1;
+    }
 }

@@ -9,7 +9,7 @@ pub fn parse_typed(item: &Item, text: &str) -> Option<String> {
     let text = text.trim();
     match item.kind {
         Kind::Number { min, max, step, unit, may_be_empty } => {
-            if may_be_empty && (text.is_empty() || text.eq_ignore_ascii_case("roblox decides") || text == tr("Roblox decides")) {
+            if may_be_empty && (text.is_empty() || text.eq_ignore_ascii_case("auto") || text == tr("Auto")) {
                 return Some(String::new());
             }
             // Turkish writes %50.
@@ -50,7 +50,8 @@ pub fn full_title(item: &Item) -> String {
     }
     let Some(parent) = find(item.parent) else { return tr(item.title) };
     // Joining two words into one name follows other rules in every language.
-    if !lang::is_english() {
+    // Neither does a whole phrase make one with a word in front.
+    if !lang::is_english() || item.title.split(' ').count() > 2 {
         return format!("{}{}{}", tr(whose(parent)), lang::colon(), tr(item.title));
     }
     let first = parent.title.split(' ').next().unwrap_or_default().to_lowercase();
@@ -82,38 +83,6 @@ pub fn first_sentence(text: &str) -> &str {
 
 pub fn file_name(path: &str) -> String {
     path.rsplit(['/', '\\']).next().unwrap_or(path).into()
-}
-
-/// The words on a button row.
-pub fn button_label(action: fastrap_core::settings::Action) -> &'static str {
-    use fastrap_core::settings::Action as A;
-    match action {
-        A::ImportFishstrap => "Bring over",
-        A::ExportSetup => "Save file",
-        A::ImportSetup => "Load file",
-        A::OpenFastrapFolder | A::OpenModsFolder | A::OpenRobloxFolder => "Open folder",
-        A::OpenLogs => "Open log",
-        A::AddMod => "Add pack",
-        A::CheckRobloxUpdate | A::CheckFastrapUpdate => "Check now",
-        A::ReinstallRoblox => "Reinstall",
-        A::CompatibilityWindow => "Open options",
-        A::CleanNow => "Clean up",
-        A::ShowHistory => "Show games",
-        A::ClearHistory => "Forget games",
-        A::SaveScreen => "Save style",
-        A::TestScreen => "Try it",
-        A::SaveLook => "Save look",
-        A::ShortcutDesktop => "Add to desktop",
-        A::ShortcutStartMenu => "Add to Start",
-        A::ShortcutRoblox => "Make shortcut",
-        A::ShortcutGame => "Make shortcut",
-        A::ExtractIcons => "Save icons",
-        A::ResetEverything => "Reset everything",
-        A::Uninstall => "Uninstall",
-        A::About => "Show",
-        A::ShowSpeed => "Open",
-        A::AllowFrames => "Allow",
-    }
 }
 
 pub fn size(bytes: u64) -> String {
@@ -167,7 +136,7 @@ mod tests {
         assert_eq!(typed("sky.stars", "%60").as_deref(), Some("0.6"));
         assert_eq!(typed("cursor.outline_width", "1,5").as_deref(), Some("1.5"));
         assert_eq!(typed("roblox.FramerateCap", "").as_deref(), Some(""));
-        assert_eq!(typed("roblox.FramerateCap", "Roblox decides").as_deref(), Some(""));
+        assert_eq!(typed("roblox.FramerateCap", "auto").as_deref(), Some(""));
         assert_eq!(typed("roblox.FramerateCap", "240 fps").as_deref(), Some("240"));
         assert_eq!(typed("cursor.size", "big"), None);
         assert_eq!(typed("cursor.size", ""), None);
@@ -189,6 +158,7 @@ mod tests {
         assert_eq!(full_title(find("screen.shape").unwrap()), "Launch screen shape");
         assert_eq!(full_title(find("hud.place").unwrap()), "Overlay place");
         assert_eq!(full_title(find("hud.fps").unwrap()), "Overlay FPS");
+        assert_eq!(full_title(find("hud.order").unwrap()), "Overlay: What comes first");
     }
 
     #[test]

@@ -3,7 +3,7 @@
 use crate::hud::paint::{self, Reading};
 use crate::pictures::{self, Fonts, Stage};
 use fastrap_core::cursor::Cursor;
-use fastrap_core::hud::Hud;
+use fastrap_core::hud::{Dots, Hud, Map};
 use fastrap_core::lang;
 use fastrap_core::sky::Sky;
 use slint::{Image, Rgba8Pixel, SharedPixelBuffer};
@@ -18,13 +18,16 @@ const EMOJI: [char; 3] = ['😀', '🔥', '🎉'];
 
 #[derive(Debug, Clone)]
 pub enum Job {
-    Scene { w: u32, h: u32, radius: u32, dot: f32, sky: Sky },
+    /// `small` for the one in tiles, which exists beside the large one.
+    Scene { w: u32, h: u32, radius: u32, dot: f32, sky: Sky, small: bool },
     Chat { file: PathBuf, emoji: Option<PathBuf>, size: u32, line: u32 },
     Pointer { cursor: Cursor, size: u32 },
     Tile { cursor: Cursor, size: u32 },
     Sample { file: PathBuf, size: u32, color: String },
     /// The overlay, as large as fits in `w` by `h` but no larger than `most`.
     Hud { hud: Box<Hud>, fps: f32, w: u32, h: u32, most: f32, slot: u8 },
+    /// The world with a server on it, or the part of it around the server.
+    Map { w: u32, around: bool, dots: Dots, k: f32, colors: [String; 2] },
 }
 
 pub type Drawn = Option<SharedPixelBuffer<Rgba8Pixel>>;
@@ -75,16 +78,16 @@ impl Pictures {
 /// Jobs that replace an older one of their kind that has not been drawn yet.
 fn slot(job: &Job) -> Option<u8> {
     match job {
-        Job::Scene { .. } => Some(0),
+        Job::Scene { small: false, .. } => Some(0),
         Job::Chat { .. } => Some(1),
         Job::Pointer { .. } => Some(2),
         Job::Hud { slot, .. } if *slot == 0 => Some(3),
-        Job::Tile { .. } | Job::Sample { .. } | Job::Hud { .. } => None,
+        Job::Scene { .. } | Job::Tile { .. } | Job::Sample { .. } | Job::Hud { .. } | Job::Map { .. } => None,
     }
 }
 
 fn draw(jobs: Receiver<(String, Job)>, deliver: impl Fn(String, Option<Drawn>)) {
-    let mut stage = Stage::default();
+    let (mut stage, mut little) = (Stage::default(), Stage::default());
     let mut fonts = Fonts::default();
     while let Ok(first) = jobs.recv() {
         let mut batch = vec![first];
@@ -97,11 +100,15 @@ fn draw(jobs: Receiver<(String, Job)>, deliver: impl Fn(String, Option<Drawn>)) 
                 continue;
             }
             let map = match job {
-                Job::Scene { w, h, radius, dot, sky } => stage.render(w, h, radius as f32, dot, &sky),
+                Job::Scene { w, h, radius, dot, sky, small } => if small { &mut little } else { &mut stage }.render(w, h, radius as f32, dot, &sky),
                 Job::Chat { file, emoji, size, line } => chat(&mut fonts, &file, emoji.as_ref(), size as f32, line as f32),
                 Job::Pointer { cursor, size } => pictures::cursor(&cursor, size),
                 Job::Tile { cursor, size } => pictures::cursor_tile(&cursor, size),
                 Job::Hud { hud, fps, w, h, most, .. } => overlay(&mut fonts, &hud, fps, (w as f32, h as f32), most),
+                Job::Map { w, around, dots, k, colors: [land, mark] } => {
+                    let hud = Hud { map: if around { Map::Region } else { Map::World }, dots, ..Default::default() };
+                    paint::map(&hud, &Reading::example(60.0), w as f32, k, [&land, &mark])
+                }
                 Job::Sample { file, size, color } => fonts.text(&file, size as f32, size as f32 * 1.4, &color, &["Ag"]),
             };
             deliver(key, Some(map.as_ref().map(pictures::buffer)));
@@ -135,7 +142,7 @@ pub fn face_spot(dimensions: Option<(f32, f32)>, place: &str, size: (f32, f32)) 
     let (bw, bh) = size;
     // A whole-screen style is shown as a small screen of its own.
     let Some((w, h)) = dimensions else { return (0.0, 0.0, bw, bh, bw / 1100.0) };
-    let margin = 4.0;
+    let margin = (bw * 0.06).round();
     let k = ((bw - 2.0 * margin) / w).min((bh - 2.0 * margin) / h).clamp(0.05, 1.0);
     let (fw, fh) = (w * k, h * k);
     let x = match place {

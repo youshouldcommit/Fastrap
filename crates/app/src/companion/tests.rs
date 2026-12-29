@@ -48,7 +48,7 @@ impl web::Source for Canned {
     }
 
     fn location(&self, _: &str) -> Result<fastrap_core::web::Spot> {
-        Ok(fastrap_core::web::Spot { name: "Paris, FR".into(), at: Some((48.9, 2.4)) })
+        Ok(fastrap_core::web::Spot { name: "Paris, FR".into(), country: "FR".into(), at: Some((48.9, 2.4)) })
     }
 
     fn picture(&self, _: u64) -> Option<String> {

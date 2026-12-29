@@ -8,10 +8,10 @@
 
 A fast, light settings app for Roblox. Pick something, see it in the live preview, and undo it whenever you like.
 
-![The cursor and sky page with a live preview](assets/readme/cursor-and-sky.webp)
+![Choosing a sky, with a live preview](assets/readme/settings.webp)
 
-- **Make it yours.** Cursors, skies, fonts, emoji, sounds and mod packs.
-- **Run it your way.** Frame cap, graphics and FastFlags. Each flag says whether Roblox still listens to it.
+- **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
+- **Run it your way.** FPS limit, graphics and FastFlags. Each flag says whether Roblox still listens to it.
 - **See what's going on.** An overlay with FPS, ping and your server's city, plus a speed report for each game.
 - **Find a server.** Compare players and ping, then join the one you want.
 - **Start in style.** Seven launch screens, and it works with Play on roblox.com.

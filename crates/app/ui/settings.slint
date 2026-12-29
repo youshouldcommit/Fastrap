@@ -1,47 +1,85 @@
 import { Theme, Keys } from "theme.slint";
-import { Row, Nav, Dialog, Fact } from "types.slint";
+import { Band, Nav, Choice, Dialog, Fact } from "types.slint";
 import { Ui } from "ui.slint";
-import { Label, Press, Ring, Button, Link, Field, IconButton } from "controls.slint";
+import { Label, Press, Ring, Button, Link, Field, IconButton, Segments, Toggle } from "controls.slint";
 import { Icon } from "icons.slint";
-import { RowView } from "rows.slint";
-import { Panel, Preview } from "panel.slint";
-import { DialogView, Menu } from "overlays.slint";
+import { CardView } from "rows.slint";
+import { Panel, Preview, Star } from "panel.slint";
+import { DialogView, Menu, ColorPicker } from "overlays.slint";
 import { Welcome } from "welcome.slint";
 import { FaceData } from "face.slint";
 
 component NavItem inherits Press {
     in property <Nav> item;
+    corner: Theme.round(11px, self.height / 2);
+    ring: -3px;
+    ring-tint: item.active ? Theme.on-accent : Theme.text;
     name: item.label + (item.count == "" ? "" : ", " + item.count);
     accessible-role: tab;
     accessible-item-selected: item.active;
     Rectangle {
         border-radius: root.corner;
-        background: root.item.active ? Theme.control : root.hovered ? Theme.card : transparent;
+        background: root.hovered && !item.active ? Theme.card : transparent;
+        animate background { duration: Theme.quick; easing: ease-out; }
     }
     HorizontalLayout {
-        padding-left: Theme.s(12px);
+        padding-left: Theme.s(11px);
         padding-right: Theme.s(12px);
         spacing: Theme.s(12px);
         VerticalLayout {
             alignment: center;
             Icon {
-                name: root.item.icon;
-                tint: root.item.active ? Theme.text : Theme.muted;
+                name: item.icon;
+                size: Theme.s(24px);
+                filled: item.active;
+                tint: item.active ? Theme.on-accent : root.hovered ? Theme.text : Theme.muted;
             }
         }
         Label {
-            text: root.item.label;
-            color: root.item.active ? Theme.text : Theme.muted;
-            font-weight: root.item.active ? 700 : 500;
+            text: item.label;
+            color: item.active ? Theme.on-accent : root.hovered ? Theme.text : Theme.muted;
+            font-size: Theme.s(16.7px);
+            font-weight: item.active ? 700 : 500;
             horizontal-stretch: 1;
             min-width: 0px;
             preferred-width: 0px;
             overflow: elide;
         }
-        if root.item.count != "": Label {
-            text: root.item.count;
-            color: Theme.muted;
-            font-size: Theme.s(13px);
+        if item.count != "": Label {
+            text: item.count;
+            color: item.active ? Theme.on-accent : Theme.muted;
+            font-size: Theme.s(14px);
+            font-weight: 600;
+        }
+    }
+}
+
+// Two columns of cards that end together, or one card across.
+component BandView inherits HorizontalLayout {
+    in property <Band> band;
+    in property <length> room;
+    property <bool> split: band.right.length > 0;
+    property <length> pad: 2 * Theme.s(16px);
+    property <length> column: root.split ? (root.room - Theme.gap) / 2 : root.room;
+    spacing: Theme.gap;
+    VerticalLayout {
+        width: root.column;
+        alignment: band.level ? stretch : start;
+        spacing: Theme.gap;
+        for card[i] in band.left: CardView {
+            card: card;
+            room: root.column - root.pad;
+            vertical-stretch: i == band.left.length - 1 ? 1 : 0;
+        }
+    }
+    if root.split: VerticalLayout {
+        width: root.column;
+        alignment: band.level ? stretch : start;
+        spacing: Theme.gap;
+        for card[i] in band.right: CardView {
+            card: card;
+            room: root.column - root.pad;
+            vertical-stretch: i == band.right.length - 1 ? 1 : 0;
         }
     }
 }
@@ -62,9 +100,21 @@ export component SettingsWindow inherits Window {
     default-font-weight: 500;
 
     in property <[Nav]> nav;
-    in property <[Row]> rows;
+    // The open tab, or -1.
+    in property <int> nav-at: -1;
+    // From here on they stand at the bottom.
+    in property <int> nav-split: 8;
+    in property <[Band]> bands;
     in property <string> heading;
-    in property <length> sidebar-width: 212px;
+    // The pages of the open tab, the open one, and the width of each name.
+    in property <[Choice]> pages;
+    in property <int> page-at: -1;
+    in property <length> page-cell;
+    // The setting that switches the whole tab, or empty.
+    in property <string> main-id;
+    in property <string> main-name;
+    in property <bool> main-on;
+    in property <length> sidebar-width: 224px;
     in property <length> panel-width: 380px;
     in property <bool> show-panel: true;
     in property <bool> panel-left;
@@ -73,6 +123,7 @@ export component SettingsWindow inherits Window {
     in property <length> preview-height: 300px;
     in property <string> about-title;
     in property <string> about-body;
+    in property <string> about-short;
     in property <[Fact]> about-facts;
     in property <string> about-id;
     in property <bool> about-favorite;
@@ -101,17 +152,17 @@ export component SettingsWindow inherits Window {
         clipboard.text = "";
     }
 
-    property <length> panel-room: root.show-panel ? root.panel-width : 0px;
-    property <length> main-x: root.sidebar-width + (root.panel-left ? root.panel-room : 0px);
-    property <length> main-w: root.width - root.sidebar-width - root.panel-room;
-    property <length> pad: Theme.s(28px);
-    // How far the highlight of a first heading reaches above it, with a little air.
-    property <length> above: Theme.s(10px);
+    property <length> edge: Theme.s(20px);
+    // The window's own edge is on the other side when the preview stands on the left.
+    property <length> panel-room: root.show-panel ? root.panel-width + Theme.gap : 0px;
+    property <length> head-x: root.sidebar-width;
+    property <length> head-w: root.width - root.head-x - root.edge;
+    property <length> main-x: root.head-x + (root.panel-left ? root.panel-room : 0px);
+    property <length> main-w: root.head-w - root.panel-room;
+    property <length> head-h: Theme.s(76px);
     property <bool> blocked: root.welcome || root.dialog.kind != 0;
-    // Very wide windows do not stretch the rows, or the title ends up far from its control.
-    property <length> column: min(root.main-w - 2 * root.pad, Theme.s(900px));
-    // Without the panel, its buttons move to a bar under the settings.
-    property <length> bar: root.show-panel ? 0px : Theme.s(62px);
+    // Without the panel, what it says moves to a bar under the settings.
+    property <length> bar: root.show-panel ? 0px : Theme.s(66px);
 
     changed width => { root.resized(); }
     changed height => { root.resized(); }
@@ -132,7 +183,7 @@ export component SettingsWindow inherits Window {
                 search.grab();
                 return accept;
             }
-            if (event.text == Key.Escape && Ui.menu-id == "") {
+            if (event.text == Key.Escape && Ui.menu-id == "" && Ui.color-id == "") {
                 search.clear();
                 Ui.act("escape", "", "");
                 self.focus();
@@ -141,10 +192,14 @@ export component SettingsWindow inherits Window {
             reject
         }
         key-pressed(event) => {
-            if (root.blocked || Ui.menu-id != "") {
+            if (root.blocked || Ui.menu-id != "" || Ui.color-id != "") {
                 return reject;
             }
             if (event.modifiers.control) {
+                if (event.text == Key.PageUp || event.text == Key.PageDown) {
+                    Ui.act("step", event.text == Key.PageUp ? "back" : "on", "");
+                    return accept;
+                }
                 if (event.text == "z" || event.text == "Z") {
                     Ui.act(event.modifiers.shift ? "redo" : "undo", "", "");
                     return accept;
@@ -167,17 +222,22 @@ export component SettingsWindow inherits Window {
         // Sidebar
         side := Rectangle {
             x: 0px;
-            width: root.sidebar-width;
+            width: root.sidebar-width - Theme.gap;
             height: parent.height;
             background: Theme.sidebar;
-            property <length> item: min(Theme.s(38px), (self.height - Theme.s(96px)) / max(1, root.nav.length));
+            property <length> top: Theme.s(76px);
+            property <length> end: Theme.s(16px);
+            property <length> item: min(Theme.s(44px), (self.height - self.top - self.end) / max(1, root.nav.length));
+            pure function spot(i: int) -> length {
+                i < root.nav-split ? self.top + i * self.item : self.height - self.end - (root.nav.length - i) * self.item
+            }
             accessible-role: tab-list;
             accessible-label: @tr("Pages");
             HorizontalLayout {
-                x: Theme.s(20px);
-                y: Theme.s(18px);
+                x: Theme.s(22px);
+                y: Theme.s(22px);
                 height: Theme.s(32px);
-                spacing: Theme.s(11px);
+                spacing: Theme.s(12px);
                 VerticalLayout {
                     alignment: center;
                     Image {
@@ -188,121 +248,193 @@ export component SettingsWindow inherits Window {
                 }
                 Label {
                     text: "Fastrap";
-                    font-size: Theme.s(18px);
+                    font-size: Theme.s(19px);
                     font-weight: 700;
                 }
             }
-            VerticalLayout {
+            // One pill that glides to the open tab.
+            Rectangle {
                 x: Theme.s(12px);
-                y: Theme.s(66px);
-                width: parent.width - Theme.s(24px);
-                height: parent.height - self.y - Theme.s(18px);
-                spacing: 2px;
-                for item in root.nav: VerticalLayout {
-                    vertical-stretch: item.id == "changes" ? 1 : 0;
-                    alignment: end;
-                    NavItem {
-                        item: item;
-                        height: side.item - 2px;
-                        clicked => { Ui.act("nav", item.id, ""); }
-                    }
-                }
+                y: side.spot(max(0, root.nav-at)) + 1px;
+                width: parent.width - self.x - Theme.s(8px);
+                height: side.item - 3px;
+                border-radius: Theme.round(11px, self.height / 2);
+                background: Theme.accent;
+                visible: root.nav-at >= 0;
+                animate y { duration: Theme.glide; easing: ease-out-quart; }
+            }
+            for item[i] in root.nav: NavItem {
+                x: Theme.s(12px);
+                y: side.spot(i) + 1px;
+                width: parent.width - self.x - Theme.s(8px);
+                height: side.item - 3px;
+                item: item;
+                clicked => { Ui.act("nav", item.id, ""); }
             }
         }
 
-        // Settings
-        Rectangle {
-            x: root.main-x;
-            width: root.main-w;
-            height: parent.height;
-            clip: true;
-            search-box := Rectangle {
-                x: root.pad;
-                y: Theme.s(20px);
-                width: root.column;
-                height: Theme.s(40px);
-                background: Theme.card;
-                border-radius: Theme.round(9px, 20px);
-                border-width: search.focused ? 2px : 0px;
-                border-color: Theme.text;
-                Icon {
-                    name: "search";
-                    x: Theme.s(14px);
-                    y: (parent.height - self.height) / 2;
-                }
-                search := Field {
-                    x: Theme.s(39px);
-                    y: (parent.height - self.height) / 2;
-                    width: parent.width - Theme.s(50px);
-                    placeholder: @tr("Search every setting");
-                    boxed: false;
-                    background: transparent;
-                    border-width: 0px;
-                    size: Theme.s(14.5px);
-                    edited(t) => { Ui.act("search", "", t); }
-                    accepted(t) => { Ui.act("search", "", t); }
-                }
-            }
+        // Title, pages, search
+        head := Rectangle {
+            x: root.head-x;
+            y: 0px;
+            width: root.head-w;
+            height: root.head-h;
+            property <length> tools: search-box.width + (root.main-id == "" ? 0px : main-row.preferred-width + Theme.s(16px));
+            property <length> title-w: title-line.preferred-width + Theme.s(24px);
+            property <length> pages-w: root.pages.length * root.page-cell + Theme.s(6px);
+            property <bool> paged: root.pages.length > 1;
+            // Pages that do not fit beside the title get a line of their own.
+            property <bool> stacked: self.paged && self.title-w + self.pages-w + self.tools + Theme.s(24px) > self.width;
             title-line := Label {
-                x: root.pad;
-                y: search-box.y + search-box.height + Theme.s(22px);
-                width: root.column;
+                x: Theme.s(4px);
+                y: Theme.s(20px);
                 height: Theme.s(36px);
+                width: min(self.preferred-width, head.width - head.tools - Theme.s(20px));
                 text: root.heading;
                 font-size: Theme.s(27px);
                 font-weight: 700;
                 overflow: elide;
                 accessible-role: text;
             }
-            flick := Flickable {
-                x: 0px;
-                // Starts above the first row, whose highlight reaches past it.
-                y: title-line.y + title-line.height + Theme.s(14px) - root.above;
-                width: parent.width;
-                height: parent.height - self.y - root.bar;
-                content-width: self.width;
-                // Room below the last row for the undo message to sit in.
-                content-height: root.above + list.preferred-height + Theme.s(92px);
-                list := VerticalLayout {
-                    x: root.pad;
-                    y: root.above;
-                    width: root.column;
-                    height: self.preferred-height;
-                    alignment: start;
-                    for row in root.rows: RowView { data: row; }
+            if head.paged: Segments {
+                x: head.stacked ? (root.panel-left ? root.panel-room : 0px) : head.title-w;
+                y: head.stacked ? root.head-h - Theme.s(6px) : Theme.s(20px);
+                height: Theme.s(37px);
+                width: min(head.pages-w, head.stacked ? root.main-w : head.pages-w);
+                cell: (self.width - Theme.s(6px)) / root.pages.length;
+                size: Theme.s(14px);
+                choices: root.pages;
+                at: root.page-at;
+                name: @tr("Pages");
+                picked(id) => { Ui.act("nav", id, ""); }
+            }
+            search-box := Rectangle {
+                x: parent.width - head.tools;
+                y: Theme.s(19px);
+                width: Theme.s(root.width < Theme.s(1100px) ? 190px : 240px);
+                height: Theme.s(38px);
+                background: Theme.card;
+                border-radius: Theme.round(10px, 19px);
+                border-width: search.focused ? 2px : 0px;
+                border-color: Theme.text;
+                Icon {
+                    name: "search";
+                    size: Theme.s(17px);
+                    x: Theme.s(13px);
+                    y: (parent.height - self.height) / 2;
                 }
-                changed content-y => {
-                    if (Ui.menu-id != "") {
-                        Ui.act("menu", "", "");
+                search := Field {
+                    x: Theme.s(35px);
+                    y: (parent.height - self.height) / 2;
+                    width: parent.width - Theme.s(40px);
+                    placeholder: @tr("Search every setting");
+                    boxed: false;
+                    background: transparent;
+                    border-width: 0px;
+                    edited(t) => { Ui.act("search", "", t); }
+                    accepted(t) => { Ui.act("search", "", t); }
+                }
+            }
+            main-row := HorizontalLayout {
+                x: parent.width - self.width;
+                y: Theme.s(19px);
+                width: self.preferred-width;
+                height: Theme.s(38px);
+                visible: root.main-id != "";
+                spacing: Theme.s(10px);
+                Label {
+                    text: root.main-on ? @tr("On") : @tr("Off");
+                    color: root.main-on ? Theme.text : Theme.muted;
+                    font-weight: 650;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    main-toggle := Toggle {
+                        enabled: root.main-id != "";
+                        on: root.main-on;
+                        name: root.main-name;
+                        property <bool> here: self.hovered || self.focused;
+                        changed here => { Ui.point(root.main-id, self.here); }
+                        clicked => { Ui.act("set", root.main-id, root.main-on ? "false" : "true"); }
                     }
                 }
             }
-            if !root.show-panel: Rectangle {
-                y: parent.height - self.height;
-                height: root.bar;
-                background: Theme.card;
+        }
+
+        // Settings
+        flick := Flickable {
+            x: root.main-x;
+            y: head.stacked ? root.head-h + Theme.s(42px) : root.head-h;
+            width: root.main-w;
+            height: parent.height - self.y - root.bar;
+            content-width: self.width;
+            // Room below the last card for the undo message to sit in.
+            content-height: list.preferred-height + Theme.s(root.show-panel ? 72px : 64px);
+            list := VerticalLayout {
+                y: 0px;
+                width: flick.width;
+                height: self.preferred-height;
+                alignment: start;
+                spacing: Theme.gap;
+                for band in root.bands: BandView {
+                    band: band;
+                    room: flick.width;
+                }
+            }
+            changed content-y => {
+                if (Ui.menu-id != "") {
+                    Ui.act("menu", "", "");
+                }
+                if (Ui.color-id != "") {
+                    Ui.act("picker", "", "");
+                }
+            }
+        }
+        if !root.show-panel: Rectangle {
+            x: root.main-x;
+            y: parent.height - self.height;
+            width: root.main-w;
+            height: root.bar;
+            background: Theme.background;
+            // The list fades out before it, so nothing looks cut in half.
+            Rectangle {
+                y: -self.height;
+                height: Theme.s(28px);
+                background: @linear-gradient(180deg, Theme.background.with-alpha(0) 0%, Theme.background 100%);
+            }
+            Rectangle {
+                y: 0px;
+                height: parent.height - Theme.s(12px);
+                border-radius: Theme.round(14px, 26px);
+                background: Theme.box;
+                border-width: 1px;
+                border-color: Theme.control;
                 HorizontalLayout {
-                    padding-left: root.pad;
-                    padding-right: root.pad;
+                    padding-left: Theme.s(16px);
+                    padding-right: Theme.s(10px);
                     spacing: Theme.s(8px);
-                    // Names what the buttons beside it are for, where there is room for that.
-                    Label {
-                        text: root.about-id == "" || root.main-w < Theme.s(520px) ? "" : root.about-title;
-                        font-weight: 600;
+                    VerticalLayout {
+                        alignment: center;
                         horizontal-stretch: 1;
-                        min-width: 0px;
-                        preferred-width: 0px;
-                        overflow: elide;
+                        Label {
+                            text: root.about-title;
+                            font-weight: 650;
+                            min-width: 0px;
+                            preferred-width: 0px;
+                            overflow: elide;
+                        }
+                        if root.about-short != "": Label {
+                            text: root.about-short;
+                            color: Theme.muted;
+                            font-size: Theme.s(12.5px);
+                            min-width: 0px;
+                            preferred-width: 0px;
+                            overflow: elide;
+                        }
                     }
                     if root.about-id != "": VerticalLayout {
                         alignment: center;
-                        IconButton {
-                            icon: "star";
-                            filled: root.about-favorite;
-                            tint: Theme.text;
-                            name: root.about-favorite ? @tr("Remove from favorites") : @tr("Add to favorites");
-                            clicked => { Ui.act("favorite", root.about-id, ""); }
-                        }
+                        Star { id: root.about-id; favorite: root.about-favorite; }
                     }
                     if root.about-id != "": VerticalLayout {
                         alignment: center;
@@ -316,6 +448,7 @@ export component SettingsWindow inherits Window {
                         alignment: center;
                         Button {
                             text: @tr("Start Roblox");
+                            icon: "play";
                             primary: true;
                             clicked => { Ui.act("start", "", ""); }
                         }
@@ -326,9 +459,10 @@ export component SettingsWindow inherits Window {
 
         // Preview and explanation
         if root.show-panel: Panel {
-            x: root.panel-left ? root.sidebar-width : root.width - root.panel-width;
+            x: root.panel-left ? root.head-x : root.width - root.edge - root.panel-width;
+            y: root.head-h;
             width: root.panel-width;
-            height: parent.height;
+            height: parent.height - self.y - root.edge;
             preview: root.preview;
             face: root.face;
             preview-height: root.preview-height;
@@ -341,16 +475,20 @@ export component SettingsWindow inherits Window {
         }
 
         if root.toast != "" && !root.welcome: Rectangle {
-            x: root.main-x + root.pad + (root.column - self.width) / 2;
-            y: parent.height - self.height - root.bar - Theme.s(16px);
+            property <float> here;
+            init => { self.here = 1; }
+            animate here { duration: Theme.glide; easing: ease-out-quart; }
+            x: root.main-x + (root.main-w - self.width) / 2;
+            y: parent.height - self.here * (self.height + root.bar + Theme.s(20px));
+            opacity: self.here;
             width: min(toast-row.preferred-width, root.main-w - 24px);
             height: Theme.s(44px);
             background: Theme.control;
-            border-radius: Theme.round(10px, 22px);
+            border-radius: Theme.round(14px, 22px);
             accessible-role: text;
             accessible-label: root.toast;
             toast-row := HorizontalLayout {
-                padding-left: Theme.s(16px);
+                padding-left: Theme.s(18px);
                 padding-right: Theme.s(8px);
                 spacing: Theme.s(10px);
                 Label {
@@ -385,10 +523,32 @@ export component SettingsWindow inherits Window {
             area-width: root.width;
             area-height: root.height;
         }
+        if Ui.color-id != "": ColorPicker {
+            area-width: root.width;
+            area-height: root.height;
+        }
         if root.dialog.kind != 0: DialogView {
             dialog: root.dialog;
             lines: root.dialog-lines;
             progress: root.progress;
+        }
+    }
+
+    // Explains what the pointer rests on. What it only passes on its way does not count.
+    dwell := Timer {
+        interval: 180ms;
+        running: false;
+        triggered => {
+            self.stop();
+            if (Ui.over != "") {
+                Ui.act("hover", Ui.over, "");
+            }
+        }
+    }
+    property <string> over: Ui.over;
+    changed over => {
+        if (self.over != "") {
+            dwell.restart();
         }
     }
 
@@ -403,14 +563,15 @@ export component SettingsWindow inherits Window {
                 if (Keys.focus-y < top) {
                     flick.content-y = min(0px, flick.content-y + top - Keys.focus-y + 12px);
                 } else if (Keys.focus-y + Keys.focus-h > top + flick.height) {
-                    flick.content-y = min(0px, flick.content-y - (Keys.focus-y + Keys.focus-h - top - flick.height) - 40px);
+                    // As far as it goes without hiding the start of something tall.
+                    flick.content-y = min(0px, flick.content-y - min(Keys.focus-y + Keys.focus-h - top - flick.height + 40px, Keys.focus-y - top - 12px));
                 }
             }
         }
     }
     property <int> releases: Keys.releases;
     changed releases => {
-        if (!root.blocked && Ui.menu-id == "") {
+        if (!root.blocked && Ui.menu-id == "" && Ui.color-id == "") {
             keys.focus();
         }
     }

@@ -150,8 +150,9 @@ fn every_setting_is_in_the_catalog() {
 
 /// Every text of the settings list, with a word about where it is.
 fn setting_texts() -> Vec<(String, String)> {
-    use crate::settings::{ITEMS, Kind, Page};
-    let mut all: Vec<(String, String)> = Page::ALL.iter().map(|p| (p.title().into(), "Name of a page".into())).collect();
+    use crate::settings::{ITEMS, Kind, Page, Tab};
+    let mut all: Vec<(String, String)> = Page::all().map(|p| (p.title().into(), "Name of a page".into())).collect();
+    all.extend(Tab::ALL.map(|t| (t.title().into(), "Name of a tab in the sidebar".into())));
     for item in ITEMS.iter() {
         let at = format!("page \"{}\", section \"{}\"", item.page.title(), item.section);
         all.push((item.section.into(), format!("Heading on the page \"{}\"", item.page.title())));

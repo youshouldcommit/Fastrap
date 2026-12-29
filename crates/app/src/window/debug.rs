@@ -6,7 +6,7 @@
 //! [--look Paper] [--config file.json] [--select id] [--welcome] [--do "step;step"]`
 
 use super::app::{Options, with_app};
-use super::model::View;
+use super::model::page_of;
 use crate::ui;
 use fastrap_core::config::{Config, Look};
 use fastrap_core::{Context as _, Result, settings};
@@ -146,7 +146,7 @@ impl Capture {
             options.config.look.scale = scale;
         }
         options.selected = self.select.clone();
-        options.view = self.page.as_deref().and_then(View::from_id).or_else(|| settings::find(&self.select).map(|i| View::Page(i.page)));
+        options.view = self.page.as_deref().and_then(page_of).or_else(|| settings::find(&self.select).map(|i| i.page));
         options.query = self.search.clone();
         Ok(())
     }

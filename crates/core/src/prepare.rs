@@ -23,10 +23,12 @@ fn put(files: &mut Files, rel: impl Into<String>, source: Source) {
 }
 
 const AVATAR_PLACE: &str = "ExtraContent/places/Mobile.rbxl";
+const LOCK_CURSOR: &str = "content/textures/MouseLockedCursor.png";
+
 /// The setting's picture and the file it replaces.
 type Picture = (fn(&Setup) -> Option<&PathBuf>, &'static str);
 const PICTURES: [Picture; 4] = [
-    (|s| s.lock_cursor.as_ref(), "content/textures/MouseLockedCursor.png"),
+    (|s| s.lock_cursor.as_ref(), LOCK_CURSOR),
     (|s| s.text_cursor.as_ref(), "content/textures/Cursors/KeyboardMouse/IBeamCursor.png"),
     (|s| s.sun.as_ref(), "content/sky/sun.jpg"),
     (|s| s.moon.as_ref(), "content/sky/moon.jpg"),
@@ -218,7 +220,10 @@ pub fn build(paths: &Paths, version_dir: &Path, setup: &Setup) -> (Files, Vec<St
     done.extend(PICTURES.map(|(from, rel)| build.picture(from(setup), rel)));
     build.problems.extend(done.into_iter().filter_map(|d| d.err()).map(|e| e.0));
     match setup.cursor.png() {
-        Ok(Some(png)) => cursor::FILES.iter().for_each(|rel| put(&mut build.files, *rel, Source::Bytes(png.clone()))),
+        Ok(Some(png)) => {
+            let lock = (setup.cursor.on_lock() && setup.lock_cursor.is_none()).then_some(LOCK_CURSOR);
+            cursor::FILES.into_iter().chain(lock).for_each(|rel| put(&mut build.files, rel, Source::Bytes(png.clone())));
+        }
         Ok(None) => {}
         Err(e) => build.problems.push(e.0),
     }
@@ -443,6 +448,25 @@ mod tests {
     }
 
     #[test]
+    fn the_cursor_stands_in_for_shift_lock_only_when_asked() {
+        let (dir, paths, version) = setup();
+        let mut s = Setup { cursor: Cursor { shape: Shape::Cross, ..Default::default() }, ..Default::default() };
+        s.cursor.on_lock = Some(false);
+        assert!(!build(&paths, &version, &s).0.contains_key(LOCK_CURSOR));
+        s.cursor.on_lock = None;
+        let files = build(&paths, &version, &s).0;
+        assert_eq!(files[LOCK_CURSOR], files[cursor::FILES[0]]);
+        let picture = dir.path().join("mine.png");
+        image::RgbaImage::from_pixel(8, 8, image::Rgba([10, 200, 30, 255])).save(&picture).unwrap();
+        s.lock_cursor = Some(picture);
+        let files = build(&paths, &version, &s).0;
+        assert_ne!(files[LOCK_CURSOR], files[cursor::FILES[0]], "a picked picture wins");
+        s.cursor.shape = Shape::Roblox;
+        s.lock_cursor = None;
+        assert!(build(&paths, &version, &s).0.is_empty());
+    }
+
+    #[test]
     fn sky_folders_take_dds_files_only() {
         let (dir, paths, version) = setup();
         let folder = dir.path().join("sky");
@@ -462,7 +486,7 @@ mod tests {
         let mut s = Setup {
             sky: Sky::preset("Deep night").unwrap(),
             font: Font::BuiltIn("Ubuntu-Regular.ttf".into()),
-            cursor: Cursor { shape: Shape::Ring, ..Default::default() },
+            cursor: Cursor { shape: Shape::Target, ..Default::default() },
             ..Default::default()
         };
         for (slot, _) in sounds::SLOTS {

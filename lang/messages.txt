@@ -4,16 +4,13 @@
 # One text for 1 and one for more are written with | between them.
 # After a change here or in any other text, run: python tools/texts.py
 
-# Name of a page, in the sidebar
-Favorites
-Find a server
-Speed reports
-Changes
+# Above the results of a search
 Search results
 # What a page is about, in the panel on the right
 The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used.
 Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters.
-Click a setting to see what it does.
+Every setting that differs from how it came, and what it was before. Click one to go to it.
+The settings you gave a star, together on one page.
 # A message on a page: a title, then a sentence, then maybe a button
 No setting matches that
 Try another word for it, such as fps, font, sky, oof or Discord.
@@ -21,7 +18,7 @@ Clear the search
 There are more matches
 Type a few more letters to narrow them down.
 No favorites yet
-Click any setting, then choose Add to favorites on the right. Your favorites stay here, one click away.
+Point at any setting, then press the star on the right. Your favorites stay here, one click away.
 Nothing is changed
 Roblox and Fastrap are as they come. Anything you change shows up here, with a way back.
 Everything that differs from the default
@@ -32,13 +29,13 @@ Put everything back
 None
 On
 Off
-Roblox decides
 Roblox's own
 Fastrap's
 Where you put it
 Silent
 {n}%
 {n} studs
+{n}°
 {n} px
 {n} fps
 {n} s
@@ -58,15 +55,19 @@ Purple
 # A sound, cursor, sky or font to choose
 Classic oof
 Your own file
-Your own image
+Image
 Your own font
 Mix your own
 Your own
 Arrow
+Pointer
 Dot
 Crosshair
-Ring
 Plus
+T shape
+X
+Ring
+Target
 Your image
 # The name of a sky
 Roblox default
@@ -108,6 +109,8 @@ Look
 # One of the sound settings, such as "Death sound"
 {t} sound
 
+# The value of a setting that Roblox picks by itself. Short, it stands beside On and Off
+Auto
 # Below a setting
 Plain gray sky is on in Graphics and covers this.
 Fonts that come with Roblox show up here once Roblox is installed.
@@ -118,30 +121,9 @@ Show all {n} fonts
 Forget "{}"
 Go to page
 # A button beside a setting
-Bring over
-Save file
-Load file
-Open folder
-Open log
-Add pack
-Check now
-Reinstall
-Open options
-Clean up
-Show games
 Forget games
-Save style
 Try it
-Save look
-Add to desktop
-Add to Start
 Make shortcut
-Save icons
-Reset everything
-Uninstall
-Show
-Open
-Allow
 
 # In the panel on the right: what a setting is now, and what it is by default
 Now
@@ -151,6 +133,7 @@ In this look
 All off
 # On the preview picture
 Shown larger
+Twice the real size
 Your own sky pictures are not drawn here
 The font file is gone
 
@@ -227,6 +210,7 @@ Paste the link of a game or a private server from roblox.com.
 Put everything back?
 Every setting goes back to how it came. Favorites, saved styles and website links stay. You can undo this.
 Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license.
+The icons are from the Solar set by 480 Design, under CC BY 4.0.
 Fastrap is not made by Roblox or connected with it.
 Uninstall Fastrap?
 Uninstall Fastrap
@@ -234,9 +218,6 @@ Website links go back to what had them before, and Fastrap's files, including mo
 Reinstalling Roblox
 Asking Roblox for the current version.
 Downloading: {t} of {t}
-Games you played
-No games yet. They show up here after you play.
-Nothing is remembered. Switch on "Remember games you played" to keep a list.
 Place {n}
 Last played {t}, {t}
 played once
@@ -344,7 +325,7 @@ More stutters
 FPS at the slowest moments. On average {n} before and {n} now
 At the slowest moments {n} before and {n} now
 {t} measured, last played {t}
-Held at your frame cap
+Held at your FPS limit
 
 # A label in the overlay in the game. It has to be short
 1% low
@@ -513,7 +494,7 @@ This pack is larger than 2 GB
 Could not read the zip
 Pick a folder or a .zip file
 Could not create the mods folder
-This pack has no files Fastrap can use. FastFlags are set on the flags page
+This pack has no files Fastrap can use. FastFlags have a page of their own
 Could not move the pack into place
 Could not add the mod pack.
 That is not the name of a mod pack
@@ -605,3 +586,16 @@ Windows did not allow it (error {n})
 Windows did not say which account this is
 Windows did not start Fastrap as administrator (error {n})
 It did not work. The log in Fastrap's folder says why
+# About the page "Played games", in the panel on the right
+The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC.
+# On a page that has nothing to show yet, with a button
+Fastrap is not following your games
+This needs to know which game is running. Fastrap reads that from the log Roblox writes on this PC.
+The overlay is off
+Switch it on to change how it looks.
+Switch it on
+# The order of the lines on the overlay
+Usual order
+Your own order
+# Button: opens a list to drag into another order
+Change order

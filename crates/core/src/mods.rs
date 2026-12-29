@@ -172,7 +172,7 @@ pub fn add(paths: &Paths, source: &Path) -> Result<Pack> {
             temp.clone()
         };
         if usable(&found).is_empty() {
-            return Err(Error("This pack has no files Fastrap can use. FastFlags are set on the flags page".into()));
+            return Err(Error("This pack has no files Fastrap can use. FastFlags have a page of their own".into()));
         }
         let label = if zipped { source.file_stem() } else { source.file_name() };
         let (name, to) = free_name(&mods, &label.unwrap_or_default().to_string_lossy());

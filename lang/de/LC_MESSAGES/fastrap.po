@@ -6,616 +6,866 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Name of a page
-msgid "Cursor and sky"
-msgstr "Cursor und Himmel"
+msgid "Find a server"
+msgstr "Server finden"
 
 #. Name of a page
-msgid "Fonts and sounds"
-msgstr "Schrift und Sound"
+#. Heading on the page "Played games"
+msgid "Played games"
+msgstr "Gespielte Spiele"
 
 #. Name of a page
-msgid "Graphics"
-msgstr "Grafik"
+#. Heading on the page "Speed reports"
+msgid "Speed reports"
+msgstr "FPS-Berichte"
 
 #. Name of a page
+#. Heading on the page "Cursor"
+#. Name of a setting: page "Cursor", section "Cursor"
+msgid "Cursor"
+msgstr "Cursor"
+
+#. Name of a page
+#. Heading on the page "Sky"
+#. Name of a setting: page "Sky", section "Sky"
+msgid "Sky"
+msgstr "Himmel"
+
+#. Name of a page
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Fonts"
+msgstr "Schriften"
+
+#. Name of a page
+#. Heading on the page "Sounds"
+#. The name given to something the player saves, and in Windows' dialogs for choosing files
+msgid "Sounds"
+msgstr "Sounds"
+
+#. Name of a page
+#. Heading on the page "Mod packs"
+#. Name of a setting: page "Mod packs", section "Mod packs"
+msgid "Mod packs"
+msgstr "Modpacks"
+
+#. Name of a page
+msgid "Quality"
+msgstr "Qualität"
+
+#. Name of a page
+msgid "Window"
+msgstr "Fenster"
+
+#. Name of a page
+#. Name of a tab in the sidebar
 #. Heading on the page "FastFlags"
 msgid "FastFlags"
 msgstr "FastFlags"
 
 #. Name of a page
-#. Name of a setting: page "Mod packs", section "Your packs"
-#. What changed, in "{t} changed"
-msgid "Mod packs"
-msgstr "Modpacks"
+#. Name of a tab in the sidebar
+msgid "Controls"
+msgstr "Steuerung"
 
 #. Name of a page
-msgid "Launching"
-msgstr "Starten"
+#. Heading on the page "Launch screen"
+#. Heading on the page "What it shows"
+msgid "What it shows"
+msgstr "Was es zeigt"
 
 #. Name of a page
+#. Heading on the page "Style"
+msgid "Style"
+msgstr "Stil"
+
+#. Name of a page
+#. Example in the empty box of "What the text says": page "Launch screen", section "What it shows"
+#. A short message at the bottom of the window. {t} is the name of a setting
+msgid "Starting Roblox"
+msgstr "Roblox startet"
+
+#. Name of a page
+#. Heading on the page "Launch screen"
+#. Name of a setting: page "Launch screen", section "Launch screen"
+msgid "Launch screen"
+msgstr "Startbildschirm"
+
+#. Name of a page
+msgid "Updates and files"
+msgstr "Updates und Dateien"
+
+#. Name of a page
+#. Name of a tab in the sidebar
+msgid "Activity"
+msgstr "Aktivität"
+
+#. Name of a page
+msgid "Changed settings"
+msgstr "Geändert"
+
+#. Name of a page
+msgid "Favorites"
+msgstr "Favoriten"
+
+#. Name of a page
+#. Name of a setting: page "Look", section "Fastrap's look"
+#. In the window (welcome.slint)
+msgid "Look"
+msgstr "Look"
+
+#. Name of a page
+msgid "General"
+msgstr "Allgemein"
+
+#. Name of a tab in the sidebar
+#. In the window (tools.slint)
+msgid "Games"
+msgstr "Spiele"
+
+#. Name of a tab in the sidebar
+msgid "Look and sounds"
+msgstr "Look und Sounds"
+
+#. Name of a tab in the sidebar
+msgid "Graphics"
+msgstr "Grafik"
+
+#. Name of a tab in the sidebar
 #. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
 msgid "Overlay"
 msgstr "Overlay"
 
-#. Name of a page
-msgid "While playing"
-msgstr "Beim Spielen"
+#. Name of a tab in the sidebar
+msgid "Launch"
+msgstr "Start"
 
-#. Name of a page
-msgid "Roblox version"
-msgstr "Roblox-Version"
+#. Name of a tab in the sidebar
+msgid "My changes"
+msgstr "Änderungen"
 
-#. Name of a page
-msgid "Fastrap's look"
-msgstr "Look von Fastrap"
+#. Name of a tab in the sidebar
+msgid "Fastrap"
+msgstr "Fastrap"
 
-#. Heading on the page "Cursor and sky"
-#. Name of a setting: page "Cursor and sky", section "Cursor"
-#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
-msgid "Cursor"
-msgstr "Cursor"
-
-#. Explains "Cursor": page "Cursor and sky", section "Cursor"
+#. Explains "Cursor": page "Cursor", section "Cursor"
 msgid "The mouse pointer inside Roblox. Pick a shape and make it yours, or use a picture."
 msgstr "Der Mauszeiger in Roblox. Such dir eine Form aus und pass sie an, oder nimm ein Bild."
 
-#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. Heading on the page "Cursor"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Name of a setting: page "Style", section "Shape and font"
+msgid "Shape"
+msgstr "Form"
+
+#. Name of a setting: page "Cursor", section "Shape"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+msgid "Size"
+msgstr "Größe"
+
+#. Explains "Size": page "Cursor", section "Shape"
+msgid "From one side to the other, with the outline."
+msgstr "Von einer Seite zur anderen, mit dem Rand."
+
+#. Explains "Size": page "Cursor", section "Shape"
+msgid "How tall the arrow is. Roblox's own is 23 px."
+msgstr "Wie hoch der Pfeil ist. Der von Roblox hat 23 px."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Thickness"
+msgstr "Dicke"
+
+#. Explains "Thickness": page "Cursor", section "Shape"
+msgid "How thick the lines are."
+msgstr "Wie dick die Linien sind."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Gap"
+msgstr "Lücke"
+
+#. Explains "Gap": page "Cursor", section "Shape"
+msgid "How far the lines stay from the middle. 0 closes them."
+msgstr "Wie weit die Linien von der Mitte wegbleiben. Bei 0 schließen sie sich."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Middle dot"
+msgstr "Punkt in der Mitte"
+
+#. Explains "Middle dot": page "Cursor", section "Shape"
+msgid "How large the dot in the middle is. 0 removes it."
+msgstr "Wie groß der Punkt in der Mitte ist. 0 entfernt ihn."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Turn"
+msgstr "Drehung"
+
+#. Explains "Turn": page "Cursor", section "Shape"
+msgid "45° makes an X out of a cross."
+msgstr "45° macht aus einem Kreuz ein X."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Round ends"
+msgstr "Runde Enden"
+
+#. Explains "Round ends": page "Cursor", section "Shape"
+msgid "Rounds the ends of the lines and the corners."
+msgstr "Rundet die Enden der Linien und die Ecken ab."
+
+#. Name of a setting: page "Cursor", section "Shape"
+msgid "Use it for shift lock"
+msgstr "Auch bei Shift Lock"
+
+#. Explains "Use it for shift lock": page "Cursor", section "Shape"
+msgid "Shows this cursor while shift lock is on too, unless you pick a shift lock picture."
+msgstr "Zeigt diesen Cursor auch bei Shift Lock, außer du wählst dafür ein eigenes Bild."
+
+#. Heading on the page "Cursor"
+#. Heading on the page "Style"
+#. Heading on the page "Look"
+msgid "Colors"
+msgstr "Farben"
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Color"
+msgstr "Farbe"
+
+#. Explains "Color": page "Cursor", section "Colors"
+msgid "The fill of the cursor."
+msgstr "Die Füllung des Cursors."
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Dot color"
+msgstr "Punktfarbe"
+
+#. Explains "Dot color": page "Cursor", section "Colors"
+msgid "The color of the dot in the middle."
+msgstr "Die Farbe des Punkts in der Mitte."
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Outline color"
+msgstr "Randfarbe"
+
+#. Explains "Outline color": page "Cursor", section "Colors"
+msgid "A dark outline keeps a light cursor visible."
+msgstr "Mit dunklem Rand bleibt ein heller Cursor gut sichtbar."
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Outline width"
+msgstr "Randbreite"
+
+#. Explains "Outline width": page "Cursor", section "Colors"
+msgid "0 removes the outline."
+msgstr "0 entfernt den Rand."
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Glow"
+msgstr "Leuchten"
+
+#. Explains "Glow": page "Cursor", section "Colors"
+msgid "A soft light around the cursor, in its color."
+msgstr "Ein sanftes Licht um den Cursor, in seiner Farbe."
+
+#. Name of a setting: page "Cursor", section "Colors"
+msgid "Opacity"
+msgstr "Deckkraft"
+
+#. Explains "Opacity": page "Cursor", section "Colors"
+msgid "Lower lets the game show through the cursor."
+msgstr "Weniger lässt das Spiel durch den Cursor scheinen."
+
+#. Name of a setting: page "Cursor", section "Colors"
 #. What changed, in "{t} changed"
 msgid "Cursor picture"
 msgstr "Cursorbild"
 
-#. Explains "Cursor picture": page "Cursor and sky", section "Cursor"
+#. Explains "Cursor picture": page "Cursor", section "Colors"
 msgid "A square picture works best. The middle of the picture is the point that clicks."
 msgstr "Am besten passt ein quadratisches Bild. Geklickt wird mit der Mitte des Bildes."
 
-#. Name of a setting: page "Cursor and sky", section "Cursor"
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Overlay", section "Style"
-msgid "Size"
-msgstr "Größe"
+#. Heading on the page "Cursor"
+msgid "Other pictures"
+msgstr "Andere Bilder"
 
-#. Explains "Size": page "Cursor and sky", section "Cursor"
-msgid "How large the cursor is drawn. Roblox's own arrow is about 32 px."
-msgstr "Wie groß der Cursor ist. Der Pfeil von Roblox hat etwa 32 px."
-
-#. Name of a setting: page "Cursor and sky", section "Cursor"
-msgid "Color"
-msgstr "Farbe"
-
-#. Explains "Color": page "Cursor and sky", section "Cursor"
-msgid "The fill of the cursor."
-msgstr "Die Füllung des Cursors."
-
-#. Name of a setting: page "Cursor and sky", section "Cursor"
-msgid "Outline color"
-msgstr "Randfarbe"
-
-#. Explains "Outline color": page "Cursor and sky", section "Cursor"
-msgid "A dark outline keeps a light cursor visible."
-msgstr "Mit dunklem Rand bleibt ein heller Cursor gut sichtbar."
-
-#. Name of a setting: page "Cursor and sky", section "Cursor"
-msgid "Outline width"
-msgstr "Randbreite"
-
-#. Explains "Outline width": page "Cursor and sky", section "Cursor"
-msgid "0 removes the outline."
-msgstr "0 entfernt den Rand."
-
-#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. Name of a setting: page "Cursor", section "Other pictures"
 msgid "Shift lock picture"
 msgstr "Bild für Shift Lock"
 
-#. Explains "Shift lock picture": page "Cursor and sky", section "Cursor"
+#. Explains "Shift lock picture": page "Cursor", section "Other pictures"
 msgid "What appears in the middle of the screen while shift lock is on."
 msgstr "Was in der Mitte des Bildschirms erscheint, solange Shift Lock an ist."
 
-#. Name of a setting: page "Cursor and sky", section "Cursor"
+#. Name of a setting: page "Cursor", section "Other pictures"
 msgid "Text cursor picture"
 msgstr "Bild für Textcursor"
 
-#. Explains "Text cursor picture": page "Cursor and sky", section "Cursor"
+#. Explains "Text cursor picture": page "Cursor", section "Other pictures"
 msgid "What the mouse turns into over a text box."
 msgstr "Wie die Maus über einem Textfeld aussieht."
 
-#. Heading on the page "Cursor and sky"
-#. Name of a setting: page "Cursor and sky", section "Sky"
-#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
-msgid "Sky"
-msgstr "Himmel"
-
-#. Explains "Sky": page "Cursor and sky", section "Sky"
+#. Explains "Sky": page "Sky", section "Sky"
 msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
 msgstr "Ersetzt den Standardhimmel von Roblox. Spiele mit eigenem Himmel behalten ihren."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
-msgid "Top of the sky"
+#. Heading on the page "Sky"
+#. A sound, cursor, sky or font to choose
+msgid "Mix your own"
+msgstr "Selbst mischen"
+
+#. Name of a setting: page "Sky", section "Mix your own"
+msgid "Sky top"
 msgstr "Himmel oben"
 
-#. Explains "Top of the sky": page "Cursor and sky", section "Sky"
+#. Explains "Sky top": page "Sky", section "Mix your own"
 msgid "The color straight above you."
 msgstr "Die Farbe direkt über dir."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
-msgid "Middle of the sky"
+#. Name of a setting: page "Sky", section "Mix your own"
+msgid "Sky middle"
 msgstr "Himmel Mitte"
 
-#. Explains "Middle of the sky": page "Cursor and sky", section "Sky"
+#. Explains "Sky middle": page "Sky", section "Mix your own"
 msgid "The color halfway up."
 msgstr "Die Farbe auf halber Höhe."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
+#. Name of a setting: page "Sky", section "Mix your own"
 msgid "Horizon"
 msgstr "Horizont"
 
-#. Explains "Horizon": page "Cursor and sky", section "Sky"
+#. Explains "Horizon": page "Sky", section "Mix your own"
 msgid "The color where the sky meets the ground."
 msgstr "Die Farbe, wo der Himmel auf den Boden trifft."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
+#. Name of a setting: page "Sky", section "Mix your own"
 msgid "Stars"
 msgstr "Sterne"
 
-#. Explains "Stars": page "Cursor and sky", section "Sky"
+#. Explains "Stars": page "Sky", section "Mix your own"
 msgid "How many stars are drawn. 0% draws none."
 msgstr "Wie viele Sterne zu sehen sind. Bei 0% gibt es keine."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
+#. Name of a setting: page "Sky", section "Mix your own"
 msgid "Your own sky pictures"
 msgstr "Eigene Himmelsbilder"
 
-#. Explains "Your own sky pictures": page "Cursor and sky", section "Sky"
+#. Explains "Your own sky pictures": page "Sky", section "Mix your own"
 msgid "A folder with the six files of a Roblox sky, named sky512_ft, bk, lf, rt, up and dn, as .tex or .dds textures."
 msgstr "Ein Ordner mit den sechs Dateien eines Roblox-Himmels namens sky512_ft, bk, lf, rt, up und dn, als .tex- oder .dds-Texturen."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
+#. Heading on the page "Sky"
+msgid "Sun and moon"
+msgstr "Sonne und Mond"
+
+#. Name of a setting: page "Sky", section "Sun and moon"
 msgid "Sun picture"
 msgstr "Sonnenbild"
 
-#. Explains "Sun picture": page "Cursor and sky", section "Sky"
+#. Explains "Sun picture": page "Sky", section "Sun and moon"
 msgid "Shown in games that use Roblox's default sun."
 msgstr "Zu sehen in Spielen, die die Standardsonne von Roblox nutzen."
 
-#. Name of a setting: page "Cursor and sky", section "Sky"
+#. Name of a setting: page "Sky", section "Sun and moon"
 msgid "Moon picture"
 msgstr "Mondbild"
 
-#. Explains "Moon picture": page "Cursor and sky", section "Sky"
+#. Explains "Moon picture": page "Sky", section "Sun and moon"
 msgid "Shown in games that use Roblox's default moon."
 msgstr "Zu sehen in Spielen, die den Standardmond von Roblox nutzen."
 
-#. Heading on the page "Fonts and sounds"
-#. The name given to something the player saves, and in Windows' dialogs for choosing files
-msgid "Fonts"
-msgstr "Schriften"
-
-#. Name of a setting: page "Fonts and sounds", section "Fonts"
+#. Heading on the page "Fonts"
+#. Name of a setting: page "Fonts", section "Font"
+#. Name of a setting: page "Style", section "Shape and font"
 msgid "Font"
 msgstr "Schriftart"
 
-#. Explains "Font": page "Fonts and sounds", section "Fonts"
+#. Explains "Font": page "Fonts", section "Font"
 msgid "Used for chat, menus and names. Games that bring their own font keep it."
 msgstr "Für Chat, Menüs und Namen. Spiele mit eigener Schriftart behalten ihre."
 
-#. Name of a setting: page "Fonts and sounds", section "Fonts"
+#. Heading on the page "Fonts"
+msgid "Text and emoji"
+msgstr "Text und Emojis"
+
+#. Name of a setting: page "Fonts", section "Text and emoji"
 msgid "Emoji"
 msgstr "Emojis"
 
-#. Explains "Emoji": page "Fonts and sounds", section "Fonts"
+#. Explains "Emoji": page "Fonts", section "Text and emoji"
 msgid "Roblox's emoji, or those of another font."
 msgstr "Die Emojis von Roblox oder die einer anderen Schriftart."
 
-#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
 #. The value of a setting
 msgid "Roblox's own"
 msgstr "Von Roblox"
 
-#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
-#. Choice of "Language": page "Fastrap's look", section "Language"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Language": page "General", section "Language and updates"
 msgid "Windows"
 msgstr "Windows"
 
-#. Choice of "Emoji": page "Fonts and sounds", section "Fonts"
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Font": page "Style", section "Shape and font"
 #. A sound, cursor, sky or font to choose
 msgid "Your own font"
 msgstr "Eigene Schriftart"
 
-#. Name of a setting: page "Fonts and sounds", section "Fonts"
+#. Name of a setting: page "Fonts", section "Text and emoji"
 msgid "Text size"
 msgstr "Textgröße"
 
-#. Explains "Text size": page "Fonts and sounds", section "Fonts"
+#. Explains "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger text in Roblox's menus and in games that support it."
 msgstr "Größerer Text in den Menüs von Roblox und in Spielen, die das unterstützen."
 
-#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
-#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
-#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
-msgid "Roblox decides"
-msgstr "Roblox entscheidet"
+#. Choice of "Text size": page "Fonts", section "Text and emoji"
+#. Choice of "Graphics level": page "Quality", section "FPS and quality"
+#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
+msgid "Auto"
+msgstr "Auto"
 
-#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
-#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+#. Choice of "Text size": page "Fonts", section "Text and emoji"
+#. Choice of "Texture quality": page "Quality", section "FPS and quality"
 msgid "Medium"
 msgstr "Mittel"
 
-#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Text size": page "Fonts", section "Text and emoji"
+#. Choice of "Map dots": page "What it shows", section "Location"
 msgid "Large"
 msgstr "Groß"
 
-#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger"
 msgstr "Größer"
 
-#. Choice of "Text size": page "Fonts and sounds", section "Fonts"
+#. Choice of "Text size": page "Fonts", section "Text and emoji"
 msgid "Largest"
 msgstr "Am größten"
 
-#. Heading on the page "Fonts and sounds"
-#. The name given to something the player saves, and in Windows' dialogs for choosing files
-msgid "Sounds"
-msgstr "Sounds"
-
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Death"
 msgstr "Tod"
 
-#. Explains "Death": page "Fonts and sounds", section "Sounds"
+#. Explains "Death": page "Sounds", section "Sounds"
 msgid "Played when a character dies. The classic oof is still in Roblox's files."
 msgstr "Zu hören, wenn eine Figur stirbt. Das klassische oof steckt noch in den Dateien von Roblox."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Footsteps"
 msgstr "Schritte"
 
-#. Explains "Footsteps": page "Fonts and sounds", section "Sounds"
+#. Explains "Footsteps": page "Sounds", section "Sounds"
 msgid "Played while walking."
 msgstr "Zu hören beim Laufen."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Jump"
 msgstr "Sprung"
 
-#. Explains "Jump": page "Fonts and sounds", section "Sounds"
+#. Explains "Jump": page "Sounds", section "Sounds"
 msgid "Played when jumping."
 msgstr "Zu hören beim Springen."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Landing"
 msgstr "Landung"
 
-#. Explains "Landing": page "Fonts and sounds", section "Sounds"
+#. Explains "Landing": page "Sounds", section "Sounds"
 msgid "Played when landing after a jump."
 msgstr "Zu hören beim Landen nach einem Sprung."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Falling"
 msgstr "Fallen"
 
-#. Explains "Falling": page "Fonts and sounds", section "Sounds"
+#. Explains "Falling": page "Sounds", section "Sounds"
 msgid "Played while falling."
 msgstr "Zu hören beim Fallen."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Swimming"
 msgstr "Schwimmen"
 
-#. Explains "Swimming": page "Fonts and sounds", section "Sounds"
+#. Explains "Swimming": page "Sounds", section "Sounds"
 msgid "Played while swimming."
 msgstr "Zu hören beim Schwimmen."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Splash"
 msgstr "Platschen"
 
-#. Explains "Splash": page "Fonts and sounds", section "Sounds"
+#. Explains "Splash": page "Sounds", section "Sounds"
 msgid "Played when falling into water."
 msgstr "Zu hören, wenn du ins Wasser fällst."
 
-#. Name of a setting: page "Fonts and sounds", section "Sounds"
+#. Name of a setting: page "Sounds", section "Sounds"
 msgid "Explosion"
 msgstr "Explosion"
 
-#. Explains "Explosion": page "Fonts and sounds", section "Sounds"
+#. Explains "Explosion": page "Sounds", section "Sounds"
 msgid "Played by Roblox's built-in explosion."
 msgstr "Zu hören bei der eingebauten Explosion von Roblox."
 
-#. Heading on the page "Fonts and sounds"
-#. Name of a setting: page "Fonts and sounds", section "Volume"
+#. Heading on the page "Sounds"
+#. Name of a setting: page "Sounds", section "Volume"
 msgid "Volume"
 msgstr "Lautstärke"
 
-#. Explains "Volume": page "Fonts and sounds", section "Volume"
+#. Explains "Volume": page "Sounds", section "Volume"
 msgid "The volume in Roblox's own menu."
 msgstr "Die Lautstärke aus dem Roblox-Menü."
 
-#. Name of a setting: page "Fonts and sounds", section "Volume"
+#. Name of a setting: page "Sounds", section "Volume"
 msgid "Voice chat volume"
 msgstr "Voice-Chat-Lautstärke"
 
-#. Explains "Voice chat volume": page "Fonts and sounds", section "Volume"
+#. Explains "Voice chat volume": page "Sounds", section "Volume"
 msgid "How loud other players' voices are."
 msgstr "Wie laut du andere Spieler hörst."
 
-#. Name of a setting: page "Fonts and sounds", section "Volume"
+#. Name of a setting: page "Sounds", section "Volume"
 msgid "Party voice volume"
 msgstr "Party-Lautstärke"
 
-#. Explains "Party voice volume": page "Fonts and sounds", section "Volume"
+#. Explains "Party voice volume": page "Sounds", section "Volume"
 msgid "How loud the voices in your party are."
 msgstr "Wie laut du die Stimmen in deiner Party hörst."
 
-#. Heading on the page "Graphics"
-msgid "Frames and quality"
+#. Explains "Mod packs": page "Mod packs", section "Mod packs"
+msgid "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file."
+msgstr "Ordner mit Dateien, die über Roblox gelegt werden. Zieh sie, um die Reihenfolge zu ändern: Ändern zwei dieselbe Datei, gewinnt das Pack weiter unten."
+
+#. Name of a setting: page "Mod packs", section "Mod packs"
+#. A dialog: its title, what it says, and its buttons
+msgid "Add a mod pack"
+msgstr "Modpack hinzufügen"
+
+#. Explains "Add a mod pack": page "Mod packs", section "Mod packs"
+msgid "Takes a folder or a .zip laid out like the Roblox folder."
+msgstr "Nimmt einen Ordner oder eine .zip, die wie der Roblox-Ordner aufgebaut ist."
+
+#. Name of a setting: page "Mod packs", section "Mod packs"
+msgid "Open the mods folder"
+msgstr "Mods-Ordner öffnen"
+
+#. Explains "Open the mods folder": page "Mod packs", section "Mod packs"
+msgid "Every pack is a folder here. You can change files by hand."
+msgstr "Jedes Pack ist hier ein Ordner. Du kannst die Dateien auch von Hand ändern."
+
+#. Heading on the page "Mod packs"
+msgid "Single files"
+msgstr "Einzelne Dateien"
+
+#. Name of a setting: page "Mod packs", section "Single files"
+msgid "Avatar editor room"
+msgstr "Raum im Avatar-Editor"
+
+#. Explains "Avatar editor room": page "Mod packs", section "Single files"
+msgid "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room."
+msgstr "Eine .rbxl-Datei, die in der Roblox-App hinter deinem Avatar zu sehen ist. Nimm eine eigene Datei, zum Beispiel eine Kopie des alten Raums."
+
+#. Heading on the page "Quality"
+msgid "FPS and quality"
 msgstr "FPS und Qualität"
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
-msgid "Frame cap"
+#. Name of a setting: page "Quality", section "FPS and quality"
+msgid "FPS limit"
 msgstr "FPS-Limit"
 
-#. Explains "Frame cap": page "Graphics", section "Frames and quality"
+#. Explains "FPS limit": page "Quality", section "FPS and quality"
 msgid "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat."
 msgstr "So viele Frames zeichnet Roblox höchstens pro Sekunde. Auch über der Bildwiederholrate deines Bildschirms kann sich die Maus noch flüssiger anfühlen, dafür wird der PC wärmer."
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Graphics level"
 msgstr "Grafikstufe"
 
-#. Explains "Graphics level": page "Graphics", section "Frames and quality"
+#. Explains "Graphics level": page "Quality", section "FPS and quality"
 msgid "The slider from Roblox's own menu. Lower levels run faster."
 msgstr "Der Regler aus dem Roblox-Menü. Niedrigere Stufen laufen schneller."
 
-#. Choice of "Graphics level": page "Graphics", section "Frames and quality"
-msgid "Set to Auto"
-msgstr "Auf Auto"
+#. Choice of "Graphics level": page "Quality", section "FPS and quality"
+msgid "Roblox's automatic mode"
+msgstr "Automatik von Roblox"
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "When your PC is slow, keep"
 msgstr "Vorrang bei langsamem PC"
 
-#. Explains "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+#. Explains "When your PC is slow, keep": page "Quality", section "FPS and quality"
 msgid "What Roblox protects when your PC cannot keep up."
 msgstr "Was Roblox schützt, wenn dein PC nicht mehr mitkommt."
 
-#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
 msgid "Frames"
 msgstr "FPS"
 
-#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
 msgid "Balance"
 msgstr "Ausgewogen"
 
-#. Choice of "When your PC is slow, keep": page "Graphics", section "Frames and quality"
+#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
 msgid "Looks"
 msgstr "Optik"
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Force a quality level"
 msgstr "Qualitätsstufe erzwingen"
 
-#. Explains "Force a quality level": page "Graphics", section "Frames and quality"
+#. Explains "Force a quality level": page "Quality", section "FPS and quality"
 msgid "Fixes the detail level from 1 to 21, whatever the graphics level says. This lets you see far with low effects, or the other way round."
 msgstr "Legt die Detailstufe von 1 bis 21 fest, egal was die Grafikstufe sagt. So kannst du weit sehen und trotzdem wenig Effekte haben, oder umgekehrt."
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Smooth edges"
 msgstr "Kantenglättung"
 
-#. Explains "Smooth edges": page "Graphics", section "Frames and quality"
+#. Explains "Smooth edges": page "Quality", section "FPS and quality"
 msgid "Anti-aliasing. 4x looks smoothest and costs the most."
 msgstr "Auch Anti-Aliasing genannt. 4x sieht am glattesten aus und kostet am meisten Leistung."
 
-#. Choice of "Smooth edges": page "Graphics", section "Frames and quality"
-#. Choice of "Shift lock": page "While playing", section "Controls and menus"
-#. The value of a setting
+#. Choice of "Smooth edges": page "Quality", section "FPS and quality"
+#. Choice of "Shift lock": page "Controls", section "Mouse and camera"
+#. Choice of "Server location": page "What it shows", section "Location"
 msgid "Off"
 msgstr "Aus"
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Texture quality"
 msgstr "Texturqualität"
 
-#. Explains "Texture quality": page "Graphics", section "Frames and quality"
+#. Explains "Texture quality": page "Quality", section "FPS and quality"
 msgid "How sharp surfaces are. Lower needs less graphics memory."
 msgstr "Wie scharf Oberflächen sind. Niedriger braucht weniger Grafikspeicher."
 
-#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+#. Choice of "Texture quality": page "Quality", section "FPS and quality"
 msgid "Lowest"
 msgstr "Am niedrigsten"
 
-#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
+#. Choice of "Texture quality": page "Quality", section "FPS and quality"
 msgid "Low"
 msgstr "Niedrig"
 
-#. Choice of "Texture quality": page "Graphics", section "Frames and quality"
-#. Choice of "Priority": page "Graphics", section "Graphics card"
+#. Choice of "Texture quality": page "Quality", section "FPS and quality"
+#. Choice of "Priority": page "Quality", section "Graphics card"
 msgid "High"
 msgstr "Hoch"
 
-#. Name of a setting: page "Graphics", section "Frames and quality"
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Keep detail on far objects"
 msgstr "Details in der Ferne"
 
-#. Explains "Keep detail on far objects": page "Graphics", section "Frames and quality"
+#. Explains "Keep detail on far objects": page "Quality", section "FPS and quality"
 msgid "How far away built shapes keep their full detail. Higher looks better and runs slower."
 msgstr "Bis zu welcher Entfernung gebaute Objekte alle Details behalten. Höher sieht besser aus und läuft langsamer."
 
-#. Heading on the page "Graphics"
-msgid "World"
-msgstr "Welt"
-
-#. Name of a setting: page "Graphics", section "World"
-msgid "Grass distance"
-msgstr "Grasentfernung"
-
-#. Explains "Grass distance": page "Graphics", section "World"
-msgid "How far away terrain grass is drawn. 0 removes it."
-msgstr "Bis zu welcher Entfernung Gras auf dem Gelände zu sehen ist. 0 entfernt es."
-
-#. Name of a setting: page "Graphics", section "World"
-msgid "Grass movement"
-msgstr "Grasbewegung"
-
-#. Explains "Grass movement": page "Graphics", section "World"
-msgid "How much grass sways while \"Reduce motion\" is on. 0 keeps it still."
-msgstr "Wie stark sich Gras bewegt, solange „Bewegung reduzieren“ an ist. Bei 0 steht es still."
-
-#. Name of a setting: page "Graphics", section "World"
-msgid "Plain gray sky"
-msgstr "Einfarbig grauer Himmel"
-
-#. Explains "Plain gray sky": page "Graphics", section "World"
-msgid "Replaces every sky with flat gray, also in games that bring their own."
-msgstr "Macht jeden Himmel einfach grau, auch in Spielen mit eigenem Himmel."
-
-#. Name of a setting: page "Graphics", section "World"
-msgid "Freeze lighting updates"
-msgstr "Beleuchtung einfrieren"
-
-#. Explains "Freeze lighting updates": page "Graphics", section "World"
-msgid "Stops older voxel lighting from updating. Faster, but shadows no longer follow changes."
-msgstr "Die ältere Voxel-Beleuchtung wird nicht mehr aktualisiert. Das ist schneller, aber Schatten passen sich nicht mehr an."
-
-#. Heading on the page "Graphics"
+#. Heading on the page "Quality"
 msgid "Graphics card"
 msgstr "Grafikkarte"
 
-#. Name of a setting: page "Graphics", section "Graphics card"
+#. Name of a setting: page "Quality", section "Graphics card"
 msgid "Renderer"
 msgstr "Renderer"
 
-#. Explains "Renderer": page "Graphics", section "Graphics card"
+#. Explains "Renderer": page "Quality", section "Graphics card"
 msgid "How Roblox talks to your graphics card. Try another one if you see glitches or stutter."
 msgstr "Wie Roblox mit deiner Grafikkarte spricht. Probier einen anderen, wenn du Grafikfehler oder Ruckler siehst."
 
-#. Choice of "Renderer": page "Graphics", section "Graphics card"
+#. Choice of "Renderer": page "Quality", section "Graphics card"
 msgid "Direct3D 11"
 msgstr "Direct3D 11"
 
-#. Choice of "Renderer": page "Graphics", section "Graphics card"
+#. Choice of "Renderer": page "Quality", section "Graphics card"
 msgid "Vulkan"
 msgstr "Vulkan"
 
-#. Choice of "Renderer": page "Graphics", section "Graphics card"
+#. Choice of "Renderer": page "Quality", section "Graphics card"
 msgid "OpenGL"
 msgstr "OpenGL"
 
-#. Name of a setting: page "Graphics", section "Graphics card"
+#. Name of a setting: page "Quality", section "Graphics card"
 msgid "Which graphics card"
 msgstr "Welche Grafikkarte"
 
-#. Explains "Which graphics card": page "Graphics", section "Graphics card"
+#. Explains "Which graphics card": page "Quality", section "Graphics card"
 msgid "On laptops with two graphics cards, picks the one Windows gives Roblox."
 msgstr "Bei Laptops mit zwei Grafikkarten: welche davon Windows Roblox gibt."
 
-#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+#. Choice of "Which graphics card": page "Quality", section "Graphics card"
+#. Choice of "Open on screen": page "Window", section "How it opens"
 msgid "Windows decides"
 msgstr "Windows entscheidet"
 
-#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+#. Choice of "Which graphics card": page "Quality", section "Graphics card"
 msgid "Power saving"
 msgstr "Stromsparend"
 
-#. Choice of "Which graphics card": page "Graphics", section "Graphics card"
+#. Choice of "Which graphics card": page "Quality", section "Graphics card"
 msgid "Fastest"
 msgstr "Am schnellsten"
 
-#. Name of a setting: page "Graphics", section "Graphics card"
+#. Name of a setting: page "Quality", section "Graphics card"
 msgid "Priority"
 msgstr "Priorität"
 
-#. Explains "Priority": page "Graphics", section "Graphics card"
+#. Explains "Priority": page "Quality", section "Graphics card"
 msgid "Lets Roblox go first when the processor is busy."
 msgstr "Lässt Roblox vor, wenn der Prozessor viel zu tun hat."
 
-#. Choice of "Priority": page "Graphics", section "Graphics card"
+#. Choice of "Priority": page "Quality", section "Graphics card"
 msgid "Normal"
 msgstr "Normal"
 
-#. Choice of "Priority": page "Graphics", section "Graphics card"
+#. Choice of "Priority": page "Quality", section "Graphics card"
 msgid "Above normal"
 msgstr "Höher als normal"
 
-#. Heading on the page "Graphics"
-msgid "Window"
-msgstr "Fenster"
+#. Heading on the page "Quality"
+msgid "Grass and lighting"
+msgstr "Gras und Licht"
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Quality", section "Grass and lighting"
+msgid "Grass distance"
+msgstr "Grasentfernung"
+
+#. Explains "Grass distance": page "Quality", section "Grass and lighting"
+msgid "How far away terrain grass is drawn. 0 removes it."
+msgstr "Bis zu welcher Entfernung Gras auf dem Gelände zu sehen ist. 0 entfernt es."
+
+#. Name of a setting: page "Quality", section "Grass and lighting"
+msgid "Grass movement"
+msgstr "Grasbewegung"
+
+#. Explains "Grass movement": page "Quality", section "Grass and lighting"
+msgid "How much grass sways while \"Reduce motion\" is on. 0 keeps it still."
+msgstr "Wie stark sich Gras bewegt, solange „Bewegung reduzieren“ an ist. Bei 0 steht es still."
+
+#. Name of a setting: page "Quality", section "Grass and lighting"
+msgid "Plain gray sky"
+msgstr "Einfarbig grauer Himmel"
+
+#. Explains "Plain gray sky": page "Quality", section "Grass and lighting"
+msgid "Replaces every sky with flat gray, also in games that bring their own."
+msgstr "Macht jeden Himmel einfach grau, auch in Spielen mit eigenem Himmel."
+
+#. Name of a setting: page "Quality", section "Grass and lighting"
+msgid "Freeze lighting updates"
+msgstr "Beleuchtung einfrieren"
+
+#. Explains "Freeze lighting updates": page "Quality", section "Grass and lighting"
+msgid "Stops older voxel lighting from updating. Faster, but shadows no longer follow changes."
+msgstr "Die ältere Voxel-Beleuchtung wird nicht mehr aktualisiert. Das ist schneller, aber Schatten passen sich nicht mehr an."
+
+#. Heading on the page "Window"
+msgid "How it opens"
+msgstr "So öffnet es"
+
+#. Name of a setting: page "Window", section "How it opens"
 msgid "Start in fullscreen"
 msgstr "Im Vollbild starten"
 
-#. Explains "Start in fullscreen": page "Graphics", section "Window"
+#. Explains "Start in fullscreen": page "Window", section "How it opens"
 msgid "Whether Roblox opens in fullscreen."
 msgstr "Ob Roblox im Vollbild öffnet."
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Window", section "How it opens"
 msgid "Start maximized"
 msgstr "Maximiert starten"
 
-#. Explains "Start maximized": page "Graphics", section "Window"
+#. Explains "Start maximized": page "Window", section "How it opens"
 msgid "Whether the window fills the desktop when Roblox opens."
 msgstr "Ob das Fenster beim Öffnen von Roblox den ganzen Desktop füllt."
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Window", section "How it opens"
 msgid "Borderless window"
 msgstr "Randloses Fenster"
 
-#. Explains "Borderless window": page "Graphics", section "Window"
+#. Explains "Borderless window": page "Window", section "How it opens"
 msgid "Fills the screen without a title bar, so switching to other windows is instant."
 msgstr "Füllt den Bildschirm ohne Titelleiste, damit du sofort zu anderen Fenstern wechseln kannst."
 
-#. Name of a setting: page "Graphics", section "Window"
-msgid "Turn off fullscreen optimizations"
-msgstr "Vollbildoptimierungen deaktivieren"
-
-#. Explains "Turn off fullscreen optimizations": page "Graphics", section "Window"
-msgid "A Windows feature that can add input delay on some PCs."
-msgstr "Eine Windows-Funktion, die auf manchen PCs die Eingabe verzögert."
-
-#. Name of a setting: page "Graphics", section "Window"
-msgid "Ignore display scaling"
-msgstr "Anzeigeskalierung ignorieren"
-
-#. Explains "Ignore display scaling": page "Graphics", section "Window"
-msgid "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower."
-msgstr "Zeichnet in der vollen Auflösung deines Bildschirms, wenn Windows auf 125% oder mehr steht. Schärfer, aber langsamer."
-
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Window", section "How it opens"
 msgid "Window size"
 msgstr "Fenstergröße"
 
-#. Explains "Window size": page "Graphics", section "Window"
+#. Explains "Window size": page "Window", section "How it opens"
 msgid "The size Roblox opens at, such as 1600x900. Leave it empty to keep Roblox's own."
 msgstr "Die Größe, in der Roblox öffnet, zum Beispiel 1600x900. Lass das Feld leer, um die von Roblox zu behalten."
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Window", section "How it opens"
 msgid "Open on screen"
 msgstr "Öffnen auf Bildschirm"
 
-#. Explains "Open on screen": page "Graphics", section "Window"
-msgid "Which screen Roblox opens on. 0 leaves it to Windows."
-msgstr "Auf welchem Bildschirm Roblox öffnet. Bei 0 entscheidet Windows."
+#. Explains "Open on screen": page "Window", section "How it opens"
+msgid "Which screen Roblox opens on."
+msgstr "Auf welchem Bildschirm Roblox öffnet."
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 1"
+msgstr "Bildschirm 1"
+
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 2"
+msgstr "Bildschirm 2"
+
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 3"
+msgstr "Bildschirm 3"
+
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 4"
+msgstr "Bildschirm 4"
+
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 5"
+msgstr "Bildschirm 5"
+
+#. Choice of "Open on screen": page "Window", section "How it opens"
+msgid "Screen 6"
+msgstr "Bildschirm 6"
+
+#. Heading on the page "Window"
+msgid "Name and picture"
+msgstr "Name und Bild"
+
+#. Name of a setting: page "Window", section "Name and picture"
 msgid "Window title"
 msgstr "Fenstertitel"
 
-#. Explains "Window title": page "Graphics", section "Window"
+#. Explains "Window title": page "Window", section "Name and picture"
 msgid "The name in Roblox's title bar and on the taskbar."
 msgstr "Der Name in der Titelleiste von Roblox und in der Taskleiste."
 
-#. Example in the empty box of "Window title": page "Graphics", section "Window"
+#. Example in the empty box of "Window title": page "Window", section "Name and picture"
 msgid "Roblox"
 msgstr "Roblox"
 
-#. Name of a setting: page "Graphics", section "Window"
+#. Name of a setting: page "Window", section "Name and picture"
 msgid "Window icon"
 msgstr "Fenstersymbol"
 
-#. Explains "Window icon": page "Graphics", section "Window"
+#. Explains "Window icon": page "Window", section "Name and picture"
 msgid "The picture on the taskbar while Roblox runs."
 msgstr "Das Bild in der Taskleiste, solange Roblox läuft."
+
+#. Heading on the page "Window"
+msgid "Display"
+msgstr "Anzeige"
+
+#. Name of a setting: page "Window", section "Display"
+msgid "Turn off fullscreen optimizations"
+msgstr "Vollbildoptimierungen deaktivieren"
+
+#. Explains "Turn off fullscreen optimizations": page "Window", section "Display"
+msgid "A Windows feature that can add input delay on some PCs."
+msgstr "Eine Windows-Funktion, die auf manchen PCs die Eingabe verzögert."
+
+#. Name of a setting: page "Window", section "Display"
+msgid "Ignore display scaling"
+msgstr "Anzeigeskalierung ignorieren"
+
+#. Explains "Ignore display scaling": page "Window", section "Display"
+msgid "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower."
+msgstr "Zeichnet in der vollen Auflösung deines Bildschirms, wenn Windows auf 125% oder mehr steht. Schärfer, aber langsamer."
 
 #. Name of a setting: page "FastFlags", section "FastFlags"
 msgid "Use FastFlags"
@@ -633,1389 +883,1434 @@ msgstr "Deine Flags"
 msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
 msgstr "Versteckte Einstellungen von Roblox. Roblox beachtet nur die auf seiner eigenen veröffentlichten Liste; Fastrap markiert den Rest als ignoriert."
 
-#. Heading on the page "Mod packs"
-msgid "Your packs"
-msgstr "Deine Packs"
+#. Heading on the page "Controls"
+msgid "Mouse and camera"
+msgstr "Maus und Kamera"
 
-#. Explains "Mod packs": page "Mod packs", section "Your packs"
-msgid "Folders of files laid over Roblox. Drag to change the order: a pack further down wins when two change the same file."
-msgstr "Ordner mit Dateien, die über Roblox gelegt werden. Zieh sie, um die Reihenfolge zu ändern: Ändern zwei dieselbe Datei, gewinnt das Pack weiter unten."
+#. Name of a setting: page "Controls", section "Mouse and camera"
+msgid "Mouse sensitivity"
+msgstr "Mausempfindlichkeit"
 
-#. Name of a setting: page "Mod packs", section "Your packs"
-#. A dialog: its title, what it says, and its buttons
-msgid "Add a mod pack"
-msgstr "Modpack hinzufügen"
+#. Explains "Mouse sensitivity": page "Controls", section "Mouse and camera"
+msgid "The camera speed in Roblox's own menu."
+msgstr "Die Kamerageschwindigkeit aus dem Roblox-Menü."
 
-#. Explains "Add a mod pack": page "Mod packs", section "Your packs"
-msgid "Takes a folder or a .zip laid out like the Roblox folder."
-msgstr "Nimmt einen Ordner oder eine .zip, die wie der Roblox-Ordner aufgebaut ist."
+#. Name of a setting: page "Controls", section "Mouse and camera"
+msgid "Shift lock"
+msgstr "Shift Lock"
 
-#. Name of a setting: page "Mod packs", section "Your packs"
-msgid "Open the mods folder"
-msgstr "Mods-Ordner öffnen"
+#. Explains "Shift lock": page "Controls", section "Mouse and camera"
+msgid "Whether Shift locks the mouse in games that allow it."
+msgstr "Ob Shift die Maus festhält, in Spielen, die das erlauben."
 
-#. Explains "Open the mods folder": page "Mod packs", section "Your packs"
-msgid "Every pack is a folder here. You can change files by hand."
-msgstr "Jedes Pack ist hier ein Ordner. Du kannst die Dateien auch von Hand ändern."
+#. Choice of "Shift lock": page "Controls", section "Mouse and camera"
+#. In the window (settings.slint)
+#. The value of a setting
+msgid "On"
+msgstr "Ein"
 
-#. Heading on the page "Mod packs"
-msgid "Single files"
-msgstr "Einzelne Dateien"
+#. Name of a setting: page "Controls", section "Mouse and camera"
+msgid "Camera"
+msgstr "Kamera"
 
-#. Name of a setting: page "Mod packs", section "Single files"
-msgid "Avatar editor room"
-msgstr "Raum im Avatar-Editor"
+#. Explains "Camera": page "Controls", section "Mouse and camera"
+msgid "How the camera follows you."
+msgstr "Wie dir die Kamera folgt."
 
-#. Explains "Avatar editor room": page "Mod packs", section "Single files"
-msgid "A .rbxl place shown behind your avatar in the Roblox app. Bring your own file, such as a copy of the old room."
-msgstr "Eine .rbxl-Datei, die in der Roblox-App hinter deinem Avatar zu sehen ist. Nimm eine eigene Datei, zum Beispiel eine Kopie des alten Raums."
+#. Choice of "Camera": page "Controls", section "Mouse and camera"
+#. Choice of "Movement": page "Controls", section "Mouse and camera"
+msgid "Roblox's default"
+msgstr "Standard von Roblox"
 
-#. Heading on the page "Launching"
-#. Example in the empty box of "Text": page "Launching", section "Launch screen"
-#. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Starting Roblox"
-msgstr "Roblox startet"
+#. Choice of "Camera": page "Controls", section "Mouse and camera"
+msgid "Classic"
+msgstr "Klassisch"
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Choice of "Camera": page "Controls", section "Mouse and camera"
+msgid "Follow"
+msgstr "Folgen"
+
+#. Choice of "Camera": page "Controls", section "Mouse and camera"
+msgid "Orbital"
+msgstr "Orbital"
+
+#. Choice of "Camera": page "Controls", section "Mouse and camera"
+msgid "Toggle"
+msgstr "Umschaltbar"
+
+#. Name of a setting: page "Controls", section "Mouse and camera"
+msgid "Movement"
+msgstr "Bewegung"
+
+#. Explains "Movement": page "Controls", section "Mouse and camera"
+msgid "Walk with the keyboard or by clicking the ground."
+msgstr "Laufen per Tastatur oder per Klick auf den Boden."
+
+#. Choice of "Movement": page "Controls", section "Mouse and camera"
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#. Choice of "Movement": page "Controls", section "Mouse and camera"
+msgid "Click to move"
+msgstr "Klicken zum Laufen"
+
+#. Name of a setting: page "Controls", section "Mouse and camera"
+msgid "Invert the camera"
+msgstr "Kamera umkehren"
+
+#. Explains "Invert the camera": page "Controls", section "Mouse and camera"
+msgid "Moving up looks down."
+msgstr "Nach oben bewegen heißt nach unten schauen."
+
+#. Heading on the page "Controls"
+msgid "Controller"
+msgstr "Controller"
+
+#. Name of a setting: page "Controls", section "Controller"
+msgid "Controller sensitivity"
+msgstr "Controller-Empfindlichkeit"
+
+#. Explains "Controller sensitivity": page "Controls", section "Controller"
+msgid "The camera speed with a controller."
+msgstr "Die Kamerageschwindigkeit mit einem Controller."
+
+#. Name of a setting: page "Controls", section "Controller"
+msgid "Vibration"
+msgstr "Vibration"
+
+#. Explains "Vibration": page "Controls", section "Controller"
+msgid "How strongly a controller shakes."
+msgstr "Wie stark ein Controller vibriert."
+
+#. Heading on the page "Controls"
+#. Name of a setting: page "Controls", section "VR"
+msgid "VR"
+msgstr "VR"
+
+#. Explains "VR": page "Controls", section "VR"
+msgid "Whether Roblox uses a headset when one is connected."
+msgstr "Ob Roblox eine VR-Brille nutzt, wenn eine angeschlossen ist."
+
+#. Name of a setting: page "Controls", section "VR"
+msgid "VR vignette"
+msgstr "VR-Vignette"
+
+#. Explains "VR vignette": page "Controls", section "VR"
+msgid "Darkens the edges while moving in VR."
+msgstr "Dunkelt die Ränder ab, wenn du dich in VR bewegst."
+
+#. Heading on the page "Controls"
+msgid "Roblox's menus"
+msgstr "Roblox-Menüs"
+
+#. Name of a setting: page "Controls", section "Roblox's menus"
+msgid "Roblox app theme"
+msgstr "Design der Roblox-App"
+
+#. Explains "Roblox app theme": page "Controls", section "Roblox's menus"
+msgid "The colors of Roblox's own menus."
+msgstr "Die Farben der Menüs von Roblox."
+
+#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
+msgid "Dark"
+msgstr "Dunkel"
+
+#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
+msgid "Light"
+msgstr "Hell"
+
+#. Name of a setting: page "Controls", section "Roblox's menus"
+msgid "Menu background"
+msgstr "Menühintergrund"
+
+#. Explains "Menu background": page "Controls", section "Roblox's menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Wie deckend der Hintergrund der Roblox-Menüs ist."
+
+#. Name of a setting: page "Controls", section "Roblox's menus"
+msgid "Reduce motion"
+msgstr "Bewegung reduzieren"
+
+#. Explains "Reduce motion": page "Controls", section "Roblox's menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "Weniger bewegte Effekte in den Menüs von Roblox."
+
+#. Name of a setting: page "Controls", section "Roblox's menus"
+msgid "Keyboard menu navigation"
+msgstr "Menüs per Tastatur bedienen"
+
+#. Explains "Keyboard menu navigation": page "Controls", section "Roblox's menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "Ob du mit der Taste \\ zu den Knöpfen auf dem Bildschirm springst."
+
+#. Heading on the page "Controls"
+msgid "On the screen in a game"
+msgstr "Im Spiel auf dem Bildschirm"
+
+#. Name of a setting: page "Controls", section "On the screen in a game"
+msgid "Show chat"
+msgstr "Chat anzeigen"
+
+#. Explains "Show chat": page "Controls", section "On the screen in a game"
+msgid "Whether the chat starts open."
+msgstr "Ob der Chat am Anfang offen ist."
+
+#. Name of a setting: page "Controls", section "On the screen in a game"
+msgid "Show the player list"
+msgstr "Spielerliste anzeigen"
+
+#. Explains "Show the player list": page "Controls", section "On the screen in a game"
+msgid "Whether the leaderboard starts open."
+msgstr "Ob die Bestenliste am Anfang offen ist."
+
+#. Name of a setting: page "Controls", section "On the screen in a game"
+msgid "Show player names"
+msgstr "Spielernamen anzeigen"
+
+#. Explains "Show player names": page "Controls", section "On the screen in a game"
+msgid "The names above characters."
+msgstr "Die Namen über den Figuren."
+
+#. Name of a setting: page "Controls", section "On the screen in a game"
+msgid "Show performance stats"
+msgstr "Leistungswerte anzeigen"
+
+#. Explains "Show performance stats": page "Controls", section "On the screen in a game"
+msgid "The bar with memory, processor and ping."
+msgstr "Die Leiste mit RAM, Prozessor und Ping."
+
+#. Heading on the page "Controls"
+msgid "Roblox's settings file"
+msgstr "Einstellungsdatei von Roblox"
+
+#. Name of a setting: page "Controls", section "Roblox's settings file"
+msgid "Stop Roblox changing these back"
+msgstr "Vor Änderungen durch Roblox schützen"
+
+#. Explains "Stop Roblox changing these back": page "Controls", section "Roblox's settings file"
+msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes."
+msgstr "Macht die Einstellungsdatei von Roblox schreibgeschützt. Was du im Roblox-Menü änderst, ist dann nach dem Schließen wieder weg."
+
+#. Heading on the page "Starting Roblox"
+msgid "Opening games"
+msgstr "Spiele öffnen"
+
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 #. In the window (welcome.slint)
 msgid "Use Fastrap for Play on roblox.com"
 msgstr "Fastrap für „Spielen“ auf roblox.com"
 
-#. Explains "Use Fastrap for Play on roblox.com": page "Launching", section "Starting Roblox"
+#. Explains "Use Fastrap for Play on roblox.com": page "Starting Roblox", section "Opening games"
 msgid "Play on roblox.com starts Roblox through Fastrap. Turning this off gives the links back to whatever had them."
 msgstr "„Spielen“ auf roblox.com startet Roblox über Fastrap. Schaltest du das aus, bekommt die Links wieder, wer sie vorher hatte."
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 msgid "Sign in through your browser"
 msgstr "Über den Browser anmelden"
 
-#. Explains "Sign in through your browser": page "Launching", section "Starting Roblox"
+#. Explains "Sign in through your browser": page "Starting Roblox", section "Opening games"
 msgid "A game you start from Fastrap opens on roblox.com first. Press Play there, and Roblox is signed in with your browser's account. Fastrap never sees your login."
 msgstr "Ein Spiel, das du aus Fastrap startest, öffnet sich zuerst auf roblox.com. Drück dort auf „Spielen“, und Roblox ist mit dem Konto aus deinem Browser angemeldet. Fastrap sieht deine Anmeldedaten nie."
 
-#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+#. Choice of "Sign in through your browser": page "Starting Roblox", section "Opening games"
 msgid "When signed out"
 msgstr "Wenn abgemeldet"
 
-#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
+#. Choice of "Sign in through your browser": page "Starting Roblox", section "Opening games"
 msgid "Always"
 msgstr "Immer"
 
-#. Choice of "Sign in through your browser": page "Launching", section "Starting Roblox"
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
+#. Choice of "Sign in through your browser": page "Starting Roblox", section "Opening games"
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
 msgid "Never"
 msgstr "Nie"
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 msgid "Ask before leaving a game"
 msgstr "Vor dem Verlassen eines Spiels fragen"
 
-#. Explains "Ask before leaving a game": page "Launching", section "Starting Roblox"
+#. Explains "Ask before leaving a game": page "Starting Roblox", section "Opening games"
 msgid "Warns you when opening another game would close the one you are in."
 msgstr "Warnt dich, wenn ein anderes Spiel das schließen würde, in dem du gerade bist."
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 msgid "After pressing Start Roblox"
 msgstr "Nach „Roblox starten“"
 
-#. Explains "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. Explains "After pressing Start Roblox": page "Starting Roblox", section "Opening games"
 msgid "What this window does."
 msgstr "Was dieses Fenster dann macht."
 
-#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. Choice of "After pressing Start Roblox": page "Starting Roblox", section "Opening games"
 msgid "Stay open"
 msgstr "Offen bleiben"
 
-#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. Choice of "After pressing Start Roblox": page "Starting Roblox", section "Opening games"
 msgid "Minimize"
 msgstr "Minimieren"
 
-#. Choice of "After pressing Start Roblox": page "Launching", section "Starting Roblox"
+#. Choice of "After pressing Start Roblox": page "Starting Roblox", section "Opening games"
 #. In the window (lists.slint)
 #. A dialog: its title, what it says, and its buttons
 msgid "Close"
 msgstr "Schließen"
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 msgid "Use the website's language"
 msgstr "Sprache der Website verwenden"
 
-#. Explains "Use the website's language": page "Launching", section "Starting Roblox"
+#. Explains "Use the website's language": page "Starting Roblox", section "Opening games"
 msgid "Starts Roblox in the language of roblox.com, also when Roblox does not officially support it."
 msgstr "Startet Roblox in der Sprache von roblox.com, auch wenn Roblox sie nicht offiziell unterstützt."
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Opening games"
 msgid "Keep Roblox in the background"
 msgstr "Roblox im Hintergrund lassen"
 
-#. Explains "Keep Roblox in the background": page "Launching", section "Starting Roblox"
+#. Explains "Keep Roblox in the background": page "Starting Roblox", section "Opening games"
 msgid "Whether Roblox starts with Windows and stays in the tray."
 msgstr "Ob Roblox mit Windows startet und neben der Uhr weiterläuft."
 
-#. Name of a setting: page "Launching", section "Starting Roblox"
-msgid "Roblox app theme"
-msgstr "Design der Roblox-App"
-
-#. Explains "Roblox app theme": page "Launching", section "Starting Roblox"
-msgid "The colors of Roblox's own menus."
-msgstr "Die Farben der Menüs von Roblox."
-
-#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
-msgid "Dark"
-msgstr "Dunkel"
-
-#. Choice of "Roblox app theme": page "Launching", section "Starting Roblox"
-msgid "Light"
-msgstr "Hell"
-
-#. Heading on the page "Launching"
-#. Name of a setting: page "Launching", section "Launch screen"
-#. What an overlay or launch screen setting belongs to, as in "Overlay: Size"
-msgid "Launch screen"
-msgstr "Startbildschirm"
-
-#. Explains "Launch screen": page "Launching", section "Launch screen"
-msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
-msgstr "Das siehst du, während Roblox startet. Wähl einen Stil aus und ändere dann unten, was du willst."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. A button beside a setting
-msgid "Try it"
-msgstr "Ausprobieren"
-
-#. Explains "Try it": page "Launching", section "Launch screen"
-msgid "Shows the launch screen for a few seconds without starting Roblox."
-msgstr "Zeigt den Startbildschirm ein paar Sekunden lang, ohne Roblox zu starten."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Overlay", section "Style"
-msgid "Shape"
-msgstr "Form"
-
-#. Explains "Shape": page "Launching", section "Launch screen"
-msgid "The layout of the launch screen."
-msgstr "Der Aufbau des Startbildschirms."
-
-#. Choice of "Shape": page "Launching", section "Launch screen"
-#. Choice of "Shape": page "Overlay", section "Style"
-#. The name of a launch screen style
-msgid "Card"
-msgstr "Kachel"
-
-#. Choice of "Shape": page "Launching", section "Launch screen"
-#. The name of a launch screen style
-msgid "Strip"
-msgstr "Streifen"
-
-#. Choice of "Shape": page "Launching", section "Launch screen"
-#. The name of a launch screen style
-msgid "Poster"
-msgstr "Poster"
-
-#. Choice of "Shape": page "Launching", section "Launch screen"
-msgid "Whole screen"
-msgstr "Ganzer Bildschirm"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Overlay", section "Style"
-msgid "Place"
-msgstr "Position"
-
-#. Explains "Place": page "Launching", section "Launch screen"
-msgid "Where it appears."
-msgstr "Wo er erscheint."
-
-#. Choice of "Place": page "Launching", section "Launch screen"
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Center"
-msgstr "Mitte"
-
-#. Choice of "Place": page "Launching", section "Launch screen"
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Top"
-msgstr "Oben"
-
-#. Choice of "Place": page "Launching", section "Launch screen"
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Bottom"
-msgstr "Unten"
-
-#. Choice of "Place": page "Launching", section "Launch screen"
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Bottom left"
-msgstr "Unten links"
-
-#. Choice of "Place": page "Launching", section "Launch screen"
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Bottom right"
-msgstr "Unten rechts"
-
-#. Explains "Size": page "Launching", section "Launch screen"
-#. Explains "Size": page "Overlay", section "Style"
-msgid "How large it is."
-msgstr "Die Größe auf dem Bildschirm."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Text"
-msgstr "Text"
-
-#. Explains "Text": page "Launching", section "Launch screen"
-msgid "Write {game} where the game's name should go."
-msgstr "Schreib {game} dorthin, wo der Name des Spiels stehen soll."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Show the text"
-msgstr "Text anzeigen"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Show what is happening"
-msgstr "Status anzeigen"
-
-#. Explains "Show what is happening": page "Launching", section "Launch screen"
-msgid "The line under the text, such as \"Downloading\"."
-msgstr "Die Zeile unter dem Text, zum Beispiel „Roblox wird heruntergeladen“."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Show the percentage"
-msgstr "Prozent anzeigen"
-
-#. Explains "Show the percentage": page "Launching", section "Launch screen"
-msgid "Only appears while something is being downloaded."
-msgstr "Erscheint nur, während etwas heruntergeladen wird."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Show a Cancel button"
-msgstr "Abbrechen-Knopf anzeigen"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Show a logo"
-msgstr "Logo anzeigen"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Logo"
-msgstr "Logo"
-
-#. Explains "Logo": page "Launching", section "Launch screen"
-msgid "Your own picture instead of Fastrap's."
-msgstr "Dein eigenes Bild statt dem von Fastrap."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Progress"
-msgstr "Fortschritt"
-
-#. Explains "Progress": page "Launching", section "Launch screen"
-msgid "How progress is drawn."
-msgstr "Wie der Fortschritt gezeigt wird."
-
-#. Choice of "Progress": page "Launching", section "Launch screen"
-#. The name of an overlay style
-msgid "Bar"
-msgstr "Balken"
-
-#. Choice of "Progress": page "Launching", section "Launch screen"
-msgid "Edge"
-msgstr "Rand"
-
-#. Choice of "Progress": page "Launching", section "Launch screen"
-#. A sound, cursor, sky or font to choose
-msgid "Ring"
-msgstr "Ring"
-
-#. Choice of "Progress": page "Launching", section "Launch screen"
-msgid "Dots"
-msgstr "Punkte"
-
-#. Choice of "Progress": page "Launching", section "Launch screen"
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-#. The value of a setting
-msgid "None"
-msgstr "Keine"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Background picture"
-msgstr "Hintergrundbild"
-
-#. Explains "Background picture": page "Launching", section "Launch screen"
-msgid "Fills the launch screen behind the text."
-msgstr "Füllt den Startbildschirm hinter dem Text."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Darken the picture"
-msgstr "Bild abdunkeln"
-
-#. Explains "Darken the picture": page "Launching", section "Launch screen"
-msgid "Keeps the text readable on a busy picture."
-msgstr "So bleibt der Text auch auf einem unruhigen Bild lesbar."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Background"
-msgstr "Hintergrund"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Text color"
-msgstr "Textfarbe"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Quiet text color"
-msgstr "Farbe für dezenten Text"
-
-#. Explains "Quiet text color": page "Launching", section "Launch screen"
-msgid "Used for the status line."
-msgstr "Für die Statuszeile."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Progress color"
-msgstr "Fortschrittsfarbe"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Empty progress color"
-msgstr "Farbe für den leeren Teil"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Corner radius"
-msgstr "Eckenradius"
-
-#. Explains "Corner radius": page "Launching", section "Launch screen"
-#. Explains "Overlay corners": page "Overlay", section "Colors and text"
-#. Explains "Corner radius": page "Fastrap's look", section "Size and shape"
-msgid "0 makes square corners."
-msgstr "Bei 0 sind die Ecken nicht abgerundet."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Border"
-msgstr "Rahmen"
-
-#. Explains "Border": page "Launching", section "Launch screen"
-msgid "A thin line around the launch screen."
-msgstr "Eine dünne Linie um den Startbildschirm."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Launch screen font"
-msgstr "Schriftart"
-
-#. Explains "Launch screen font": page "Launching", section "Launch screen"
-#. Explains "Window font": page "Fastrap's look", section "Size and shape"
-msgid "Any font installed in Windows."
-msgstr "Jede Schriftart, die in Windows installiert ist."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Keep it above other windows"
-msgstr "Immer im Vordergrund"
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Only when downloading"
-msgstr "Nur beim Herunterladen"
-
-#. Explains "Only when downloading": page "Launching", section "Launch screen"
-msgid "Skips the launch screen when Roblox is already up to date."
-msgstr "Überspringt den Startbildschirm, wenn Roblox schon aktuell ist."
-
-#. Name of a setting: page "Launching", section "Launch screen"
-msgid "Save as your own style"
-msgstr "Als eigenen Stil speichern"
-
-#. Explains "Save as your own style": page "Launching", section "Launch screen"
-msgid "Adds the launch screen as it is now to the styles above."
-msgstr "Fügt den Startbildschirm, wie er jetzt ist, zu den Stilen oben hinzu."
-
-#. Heading on the page "Launching"
+#. Heading on the page "Starting Roblox"
 msgid "Shortcuts"
 msgstr "Verknüpfungen"
 
-#. Name of a setting: page "Launching", section "Shortcuts"
+#. Name of a setting: page "Starting Roblox", section "Shortcuts"
 msgid "Put Fastrap on the desktop"
 msgstr "Fastrap auf den Desktop"
 
-#. Explains "Put Fastrap on the desktop": page "Launching", section "Shortcuts"
-#. Explains "Put Fastrap in the Start menu": page "Launching", section "Shortcuts"
+#. Explains "Put Fastrap on the desktop": page "Starting Roblox", section "Shortcuts"
+#. Explains "Put Fastrap in the Start menu": page "Starting Roblox", section "Shortcuts"
 msgid "Opens these settings."
 msgstr "Öffnet diese Einstellungen."
 
-#. Name of a setting: page "Launching", section "Shortcuts"
+#. Name of a setting: page "Starting Roblox", section "Shortcuts"
 msgid "Put Fastrap in the Start menu"
 msgstr "Fastrap ins Startmenü"
 
-#. Name of a setting: page "Launching", section "Shortcuts"
+#. Name of a setting: page "Starting Roblox", section "Shortcuts"
 msgid "Make a Roblox shortcut"
 msgstr "Roblox-Verknüpfung erstellen"
 
-#. Explains "Make a Roblox shortcut": page "Launching", section "Shortcuts"
+#. Explains "Make a Roblox shortcut": page "Starting Roblox", section "Shortcuts"
 msgid "Starts the Roblox app through Fastrap, from the desktop."
 msgstr "Startet die Roblox-App über Fastrap, direkt vom Desktop."
 
-#. Name of a setting: page "Launching", section "Shortcuts"
+#. Name of a setting: page "Starting Roblox", section "Shortcuts"
 #. A dialog: its title, what it says, and its buttons
 msgid "Make a shortcut to a game"
 msgstr "Verknüpfung zu einem Spiel erstellen"
 
-#. Explains "Make a shortcut to a game": page "Launching", section "Shortcuts"
+#. Explains "Make a shortcut to a game": page "Starting Roblox", section "Shortcuts"
 msgid "Paste a game's link and get an icon on the desktop that opens it straight away."
 msgstr "Füg den Link eines Spiels ein, und du bekommst ein Symbol auf dem Desktop, das es direkt öffnet."
 
-#. Name of a setting: page "Launching", section "Shortcuts"
+#. Name of a setting: page "Starting Roblox", section "Shortcuts"
 msgid "Save Fastrap's icons"
 msgstr "Symbole von Fastrap speichern"
 
-#. Explains "Save Fastrap's icons": page "Launching", section "Shortcuts"
+#. Explains "Save Fastrap's icons": page "Starting Roblox", section "Shortcuts"
 msgid "Writes the icons as .ico files, to use on your own shortcuts."
 msgstr "Speichert die Symbole als .ico-Dateien, für deine eigenen Verknüpfungen."
 
-#. Heading on the page "Overlay"
-msgid "In the game"
-msgstr "Im Spiel"
+#. Heading on the page "Starting Roblox"
+#. Name of a setting: page "Starting Roblox", section "Open with Roblox"
+msgid "Open with Roblox"
+msgstr "Mit Roblox starten"
 
-#. Name of a setting: page "Overlay", section "In the game"
+#. Explains "Open with Roblox": page "Starting Roblox", section "Open with Roblox"
+msgid "Programs that start with Roblox, and can close with it."
+msgstr "Programme, die mit Roblox starten und sich auch mit ihm schließen können."
+
+#. Explains "Launch screen": page "Launch screen", section "Launch screen"
+msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
+msgstr "Das siehst du, während Roblox startet. Wähl einen Stil aus und ändere dann unten, was du willst."
+
+#. Name of a setting: page "Launch screen", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "Ausprobieren"
+
+#. Explains "Try it": page "Launch screen", section "Launch screen"
+msgid "Shows the launch screen for a few seconds without starting Roblox."
+msgstr "Zeigt den Startbildschirm ein paar Sekunden lang, ohne Roblox zu starten."
+
+#. Name of a setting: page "Launch screen", section "Launch screen"
+msgid "Save as your own style"
+msgstr "Als eigenen Stil speichern"
+
+#. Explains "Save as your own style": page "Launch screen", section "Launch screen"
+msgid "Adds the launch screen as it is now to the styles above."
+msgstr "Fügt den Startbildschirm, wie er jetzt ist, zu den Stilen oben hinzu."
+
+#. Heading on the page "Launch screen"
+msgid "Size and place"
+msgstr "Größe und Position"
+
+#. Explains "Shape": page "Launch screen", section "Size and place"
+msgid "The layout of the launch screen."
+msgstr "Der Aufbau des Startbildschirms."
+
+#. Choice of "Shape": page "Launch screen", section "Size and place"
+#. Choice of "Shape": page "Style", section "Shape and font"
+#. The name of a launch screen style
+msgid "Card"
+msgstr "Kachel"
+
+#. Choice of "Shape": page "Launch screen", section "Size and place"
+#. The name of a launch screen style
+msgid "Strip"
+msgstr "Streifen"
+
+#. Choice of "Shape": page "Launch screen", section "Size and place"
+#. The name of a launch screen style
+msgid "Poster"
+msgstr "Poster"
+
+#. Choice of "Shape": page "Launch screen", section "Size and place"
+msgid "Whole screen"
+msgstr "Ganzer Bildschirm"
+
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+#. Name of a setting: page "Style", section "Place"
+msgid "Place"
+msgstr "Position"
+
+#. Explains "Place": page "Launch screen", section "Size and place"
+msgid "Where it appears."
+msgstr "Wo er erscheint."
+
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Center"
+msgstr "Mitte"
+
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Top"
+msgstr "Oben"
+
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom"
+msgstr "Unten"
+
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom left"
+msgstr "Unten links"
+
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom right"
+msgstr "Unten rechts"
+
+#. Explains "Size": page "Launch screen", section "Size and place"
+#. Explains "Size": page "Style", section "Size"
+msgid "How large it is."
+msgstr "Die Größe auf dem Bildschirm."
+
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Name of a setting: page "Style", section "Shape and font"
+#. Name of a setting: page "Look", section "Size and shape"
+msgid "Corner radius"
+msgstr "Eckenradius"
+
+#. Explains "Corner radius": page "Launch screen", section "Size and place"
+#. Explains "Corner radius": page "Style", section "Shape and font"
+#. Explains "Corner radius": page "Look", section "Size and shape"
+msgid "0 makes square corners."
+msgstr "Bei 0 sind die Ecken nicht abgerundet."
+
+#. Name of a setting: page "Launch screen", section "Size and place"
+msgid "Border"
+msgstr "Rahmen"
+
+#. Explains "Border": page "Launch screen", section "Size and place"
+msgid "A thin line around the launch screen."
+msgstr "Eine dünne Linie um den Startbildschirm."
+
+#. Heading on the page "Launch screen"
+msgid "Colors and picture"
+msgstr "Farben und Bild"
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+#. Name of a setting: page "Style", section "Colors"
+#. Name of a setting: page "Look", section "Colors"
+msgid "Background"
+msgstr "Hintergrund"
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Text color"
+msgstr "Textfarbe"
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Quiet text color"
+msgstr "Farbe für dezenten Text"
+
+#. Explains "Quiet text color": page "Launch screen", section "Colors and picture"
+msgid "Used for the status line."
+msgstr "Für die Statuszeile."
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Progress color"
+msgstr "Fortschrittsfarbe"
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Empty bar color"
+msgstr "Farbe des leeren Balkens"
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Background picture"
+msgstr "Hintergrundbild"
+
+#. Explains "Background picture": page "Launch screen", section "Colors and picture"
+msgid "Fills the launch screen behind the text."
+msgstr "Füllt den Startbildschirm hinter dem Text."
+
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Darken the picture"
+msgstr "Bild abdunkeln"
+
+#. Explains "Darken the picture": page "Launch screen", section "Colors and picture"
+msgid "Keeps the text readable on a busy picture."
+msgstr "So bleibt der Text auch auf einem unruhigen Bild lesbar."
+
+#. Heading on the page "Launch screen"
+msgid "When it shows"
+msgstr "Wann er erscheint"
+
+#. Name of a setting: page "Launch screen", section "When it shows"
+msgid "Only when downloading"
+msgstr "Nur beim Herunterladen"
+
+#. Explains "Only when downloading": page "Launch screen", section "When it shows"
+msgid "Skips the launch screen when Roblox is already up to date."
+msgstr "Überspringt den Startbildschirm, wenn Roblox schon aktuell ist."
+
+#. Name of a setting: page "Launch screen", section "When it shows"
+msgid "Keep it above other windows"
+msgstr "Immer im Vordergrund"
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+#. Name of a setting: page "Look", section "Colors"
+msgid "Text"
+msgstr "Text"
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What is happening"
+msgstr "Was gerade passiert"
+
+#. Explains "What is happening": page "Launch screen", section "What it shows"
+msgid "The line under the text, such as \"Downloading\"."
+msgstr "Die Zeile unter dem Text, zum Beispiel „Roblox wird heruntergeladen“."
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Percentage"
+msgstr "Prozentzahl"
+
+#. Explains "Percentage": page "Launch screen", section "What it shows"
+msgid "Only appears while something is being downloaded."
+msgstr "Erscheint nur, während etwas heruntergeladen wird."
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Cancel button"
+msgstr "Abbrechen-Knopf"
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo"
+msgstr "Logo"
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What the text says"
+msgstr "Was der Text sagt"
+
+#. Explains "What the text says": page "Launch screen", section "What it shows"
+msgid "Write {game} where the game's name should go."
+msgstr "Schreib {game} dorthin, wo der Name des Spiels stehen soll."
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo picture"
+msgstr "Bild des Logos"
+
+#. Explains "Logo picture": page "Launch screen", section "What it shows"
+msgid "Your own picture instead of Fastrap's."
+msgstr "Dein eigenes Bild statt dem von Fastrap."
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Progress"
+msgstr "Fortschritt"
+
+#. Explains "Progress": page "Launch screen", section "What it shows"
+msgid "How progress is drawn."
+msgstr "Wie der Fortschritt gezeigt wird."
+
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "Balken"
+
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+msgid "Edge"
+msgstr "Rand"
+
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. A sound, cursor, sky or font to choose
+msgid "Ring"
+msgstr "Ring"
+
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+msgid "Dots"
+msgstr "Punkte"
+
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+#. The value of a setting
+msgid "None"
+msgstr "Keine"
+
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Launch screen font"
+msgstr "Schriftart"
+
+#. Explains "Launch screen font": page "Launch screen", section "What it shows"
+#. Explains "Window font": page "Look", section "Size and shape"
+msgid "Any font installed in Windows."
+msgstr "Jede Schriftart, die in Windows installiert ist."
+
+#. Heading on the page "Updates and files"
+msgid "Updates"
+msgstr "Updates"
+
+#. Name of a setting: page "Updates and files", section "Updates"
+msgid "Keep Roblox up to date"
+msgstr "Roblox aktuell halten"
+
+#. Explains "Keep Roblox up to date": page "Updates and files", section "Updates"
+msgid "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it."
+msgstr "Lädt neue Versionen vor dem Start herunter. Ist das aus, behält Fastrap deine Version, solange Roblox sie akzeptiert."
+
+#. Name of a setting: page "Updates and files", section "Updates"
+msgid "Get new versions ahead of time"
+msgstr "Neue Versionen im Voraus laden"
+
+#. Explains "Get new versions ahead of time": page "Updates and files", section "Updates"
+msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
+msgstr "Lädt eine neue Roblox-Version herunter, wenn du aufhörst zu spielen oder solange Fastrap offen ist. So musst du beim Start eines Spiels nicht darauf warten."
+
+#. Name of a setting: page "Updates and files", section "Updates"
+msgid "Check for a new version"
+msgstr "Nach neuer Version suchen"
+
+#. Name of a setting: page "Updates and files", section "Updates"
+msgid "Channel"
+msgstr "Kanal"
+
+#. Explains "Channel": page "Updates and files", section "Updates"
+msgid "Keep production unless you know you need another. Test channels can be broken."
+msgstr "Bleib bei production, außer du weißt, dass du einen anderen brauchst. Auf Testkanälen kann etwas kaputt sein."
+
+#. Example in the empty box of "Channel": page "Updates and files", section "Updates"
+msgid "production"
+msgstr "production"
+
+#. Name of a setting: page "Updates and files", section "Updates"
+msgid "When the website asks for another channel"
+msgstr "Wenn die Website einen anderen Kanal will"
+
+#. Explains "When the website asks for another channel": page "Updates and files", section "Updates"
+msgid "Roblox sometimes sends people to a test channel through the Play button."
+msgstr "Roblox schickt Leute über den Spielen-Knopf manchmal auf einen Testkanal."
+
+#. Choice of "When the website asks for another channel": page "Updates and files", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Stay on mine"
+msgstr "Meinen behalten"
+
+#. Choice of "When the website asks for another channel": page "Updates and files", section "Updates"
+msgid "Ask me"
+msgstr "Nachfragen"
+
+#. Choice of "When the website asks for another channel": page "Updates and files", section "Updates"
+#. The launch screen: a question or a failure
+msgid "Switch"
+msgstr "Wechseln"
+
+#. Heading on the page "Updates and files"
+#. Heading on the page "General"
+msgid "Files"
+msgstr "Dateien"
+
+#. Name of a setting: page "Updates and files", section "Files"
+#. A dialog: its title, what it says, and its buttons
+msgid "Reinstall Roblox"
+msgstr "Roblox neu installieren"
+
+#. Explains "Reinstall Roblox": page "Updates and files", section "Files"
+msgid "Downloads every file again. Your settings and mod packs stay."
+msgstr "Lädt alle Dateien noch einmal herunter. Deine Einstellungen und Modpacks bleiben."
+
+#. Name of a setting: page "Updates and files", section "Files"
+msgid "Open Roblox's folder"
+msgstr "Roblox-Ordner öffnen"
+
+#. Explains "Open Roblox's folder": page "Updates and files", section "Files"
+msgid "Mod packs belong in the mods folder instead: this one is replaced on every update."
+msgstr "Modpacks gehören stattdessen in den Mods-Ordner: Dieser hier wird bei jedem Update ersetzt."
+
+#. Name of a setting: page "Updates and files", section "Files"
+msgid "Windows' compatibility options"
+msgstr "Kompatibilitätsoptionen von Windows"
+
+#. Explains "Windows' compatibility options": page "Updates and files", section "Files"
+msgid "Opens the properties of Roblox's program."
+msgstr "Öffnet die Eigenschaften des Roblox-Programms."
+
+#. Heading on the page "Updates and files"
+msgid "Cleaning up"
+msgstr "Aufräumen"
+
+#. Name of a setting: page "Updates and files", section "Cleaning up"
+msgid "Delete old files after"
+msgstr "Alte Dateien löschen nach"
+
+#. Explains "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "Runs quietly after Roblox has closed."
+msgstr "Läuft unbemerkt, nachdem Roblox geschlossen wurde."
+
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "1 day"
+msgstr "1 Tag"
+
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "1 week"
+msgstr "1 Woche"
+
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "2 weeks"
+msgstr "2 Wochen"
+
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "1 month"
+msgstr "1 Monat"
+
+#. Choice of "Delete old files after": page "Updates and files", section "Cleaning up"
+msgid "2 months"
+msgstr "2 Monaten"
+
+#. Name of a setting: page "Updates and files", section "Cleaning up"
+msgid "Delete Roblox's logs"
+msgstr "Roblox-Logs löschen"
+
+#. Name of a setting: page "Updates and files", section "Cleaning up"
+msgid "Delete Roblox's download cache"
+msgstr "Download-Cache von Roblox löschen"
+
+#. Explains "Delete Roblox's download cache": page "Updates and files", section "Cleaning up"
+msgid "Games load a little slower the first time after this."
+msgstr "Spiele laden danach beim ersten Mal etwas langsamer."
+
+#. Name of a setting: page "Updates and files", section "Cleaning up"
+msgid "Delete Fastrap's cache"
+msgstr "Fastrap-Cache löschen"
+
+#. Explains "Delete Fastrap's cache": page "Updates and files", section "Cleaning up"
+msgid "Icons and drawn skies. They are made again when needed."
+msgstr "Symbole und gezeichnete Himmel. Sie werden bei Bedarf neu erstellt."
+
+#. Name of a setting: page "Updates and files", section "Cleaning up"
+msgid "Clean up now"
+msgstr "Jetzt aufräumen"
+
+#. Explains "Clean up now": page "Updates and files", section "Cleaning up"
+msgid "Deletes the kinds of files chosen above, whatever their age."
+msgstr "Löscht die oben gewählten Arten von Dateien, egal wie alt sie sind."
+
+#. Name of a setting: page "What it shows", section "What it shows"
 msgid "Show the overlay"
 msgstr "Overlay anzeigen"
 
-#. Explains "Show the overlay": page "Overlay", section "In the game"
+#. Explains "Show the overlay": page "What it shows", section "What it shows"
 msgid "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox."
 msgstr "FPS, Ping und der Standort des Servers, direkt über dem Spiel. Windows zählt die Frames und Fastrap legt nur ein Fenster darüber, Roblox wird also nicht angefasst."
 
-#. Name of a setting: page "Overlay", section "In the game"
-msgid "Key to show and hide it"
-msgstr "Taste zum Ein- und Ausblenden"
-
-#. Explains "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Works while Roblox is in front. The game does not see this key."
-msgstr "Funktioniert, solange Roblox im Vordergrund ist. Das Spiel bekommt von der Taste nichts mit."
-
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Insert"
-msgstr "Einfg"
-
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Shift + F6"
-msgstr "Shift + F6"
-
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Shift + F8"
-msgstr "Shift + F8"
-
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Ctrl + F8"
-msgstr "Strg + F8"
-
-#. Choice of "Key to show and hide it": page "Overlay", section "In the game"
-msgid "Alt + F8"
-msgstr "Alt + F8"
-
-#. Name of a setting: page "Overlay", section "In the game"
-msgid "Leave it out of recordings"
-msgstr "In Aufnahmen verstecken"
-
-#. Explains "Leave it out of recordings": page "Overlay", section "In the game"
-msgid "You see the overlay, but screenshots, recordings and streams do not."
-msgstr "Du siehst das Overlay, aber auf Screenshots, in Aufnahmen und in Streams fehlt es."
-
-#. Name of a setting: page "Overlay", section "In the game"
+#. Name of a setting: page "What it shows", section "What it shows"
 msgid "Allow frame counting"
 msgstr "Zählen der Frames erlauben"
 
-#. Explains "Allow frame counting": page "Overlay", section "In the game"
+#. Explains "Allow frame counting": page "What it shows", section "What it shows"
 msgid "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows."
 msgstr "Windows lässt nur manche Konten die Frames anderer Programme zählen. Dafür wird einmal ein Administrator gefragt, danach gilt es ab deiner nächsten Anmeldung bei Windows."
 
-#. Heading on the page "Overlay"
-msgid "Style"
-msgstr "Stil"
+#. Heading on the page "What it shows"
+msgid "On the overlay"
+msgstr "Im Overlay"
 
-#. Name of a setting: page "Overlay", section "Style"
-msgid "Overlay style"
-msgstr "Overlay-Stil"
-
-#. Explains "Overlay style": page "Overlay", section "Style"
-msgid "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview."
-msgstr "So sieht das Overlay aus. Wähl einen Stil aus und ändere dann unten, was du willst. Du kannst es auch in der Vorschau verschieben."
-
-#. Explains "Shape": page "Overlay", section "Style"
-msgid "A card, one line, or text without a background."
-msgstr "Eine Kachel, eine Zeile oder Text ohne Hintergrund."
-
-#. Choice of "Shape": page "Overlay", section "Style"
-msgid "One line"
-msgstr "Eine Zeile"
-
-#. Choice of "Shape": page "Overlay", section "Style"
-msgid "Text only"
-msgstr "Nur Text"
-
-#. Explains "Place": page "Overlay", section "Style"
-msgid "Where it sits in the game. Drag it in the preview to put it anywhere."
-msgstr "Wo es im Spiel sitzt. Zieh es in der Vorschau an jede beliebige Stelle."
-
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Top left"
-msgstr "Oben links"
-
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Top right"
-msgstr "Oben rechts"
-
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Left"
-msgstr "Links"
-
-#. Choice of "Place": page "Overlay", section "Style"
-msgid "Right"
-msgstr "Rechts"
-
-#. Name of a setting: page "Overlay", section "Style"
-msgid "Distance from the edge"
-msgstr "Abstand vom Rand"
-
-#. Heading on the page "Overlay"
-msgid "What it shows"
-msgstr "Was es zeigt"
-
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. In the window (tools.slint)
 #. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
 msgid "FPS"
 msgstr "FPS"
 
-#. Explains "FPS": page "Overlay", section "What it shows"
+#. Explains "FPS": page "What it shows", section "On the overlay"
 msgid "How many frames Roblox drew in the last second."
 msgstr "Wie viele Frames Roblox in der letzten Sekunde gezeichnet hat."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 msgid "Frame graph"
 msgstr "Frame-Graph"
 
-#. Explains "Frame graph": page "Overlay", section "What it shows"
+#. Explains "Frame graph": page "What it shows", section "On the overlay"
 msgid "A line of how long the slowest frames took. Peaks are the stutters you feel."
 msgstr "Eine Linie, die zeigt, wie lange die langsamsten Frames gedauert haben. Spitzen sind die Ruckler, die du spürst."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. In the window (tools.slint)
 #. A label in the overlay in the game. It has to be short
 msgid "1% low"
 msgstr "1% Low"
 
-#. Explains "1% low": page "Overlay", section "What it shows"
+#. Explains "1% low": page "What it shows", section "On the overlay"
 msgid "FPS during the slowest hundredth of the frames. Close to the FPS means it runs smoothly."
 msgstr "Die FPS im langsamsten Hundertstel der Frames. Liegt der Wert nah an den FPS, läuft es flüssig."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. A label in the overlay in the game. It has to be short
 msgid "Frame time"
 msgstr "Frametime"
 
-#. Explains "Frame time": page "Overlay", section "What it shows"
+#. Explains "Frame time": page "What it shows", section "On the overlay"
 msgid "How many milliseconds one frame takes."
 msgstr "Wie viele Millisekunden ein Frame braucht."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. In the window (tools.slint)
 #. A label in the overlay in the game. It has to be short
 msgid "Ping"
 msgstr "Ping"
 
-#. Explains "Ping": page "Overlay", section "What it shows"
+#. Explains "Ping": page "What it shows", section "On the overlay"
 msgid "The time to Roblox's data center and back. Roblox's own number adds the game's work on top."
 msgstr "Die Zeit bis zum Rechenzentrum von Roblox und zurück. In der Zahl von Roblox steckt noch die Arbeit des Spiels mit drin."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. A label in the overlay in the game. It has to be short
 msgid "Lost pings"
 msgstr "Pingverlust"
 
-#. Explains "Lost pings": page "Overlay", section "What it shows"
+#. Explains "Lost pings": page "What it shows", section "On the overlay"
 msgid "The share of pings that did not come back in the last minute. Anything above 0 can feel like rubber-banding."
 msgstr "Der Anteil der Pings, die in der letzten Minute nicht zurückkamen. Alles über 0 kann dazu führen, dass du im Spiel zurückspringst."
 
-#. Name of a setting: page "Overlay", section "What it shows"
-msgid "Server's city"
-msgstr "Stadt des Servers"
-
-#. Explains "Server's city": page "Overlay", section "What it shows"
-msgid "Looks the server's address up at ipinfo.io."
-msgstr "Schlägt die Adresse des Servers bei ipinfo.io nach."
-
-#. Name of a setting: page "Overlay", section "What it shows"
-msgid "Map"
-msgstr "Karte"
-
-#. Explains "Map": page "Overlay", section "What it shows"
-msgid "A small map with a dot where the server is. Only in the card."
-msgstr "Eine kleine Karte mit einem Punkt, wo der Server steht. Nur in der Form „Kachel“."
-
-#. Name of a setting: page "Overlay", section "What it shows"
-msgid "Age of the server"
-msgstr "Alter des Servers"
-
-#. Explains "Age of the server": page "Overlay", section "What it shows"
-msgid "How long the server has been running. Old servers can be slower."
-msgstr "Wie lange der Server schon läuft. Alte Server können langsamer sein."
-
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 msgid "Time played"
 msgstr "Spielzeit"
 
-#. Explains "Time played": page "Overlay", section "What it shows"
+#. Explains "Time played": page "What it shows", section "On the overlay"
 msgid "Since you joined the game."
 msgstr "Seit du dem Spiel beigetreten bist."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
+#. A label in the overlay in the game. It has to be short
+msgid "Server age"
+msgstr "Serveralter"
+
+#. Explains "Server age": page "What it shows", section "On the overlay"
+msgid "How long the server has been running. Old servers can be slower."
+msgstr "Wie lange der Server schon läuft. Alte Server können langsamer sein."
+
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. A label in the overlay in the game. It has to be short
 msgid "Clock"
 msgstr "Uhrzeit"
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Explains "Clock": page "What it shows", section "On the overlay"
+msgid "The time on this PC."
+msgstr "Die Uhrzeit auf diesem PC."
+
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. A label in the overlay in the game. It has to be short
 msgid "Processor"
 msgstr "Prozessor"
 
-#. Explains "Processor": page "Overlay", section "What it shows"
+#. Explains "Processor": page "What it shows", section "On the overlay"
 msgid "How busy the whole PC's processor is."
 msgstr "Wie stark der Prozessor des ganzen PCs ausgelastet ist."
 
-#. Name of a setting: page "Overlay", section "What it shows"
+#. Name of a setting: page "What it shows", section "On the overlay"
 #. A label in the overlay in the game. It has to be short
 msgid "Memory"
 msgstr "RAM"
 
-#. Explains "Memory": page "Overlay", section "What it shows"
+#. Explains "Memory": page "What it shows", section "On the overlay"
 msgid "How much memory Roblox uses."
 msgstr "Wie viel Arbeitsspeicher Roblox nutzt."
 
-#. Heading on the page "Overlay"
-msgid "Colors and text"
-msgstr "Farben und Text"
+#. Name of a setting: page "What it shows", section "On the overlay"
+msgid "What comes first"
+msgstr "Was zuerst kommt"
 
-#. Name of a setting: page "Overlay", section "Colors and text"
+#. Explains "What comes first": page "What it shows", section "On the overlay"
+msgid "Drag to change the order."
+msgstr "Zieh, um die Reihenfolge zu ändern."
+
+#. Heading on the page "What it shows"
+msgid "Location"
+msgstr "Standort"
+
+#. Name of a setting: page "What it shows", section "Location"
+#. A Windows notification
+msgid "Server location"
+msgstr "Serverstandort"
+
+#. Explains "Server location": page "What it shows", section "Location"
+msgid "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io."
+msgstr "Stadt und Land, nur das Land oder nichts. Fastrap schlägt die Adresse des Servers bei ipinfo.io nach."
+
+#. Choice of "Server location": page "What it shows", section "Location"
+msgid "Country"
+msgstr "Land"
+
+#. Choice of "Server location": page "What it shows", section "Location"
+msgid "City"
+msgstr "Stadt"
+
+#. Name of a setting: page "What it shows", section "Location"
+msgid "Map"
+msgstr "Karte"
+
+#. Explains "Map": page "What it shows", section "Location"
+msgid "A dotted map with the server on it. Only the card has room for it."
+msgstr "Eine Karte aus Punkten, auf der der Server markiert ist. Nur in der Karten-Ansicht ist Platz dafür."
+
+#. Choice of "Map": page "What it shows", section "Location"
+msgid "Region"
+msgstr "Region"
+
+#. Choice of "Map": page "What it shows", section "Location"
+msgid "World"
+msgstr "Welt"
+
+#. Name of a setting: page "What it shows", section "Location"
+msgid "Map dots"
+msgstr "Punkte der Karte"
+
+#. Explains "Map dots": page "What it shows", section "Location"
+msgid "Small dots show more of the coast. Solid fills the land instead."
+msgstr "Kleine Punkte zeigen mehr von der Küste. Gefüllt malt das Land stattdessen aus."
+
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Small"
+msgstr "Klein"
+
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Solid"
+msgstr "Gefüllt"
+
+#. Heading on the page "What it shows"
+msgid "While playing"
+msgstr "Beim Spielen"
+
+#. Name of a setting: page "What it shows", section "While playing"
+msgid "Key to show and hide it"
+msgstr "Taste zum Ein- und Ausblenden"
+
+#. Explains "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Works while Roblox is in front. The game does not see this key."
+msgstr "Funktioniert, solange Roblox im Vordergrund ist. Das Spiel bekommt von der Taste nichts mit."
+
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Insert"
+msgstr "Einfg"
+
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Shift + F6"
+msgstr "Shift + F6"
+
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Shift + F8"
+msgstr "Shift + F8"
+
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Ctrl + F8"
+msgstr "Strg + F8"
+
+#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
+msgid "Alt + F8"
+msgstr "Alt + F8"
+
+#. Name of a setting: page "What it shows", section "While playing"
+msgid "Leave it out of recordings"
+msgstr "In Aufnahmen verstecken"
+
+#. Explains "Leave it out of recordings": page "What it shows", section "While playing"
+msgid "You see the overlay, but screenshots, recordings and streams do not."
+msgstr "Du siehst das Overlay, aber auf Screenshots, in Aufnahmen und in Streams fehlt es."
+
+#. Name of a setting: page "What it shows", section "While playing"
+msgid "Update speed"
+msgstr "Aktualisierung"
+
+#. Explains "Update speed": page "What it shows", section "While playing"
+msgid "Slower is calmer to look at. Faster shows short stutters sooner."
+msgstr "Langsamer wirkt ruhiger. Schneller zeigt kurze Ruckler früher."
+
+#. Choice of "Update speed": page "What it shows", section "While playing"
+msgid "Every second"
+msgstr "Jede Sekunde"
+
+#. Choice of "Update speed": page "What it shows", section "While playing"
+msgid "Twice a second"
+msgstr "2-mal pro Sekunde"
+
+#. Choice of "Update speed": page "What it shows", section "While playing"
+msgid "4 times a second"
+msgstr "4-mal pro Sekunde"
+
+#. Heading on the page "What it shows"
+msgid "Warnings"
+msgstr "Warnungen"
+
+#. Name of a setting: page "What it shows", section "Warnings"
+msgid "Color numbers that are bad"
+msgstr "Schlechte Werte einfärben"
+
+#. Explains "Color numbers that are bad": page "What it shows", section "Warnings"
+msgid "FPS and ping change color past the limits below."
+msgstr "FPS und Ping wechseln die Farbe, wenn sie die Grenzen unten überschreiten."
+
+#. Name of a setting: page "What it shows", section "Warnings"
+msgid "Warning color"
+msgstr "Warnfarbe"
+
+#. Name of a setting: page "What it shows", section "Warnings"
+msgid "FPS below"
+msgstr "FPS unter"
+
+#. Name of a setting: page "What it shows", section "Warnings"
+msgid "Ping above"
+msgstr "Ping über"
+
+#. Name of a setting: page "Style", section "Style"
+msgid "Overlay style"
+msgstr "Overlay-Stil"
+
+#. Explains "Overlay style": page "Style", section "Style"
+msgid "What the overlay looks like. Pick one, then change any part of it below. You can also drag it around in the preview."
+msgstr "So sieht das Overlay aus. Wähl einen Stil aus und ändere dann unten, was du willst. Du kannst es auch in der Vorschau verschieben."
+
+#. Explains "Place": page "Style", section "Place"
+msgid "Where it sits in the game. Drag it in the preview to put it anywhere."
+msgstr "Wo es im Spiel sitzt. Zieh es in der Vorschau an jede beliebige Stelle."
+
+#. Choice of "Place": page "Style", section "Place"
+msgid "Top left"
+msgstr "Oben links"
+
+#. Choice of "Place": page "Style", section "Place"
+msgid "Top right"
+msgstr "Oben rechts"
+
+#. Choice of "Place": page "Style", section "Place"
+msgid "Left"
+msgstr "Links"
+
+#. Choice of "Place": page "Style", section "Place"
+msgid "Right"
+msgstr "Rechts"
+
+#. Name of a setting: page "Style", section "Place"
+msgid "Distance from the edge"
+msgstr "Abstand vom Rand"
+
+#. Name of a setting: page "Style", section "Size"
+msgid "Width of the card"
+msgstr "Breite der Karte"
+
+#. Name of a setting: page "Style", section "Size"
+msgid "Size of the large number"
+msgstr "Größe der großen Zahl"
+
+#. Explains "Size of the large number": page "Style", section "Size"
+msgid "The FPS at the top of the card."
+msgstr "Die FPS oben auf der Karte."
+
+#. Name of a setting: page "Style", section "Size"
+msgid "Room between lines"
+msgstr "Abstand zwischen Zeilen"
+
+#. Heading on the page "Style"
+msgid "Shape and font"
+msgstr "Form und Schrift"
+
+#. Explains "Shape": page "Style", section "Shape and font"
+msgid "A card, one line, or text without a background."
+msgstr "Eine Kachel, eine Zeile oder Text ohne Hintergrund."
+
+#. Choice of "Shape": page "Style", section "Shape and font"
+msgid "One line"
+msgstr "Eine Zeile"
+
+#. Choice of "Shape": page "Style", section "Shape and font"
+msgid "Text only"
+msgstr "Nur Text"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Name of a setting: page "Style", section "Colors"
 #. The name of an overlay style
 msgid "Numbers"
 msgstr "Zahlen"
 
-#. Name of a setting: page "Overlay", section "Colors and text"
+#. Name of a setting: page "Style", section "Colors"
 msgid "Labels"
 msgstr "Beschriftungen"
 
-#. Name of a setting: page "Overlay", section "Colors and text"
+#. Name of a setting: page "Style", section "Colors"
 msgid "Graph"
 msgstr "Graph"
 
-#. Name of a setting: page "Overlay", section "Colors and text"
-msgid "Overlay background"
-msgstr "Overlay-Hintergrund"
+#. Name of a setting: page "Style", section "Colors"
+msgid "Land"
+msgstr "Land"
 
-#. Name of a setting: page "Overlay", section "Colors and text"
+#. Name of a setting: page "Style", section "Colors"
+msgid "Server dot"
+msgstr "Serverpunkt"
+
+#. Name of a setting: page "Style", section "Colors"
 msgid "How solid the background is"
 msgstr "Deckkraft des Hintergrunds"
 
-#. Explains "How solid the background is": page "Overlay", section "Colors and text"
+#. Explains "How solid the background is": page "Style", section "Colors"
 msgid "0% leaves only the text."
 msgstr "Bei 0% bleibt nur der Text."
 
-#. Name of a setting: page "Overlay", section "Colors and text"
-msgid "Overlay corners"
-msgstr "Overlay-Ecken"
-
-#. Name of a setting: page "Overlay", section "Colors and text"
-msgid "Overlay font"
-msgstr "Overlay-Schriftart"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Segoe UI"
-msgstr "Segoe UI"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Bahnschrift"
-msgstr "Bahnschrift"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Consolas"
-msgstr "Consolas"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Comic Sans"
-msgstr "Comic Sans"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Impact"
-msgstr "Impact"
-
-#. Choice of "Overlay font": page "Overlay", section "Colors and text"
-msgid "Georgia"
-msgstr "Georgia"
-
-#. Heading on the page "Overlay"
-msgid "When something is wrong"
-msgstr "Wenn etwas nicht stimmt"
-
-#. Name of a setting: page "Overlay", section "When something is wrong"
-msgid "Color numbers that are bad"
-msgstr "Schlechte Werte einfärben"
-
-#. Explains "Color numbers that are bad": page "Overlay", section "When something is wrong"
-msgid "FPS and ping change color past the limits below."
-msgstr "FPS und Ping wechseln die Farbe, wenn sie die Grenzen unten überschreiten."
-
-#. Name of a setting: page "Overlay", section "When something is wrong"
-msgid "Warning color"
-msgstr "Warnfarbe"
-
-#. Name of a setting: page "Overlay", section "When something is wrong"
-msgid "FPS below"
-msgstr "FPS unter"
-
-#. Name of a setting: page "Overlay", section "When something is wrong"
-msgid "Ping above"
-msgstr "Ping über"
-
-#. Heading on the page "Overlay"
-#. Name of a page, in the sidebar
-msgid "Speed reports"
-msgstr "FPS-Berichte"
-
-#. Name of a setting: page "Overlay", section "Speed reports"
-msgid "Measure how games run"
-msgstr "Messen, wie Spiele laufen"
-
-#. Explains "Measure how games run": page "Overlay", section "Speed reports"
-msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
-msgstr "Speichert die durchschnittlichen FPS, die langsamsten Momente und den Ping jedes Spiels in deinem Spielverlauf, nur auf diesem PC."
-
-#. Name of a setting: page "Overlay", section "Speed reports"
-msgid "Sum it up after each game"
-msgstr "Zusammenfassung nach jedem Spiel"
-
-#. Explains "Sum it up after each game": page "Overlay", section "Speed reports"
-msgid "A notification with the FPS and ping when you leave a game."
-msgstr "Eine Benachrichtigung mit FPS und Ping, wenn du ein Spiel verlässt."
-
-#. Name of a setting: page "Overlay", section "Speed reports"
-msgid "See your speed reports"
-msgstr "FPS-Berichte ansehen"
-
-#. Explains "See your speed reports": page "Overlay", section "Speed reports"
-msgid "Which games run well, and whether a setting you changed made them faster."
-msgstr "Welche Spiele gut laufen und ob eine geänderte Einstellung sie schneller gemacht hat."
-
-#. Heading on the page "While playing"
-msgid "Follow the game"
-msgstr "Dem Spiel folgen"
-
-#. Name of a setting: page "While playing", section "Follow the game"
-msgid "Know which game is running"
-msgstr "Erkennen, welches Spiel läuft"
-
-#. Explains "Know which game is running": page "While playing", section "Follow the game"
-msgid "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it."
-msgstr "Liest das Log, das Roblox auf diesem PC schreibt. Serverstandort, Spielverlauf und Discord brauchen das."
-
-#. Name of a setting: page "While playing", section "Follow the game"
-msgid "Icon next to the clock"
-msgstr "Symbol neben der Uhr"
-
-#. Explains "Icon next to the clock": page "While playing", section "Follow the game"
-msgid "Shows the current server and lets you copy its link or stop following."
-msgstr "Zeigt den aktuellen Server. Du kannst dort seinen Link kopieren oder das Folgen beenden."
-
-#. Name of a setting: page "While playing", section "Follow the game"
-msgid "Say where the server is"
-msgstr "Serverstandort melden"
-
-#. Explains "Say where the server is": page "While playing", section "Follow the game"
-msgid "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io."
-msgstr "Zeigt beim Beitreten eine Benachrichtigung mit Stadt und Land des Servers. Die Adresse wird bei ipinfo.io nachgeschlagen."
-
-#. Name of a setting: page "While playing", section "Follow the game"
+#. Name of a setting: page "Played games", section "Played games"
 msgid "Remember games you played"
 msgstr "Spielverlauf merken"
 
-#. Explains "Remember games you played": page "While playing", section "Follow the game"
+#. Explains "Remember games you played": page "Played games", section "Played games"
 msgid "Keeps a list on this PC only."
 msgstr "Führt eine Liste, nur auf diesem PC."
 
-#. Name of a setting: page "While playing", section "Follow the game"
-msgid "Show played games"
-msgstr "Spielverlauf anzeigen"
-
-#. Explains "Show played games": page "While playing", section "Follow the game"
-msgid "Lets you go back to a game, or to the server you just left."
-msgstr "Damit kommst du zurück zu einem Spiel oder zu dem Server, den du gerade verlassen hast."
-
-#. Name of a setting: page "While playing", section "Follow the game"
+#. Name of a setting: page "Played games", section "Played games"
 msgid "Forget played games"
 msgstr "Spielverlauf löschen"
 
-#. Explains "Forget played games": page "While playing", section "Follow the game"
+#. Explains "Forget played games": page "Played games", section "Played games"
 msgid "Empties the list."
 msgstr "Leert die Liste."
 
-#. Heading on the page "While playing"
+#. Name of a setting: page "Speed reports", section "Speed reports"
+msgid "Measure how games run"
+msgstr "Messen, wie Spiele laufen"
+
+#. Explains "Measure how games run": page "Speed reports", section "Speed reports"
+msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
+msgstr "Speichert die durchschnittlichen FPS, die langsamsten Momente und den Ping jedes Spiels in deinem Spielverlauf, nur auf diesem PC."
+
+#. Name of a setting: page "Speed reports", section "Speed reports"
+msgid "Sum it up after each game"
+msgstr "Zusammenfassung nach jedem Spiel"
+
+#. Explains "Sum it up after each game": page "Speed reports", section "Speed reports"
+msgid "A notification with the FPS and ping when you leave a game."
+msgstr "Eine Benachrichtigung mit FPS und Ping, wenn du ein Spiel verlässt."
+
+#. Heading on the page "Activity"
+msgid "Follow the game"
+msgstr "Dem Spiel folgen"
+
+#. Name of a setting: page "Activity", section "Follow the game"
+msgid "Know which game is running"
+msgstr "Erkennen, welches Spiel läuft"
+
+#. Explains "Know which game is running": page "Activity", section "Follow the game"
+msgid "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it."
+msgstr "Liest das Log, das Roblox auf diesem PC schreibt. Serverstandort, Spielverlauf und Discord brauchen das."
+
+#. Name of a setting: page "Activity", section "Follow the game"
+msgid "Icon next to the clock"
+msgstr "Symbol neben der Uhr"
+
+#. Explains "Icon next to the clock": page "Activity", section "Follow the game"
+msgid "Shows the current server and lets you copy its link or stop following."
+msgstr "Zeigt den aktuellen Server. Du kannst dort seinen Link kopieren oder das Folgen beenden."
+
+#. Name of a setting: page "Activity", section "Follow the game"
+msgid "Server location when you join"
+msgstr "Standort des Servers beim Beitreten"
+
+#. Explains "Server location when you join": page "Activity", section "Follow the game"
+msgid "Shows a notification with the server's city and country when you join. Looks the address up at ipinfo.io."
+msgstr "Zeigt beim Beitreten eine Benachrichtigung mit Stadt und Land des Servers. Die Adresse wird bei ipinfo.io nachgeschlagen."
+
+#. Heading on the page "Activity"
 msgid "Discord"
 msgstr "Discord"
 
-#. Name of a setting: page "While playing", section "Discord"
+#. Name of a setting: page "Activity", section "Discord"
 msgid "Show Roblox on your profile"
 msgstr "Roblox in deinem Profil zeigen"
 
-#. Explains "Show Roblox on your profile": page "While playing", section "Discord"
+#. Explains "Show Roblox on your profile": page "Activity", section "Discord"
 msgid "Tells the Discord app on this PC what you are playing."
 msgstr "Sagt der Discord-App auf diesem PC, was du spielst."
 
-#. Name of a setting: page "While playing", section "Discord"
+#. Name of a setting: page "Activity", section "Discord"
 msgid "Discord application ID"
 msgstr "Discord-Anwendungs-ID"
 
-#. Explains "Discord application ID": page "While playing", section "Discord"
+#. Explains "Discord application ID": page "Activity", section "Discord"
 msgid "Leave this empty to use Fastrap's. With an application of your own, your profile shows its name instead."
 msgstr "Leer lassen, um die Anwendung von Fastrap zu nutzen. Mit einer eigenen zeigt dein Profil deren Namen."
 
-#. Example in the empty box of "Discord application ID": page "While playing", section "Discord"
+#. Example in the empty box of "Discord application ID": page "Activity", section "Discord"
 #. In the window (lists.slint)
 msgid "Optional"
 msgstr "Optional"
 
-#. Name of a setting: page "While playing", section "Discord"
+#. Name of a setting: page "Activity", section "Discord"
 msgid "Show which game"
 msgstr "Zeigen, welches Spiel"
 
-#. Explains "Show which game": page "While playing", section "Discord"
+#. Explains "Show which game": page "Activity", section "Discord"
 msgid "Off only says that you are playing Roblox."
 msgstr "Ist das aus, steht dort nur, dass du Roblox spielst."
 
-#. Name of a setting: page "While playing", section "Discord"
+#. Name of a setting: page "Activity", section "Discord"
 msgid "Let people join you"
 msgstr "Andere beitreten lassen"
 
-#. Explains "Let people join you": page "While playing", section "Discord"
+#. Explains "Let people join you": page "Activity", section "Discord"
 msgid "Adds a button that takes others to your server. Never shown for private servers."
 msgstr "Fügt einen Knopf hinzu, der andere auf deinen Server bringt. Bei privaten Servern erscheint er nie."
 
-#. Heading on the page "While playing"
-#. What changed, in "{t} changed"
-msgid "Programs"
-msgstr "Programme"
-
-#. Name of a setting: page "While playing", section "Programs"
-msgid "Open with Roblox"
-msgstr "Mit Roblox starten"
-
-#. Explains "Open with Roblox": page "While playing", section "Programs"
-msgid "Programs that start with Roblox, and can close with it."
-msgstr "Programme, die mit Roblox starten und sich auch mit ihm schließen können."
-
-#. Heading on the page "While playing"
-msgid "Controls and menus"
-msgstr "Steuerung und Menüs"
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Mouse sensitivity"
-msgstr "Mausempfindlichkeit"
-
-#. Explains "Mouse sensitivity": page "While playing", section "Controls and menus"
-msgid "The camera speed in Roblox's own menu."
-msgstr "Die Kamerageschwindigkeit aus dem Roblox-Menü."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Controller sensitivity"
-msgstr "Controller-Empfindlichkeit"
-
-#. Explains "Controller sensitivity": page "While playing", section "Controls and menus"
-msgid "The camera speed with a controller."
-msgstr "Die Kamerageschwindigkeit mit einem Controller."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Vibration"
-msgstr "Vibration"
-
-#. Explains "Vibration": page "While playing", section "Controls and menus"
-msgid "How strongly a controller shakes."
-msgstr "Wie stark ein Controller vibriert."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Shift lock"
-msgstr "Shift Lock"
-
-#. Explains "Shift lock": page "While playing", section "Controls and menus"
-msgid "Whether Shift locks the mouse in games that allow it."
-msgstr "Ob Shift die Maus festhält, in Spielen, die das erlauben."
-
-#. Choice of "Shift lock": page "While playing", section "Controls and menus"
-#. The value of a setting
-msgid "On"
-msgstr "Ein"
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Camera"
-msgstr "Kamera"
-
-#. Explains "Camera": page "While playing", section "Controls and menus"
-msgid "How the camera follows you."
-msgstr "Wie dir die Kamera folgt."
-
-#. Choice of "Camera": page "While playing", section "Controls and menus"
-#. Choice of "Movement": page "While playing", section "Controls and menus"
-msgid "Set to Default"
-msgstr "Auf Standard"
-
-#. Choice of "Camera": page "While playing", section "Controls and menus"
-msgid "Classic"
-msgstr "Klassisch"
-
-#. Choice of "Camera": page "While playing", section "Controls and menus"
-msgid "Follow"
-msgstr "Folgen"
-
-#. Choice of "Camera": page "While playing", section "Controls and menus"
-msgid "Orbital"
-msgstr "Orbital"
-
-#. Choice of "Camera": page "While playing", section "Controls and menus"
-msgid "Toggle"
-msgstr "Umschaltbar"
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Movement"
-msgstr "Bewegung"
-
-#. Explains "Movement": page "While playing", section "Controls and menus"
-msgid "Walk with the keyboard or by clicking the ground."
-msgstr "Laufen per Tastatur oder per Klick auf den Boden."
-
-#. Choice of "Movement": page "While playing", section "Controls and menus"
-msgid "Keyboard"
-msgstr "Tastatur"
-
-#. Choice of "Movement": page "While playing", section "Controls and menus"
-msgid "Click to move"
-msgstr "Klicken zum Laufen"
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Invert the camera"
-msgstr "Kamera umkehren"
-
-#. Explains "Invert the camera": page "While playing", section "Controls and menus"
-msgid "Moving up looks down."
-msgstr "Nach oben bewegen heißt nach unten schauen."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Show performance stats"
-msgstr "Leistungswerte anzeigen"
-
-#. Explains "Show performance stats": page "While playing", section "Controls and menus"
-msgid "The bar with memory, processor and ping."
-msgstr "Die Leiste mit RAM, Prozessor und Ping."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Show chat"
-msgstr "Chat anzeigen"
-
-#. Explains "Show chat": page "While playing", section "Controls and menus"
-msgid "Whether the chat starts open."
-msgstr "Ob der Chat am Anfang offen ist."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Show the player list"
-msgstr "Spielerliste anzeigen"
-
-#. Explains "Show the player list": page "While playing", section "Controls and menus"
-msgid "Whether the leaderboard starts open."
-msgstr "Ob die Bestenliste am Anfang offen ist."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Show player names"
-msgstr "Spielernamen anzeigen"
-
-#. Explains "Show player names": page "While playing", section "Controls and menus"
-msgid "The names above characters."
-msgstr "Die Namen über den Figuren."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Menu background"
-msgstr "Menühintergrund"
-
-#. Explains "Menu background": page "While playing", section "Controls and menus"
-msgid "How solid the background of Roblox's menus is."
-msgstr "Wie deckend der Hintergrund der Roblox-Menüs ist."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Reduce motion"
-msgstr "Bewegung reduzieren"
-
-#. Explains "Reduce motion": page "While playing", section "Controls and menus"
-msgid "Fewer moving effects in Roblox's menus."
-msgstr "Weniger bewegte Effekte in den Menüs von Roblox."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Keyboard menu navigation"
-msgstr "Menüs per Tastatur bedienen"
-
-#. Explains "Keyboard menu navigation": page "While playing", section "Controls and menus"
-msgid "Whether the \\ key moves the selection to on-screen buttons."
-msgstr "Ob du mit der Taste \\ zu den Knöpfen auf dem Bildschirm springst."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "VR"
-msgstr "VR"
-
-#. Explains "VR": page "While playing", section "Controls and menus"
-msgid "Whether Roblox uses a headset when one is connected."
-msgstr "Ob Roblox eine VR-Brille nutzt, wenn eine angeschlossen ist."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "VR vignette"
-msgstr "VR-Vignette"
-
-#. Explains "VR vignette": page "While playing", section "Controls and menus"
-msgid "Darkens the edges while moving in VR."
-msgstr "Dunkelt die Ränder ab, wenn du dich in VR bewegst."
-
-#. Name of a setting: page "While playing", section "Controls and menus"
-msgid "Stop Roblox changing these back"
-msgstr "Vor Änderungen durch Roblox schützen"
-
-#. Explains "Stop Roblox changing these back": page "While playing", section "Controls and menus"
-msgid "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes."
-msgstr "Macht die Einstellungsdatei von Roblox schreibgeschützt. Was du im Roblox-Menü änderst, ist dann nach dem Schließen wieder weg."
-
-#. Heading on the page "Roblox version"
-#. Heading on the page "Fastrap's look"
-msgid "Updates"
-msgstr "Updates"
-
-#. Name of a setting: page "Roblox version", section "Updates"
-msgid "Keep Roblox up to date"
-msgstr "Roblox aktuell halten"
-
-#. Explains "Keep Roblox up to date": page "Roblox version", section "Updates"
-msgid "Downloads new versions before starting. When off, Fastrap keeps the version you have for as long as Roblox accepts it."
-msgstr "Lädt neue Versionen vor dem Start herunter. Ist das aus, behält Fastrap deine Version, solange Roblox sie akzeptiert."
-
-#. Name of a setting: page "Roblox version", section "Updates"
-msgid "Get new versions ahead of time"
-msgstr "Neue Versionen im Voraus laden"
-
-#. Explains "Get new versions ahead of time": page "Roblox version", section "Updates"
-msgid "Downloads a new Roblox version when you stop playing or while Fastrap is open, so starting a game does not have to wait for it."
-msgstr "Lädt eine neue Roblox-Version herunter, wenn du aufhörst zu spielen oder solange Fastrap offen ist. So musst du beim Start eines Spiels nicht darauf warten."
-
-#. Name of a setting: page "Roblox version", section "Updates"
-msgid "Check for a new version"
-msgstr "Nach neuer Version suchen"
-
-#. Name of a setting: page "Roblox version", section "Updates"
-msgid "Channel"
-msgstr "Kanal"
-
-#. Explains "Channel": page "Roblox version", section "Updates"
-msgid "Keep production unless you know you need another. Test channels can be broken."
-msgstr "Bleib bei production, außer du weißt, dass du einen anderen brauchst. Auf Testkanälen kann etwas kaputt sein."
-
-#. Example in the empty box of "Channel": page "Roblox version", section "Updates"
-msgid "production"
-msgstr "production"
-
-#. Name of a setting: page "Roblox version", section "Updates"
-msgid "When the website asks for another channel"
-msgstr "Wenn die Website einen anderen Kanal will"
-
-#. Explains "When the website asks for another channel": page "Roblox version", section "Updates"
-msgid "Roblox sometimes sends people to a test channel through the Play button."
-msgstr "Roblox schickt Leute über den Spielen-Knopf manchmal auf einen Testkanal."
-
-#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
-#. The launch screen: a question or a failure
-msgid "Stay on mine"
-msgstr "Meinen behalten"
-
-#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
-msgid "Ask me"
-msgstr "Nachfragen"
-
-#. Choice of "When the website asks for another channel": page "Roblox version", section "Updates"
-#. The launch screen: a question or a failure
-msgid "Switch"
-msgstr "Wechseln"
-
-#. Heading on the page "Roblox version"
-msgid "Files"
-msgstr "Dateien"
-
-#. Name of a setting: page "Roblox version", section "Files"
-#. A dialog: its title, what it says, and its buttons
-msgid "Reinstall Roblox"
-msgstr "Roblox neu installieren"
-
-#. Explains "Reinstall Roblox": page "Roblox version", section "Files"
-msgid "Downloads every file again. Your settings and mod packs stay."
-msgstr "Lädt alle Dateien noch einmal herunter. Deine Einstellungen und Modpacks bleiben."
-
-#. Name of a setting: page "Roblox version", section "Files"
-msgid "Open Roblox's folder"
-msgstr "Roblox-Ordner öffnen"
-
-#. Explains "Open Roblox's folder": page "Roblox version", section "Files"
-msgid "Mod packs belong in the mods folder instead: this one is replaced on every update."
-msgstr "Modpacks gehören stattdessen in den Mods-Ordner: Dieser hier wird bei jedem Update ersetzt."
-
-#. Name of a setting: page "Roblox version", section "Files"
-msgid "Windows' compatibility options"
-msgstr "Kompatibilitätsoptionen von Windows"
-
-#. Explains "Windows' compatibility options": page "Roblox version", section "Files"
-msgid "Opens the properties of Roblox's program."
-msgstr "Öffnet die Eigenschaften des Roblox-Programms."
-
-#. Heading on the page "Roblox version"
-msgid "Cleaning up"
-msgstr "Aufräumen"
-
-#. Name of a setting: page "Roblox version", section "Cleaning up"
-msgid "Delete old files after"
-msgstr "Alte Dateien löschen nach"
-
-#. Explains "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "Runs quietly after Roblox has closed."
-msgstr "Läuft unbemerkt, nachdem Roblox geschlossen wurde."
-
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "1 day"
-msgstr "1 Tag"
-
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "1 week"
-msgstr "1 Woche"
-
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "2 weeks"
-msgstr "2 Wochen"
-
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "1 month"
-msgstr "1 Monat"
-
-#. Choice of "Delete old files after": page "Roblox version", section "Cleaning up"
-msgid "2 months"
-msgstr "2 Monaten"
-
-#. Name of a setting: page "Roblox version", section "Cleaning up"
-msgid "Delete Roblox's logs"
-msgstr "Roblox-Logs löschen"
-
-#. Name of a setting: page "Roblox version", section "Cleaning up"
-msgid "Delete Roblox's download cache"
-msgstr "Download-Cache von Roblox löschen"
-
-#. Explains "Delete Roblox's download cache": page "Roblox version", section "Cleaning up"
-msgid "Games load a little slower the first time after this."
-msgstr "Spiele laden danach beim ersten Mal etwas langsamer."
-
-#. Name of a setting: page "Roblox version", section "Cleaning up"
-msgid "Delete Fastrap's cache"
-msgstr "Fastrap-Cache löschen"
-
-#. Explains "Delete Fastrap's cache": page "Roblox version", section "Cleaning up"
-msgid "Icons and drawn skies. They are made again when needed."
-msgstr "Symbole und gezeichnete Himmel. Sie werden bei Bedarf neu erstellt."
-
-#. Name of a setting: page "Roblox version", section "Cleaning up"
-msgid "Clean up now"
-msgstr "Jetzt aufräumen"
-
-#. Explains "Clean up now": page "Roblox version", section "Cleaning up"
-msgid "Deletes the kinds of files chosen above, whatever their age."
-msgstr "Löscht die oben gewählten Arten von Dateien, egal wie alt sie sind."
-
-#. Heading on the page "Fastrap's look"
-#. Name of a setting: page "Fastrap's look", section "Language"
+#. Heading on the page "Look"
+msgid "Fastrap's look"
+msgstr "Look von Fastrap"
+
+#. Explains "Look": page "Look", section "Fastrap's look"
+msgid "Changes this window straight away. Pick one, then change any color below."
+msgstr "Ändert dieses Fenster sofort. Wähl einen Look aus und ändere dann unten jede Farbe, die du willst."
+
+#. Name of a setting: page "Look", section "Fastrap's look"
+msgid "Save as your own look"
+msgstr "Als eigenen Look speichern"
+
+#. Explains "Save as your own look": page "Look", section "Fastrap's look"
+msgid "Adds the look as it is now to the ones above."
+msgstr "Fügt den Look, wie er jetzt ist, zu denen oben hinzu."
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Accent"
+msgstr "Akzentfarbe"
+
+#. Explains "Accent": page "Look", section "Colors"
+msgid "Switches that are on, sliders and the main button."
+msgstr "Eingeschaltete Schalter, Regler und der wichtigste Knopf."
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Text on the accent"
+msgstr "Text auf der Akzentfarbe"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Sidebar"
+msgstr "Seitenleiste"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Cards and fields"
+msgstr "Kacheln und Felder"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Switched off"
+msgstr "Ausgeschaltet"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Lines"
+msgstr "Linien"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Quiet text"
+msgstr "Dezenter Text"
+
+#. Name of a setting: page "Look", section "Colors"
+msgid "Changed dot"
+msgstr "Punkt bei Änderungen"
+
+#. Explains "Changed dot": page "Look", section "Colors"
+msgid "The dot beside settings you changed."
+msgstr "Der Punkt neben Einstellungen, die du geändert hast."
+
+#. Heading on the page "Look"
+msgid "Size and shape"
+msgstr "Größe und Form"
+
+#. Name of a setting: page "Look", section "Size and shape"
+msgid "Size of everything"
+msgstr "Gesamtgröße"
+
+#. Name of a setting: page "Look", section "Size and shape"
+msgid "Window font"
+msgstr "Schriftart des Fensters"
+
+#. Name of a setting: page "Look", section "Size and shape"
+msgid "Row height"
+msgstr "Zeilenhöhe"
+
+#. Explains "Row height": page "Look", section "Size and shape"
+msgid "Smaller fits more settings on the screen."
+msgstr "Mit weniger passen mehr Einstellungen auf den Bildschirm."
+
+#. Name of a setting: page "Look", section "Size and shape"
+msgid "Animate"
+msgstr "Animationen"
+
+#. Explains "Animate": page "Look", section "Size and shape"
+msgid "Small movements when something changes."
+msgstr "Kleine Bewegungen, wenn sich etwas ändert."
+
+#. Heading on the page "Look"
+msgid "Sidebar and preview"
+msgstr "Seitenleiste und Vorschau"
+
+#. Name of a setting: page "Look", section "Sidebar and preview"
+msgid "Sidebar width"
+msgstr "Breite der Seitenleiste"
+
+#. Name of a setting: page "Look", section "Sidebar and preview"
+msgid "Show the preview"
+msgstr "Vorschau anzeigen"
+
+#. Explains "Show the preview": page "Look", section "Sidebar and preview"
+msgid "The picture of Roblox beside your settings."
+msgstr "Das Bild von Roblox neben deinen Einstellungen."
+
+#. Name of a setting: page "Look", section "Sidebar and preview"
+msgid "Preview width"
+msgstr "Breite der Vorschau"
+
+#. Name of a setting: page "Look", section "Sidebar and preview"
+msgid "Preview on the left"
+msgstr "Vorschau links"
+
+#. Heading on the page "General"
+msgid "Language and updates"
+msgstr "Sprache und Updates"
+
+#. Name of a setting: page "General", section "Language and updates"
 #. In the window (welcome.slint)
 msgid "Language"
 msgstr "Sprache"
 
-#. Explains "Language": page "Fastrap's look", section "Language"
+#. Explains "Language": page "General", section "Language and updates"
 msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox."
 msgstr "Für Fenster, Startbildschirm und Overlay von Fastrap. Die Sprache von Roblox stellst du in Roblox ein."
 
-#. Heading on the page "Fastrap's look"
-#. Name of a setting: page "Fastrap's look", section "Look"
-#. In the window (welcome.slint)
-msgid "Look"
-msgstr "Look"
-
-#. Explains "Look": page "Fastrap's look", section "Look"
-msgid "Changes this window straight away. Pick one, then change any color below."
-msgstr "Ändert dieses Fenster sofort. Wähl einen Look aus und ändere dann unten jede Farbe, die du willst."
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Accent"
-msgstr "Akzentfarbe"
-
-#. Explains "Accent": page "Fastrap's look", section "Look"
-msgid "Switches that are on, sliders and the main button."
-msgstr "Eingeschaltete Schalter, Regler und der wichtigste Knopf."
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Text on the accent"
-msgstr "Text auf der Akzentfarbe"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Sidebar"
-msgstr "Seitenleiste"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Cards and fields"
-msgstr "Kacheln und Felder"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Controls that are off"
-msgstr "Ausgeschaltete Elemente"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Lines"
-msgstr "Linien"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Quiet text"
-msgstr "Dezenter Text"
-
-#. Name of a setting: page "Fastrap's look", section "Look"
-msgid "Changed dot"
-msgstr "Punkt bei Änderungen"
-
-#. Explains "Changed dot": page "Fastrap's look", section "Look"
-msgid "The dot beside settings you changed."
-msgstr "Der Punkt neben Einstellungen, die du geändert hast."
-
-#. Heading on the page "Fastrap's look"
-msgid "Size and shape"
-msgstr "Größe und Form"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Window font"
-msgstr "Schriftart des Fensters"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Size of everything"
-msgstr "Gesamtgröße"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Room between rows"
-msgstr "Platz zwischen den Zeilen"
-
-#. Explains "Room between rows": page "Fastrap's look", section "Size and shape"
-msgid "Smaller fits more settings on the screen."
-msgstr "Mit weniger passen mehr Einstellungen auf den Bildschirm."
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Sidebar width"
-msgstr "Breite der Seitenleiste"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Show the preview"
-msgstr "Vorschau anzeigen"
-
-#. Explains "Show the preview": page "Fastrap's look", section "Size and shape"
-msgid "The picture of Roblox beside your settings."
-msgstr "Das Bild von Roblox neben deinen Einstellungen."
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Preview width"
-msgstr "Breite der Vorschau"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Preview on the left"
-msgstr "Vorschau links"
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Animate"
-msgstr "Animationen"
-
-#. Explains "Animate": page "Fastrap's look", section "Size and shape"
-msgid "Small movements when something changes."
-msgstr "Kleine Bewegungen, wenn sich etwas ändert."
-
-#. Name of a setting: page "Fastrap's look", section "Size and shape"
-msgid "Save as your own look"
-msgstr "Als eigenen Look speichern"
-
-#. Explains "Save as your own look": page "Fastrap's look", section "Size and shape"
-msgid "Adds the look as it is now to the ones above."
-msgstr "Fügt den Look, wie er jetzt ist, zu denen oben hinzu."
-
-#. Name of a setting: page "Fastrap's look", section "Updates"
+#. Name of a setting: page "General", section "Language and updates"
 msgid "Keep Fastrap up to date"
 msgstr "Fastrap aktuell halten"
 
-#. Explains "Keep Fastrap up to date": page "Fastrap's look", section "Updates"
+#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
 msgid "Installs a new Fastrap while it is open or after you stop playing. It is used from the next start."
 msgstr "Installiert ein neues Fastrap, solange es offen ist oder nachdem du aufhörst zu spielen. Ab dem nächsten Start wird es benutzt."
 
-#. Name of a setting: page "Fastrap's look", section "Updates"
+#. Name of a setting: page "General", section "Language and updates"
 msgid "Check for a new Fastrap"
 msgstr "Nach neuem Fastrap suchen"
 
-#. Heading on the page "Fastrap's look"
-msgid "Your settings"
-msgstr "Deine Einstellungen"
+#. Name of a setting: page "General", section "Language and updates"
+msgid "About Fastrap"
+msgstr "Über Fastrap"
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
-msgid "Bring settings over from Fishstrap"
-msgstr "Einstellungen aus Fishstrap importieren"
+#. Explains "About Fastrap": page "General", section "Language and updates"
+msgid "Its version, and whose work it builds on."
+msgstr "Die Version, und auf wessen Arbeit es aufbaut."
 
-#. Explains "Bring settings over from Fishstrap": page "Fastrap's look", section "Your settings"
-msgid "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone."
-msgstr "Liest auch Bloxstrap. Kopiert Flags, Mods, Zusatzprogramme und Fenstereinstellungen. Die andere App bleibt, wie sie ist."
+#. Heading on the page "General"
+msgid "Backup and reset"
+msgstr "Backup und Reset"
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. Name of a setting: page "General", section "Backup and reset"
 msgid "Save everything to a file"
 msgstr "Alles in eine Datei speichern"
 
-#. Explains "Save everything to a file": page "Fastrap's look", section "Your settings"
+#. Explains "Save everything to a file": page "General", section "Backup and reset"
 msgid "One file with your setup and the pictures, sounds and fonts it uses. Helper programs and mod packs are left out."
 msgstr "Eine Datei mit deinem Setup und den Bildern, Sounds und Schriftarten, die es nutzt. Zusatzprogramme und Modpacks sind nicht dabei."
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. Name of a setting: page "General", section "Backup and reset"
 msgid "Load a file"
 msgstr "Datei laden"
 
-#. Explains "Load a file": page "Fastrap's look", section "Your settings"
+#. Explains "Load a file": page "General", section "Backup and reset"
 msgid "Shows what is inside before anything changes."
 msgstr "Zeigt dir, was drin ist, bevor sich etwas ändert."
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
-msgid "Open Fastrap's folder"
-msgstr "Fastrap-Ordner öffnen"
+#. Name of a setting: page "General", section "Backup and reset"
+msgid "Bring settings over from Fishstrap"
+msgstr "Einstellungen aus Fishstrap importieren"
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
-msgid "Open the log"
-msgstr "Log öffnen"
+#. Explains "Bring settings over from Fishstrap": page "General", section "Backup and reset"
+msgid "Also reads Bloxstrap. Copies flags, mods, helper programs and window settings. The other app is left alone."
+msgstr "Liest auch Bloxstrap. Kopiert Flags, Mods, Zusatzprogramme und Fenstereinstellungen. Die andere App bleibt, wie sie ist."
 
-#. Explains "Open the log": page "Fastrap's look", section "Your settings"
-msgid "Useful when something goes wrong."
-msgstr "Hilfreich, wenn etwas schiefgeht."
-
-#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. Name of a setting: page "General", section "Backup and reset"
 msgid "Put everything back to default"
 msgstr "Alles auf Standard zurücksetzen"
 
-#. Explains "Put everything back to default": page "Fastrap's look", section "Your settings"
+#. Explains "Put everything back to default": page "General", section "Backup and reset"
 msgid "You can undo this."
 msgstr "Du kannst das rückgängig machen."
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
+#. Name of a setting: page "General", section "Backup and reset"
 #. A dialog: its title, what it says, and its buttons
 msgid "Uninstall Fastrap"
 msgstr "Fastrap deinstallieren"
 
-#. Explains "Uninstall Fastrap": page "Fastrap's look", section "Your settings"
+#. Explains "Uninstall Fastrap": page "General", section "Backup and reset"
 msgid "Gives website links back and removes its files."
 msgstr "Gibt die Website-Links zurück und entfernt seine Dateien."
 
-#. Name of a setting: page "Fastrap's look", section "Your settings"
-msgid "About Fastrap"
-msgstr "Über Fastrap"
+#. Name of a setting: page "General", section "Files"
+msgid "Open Fastrap's folder"
+msgstr "Fastrap-Ordner öffnen"
 
-#. Explains "About Fastrap": page "Fastrap's look", section "Your settings"
-msgid "Its version, and whose work it builds on."
-msgstr "Die Version, und auf wessen Arbeit es aufbaut."
+#. Name of a setting: page "General", section "Files"
+msgid "Open the log"
+msgstr "Log öffnen"
+
+#. Explains "Open the log": page "General", section "Files"
+msgid "Useful when something goes wrong."
+msgstr "Hilfreich, wenn etwas schiefgeht."
+
+#. In the window (controls.slint)
+msgid "{}, type a number"
+msgstr "{}, Zahl eingeben"
 
 #. In the window (controls.slint)
 msgid "Hue"
@@ -2030,10 +2325,12 @@ msgid "Unnamed program"
 msgstr "Programm ohne Namen"
 
 #. In the window (lists.slint)
+#. In the window (rows.slint)
 msgid "Move {} up"
 msgstr "{} nach oben"
 
 #. In the window (lists.slint)
+#. In the window (rows.slint)
 msgid "Move {} down"
 msgstr "{} nach unten"
 
@@ -2071,7 +2368,6 @@ msgid "Program file"
 msgstr "Programmdatei"
 
 #. In the window (lists.slint)
-#. In the window (rows.slint)
 msgid "Choose"
 msgstr "Auswählen"
 
@@ -2132,8 +2428,8 @@ msgid "Ignored by Roblox"
 msgstr "Von Roblox ignoriert"
 
 #. In the window (lists.slint)
-msgid "Also set on the Graphics page"
-msgstr "Auch auf der Seite „Grafik“ eingestellt"
+msgid "Also set under Graphics"
+msgstr "Auch unter Grafik einstellbar"
 
 #. In the window (lists.slint)
 msgid "Value of {}"
@@ -2208,25 +2504,17 @@ msgid "Name of the shortcut (optional)"
 msgstr "Name der Verknüpfung (optional)"
 
 #. In the window (overlays.slint)
-msgid "Rejoin server"
-msgstr "Zurück zum Server"
-
-#. In the window (overlays.slint)
-msgid "Go back to the same server of {}"
-msgstr "Zurück auf denselben Server von {}"
-
-#. In the window (overlays.slint)
-msgid "Play"
-msgstr "Spielen"
-
-#. In the window (overlays.slint)
-#. In the window (rows.slint)
-msgid "Play {}"
-msgstr "{} spielen"
-
-#. In the window (overlays.slint)
 msgid "Type to search"
 msgstr "Zum Suchen tippen"
+
+#. In the window (overlays.slint)
+msgid "Color code"
+msgstr "Farbcode"
+
+#. In the window (overlays.slint)
+#. A dialog: its title, what it says, and its buttons
+msgid "Done"
+msgstr "Fertig"
 
 #. In the window (panel.slint)
 msgid "Preview of the launch screen"
@@ -2237,33 +2525,35 @@ msgid "Preview of Roblox with your choices"
 msgstr "Vorschau von Roblox mit deiner Auswahl"
 
 #. In the window (panel.slint)
-#. In the window (settings.slint)
 msgid "Remove from favorites"
 msgstr "Aus Favoriten entfernen"
 
 #. In the window (panel.slint)
-#. In the window (settings.slint)
 msgid "Add to favorites"
 msgstr "Zu Favoriten hinzufügen"
+
+#. In the window (panel.slint)
+#. In the window (settings.slint)
+msgid "Back to default"
+msgstr "Zurücksetzen"
 
 #. In the window (panel.slint)
 #. In the window (settings.slint)
 msgid "Start Roblox"
 msgstr "Roblox starten"
 
-#. In the window (panel.slint)
-#. In the window (rows.slint)
-#. In the window (settings.slint)
-msgid "Back to default"
-msgstr "Zurücksetzen"
-
 #. In the window (rows.slint)
 msgid "Changed"
 msgstr "Geändert"
 
 #. In the window (rows.slint)
-msgid "{}, type a number"
-msgstr "{}, Zahl eingeben"
+msgid "Back to default, {}"
+msgstr "Zurücksetzen: {}"
+
+#. In the window (rows.slint)
+#. In the window (tools.slint)
+msgid "Play {}"
+msgstr "{} spielen"
 
 #. In the window (rows.slint)
 msgid "Pick {}, now {}"
@@ -2272,19 +2562,6 @@ msgstr "{} auswählen, jetzt {}"
 #. In the window (rows.slint)
 msgid "Choose {}"
 msgstr "{} auswählen"
-
-#. In the window (rows.slint)
-msgid "Back to default, {}"
-msgstr "Zurücksetzen: {}"
-
-#. In the window (rows.slint)
-msgid "Color code"
-msgstr "Farbcode"
-
-#. In the window (rows.slint)
-#. A dialog: its title, what it says, and its buttons
-msgid "Done"
-msgstr "Fertig"
 
 #. In the window (settings.slint)
 msgid "Pages"
@@ -2376,7 +2653,6 @@ msgid "Games you play show up here, so you can get to their servers with one cli
 msgstr "Hier tauchen Spiele auf, die du gespielt hast. So kommst du mit einem Klick zu ihren Servern."
 
 #. In the window (tools.slint)
-#. A dialog: its title, what it says, and its buttons
 msgid "Games you played"
 msgstr "Spielverlauf"
 
@@ -2442,6 +2718,7 @@ msgid "Measuring is off, so nothing new is added here."
 msgstr "Das Messen ist aus, darum kommt hier nichts Neues dazu."
 
 #. In the window (tools.slint)
+#. On a page that has nothing to show yet, with a button
 msgid "Switch it on"
 msgstr "Einschalten"
 
@@ -2458,8 +2735,20 @@ msgid "What your changes did"
 msgstr "Was deine Änderungen gebracht haben"
 
 #. In the window (tools.slint)
-msgid "Games"
-msgstr "Spiele"
+msgid "Rejoin server"
+msgstr "Zurück zum Server"
+
+#. In the window (tools.slint)
+msgid "Go back to the same server of {}"
+msgstr "Zurück auf denselben Server von {}"
+
+#. In the window (tools.slint)
+msgid "Play"
+msgstr "Spielen"
+
+#. In the window (tools.slint)
+msgid "No games yet. They show up here after you play."
+msgstr "Noch keine Spiele. Sie tauchen hier auf, wenn du gespielt hast."
 
 #. In the window (welcome.slint)
 msgid "Set up Fastrap"
@@ -2493,19 +2782,7 @@ msgstr "Weiter"
 msgid "You can change all of this later, and you never need to log in."
 msgstr "Du kannst das alles später ändern und musst dich nie anmelden."
 
-#. Name of a page, in the sidebar
-msgid "Favorites"
-msgstr "Favoriten"
-
-#. Name of a page, in the sidebar
-msgid "Find a server"
-msgstr "Server finden"
-
-#. Name of a page, in the sidebar
-msgid "Changes"
-msgstr "Änderungen"
-
-#. Name of a page, in the sidebar
+#. Above the results of a search
 msgid "Search results"
 msgstr "Suchergebnisse"
 
@@ -2518,8 +2795,12 @@ msgid "Fastrap counts the frames Windows shows for Roblox while you play and kee
 msgstr "Fastrap zählt beim Spielen die Frames, die Windows für Roblox zeigt, und speichert das Ergebnis auf diesem PC. Das 1% Low ist das Tempo im langsamsten Hundertstel der Frames. Liegt es weit unter dem Durchschnitt, spürst du Ruckler."
 
 #. What a page is about, in the panel on the right
-msgid "Click a setting to see what it does."
-msgstr "Klick auf eine Einstellung, um zu sehen, was sie macht."
+msgid "Every setting that differs from how it came, and what it was before. Click one to go to it."
+msgstr "Alle Einstellungen, die nicht mehr so sind wie am Anfang, und was vorher galt. Klick auf eine, um zu ihr zu springen."
+
+#. What a page is about, in the panel on the right
+msgid "The settings you gave a star, together on one page."
+msgstr "Alle Einstellungen mit deinem Stern, zusammen auf einer Seite."
 
 #. A message on a page: a title, then a sentence, then maybe a button
 msgid "No setting matches that"
@@ -2542,8 +2823,8 @@ msgid "No favorites yet"
 msgstr "Noch keine Favoriten"
 
 #. A message on a page: a title, then a sentence, then maybe a button
-msgid "Click any setting, then choose Add to favorites on the right. Your favorites stay here, one click away."
-msgstr "Klick auf eine Einstellung und wähl dann rechts „Zu Favoriten hinzufügen“. Deine Favoriten bleiben hier, nur einen Klick entfernt."
+msgid "Point at any setting, then press the star on the right. Your favorites stay here, one click away."
+msgstr "Zeig auf eine Einstellung und drück rechts auf den Stern. Deine Favoriten bleiben hier, nur einen Klick entfernt."
 
 #. A message on a page: a title, then a sentence, then maybe a button
 msgid "Nothing is changed"
@@ -2584,6 +2865,10 @@ msgstr "{n}%"
 #. The value of a setting
 msgid "{n} studs"
 msgstr "{n} Studs"
+
+#. The value of a setting
+msgid "{n}°"
+msgstr "{n}°"
 
 #. The value of a setting
 msgid "{n} px"
@@ -2656,12 +2941,8 @@ msgid "Your own file"
 msgstr "Eigene Datei"
 
 #. A sound, cursor, sky or font to choose
-msgid "Your own image"
-msgstr "Eigenes Bild"
-
-#. A sound, cursor, sky or font to choose
-msgid "Mix your own"
-msgstr "Selbst mischen"
+msgid "Image"
+msgstr "Bild"
 
 #. A sound, cursor, sky or font to choose
 msgid "Your own"
@@ -2670,6 +2951,10 @@ msgstr "Eigene Wahl"
 #. A sound, cursor, sky or font to choose
 msgid "Arrow"
 msgstr "Pfeil"
+
+#. A sound, cursor, sky or font to choose
+msgid "Pointer"
+msgstr "Zeiger"
 
 #. A sound, cursor, sky or font to choose
 msgid "Dot"
@@ -2682,6 +2967,18 @@ msgstr "Fadenkreuz"
 #. A sound, cursor, sky or font to choose
 msgid "Plus"
 msgstr "Plus"
+
+#. A sound, cursor, sky or font to choose
+msgid "T shape"
+msgstr "T-Form"
+
+#. A sound, cursor, sky or font to choose
+msgid "X"
+msgstr "X"
+
+#. A sound, cursor, sky or font to choose
+msgid "Target"
+msgstr "Zielscheibe"
 
 #. A sound, cursor, sky or font to choose
 msgid "Your image"
@@ -2812,96 +3109,12 @@ msgid "Go to page"
 msgstr "Zur Seite"
 
 #. A button beside a setting
-msgid "Bring over"
-msgstr "Importieren"
-
-#. A button beside a setting
-msgid "Save file"
-msgstr "Datei speichern"
-
-#. A button beside a setting
-msgid "Load file"
-msgstr "Datei laden"
-
-#. A button beside a setting
-msgid "Open folder"
-msgstr "Ordner öffnen"
-
-#. A button beside a setting
-msgid "Open log"
-msgstr "Log öffnen"
-
-#. A button beside a setting
-msgid "Add pack"
-msgstr "Hinzufügen"
-
-#. A button beside a setting
-msgid "Check now"
-msgstr "Jetzt suchen"
-
-#. A button beside a setting
-msgid "Reinstall"
-msgstr "Neu installieren"
-
-#. A button beside a setting
-msgid "Open options"
-msgstr "Optionen öffnen"
-
-#. A button beside a setting
-msgid "Clean up"
-msgstr "Aufräumen"
-
-#. A button beside a setting
-msgid "Show games"
-msgstr "Verlauf zeigen"
-
-#. A button beside a setting
 msgid "Forget games"
 msgstr "Verlauf löschen"
 
 #. A button beside a setting
-msgid "Save style"
-msgstr "Stil speichern"
-
-#. A button beside a setting
-msgid "Save look"
-msgstr "Look speichern"
-
-#. A button beside a setting
-msgid "Add to desktop"
-msgstr "Auf den Desktop"
-
-#. A button beside a setting
-msgid "Add to Start"
-msgstr "Ins Startmenü"
-
-#. A button beside a setting
 msgid "Make shortcut"
 msgstr "Erstellen"
-
-#. A button beside a setting
-msgid "Save icons"
-msgstr "Symbole speichern"
-
-#. A button beside a setting
-msgid "Reset everything"
-msgstr "Zurücksetzen"
-
-#. A button beside a setting
-msgid "Uninstall"
-msgstr "Deinstallieren"
-
-#. A button beside a setting
-msgid "Show"
-msgstr "Anzeigen"
-
-#. A button beside a setting
-msgid "Open"
-msgstr "Öffnen"
-
-#. A button beside a setting
-msgid "Allow"
-msgstr "Erlauben"
 
 #. In the panel on the right: what a setting is now, and what it is by default
 msgid "Default"
@@ -2922,6 +3135,10 @@ msgstr "Alles aus"
 #. On the preview picture
 msgid "Shown larger"
 msgstr "Vergrößert"
+
+#. On the preview picture
+msgid "Twice the real size"
+msgstr "Doppelt so groß"
 
 #. On the preview picture
 msgid "Your own sky pictures are not drawn here"
@@ -3034,6 +3251,10 @@ msgstr "Geladene Datei"
 #. What changed, in "{t} changed"
 msgid "Flags"
 msgstr "Flags"
+
+#. What changed, in "{t} changed"
+msgid "Programs"
+msgstr "Programme"
 
 #. What changed, in "{t} changed"
 msgid "Launch screen style"
@@ -3166,6 +3387,10 @@ msgid "Written from scratch. Its ideas come from Fishstrap by returnrqt and Blox
 msgstr "Von Grund auf neu geschrieben. Die Ideen kommen von Fishstrap von returnrqt und Bloxstrap von pizzaboxer, beide Open Source unter der MIT-Lizenz."
 
 #. A dialog: its title, what it says, and its buttons
+msgid "The icons are from the Solar set by 480 Design, under CC BY 4.0."
+msgstr "Die Icons stammen aus dem Solar-Set von 480 Design, unter CC BY 4.0."
+
+#. A dialog: its title, what it says, and its buttons
 msgid "Fastrap is not made by Roblox or connected with it."
 msgstr "Fastrap ist nicht von Roblox und hat nichts mit Roblox zu tun."
 
@@ -3188,14 +3413,6 @@ msgstr "Die aktuelle Version wird bei Roblox abgefragt."
 #. A dialog: its title, what it says, and its buttons
 msgid "Downloading: {t} of {t}"
 msgstr "Wird heruntergeladen: {t} von {t}"
-
-#. A dialog: its title, what it says, and its buttons
-msgid "No games yet. They show up here after you play."
-msgstr "Noch keine Spiele. Sie tauchen hier auf, wenn du gespielt hast."
-
-#. A dialog: its title, what it says, and its buttons
-msgid "Nothing is remembered. Switch on \"Remember games you played\" to keep a list."
-msgstr "Es wird nichts gemerkt. Schalte „Spielverlauf merken“ ein, um eine Liste zu führen."
 
 #. A dialog: its title, what it says, and its buttons
 msgid "Place {n}"
@@ -3604,16 +3821,12 @@ msgid "{t} measured, last played {t}"
 msgstr "{t} gemessen, zuletzt gespielt {t}"
 
 #. The page "Speed reports"
-msgid "Held at your frame cap"
+msgid "Held at your FPS limit"
 msgstr "Von deinem FPS-Limit begrenzt"
 
 #. A label in the overlay in the game. It has to be short
 msgid "Playing"
 msgstr "Spielzeit"
-
-#. A label in the overlay in the game. It has to be short
-msgid "Server age"
-msgstr "Serveralter"
 
 #. A label in the overlay in the game. It has to be short
 msgid "Server"
@@ -3750,10 +3963,6 @@ msgstr "&Nicht mehr folgen"
 #. A Windows notification
 msgid "How the game ran"
 msgstr "So lief das Spiel"
-
-#. A Windows notification
-msgid "Server location"
-msgstr "Serverstandort"
 
 #. A Windows notification
 msgid "The location could not be found"
@@ -4186,7 +4395,7 @@ msgid "Could not create the mods folder"
 msgstr "Der Mods-Ordner konnte nicht erstellt werden"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "This pack has no files Fastrap can use. FastFlags are set on the flags page"
+msgid "This pack has no files Fastrap can use. FastFlags have a page of their own"
 msgstr "In diesem Pack sind keine Dateien, die Fastrap nutzen kann. FastFlags stellst du auf der Seite „FastFlags“ ein"
 
 #. Something went wrong. A colon and the reason may follow
@@ -4552,3 +4761,35 @@ msgstr "Windows hat Fastrap nicht als Administrator gestartet (Fehler {n})"
 #. Something went wrong. A colon and the reason may follow
 msgid "It did not work. The log in Fastrap's folder says why"
 msgstr "Es hat nicht geklappt. Warum, steht im Log im Fastrap-Ordner"
+
+#. About the page "Played games", in the panel on the right
+msgid "The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."
+msgstr "Die Spiele, die du gespielt hast, das neueste zuerst. Eine Weile nach dem Verlassen kannst du noch auf genau denselben Server zurück. Die Liste bleibt auf diesem PC."
+
+#. On a page that has nothing to show yet, with a button
+msgid "Fastrap is not following your games"
+msgstr "Fastrap folgt deinen Spielen nicht"
+
+#. On a page that has nothing to show yet, with a button
+msgid "This needs to know which game is running. Fastrap reads that from the log Roblox writes on this PC."
+msgstr "Dafür muss bekannt sein, welches Spiel läuft. Fastrap liest das aus dem Log, das Roblox auf diesem PC schreibt."
+
+#. On a page that has nothing to show yet, with a button
+msgid "The overlay is off"
+msgstr "Das Overlay ist aus"
+
+#. On a page that has nothing to show yet, with a button
+msgid "Switch it on to change how it looks."
+msgstr "Schalte es ein, um das Aussehen zu ändern."
+
+#. The order of the lines on the overlay
+msgid "Usual order"
+msgstr "Übliche Reihenfolge"
+
+#. The order of the lines on the overlay
+msgid "Your own order"
+msgstr "Eigene Reihenfolge"
+
+#. Button: opens a list to drag into another order
+msgid "Change order"
+msgstr "Reihenfolge ändern"

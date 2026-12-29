@@ -405,6 +405,7 @@ impl Companion {
         let game = self.playing.as_ref().map(|p| hud::Game {
             ip: p.server.ip.clone(),
             server: p.location.clone(),
+            country: p.country.clone(),
             at: p.at,
             joined: p.since,
             server_started: p.server.started,
@@ -504,6 +505,7 @@ impl Companion {
                 if let Some(spot) = spot {
                     playing.location.clone_from(&spot.name);
                     playing.at = spot.at;
+                    playing.country = spot.country;
                     if asked || self.config.show_server_location {
                         self.notify(&tr("Server location"), &spot.name);
                     }
@@ -661,7 +663,7 @@ impl Companion {
 
 /// Whether the overlay says where the server is.
 fn shows_place(config: &Config) -> bool {
-    config.hud_on && (config.hud.server || config.hud.map)
+    config.hud_on && config.hud.places()
 }
 
 fn saved(paths: &Paths) -> Option<SystemTime> {

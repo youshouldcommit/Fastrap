@@ -5,6 +5,11 @@ and [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) (MIT, Copyright (c) 
 
 The interface is made with [Slint](https://slint.dev), used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0.
 
+## Icons
+
+The icons are from the [Solar icon set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fastrap turned them into Slint paths and gives them its own colors and sizes.
+
 ## Libraries
 
 | Library | License |

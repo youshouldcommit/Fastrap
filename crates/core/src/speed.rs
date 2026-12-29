@@ -86,7 +86,7 @@ impl Tally {
 pub fn setup(config: &Config) -> BTreeMap<String, String> {
     ITEMS
         .iter()
-        .filter(|i| i.page == Page::Graphics && !i.id.starts_with("window_") && !matches!(i.kind, Kind::Button(_)))
+        .filter(|i| matches!(i.page, Page::Quality | Page::Window) && !i.id.starts_with("window_") && !matches!(i.kind, Kind::Button(_)))
         .chain(find("flags"))
         .filter_map(|i| {
             let value = (i.get)(config);
@@ -279,7 +279,7 @@ mod tests {
     fn a_tiny_difference_is_not_called_one() {
         let found = findings(&[played(1, 109.0, 300, &[]), played(1, 100.0, 300, &[("msaa", "4")])]);
         assert!(!found[0].clear);
-        assert_eq!(found[0].changes, ["Smooth edges: Roblox decides"]);
+        assert_eq!(found[0].changes, ["Smooth edges: Auto"]);
     }
 
     #[test]

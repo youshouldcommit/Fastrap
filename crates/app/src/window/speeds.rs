@@ -2,9 +2,9 @@
 
 use super::app::{App, later};
 use super::format;
-use super::model::View;
 use crate::ui;
 use fastrap_core::lang::tr;
+use fastrap_core::settings::Page;
 use fastrap_core::speed::{self, Finding, GameSpeed};
 use fastrap_core::{gbs, history};
 use slint::{ComponentHandle, ModelRc, VecModel};
@@ -60,7 +60,7 @@ impl App {
     }
 
     pub fn fill_speeds(&self, window: &ui::SettingsWindow) {
-        if self.view != View::Speed {
+        if self.view != Page::Speed {
             return;
         }
         let ui = window.global::<ui::Tools>();
@@ -114,7 +114,7 @@ impl App {
             .map(|g| {
                 let mut detail = format!("{} measured, last played {}", lasted(g.seconds), format::ago(now.saturating_sub(g.last)));
                 if cap.is_some_and(|cap| (g.fps - cap).abs() / cap < 0.03) {
-                    detail += ". Held at your frame cap";
+                    detail += ". Held at your FPS limit";
                 }
                 ui::SpeedRow {
                     name: if g.name.is_empty() { tr(&format!("Place {}", g.place)) } else { g.name.clone() }.into(),
@@ -129,7 +129,8 @@ impl App {
         ui.set_speeds(ModelRc::from(Rc::new(VecModel::from(games))));
         ui.set_speeds_loaded(self.speeds.loaded);
         let c = &self.config;
-        ui.set_measuring(c.follow_games && c.keep_history && c.measure_speed);
+        // The switch itself is on this page, unless what it needs is off.
+        ui.set_measuring(c.follow_games && c.keep_history);
     }
 }
 

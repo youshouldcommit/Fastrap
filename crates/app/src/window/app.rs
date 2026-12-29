@@ -1,10 +1,11 @@
 //! The window's state, and keeping what is on screen in step with it.
 
 use super::actions::Pending;
-use super::color::{Rgb, color, readable, rgb};
+use super::color::{Rgb, color, hsv, readable, rgb};
 use super::history::History;
-use super::model::{self, Entry, View};
+use super::model::{self, Card, Entry};
 use super::preview::{self, Job, Pictures};
+use super::played::Played;
 use super::servers::Servers;
 use super::speeds::Speeds;
 use super::{format, platform, rows, tables};
@@ -16,7 +17,7 @@ use fastrap_core::fonts::{self, Emoji, Font};
 use fastrap_core::lang::{self, tr};
 use fastrap_core::mods::{self, Pack};
 use fastrap_core::paths::{Paths, walk};
-use fastrap_core::settings::{self, Item, Kind, Page, find};
+use fastrap_core::settings::{self, Item, Kind, Page, Tab, find};
 use fastrap_core::sky::Sky;
 use fastrap_core::{deploy, gbs};
 use slint::{ComponentHandle, Image, Model, ModelRc, SharedString, VecModel};
@@ -92,7 +93,11 @@ fn sync_by<T: Clone + PartialEq + 'static, K: PartialEq>(model: &VecModel<T>, it
 
 #[derive(Default)]
 struct Models {
-    rows: Rc<VecModel<ui::Row>>,
+    bands: Rc<VecModel<ui::Band>>,
+    /// The cards of a band's side, and the rows of a card, each by its name.
+    cards: HashMap<String, Rc<VecModel<ui::Card>>>,
+    rows: HashMap<String, Rc<VecModel<ui::Row>>>,
+    pages: Rc<VecModel<ui::Choice>>,
     choices: HashMap<String, Rc<VecModel<ui::Choice>>>,
     nav: Rc<VecModel<ui::Nav>>,
     facts: Rc<VecModel<ui::Fact>>,
@@ -100,6 +105,7 @@ struct Models {
     apps: Rc<VecModel<ui::AppRow>>,
     mods: Rc<VecModel<ui::ModRow>>,
     menu: Rc<VecModel<ui::Choice>>,
+    played: Rc<VecModel<ui::HistoryRow>>,
 }
 
 /// What a start of the window is asked for.
@@ -107,7 +113,7 @@ pub struct Options {
     pub config: Config,
     /// Captures never write anything.
     pub read_only: bool,
-    pub view: Option<View>,
+    pub view: Option<Page>,
     pub selected: String,
     pub query: String,
 }
@@ -118,12 +124,14 @@ pub struct App {
     pub config: Config,
     pub read_only: bool,
     history: History,
-    pub view: View,
+    pub view: Page,
     pub query: String,
     pub selected: String,
     /// The color whose picker is open.
     pub picker: String,
     pub all_fonts: bool,
+    /// The editor for the order of the overlay's lines is open.
+    pub ordering: bool,
     pub open_app: Option<usize>,
     pub flag_filter: String,
     pub flag_problem: String,
@@ -152,6 +160,7 @@ pub struct App {
     pub poll_timer: slint::Timer,
     pub servers: Servers,
     pub speeds: Speeds,
+    pub played: Played,
     /// Whether this Windows account may count frames, once that is known.
     pub can_count: Option<bool>,
     models: Models,
@@ -161,10 +170,14 @@ pub struct App {
     /// The welcome page has its size and place.
     pub placed: bool,
     scene: Option<Image>,
+    small_scene: Option<Image>,
     chat: Option<Image>,
     pointer: Option<Image>,
     overlay: Option<Image>,
     view_key: String,
+    /// Cards side by side, and the room inside one that goes across.
+    columns: usize,
+    room: f32,
 }
 
 /// The fonts folder of the newest Roblox that has one: Fastrap's copies or Roblox's own.
@@ -232,11 +245,12 @@ impl App {
             config: options.config,
             read_only: options.read_only,
             history: History::default(),
-            view: options.view.unwrap_or(View::Page(Page::CursorSky)),
+            view: options.view.unwrap_or(Page::Cursor),
             query: options.query,
             selected: options.selected,
             picker: String::new(),
             all_fonts: false,
+            ordering: false,
             open_app: None,
             flag_filter: String::new(),
             flag_problem: String::new(),
@@ -257,16 +271,20 @@ impl App {
             poll_timer: slint::Timer::default(),
             servers: Servers::default(),
             speeds: Speeds::default(),
+            played: Played::default(),
             can_count: None,
             models: Models::default(),
             look: None,
             language: None,
             placed: false,
             scene: None,
+            small_scene: None,
             chat: None,
             pointer: None,
             overlay: None,
             view_key: String::new(),
+            columns: 2,
+            room: 700.0,
         }
     }
 
@@ -274,13 +292,15 @@ impl App {
     pub fn connect_models(&self) {
         let Some(window) = self.window.upgrade() else { return };
         let ui = window.global::<ui::Ui>();
-        window.set_rows(ModelRc::from(self.models.rows.clone()));
+        window.set_bands(ModelRc::from(self.models.bands.clone()));
+        window.set_pages(ModelRc::from(self.models.pages.clone()));
         window.set_nav(ModelRc::from(self.models.nav.clone()));
         window.set_about_facts(ModelRc::from(self.models.facts.clone()));
         ui.set_flags(ModelRc::from(self.models.flags.clone()));
         ui.set_apps(ModelRc::from(self.models.apps.clone()));
         ui.set_mods(ModelRc::from(self.models.mods.clone()));
         ui.set_menu(ModelRc::from(self.models.menu.clone()));
+        window.global::<ui::Tools>().set_played(ModelRc::from(self.models.played.clone()));
     }
 
     fn drawn(&mut self, key: String, drawn: Option<preview::Drawn>) {
@@ -384,6 +404,11 @@ impl App {
         if size.width < 1.0 { platform::MAIN } else { (size.width, size.height) }
     }
 
+    /// The height of one setting.
+    fn line(&self) -> f32 {
+        (self.config.look.row_height.clamp(32.0, 60.0) * self.scale()).round()
+    }
+
     /// Sets every color and size from the look.
     fn theme(&mut self, window: &ui::SettingsWindow) {
         let look = &self.config.look;
@@ -416,38 +441,41 @@ impl App {
         theme.set_font(look.font.as_str().into());
         theme.set_radius(look.radius.clamp(0.0, 20.0));
         theme.set_scale(self.scale());
-        theme.set_row(look.row_height.clamp(38.0, 72.0) * self.scale());
+        theme.set_row(self.line());
         theme.set_quick(if look.animate { 130 } else { 0 });
         platform::title_bar(window.window(), background, text);
         self.look = Some(look.clone());
     }
 
-    /// Widths of the three columns, and the height of the preview.
-    fn layout(&self, window: &ui::SettingsWindow) -> (f32, f32) {
+    /// Widths of the three columns, and the size of the preview.
+    fn layout(&mut self, window: &ui::SettingsWindow) -> (f32, f32) {
         let (width, height) = self.size();
         let k = self.scale();
         let look = &self.config.look;
-        let sidebar = (look.sidebar_width.clamp(170.0, 320.0) * k).min(width * 0.43);
+        let (edge, gap) = (20.0 * k, 12.0 * k);
+        let sidebar = (look.sidebar_width.clamp(170.0, 320.0) * k).min(width * 0.43).round();
         // The settings keep at least this much; the preview gives way first.
-        let panel = (look.panel_width.clamp(300.0, 560.0) * k).min(width - sidebar - 440.0 * k);
-        let shown = look.preview && width >= 980.0 && panel >= 290.0;
-        let main = width - sidebar - if shown { panel } else { 0.0 };
-        let inner = panel - 40.0 * k;
-        // Larger text needs more of the panel, so the picture takes less of it.
-        let preview_h = (inner * 0.882).min(height * (0.4 / k.max(1.0)).max(0.28)).round();
-        window.set_sidebar_width(sidebar.round());
-        window.set_panel_width(panel.max(0.0).round());
+        let panel = ((look.panel_width.clamp(300.0, 560.0) - 20.0) * k).min(width - sidebar - edge - gap - 440.0 * k).round();
+        let shown = look.preview && width >= 980.0 && panel >= 270.0;
+        let main = width - sidebar - edge - if shown { panel + gap } else { 0.0 };
+        // What the text under it needs comes first: a help text, two values and the buttons.
+        let preview_h = (panel * 0.9).min(height * 0.42).min((height - 415.0 * k).max(height * 0.28)).round();
+        window.set_sidebar_width(sidebar);
+        window.set_panel_width(panel.max(0.0));
         window.set_show_panel(shown);
         window.set_panel_left(look.preview_left);
         window.set_preview_height(preview_h);
+        // Two columns once each has room for a name and its control.
+        self.columns = if main / k >= 640.0 { 2 } else { 1 };
+        self.room = main - 32.0 * k;
         let ui = window.global::<ui::Ui>();
-        ui.set_width((main - 56.0 * k).min(900.0 * k).round());
+        ui.set_width(self.room);
         ui.set_window_height(height);
         let dpi = self.dpi();
         ui.set_dpi(dpi);
         // Drawn at the exact pixels, or the renderer gives it stair steps.
-        window.set_logo(crate::face::logo((30.0 * k * dpi).round() as u32));
-        (inner.round(), preview_h)
+        window.set_logo(crate::face::logo((32.0 * k * dpi).round() as u32));
+        (panel, preview_h)
     }
 
     /// Everything the window says itself follows at once; the rest is written again by `refresh`.
@@ -465,26 +493,71 @@ impl App {
         self.speak();
         self.theme(&window);
         let (inner, preview_h) = self.layout(&window);
-        let mut entries = model::entries(&self.config, self.view, &self.query);
-        // Asking for something Windows already allows would only confuse.
-        if self.can_count != Some(false) {
-            entries.retain(|e| !matches!(e, Entry::Setting { item, .. } if item.id == "hud.allow"));
-        }
+        let cards = self.cards();
         let view_key = format!("{:?} {}", self.view, self.query);
         if view_key != self.view_key {
             self.view_key = view_key;
             window.invoke_scroll_top();
         }
-        self.nav();
-        window.set_heading(tr(if self.query.trim().is_empty() { self.view.title() } else { "Search results" }).into());
-        let item = self.described(&entries);
-        self.rows(&entries, item.map_or("", |i| i.id));
+        self.nav(&window);
+        self.bands(&cards);
         self.lists();
         self.fill_servers(&window);
         self.fill_speeds(&window);
-        self.about(&window, item, inner, preview_h);
+        self.fill_played();
+        self.fill_picker(&window);
+        self.about(&window, &cards, inner, preview_h);
         if window.get_welcome() {
             self.fill_welcome(&window);
+        }
+    }
+
+    fn cards(&self) -> Vec<Card> {
+        let mut cards = model::cards(&self.config, self.view, &self.query);
+        // Asking for something Windows already allows would only confuse.
+        if self.can_count != Some(false) {
+            for card in &mut cards {
+                for entry in &mut card.entries {
+                    if let Entry::Chips(items) = entry {
+                        items.retain(|i| i.id != "hud.allow");
+                    }
+                }
+                card.entries.retain(|e| !matches!(e, Entry::Setting(i) if i.id == "hud.allow") && !matches!(e, Entry::Chips(items) if items.is_empty()));
+            }
+            cards.retain(|c| !c.entries.is_empty());
+        }
+        cards
+    }
+
+    /// The pointer rests on a setting, so the panel explains it. Nothing else changes.
+    pub fn point_at(&mut self, id: &str) {
+        let Some(window) = self.window.upgrade() else { return };
+        if self.selected == id || self.item(id).is_none() {
+            return;
+        }
+        self.selected = id.into();
+        let (inner, preview_h) = self.layout(&window);
+        let cards = self.cards();
+        self.about(&window, &cards, inner, preview_h);
+    }
+
+    fn fill_picker(&self, window: &ui::SettingsWindow) {
+        let ui = window.global::<ui::Ui>();
+        let item = find(&self.picker);
+        if let Some(item) = item {
+            let value = (item.get)(&self.config);
+            let (h, s, v) = hsv(rgb(&value));
+            (ui.set_hue(h), ui.set_sat(s), ui.set_val(v));
+            ui.set_color_title(format::full_title(item).into());
+            ui.set_swatches(ModelRc::from(Rc::new(VecModel::from(super::rows::swatches(&value)))));
+            ui.set_color_value(value.into());
+        }
+        ui.set_color_id(item.map_or("", |i| i.id).into());
+    }
+
+    fn fill_played(&self) {
+        if self.view == Page::Played {
+            sync_by(&self.models.played, self.played_rows(), |g| g.place.clone());
         }
     }
 
@@ -494,6 +567,9 @@ impl App {
         setup.set_language(lang::name(lang::current()).into());
         let looks = rows::look_tiles(&self.config);
         let overlays = rows::first_overlays(&self.config, &mut self.pictures, dpi);
+        let k = self.scale();
+        let room = super::actions::WELCOME_WIDTH * k - 48.0 * k;
+        self.fill_scene(window, (rows::tile_width(room, 96.0 * k, overlays.len(), dpi), 78.0 * k));
         for (id, tiles) in [("welcome looks", looks), ("welcome overlays", overlays)] {
             let model = self.models.choices.entry(id.into()).or_default().clone();
             sync(&model, tiles);
@@ -501,108 +577,122 @@ impl App {
         }
     }
 
-    fn nav(&mut self) {
-        let count = |n: usize| if n == 0 { SharedString::default() } else { n.to_string().into() };
-        let searching = !self.query.trim().is_empty();
-        let entry = |view: View, label: &str, icon: &str, number: usize, bottom: bool| ui::Nav {
-            id: view.id().into(),
-            label: tr(label).into(),
-            icon: icon.into(),
-            count: count(number),
-            active: !searching && self.view == view,
-            bottom,
-        };
-        let tool = |view: View, icon: &str| entry(view, view.title(), icon, 0, false);
-        let mut all = vec![tool(View::Favorites, "star"), tool(View::Servers, "globe"), tool(View::Speed, "bars")];
-        for page in Page::ALL.into_iter().filter(|p| *p != Page::Look) {
-            let (icon, number) = match page {
-                Page::CursorSky => ("look", 0),
-                Page::FontsSounds => ("text", 0),
-                Page::Graphics => ("gfx", 0),
-                Page::Flags => ("flag", self.config.setup.flags.len()),
-                Page::Mods => ("mods", self.pack_order().iter().filter(|p| p.on).count()),
-                Page::Launching => ("play", 0),
-                Page::Overlay => ("meter", 0),
-                Page::Playing => ("eye", 0),
-                Page::Version | Page::Look => ("box", 0),
-            };
-            all.push(entry(View::Page(page), page.title(), icon, number, false));
-        }
-        // As many as that page lists, parts included.
-        all.push(entry(View::Changes, "Changes", "undo", model::changed(&self.config).len(), true));
-        all.push(entry(View::Page(Page::Look), Page::Look.title(), "paint", 0, true));
-        sync(&self.models.nav, all);
+    /// The game behind the overlays in tiles of this size.
+    fn fill_scene(&mut self, window: &ui::SettingsWindow, (w, h): (f32, f32)) {
+        let dpi = self.dpi();
+        let px = |v: f32| (v * dpi).round().max(1.0) as u32;
+        let radius = (10.0 * self.config.look.radius.clamp(0.0, 20.0) / 8.0).min(19.0);
+        let scene = Job::Scene { w: px(w), h: px(h), radius: px(radius), dot: dpi, sky: shown_sky(&self.config.setup), small: true };
+        self.small_scene = self.pictures.get(scene).or_else(|| self.small_scene.take());
+        window.global::<ui::Ui>().set_scene(self.small_scene.clone().unwrap_or_default());
     }
 
-    fn rows(&mut self, entries: &[Entry], described: &str) {
-        let own_page = |item: &Item| self.query.trim().is_empty() && self.view == View::Page(item.page);
-        let dpi = self.dpi();
+    fn nav(&mut self, window: &ui::SettingsWindow) {
+        let count = |n: usize| if n == 0 { SharedString::default() } else { n.to_string().into() };
+        let searching = !self.query.trim().is_empty();
+        let mut all = Vec::new();
+        for tab in Tab::ALL {
+            let (icon, number) = match tab {
+                Tab::Games => ("games", 0),
+                Tab::Looks => ("look", 0),
+                Tab::Graphics => ("graphics", 0),
+                Tab::Flags => ("flag", self.config.setup.flags.len()),
+                Tab::Controls => ("mouse", 0),
+                Tab::Overlay => ("overlay", 0),
+                Tab::Launch => ("launch", 0),
+                Tab::Activity => ("activity", 0),
+                // As many as its first page lists, parts included.
+                Tab::Mine => ("pen", model::changed(&self.config).len()),
+                Tab::Fastrap => ("gear", 0),
+            };
+            all.push(ui::Nav {
+                id: format!("tab:{tab:?}").into(),
+                label: tr(tab.title()).into(),
+                icon: icon.into(),
+                count: count(number),
+                active: !searching && self.view.tab() == tab,
+            });
+        }
+        let at = all.iter().position(|n| n.active);
+        window.set_nav_at(at.map_or(-1, |i| i as i32));
+        window.set_nav_split(Tab::ALL.iter().position(|t| *t == Tab::Mine).unwrap_or(all.len()) as i32);
+        sync_by(&self.models.nav, all, |n| n.id.clone());
+
+        let tab = self.view.tab();
+        let (pages, each) = rows::pages(if searching { &[] } else { tab.pages() }, Some(self.view));
+        window.set_page_at(pages.iter().position(|p| p.selected).map_or(-1, |i| i as i32));
+        window.set_page_cell(each * self.scale());
+        sync_by(&self.models.pages, pages, |p| p.id.clone());
+        window.set_heading(tr(if searching { "Search results" } else { tab.title() }).into());
+        let main = tab.main().filter(|_| !searching).and_then(find);
+        window.set_main_id(main.map_or("", |i| i.id).into());
+        window.set_main_name(main.map(|i| tr(i.title)).unwrap_or_default().into());
+        window.set_main_on(main.is_some_and(|i| (i.get)(&self.config) == "true"));
+    }
+
+    fn bands(&mut self, cards: &[Card]) {
+        let (k, dpi) = (self.scale(), self.dpi());
+        if cards.iter().flat_map(|c| &c.entries).flat_map(|e| e.items()).any(|i| matches!(i.kind, Kind::HudTiles))
+            && let Some(window) = self.window.upgrade()
+        {
+            self.fill_scene(&window, rows::hud_tile(self.room, k, dpi));
+        }
         let packs = format::packs_on(&self.pack_order());
+        let searching = !self.query.trim().is_empty();
+        let line = self.line() / k;
         let mut ctx = rows::Context {
             config: &self.config,
             xml: &self.xml,
-            picker: &self.picker,
             fonts: &self.roblox_fonts,
             fonts_dir: self.fonts_dir.as_deref(),
             all_fonts: self.all_fonts,
             notes: &self.notes,
             pictures: &mut self.pictures,
             dpi,
-            full: !self.query.trim().is_empty() || self.view == View::Favorites,
-            explained: self.window.upgrade().is_some_and(|w| w.get_show_panel()),
+            full: searching || self.view == Page::Favorites,
+            ordering: self.ordering,
+            room: 0.0,
         };
-        let mut out: Vec<(ui::Row, Vec<ui::Choice>)> = Vec::new();
-        for entry in entries {
-            let (mut row, choices) = match entry {
-                Entry::Heading { .. } => (rows::heading(entry, ctx.config), Vec::new()),
-                Entry::Setting { item, .. } if matches!(item.kind, Kind::Apps | Kind::Flags | Kind::Mods) && own_page(item) => {
-                    let mut row = rows::blank(match item.kind {
-                        Kind::Apps => 13,
-                        Kind::Mods => 14,
-                        _ => 15,
-                    });
-                    row.id = item.id.into();
-                    (row, Vec::new())
+        let sizes: Vec<_> = cards.iter().map(|c| (c.wide(), rows::height(c, line, self.ordering))).collect();
+        let mut bands = Vec::new();
+        for (left, right) in model::arrange(&sizes, self.columns) {
+            // The last cards grow to end on one line, unless that would leave a hole in one.
+            let level = model::uneven(&sizes, &left, &right) < 48.0;
+            let wide = right.is_empty();
+            // Two cards lose the room between them and the edges of one.
+            ctx.room = if wide { self.room / k } else { (self.room / k - 44.0) / 2.0 };
+            let mut side = |all: Vec<usize>| {
+                let mut out = Vec::new();
+                for (mut card, rows) in all.iter().filter_map(|i| cards.get(*i)).map(|c| rows::card(&mut ctx, c, &packs, wide)).collect::<Vec<_>>() {
+                    // A search has cards of its own, so nothing of the page is taken for a result.
+                    let key = format!("{:?} {searching} {}", self.view, card.id);
+                    let live = rows
+                        .into_iter()
+                        .map(|(mut row, choices)| {
+                            let model = self.models.choices.entry(format!("{key} {}", row.id)).or_default().clone();
+                            sync(&model, choices);
+                            row.choices = ModelRc::from(model);
+                            row
+                        })
+                        .collect();
+                    let model = self.models.rows.entry(key.clone()).or_default().clone();
+                    sync_by(&model, live, |r| (r.kind, r.id.clone(), r.title.clone()));
+                    (card.id, card.rows) = (key.into(), ModelRc::from(model));
+                    out.push(card);
                 }
-                Entry::Setting { item, titled } => rows::setting(&mut ctx, item, *titled),
-                Entry::Change { item, part_of } => (rows::change(ctx.config, item, *part_of, &packs), Vec::new()),
-                Entry::Servers => (rows::blank(16), Vec::new()),
-                Entry::Speed => (rows::blank(17), Vec::new()),
-                Entry::Message { title, help, button } => {
-                    let mut row = rows::blank(12);
-                    (row.title, row.help) = (tr(title).into(), tr(help).into());
-                    if let Some((label, id)) = button {
-                        (row.link, row.link_id) = (tr(label).into(), (*id).into());
-                        row.id = (*id).into();
-                    }
-                    (row, Vec::new())
-                }
+                out
             };
-            let after_heading = out.last().is_none_or(|(p, _)| p.kind == 0 || p.kind == 12);
-            row.divider = !after_heading && !matches!(row.kind, 0 | 12 | 13..=17);
-            // The editors fill their page, so marking them would mark everything.
-            let editor = matches!(row.kind, 13..=17);
-            row.selected = !editor && !matches!(row.kind, 0 | 12) && row.id == described;
-            // Tiles have the heading above them for a title.
-            if row.kind == 8
-                && row.title.is_empty()
-                && row.id == described
-                && let Some((above, _)) = out.last_mut().filter(|(r, _)| r.kind == 0)
-            {
-                (above.selected, above.more) = (true, true);
-            }
-            out.push((row, choices));
+            let (left, right) = (side(left), side(right));
+            let id = left.first().map(|c| c.id.clone()).unwrap_or_default();
+            let mut model = |name: &str, cards| {
+                let model = self.models.cards.entry(format!("{name} {id}")).or_default().clone();
+                sync_by(&model, cards, |c: &ui::Card| c.id.clone());
+                ModelRc::from(model)
+            };
+            let (left, right) = (model("left", left), model("right", right));
+            bands.push(ui::Band { id, left, right, level });
         }
-        let mut live = Vec::with_capacity(out.len());
-        for (mut row, choices) in out {
-            if !choices.is_empty() {
-                let model = self.models.choices.entry(row.id.to_string()).or_default().clone();
-                sync(&model, choices);
-                row.choices = ModelRc::from(model);
-            }
-            live.push(row);
-        }
-        sync_by(&self.models.rows, live, |r| (r.kind, r.id.clone(), r.title.clone()));
+        sync_by(&self.models.bands, bands, |b| b.id.clone());
     }
 
     fn lists(&mut self) {
@@ -612,7 +702,7 @@ impl App {
             .into_iter()
             .map(|(name, value, works, named)| ui::FlagRow { name: name.into(), value: value.into(), works, named })
             .collect();
-        if self.view == View::Page(Page::Flags) {
+        if self.view == Page::Flags {
             sync_by(&self.models.flags, flags, |f| f.name.clone());
         }
         ui.set_flag_total(self.config.setup.flags.len() as i32);
@@ -668,25 +758,27 @@ impl App {
         sync_by(&self.models.mods, mods, |m| m.name.clone());
     }
 
-    /// The setting the panel explains: the chosen one if it is on screen, else the first.
-    fn described(&self, entries: &[Entry]) -> Option<&'static Item> {
-        let shown: Vec<&'static Item> = entries
-            .iter()
-            .filter_map(|e| match e {
-                Entry::Setting { item, .. } | Entry::Change { item, .. } => Some(*item),
-                _ => None,
-            })
-            .collect();
-        shown.iter().find(|i| i.id == self.selected).or_else(|| shown.iter().find(|i| !matches!(i.kind, Kind::Button(_)))).or_else(|| shown.first()).copied()
+    /// The setting the panel explains: the one pointed at last if it is on screen, else the first.
+    /// A page with more than settings explains itself first.
+    fn described(&self, cards: &[Card]) -> Option<&'static Item> {
+        let shown = || cards.iter().flat_map(|c| &c.entries).flat_map(|e| e.items()).copied();
+        let first = || shown().find(|i| !matches!(i.kind, Kind::Button(_))).or_else(|| shown().next());
+        let searching = !self.query.trim().is_empty();
+        let page = if searching { None } else { model::about(self.view) };
+        let main = self.view.tab().main().filter(|_| !searching).and_then(find);
+        shown().chain(main).find(|i| i.id == self.selected).or_else(|| if page.is_some() { None } else { first() }).or(main.filter(|_| page.is_none()))
     }
 
-    fn about(&mut self, window: &ui::SettingsWindow, item: Option<&'static Item>, inner: f32, preview_h: f32) {
+    fn about(&mut self, window: &ui::SettingsWindow, cards: &[Card], inner: f32, preview_h: f32) {
+        let item = self.described(cards);
         let mut facts = Vec::new();
         let fact = |label: &str, value: String| ui::Fact { label: tr(label).into(), value: value.into() };
         match item {
             Some(item) => {
                 window.set_about_title(format::full_title(item).into());
-                window.set_about_body(tr(item.help).into());
+                let help = tr(item.help);
+                window.set_about_short(format::first_sentence(&help).into());
+                window.set_about_body(help.into());
                 window.set_about_id(item.id.into());
                 window.set_about_favorite(self.config.favorites.iter().any(|f| f == item.id));
                 window.set_about_can_reset(!matches!(item.kind, Kind::Button(_)) && item.changed(&self.config));
@@ -709,8 +801,10 @@ impl App {
                 }
             }
             None => {
+                let help = tr(model::about(self.view).unwrap_or_default());
                 window.set_about_title(tr(self.view.title()).into());
-                window.set_about_body(tr(self.view.about()).into());
+                window.set_about_short(format::first_sentence(&help).into());
+                window.set_about_body(help.into());
                 window.set_about_id(SharedString::default());
             }
         }
@@ -730,7 +824,12 @@ impl App {
         let cap = roblox_has(setup, &self.xml, "FramerateCap").parse::<f32>().ok().filter(|c| *c > 0.0).unwrap_or(60.0);
         // What is drawn over the preview follows the preview's size, not the window's text size.
         let unit = (inner / 340.0).clamp(0.6, 1.6);
-        view.pointer_size = 64.0 * unit;
+        // On its own page the cursor is the point, so it is shown at exactly twice its size.
+        let aims = item.map_or(self.view, |i| i.page) == Page::Cursor;
+        view.pointer_size = px(if aims { 128.0 } else { 64.0 * unit }) as f32 / dpi;
+        if aims {
+            view.note = tr("Twice the real size").into();
+        }
         if launch {
             let screen = &setup.screen;
             let (x, y, w, h, scale) = preview::face_spot(screen.dimensions(), &screen.place, (inner, height));
@@ -739,8 +838,8 @@ impl App {
             crate::face::sharpen(&mut face, screen, (w, h), dpi);
             window.set_face(face);
         } else {
-            let radius = (self.config.look.radius.clamp(0.0, 20.0) * 1.25).min(16.0);
-            let scene = Job::Scene { w: px(inner), h: px(height), radius: px(radius), dot: dpi, sky: shown_sky(setup) };
+            let radius = (self.config.look.radius.clamp(0.0, 20.0) * 18.0 / 8.0).min(28.0);
+            let scene = Job::Scene { w: px(inner), h: px(height), radius: px(radius), dot: dpi, sky: shown_sky(setup), small: false };
             self.scene = self.pictures.get(scene).or_else(|| self.scene.take());
             let fonts_dir = self.fonts_dir.as_deref();
             let roblox_emoji = || fonts_dir.map(|d| d.join("TwemojiMozilla.ttf"));
@@ -755,19 +854,19 @@ impl App {
             let mut cursor = setup.cursor.clone();
             // Roblox's own cursor cannot be drawn from here, so a plain arrow stands in for it.
             if cursor.shape == CursorShape::Roblox || (cursor.shape == CursorShape::Image && cursor.image.is_none()) {
-                cursor = Cursor { shape: CursorShape::Arrow, size: 44, ..Default::default() };
+                cursor = Cursor { shape: CursorShape::Arrow, ..Default::default() };
             }
-            let pointer = Job::Pointer { cursor, size: px(64.0 * unit) };
+            let pointer = Job::Pointer { cursor, size: px(view.pointer_size) };
             self.pointer = self.pictures.get(pointer).or_else(|| self.pointer.take());
-            let mine = self.view == View::Page(Page::Overlay) || item.is_some_and(|i| i.page == Page::Overlay);
+            let mine = self.view.tab() == Tab::Overlay || item.is_some_and(|i| i.page.tab() == Tab::Overlay);
             if self.config.follow_games && self.config.hud_on {
                 // Larger than life next to the game around it, or nobody could read it here.
-                // Below the chat, where the standard style sits.
-                let chat = self.chat.as_ref().map_or(0.0, |c| c.size().height as f32 / dpi + 42.0);
-                let room = if mine { (inner * 0.86, (height - chat).max(height * 0.5)) } else { (inner * 0.42, height * 0.5) };
+                let room = if mine { (inner * 0.86, height * 0.94) } else { (inner * 0.42, height * 0.5) };
                 let most = if mine { 1.0 } else { 0.6 } * unit;
                 let hud = self.config.hud.clone();
-                let job = Job::Hud { hud: Box::new(hud.clone()), fps: cap, w: px(room.0), h: px(room.1), most: most * dpi, slot: 0 };
+                // A setting about the warnings has one to show.
+                let fps = if item.is_some_and(|i| i.id.starts_with("hud.warn")) && hud.warn { hud.warn_fps * 0.8 } else { cap };
+                let job = Job::Hud { hud: Box::new(hud.clone()), fps, w: px(room.0), h: px(room.1), most: most * dpi, slot: 0 };
                 self.overlay = self.pictures.get(job).or_else(|| self.overlay.take());
                 if let Some(size) = self.overlay.as_ref().map(Image::size).filter(|s| s.width > 1) {
                     let (w, h) = (size.width as f32 / dpi, size.height as f32 / dpi);
@@ -784,7 +883,8 @@ impl App {
             }
             view.scene = self.scene.clone().unwrap_or_default();
             view.pointer = self.pointer.clone().unwrap_or_default();
-            if let Some(chat) = self.chat.as_ref().filter(|_| roblox_has(setup, &self.xml, "ChatVisible") != "false") {
+            // An overlay large enough to read needs the room.
+            if let Some(chat) = self.chat.as_ref().filter(|_| !view.movable && roblox_has(setup, &self.xml, "ChatVisible") != "false") {
                 let size = chat.size();
                 (view.chat, view.chat_w, view.chat_h) = (chat.clone(), size.width as f32 / dpi, size.height as f32 / dpi);
             }
@@ -808,7 +908,7 @@ impl App {
         let Some(window) = self.window.upgrade() else { return };
         window.window().set_minimized(false);
         if let Some(item) = at.and_then(|id| find(&id)) {
-            self.nav_to(&View::Page(item.page).id());
+            self.nav_to(&model::id_of(item.page));
             self.selected = item.id.into();
             window.global::<ui::Ui>().set_wanted(item.id.into());
             self.refresh();

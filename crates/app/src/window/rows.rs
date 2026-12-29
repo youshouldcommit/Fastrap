@@ -1,26 +1,31 @@
 //! Turns entries of the model into what `rows.slint` draws. Rows come from `Item`s by their
 //! `Kind`; nothing here knows a particular setting beyond what the list says about it.
 
-use super::color::{Rgb, color, contrast, hsv, rgb};
+use super::color::{color, rgb};
 use super::format::{self, file_name};
-use super::model::Entry;
+use super::model::{self, Card, Entry};
 use super::preview::{Job, Pictures};
 use crate::ui;
 use fastrap_core::config::{Config, Look};
 use fastrap_core::cursor::{Cursor, Shape as CursorShape};
 use fastrap_core::fonts::{self, Font};
-use fastrap_core::hud::Hud;
+use fastrap_core::hud::{self, Hud, Line, Map};
 use fastrap_core::lang::{self, tr};
-use fastrap_core::screen::{PLACES, Progress, Screen};
-use fastrap_core::settings::{Item, Kind};
+use fastrap_core::screen::{self, Progress, Screen};
+use fastrap_core::settings::{Item, Kind, Page, find};
 use fastrap_core::sky::{self, Sky};
 use fastrap_core::{gbs, sounds};
-use slint::{Color, SharedString};
+use slint::Color;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 /// Fonts shown before "Show all" is chosen.
 const FONTS_AT_FIRST: usize = 10;
+/// Room between two settings, and between two picture tiles. The same as in `rows.slint`.
+const GAP: f32 = 6.0;
+const TILE_GAP: f32 = 12.0;
+/// The name below a tile.
+const UNDER: f32 = 22.0;
 const SWATCHES: [(&str, &str); 6] =
     [("#FFFFFF", "White"), ("#FF5D5D", "Red"), ("#FFD34E", "Yellow"), ("#5BE08A", "Green"), ("#5AB0FF", "Blue"), ("#C58BFF", "Purple")];
 
@@ -28,7 +33,6 @@ pub struct Context<'a> {
     pub config: &'a Config,
     /// Roblox's settings file, for what a setting is while it is left alone.
     pub xml: &'a str,
-    pub picker: &'a str,
     pub fonts: &'a [String],
     pub fonts_dir: Option<&'a Path>,
     pub all_fonts: bool,
@@ -38,8 +42,10 @@ pub struct Context<'a> {
     pub dpi: f32,
     /// Search results and favorites name a setting in full, away from its page.
     pub full: bool,
-    /// The panel that explains the chosen setting is on screen.
-    pub explained: bool,
+    /// The editor for the order of the overlay's lines is open.
+    pub ordering: bool,
+    /// Room inside the card that is being filled, at a scale of 1.
+    pub room: f32,
 }
 
 pub fn blank(kind: i32) -> ui::Row {
@@ -64,33 +70,31 @@ pub fn roblox_value(item: &Item, xml: &str) -> Option<String> {
     gbs::read(xml, item.id.strip_prefix("roblox.")?)
 }
 
-/// The widest control that still sits beside its title at the window's default size.
-const BESIDE: f32 = 420.0;
-
 /// Roughly how wide a text is. The window measures nothing before it is on screen.
 fn width(text: &str) -> f32 {
     text.chars()
         .map(|c| match c {
             '\u{2e80}'.. => 14.5,
             '\u{400}'..'\u{530}' => 8.2,
-            _ => 7.2,
+            'i' | 'j' | 'l' | 't' | 'f' | 'r' | 'I' | ' ' | '.' | ',' | '\'' | ':' | '1' => 4.5,
+            'm' | 'w' | 'M' | 'W' => 11.6,
+            'A'..='Z' => 9.2,
+            _ => 7.7,
         })
         .sum()
 }
 
-fn segments_width(choices: &[ui::Choice]) -> f32 {
-    choices.iter().map(|c| width(&c.label) + 25.0).sum::<f32>() + 8.0
-}
-
-/// Segments fit a handful of short words; more goes into a drop-down.
-fn segmented(choices: &[ui::Choice]) -> bool {
-    choices.len() <= 5 && segments_width(choices) <= BESIDE
+/// The width of each segment if the choices are few and fit into `room`, which is what the
+/// title beside them leaves.
+fn segments(choices: &[ui::Choice], room: f32) -> Option<f32> {
+    let each = choices.iter().map(|c| width(&c.label)).fold(24.0, f32::max) * 0.95 + 16.0;
+    (choices.len() <= 3 && each * choices.len() as f32 + GAP <= room).then_some(each)
 }
 
 fn options(item: &Item) -> Option<&'static [(&'static str, &'static str)]> {
     match item.kind {
         Kind::Choice(options) => Some(options),
-        Kind::Maybe => Some(&[("", "Roblox decides"), ("true", "On"), ("false", "Off")]),
+        Kind::Maybe => Some(&[("", "Auto"), ("true", "On"), ("false", "Off")]),
         _ => None,
     }
 }
@@ -158,26 +162,24 @@ fn cursor_tiles(ctx: &mut Context) -> Vec<ui::Choice> {
         .map(|shape| {
             let id = format!("{shape:?}");
             let label = match shape {
-                CursorShape::Roblox => "Roblox's own",
-                CursorShape::Image => "Your own image",
+                CursorShape::Roblox => "Roblox",
+                CursorShape::Image => "Image",
                 _ => shape.label(),
             };
             let mut c = choice(&id, label, mine.shape == *shape);
-            if !matches!(shape, CursorShape::Roblox) && (*shape != CursorShape::Image || mine.image.is_some()) {
-                c.style = 1;
-                let cursor = Cursor { shape: *shape, size: 46, ..mine.clone() };
-                let image = ctx.pictures.get(Job::Tile { cursor, size: (68.0 * ctx.dpi).round() as u32 });
+            c.icon = if *shape == CursorShape::Roblox { "cursor" } else { "picture" }.into();
+            if shape.drawn() || (*shape == CursorShape::Image && mine.image.is_some()) {
+                c.style = 6;
+                // In the player's colors, and all enlarged alike: a dot is smaller than an arrow.
+                let mut cursor = Cursor { size: None, on_lock: None, ..mine.clone() };
+                cursor.set_shape(*shape);
+                let zoom = if shape.drawn() { 1.5 } else { 0.75 };
+                let image = ctx.pictures.get(Job::Tile { cursor, size: (64.0 * zoom * ctx.dpi).round() as u32 });
                 picture(&mut c, image);
             }
             c
         })
         .collect()
-}
-
-/// Black or white, whichever reads better on this color.
-fn ink(on: Rgb) -> Rgb {
-    let (black, white) = ([0; 3], [255; 3]);
-    if contrast(black, on) > contrast(white, on) { black } else { white }
 }
 
 fn sky_tiles(config: &Config) -> Vec<ui::Choice> {
@@ -187,11 +189,10 @@ fn sky_tiles(config: &Config) -> Vec<ui::Choice> {
         c1: solid(&sky.top),
         c2: solid(&sky.middle),
         c3: solid(&sky.bottom),
-        ink: color(ink(rgb(&sky.bottom))),
         ..choice(name, if *name == Sky::default().name { "Roblox's own" } else { name }, mine.name == *name)
     };
     let mut out: Vec<_> = Sky::PRESETS.iter().filter_map(|n| Some(tile(n, &Sky::preset(n)?))).collect();
-    out.push(choice("Your own", "Mix your own", mine.name == "Your own"));
+    out.push(ui::Choice { icon: "plus".into(), ..choice("Your own", "Mix your own", mine.name == "Your own") });
     out
 }
 
@@ -224,6 +225,7 @@ fn font_tiles(ctx: &mut Context) -> (Vec<ui::Choice>, bool) {
     }
     let own = matches!(mine, Font::File(_));
     let mut c = choice("file", "Your own font", own);
+    c.icon = "text".into();
     if own {
         sample(&mut c, mine);
     }
@@ -239,7 +241,7 @@ fn sketch(screen: &Screen) -> ui::Sketch {
     ui::Sketch {
         wide,
         tall,
-        place: PLACES.iter().position(|(v, _)| *v == screen.place).unwrap_or(0) as i32,
+        place: screen::PLACES.iter().position(|(v, _)| *v == screen.place).unwrap_or(0) as i32,
         progress: match screen.progress {
             Progress::Bar => 0,
             Progress::Edge => 1,
@@ -286,16 +288,12 @@ pub fn look_tiles(config: &Config) -> Vec<ui::Choice> {
 fn hud_tiles(config: &Config, pictures: &mut Pictures, dpi: f32, names: &[&str], room: (f32, f32)) -> Vec<ui::Choice> {
     let scale = config.look.scale;
     let mine = &config.hud;
-    let sky = &config.setup.sky;
     names
         .iter()
         .filter_map(|name| Hud::preset(name))
         .map(|hud| {
             let mut c = ui::Choice {
                 style: 5,
-                c1: solid(&sky.top),
-                c2: solid(&sky.middle),
-                c3: solid(&sky.bottom),
                 x: hud.x,
                 y: hud.y,
                 ..choice(&hud.name, &hud.name, mine.name == hud.name)
@@ -312,11 +310,9 @@ fn hud_tiles(config: &Config, pictures: &mut Pictures, dpi: f32, names: &[&str],
 /// The overlay on the welcome page: none, or one of the three kinds.
 pub fn first_overlays(config: &Config, pictures: &mut Pictures, dpi: f32) -> Vec<ui::Choice> {
     let scale = config.look.scale;
-    let mut tiles = hud_tiles(config, pictures, dpi, &["Card", "Bar", "Numbers"], (100.0 * scale - 24.0, 58.0 * scale - 16.0));
+    let mut tiles = hud_tiles(config, pictures, dpi, &["Card", "Bar", "Numbers"], (100.0 * scale - 12.0, 78.0 * scale - 12.0));
     tiles.iter_mut().for_each(|t| t.selected &= config.hud_on);
-    let sky = &config.setup.sky;
-    let (c1, c2, c3) = (solid(&sky.top), solid(&sky.middle), solid(&sky.bottom));
-    tiles.insert(0, ui::Choice { style: 5, c1, c2, c3, ..choice("", "Off", !config.hud_on) });
+    tiles.insert(0, ui::Choice { style: 5, ..choice("", "Off", !config.hud_on) });
     tiles
 }
 
@@ -348,18 +344,50 @@ fn problem(item: &Item, value: &str) -> Option<String> {
     }
 }
 
-pub fn setting(ctx: &mut Context, item: &'static Item, titled: bool) -> (ui::Row, Vec<ui::Choice>) {
+/// The width of a tile when `count` of them share `room`, as `Tiles` in `rows.slint` has it.
+pub fn tile_width(room: f32, least: f32, count: usize, dpi: f32) -> f32 {
+    let count = count.max(1) as f32;
+    let fit = ((room + TILE_GAP) / (least + TILE_GAP)).floor().max(1.0);
+    let columns = (count / (count / fit).ceil()).ceil();
+    ((room - (columns - 1.0) * TILE_GAP) / columns * dpi).floor() / dpi
+}
+
+/// The overlay's tiles: the least width and the height of one, at a scale of 1.
+const HUD_TILE: (f32, f32) = (104.0, 104.0);
+
+/// The size of the game picture in the tiles of the overlay page.
+pub fn hud_tile(room: f32, scale: f32, dpi: f32) -> (f32, f32) {
+    (tile_width(room, HUD_TILE.0 * scale, Hud::PRESETS.len(), dpi), (HUD_TILE.1 - UNDER) * scale)
+}
+
+/// Nine squares, with an empty id where this thing cannot go.
+fn places(item: &Item, value: &str) -> (Vec<ui::Choice>, i32) {
+    let known: &[(&str, &str)] = if item.id == "hud.place" { &hud::PLACES } else { &screen::PLACES };
+    let list: Vec<_> = hud::PLACES
+        .iter()
+        .map(|(_, label)| {
+            let id = known.iter().find(|(_, l)| l == label).map_or("", |(v, _)| v);
+            choice(id, label, !id.is_empty() && id == value)
+        })
+        .collect();
+    let at = list.iter().position(|c| c.selected).map_or(-1, |i| i as i32);
+    (list, at)
+}
+
+/// One setting. `share` is how many like it stand on a line.
+fn setting(ctx: &mut Context, item: &'static Item, share: i32) -> (ui::Row, Vec<ui::Choice>) {
     let config = ctx.config;
     let value = (item.get)(config);
     let mut row = blank(0);
     let mut list = Vec::new();
     row.id = item.id.into();
-    let title = if ctx.full { format::full_title(item) } else { tr(item.title) };
-    if titled {
-        row.title = title.into();
-        let help = tr(item.help);
-        row.help = if ctx.explained { format::first_sentence(&help) } else { &help }.into();
-    }
+    row.share = share;
+    // The card already says which page it is from.
+    let title = tr(item.title);
+    // What the name leaves for the control, with the room for the way back.
+    let cell = (ctx.room - (share - 1) as f32 * GAP) / share as f32;
+    let left = cell - width(&title) - 64.0;
+    row.title = title.into();
     row.changed = item.changed(config);
     row.value = value.as_str().into();
     if let Some((text, bad)) = ctx.notes.get(item.id) {
@@ -370,156 +398,345 @@ pub fn setting(ctx: &mut Context, item: &'static Item, titled: bool) -> (ui::Row
         row.note = tr("Plain gray sky is on in Graphics and covers this.").into();
     }
     match item.kind {
-        Kind::Switch => (row.kind, row.wide) = (1, 42.0),
+        Kind::Switch => row.kind = 1,
+        Kind::Choice(_) if matches!(item.id, "hud.place" | "screen.place") => {
+            row.kind = 21;
+            (list, row.at) = places(item, &value);
+            row.text = format::shown(item, &value).into();
+        }
         Kind::Maybe | Kind::Choice(_) => {
             list = choices(item, config, &[], "");
-            // A wide control beside a long sentence leaves it one word on a second line.
-            let crowded = segments_width(&list) > 320.0 && width(format::first_sentence(&tr(item.help))) > 290.0;
-            if segmented(&list) && !crowded {
-                (row.kind, row.wide) = (2, segments_width(&list));
+            if let Some(each) = segments(&list, left + 32.0) {
+                (row.kind, row.wide) = (2, each);
+                row.at = list.iter().position(|c| c.selected).map_or(-1, |i| i as i32);
             } else {
-                (row.kind, row.wide) = (3, 210.0);
+                row.kind = 3;
+                row.unset = value.is_empty();
                 row.text = format::shown(item, &value).into();
                 list = Vec::new();
             }
         }
         Kind::WindowsFont => {
-            (row.kind, row.wide) = (3, 210.0);
+            row.kind = 3;
             row.text = value.as_str().into();
         }
         Kind::Sound => {
-            list = sound_choices(item, &value);
+            row.kind = 3;
+            row.unset = value.is_empty();
             row.playable = value.to_ascii_lowercase().ends_with(".wav");
-            (row.kind, row.wide) = (9, segments_width(&list) + if row.playable { 40.0 } else { 0.0 });
-            if row.wide > BESIDE {
-                (row.kind, row.wide) = (3, 210.0 + if row.playable { 40.0 } else { 0.0 });
-                row.text = list.iter().find(|c| c.selected).map(|c| c.label.clone()).unwrap_or_default();
-                list = Vec::new();
-            }
+            row.text = sound_choices(item, &value).into_iter().find(|c| c.selected).map(|c| c.label).unwrap_or_default();
         }
         Kind::Number { min, max, step, .. } => {
             (row.kind, row.min, row.max, row.step) = (4, min, max, step);
             row.unset = value.is_empty();
-            let shown = if row.unset { roblox_value(item, ctx.xml).unwrap_or_default() } else { value.clone() };
+            let kept = row.unset.then(|| roblox_value(item, ctx.xml)).flatten();
+            row.known = kept.is_some();
+            let shown = if row.unset { kept.unwrap_or_default() } else { value.clone() };
             row.number = shown.parse().ok().filter(|v: &f32| v.is_finite()).unwrap_or(min).clamp(min, max);
             row.text = format::shown(item, &value).into();
-            row.wide = 300.0;
         }
         Kind::Text { hint } => {
-            (row.kind, row.wide) = (5, 240.0);
-            row.hint = tr(hint).into();
+            row.kind = 5;
+            // An example would look like a value that is set.
+            row.hint = if item.show("") == "Auto" { tr("Auto") } else { tr(hint) }.into();
         }
         Kind::Color => {
-            (row.kind, row.wide) = (6, 112.0);
+            row.kind = 6;
             row.tint = solid(&value);
-            if item.section == "Cursor" {
-                list = SWATCHES
-                    .iter()
-                    .map(|(hex, name)| ui::Choice { c1: solid(hex), ..choice(hex, name, value.eq_ignore_ascii_case(hex)) })
-                    .collect();
-                row.wide += 6.0 * 33.0;
-            }
-            row.open = ctx.picker == item.id;
-            (row.hue, row.sat, row.val) = hsv(rgb(&value));
         }
         Kind::File(_) | Kind::SkyFolder => {
-            (row.kind, row.wide) = (7, 300.0);
+            row.kind = 7;
             row.unset = value.is_empty();
             row.text = format::shown(item, &value).into();
         }
-        Kind::CursorTiles => (row.kind, row.wide, list) = (8, 80.0, cursor_tiles(ctx)),
-        Kind::SkyTiles => (row.kind, row.wide, list) = (8, 92.0, sky_tiles(config)),
+        Kind::CursorTiles => {
+            list = cursor_tiles(ctx);
+            // Always on one line. The names go when the longest has no room there.
+            let count = list.len().max(1) as f32;
+            let each = (ctx.room - (count - 1.0) * TILE_GAP) / count - 0.5;
+            row.bare = list.iter().any(|c| width(&c.label) * 0.93 > each);
+            (row.kind, row.wide, row.tall) = (8, each.max(12.0), if row.bare { 58.0 } else { 58.0 + UNDER });
+        }
+        Kind::SkyTiles => (row.kind, row.wide, row.tall, list) = (8, 90.0, 86.0, sky_tiles(config)),
         Kind::FontTiles => {
-            let (tiles, more) = font_tiles(ctx);
-            (row.kind, row.wide, list) = (8, 92.0, tiles);
-            row.more = more;
-            row.link = tr(&if ctx.all_fonts { "Show fewer fonts".into() } else { format!("Show all {} fonts", ctx.fonts.len()) }).into();
-            row.link_id = "more-fonts".into();
+            (row.kind, row.wide, row.tall) = (8, 96.0, 80.0);
+            (list, _) = font_tiles(ctx);
             if ctx.fonts.is_empty() {
                 row.note = tr("Fonts that come with Roblox show up here once Roblox is installed.").into();
             }
         }
-        Kind::ScreenTiles => (row.kind, row.wide, list) = (8, 104.0, screen_tiles(config)),
-        Kind::LookTiles => (row.kind, row.wide, list) = (8, 104.0, look_tiles(config)),
+        Kind::ScreenTiles => (row.kind, row.wide, row.tall, list) = (8, 112.0, 94.0, screen_tiles(config)),
+        Kind::LookTiles => (row.kind, row.wide, row.tall, list) = (8, 104.0, 88.0, look_tiles(config)),
         Kind::HudTiles => {
             let scale = config.look.scale;
-            let room = (122.0 * scale - 18.0, 88.0 * scale - 18.0);
-            (row.kind, row.wide, list) = (8, 122.0, hud_tiles(config, ctx.pictures, ctx.dpi, &Hud::PRESETS, room));
+            let (w, h) = hud_tile(ctx.room * scale, scale, ctx.dpi);
+            (row.kind, row.wide, row.tall) = (8, HUD_TILE.0, HUD_TILE.1);
+            list = hud_tiles(config, ctx.pictures, ctx.dpi, &Hud::PRESETS, (w - 12.0, h - 12.0));
         }
-        Kind::Button(action) => {
+        Kind::Button(_) => {
             row.kind = 10;
             row.changed = false;
-            let label = tr(format::button_label(action));
-            row.wide = width(&label) * 1.04 + 32.0;
-            row.text = label.into();
+        }
+        Kind::Order if ctx.full => (row.kind, row.id) = (10, open(item)),
+        Kind::Order => {
+            row.kind = 19;
+            let shown = config.hud.lines().into_iter().filter(|l| config.hud.shows(*l));
+            list = shown.filter_map(|l| find(l.setting())).map(|i| choice(i.id, line_name(i), false)).collect();
         }
         // Lists have editors of their own on their page; elsewhere a row leads there.
-        Kind::Apps | Kind::Flags | Kind::Mods => {
-            row.kind = 10;
-            row.id = SharedString::from(format!("open:{:?}", item.page));
-            row.text = tr("Open").into();
-            row.wide = 90.0;
-            row.help = format::shown(item, &value).into();
+        Kind::Apps | Kind::Flags | Kind::Mods if ctx.full => {
+            (row.kind, row.id) = (10, open(item));
+            row.text = format::shown(item, &value).into();
         }
+        Kind::Apps => row.kind = 13,
+        Kind::Mods => row.kind = 14,
+        Kind::Flags => row.kind = 15,
     }
-    if let Some(name) = saved_in_use(item, config) {
-        row.more = true;
-        row.link = tr(&format!("Forget \"{name}\"")).into();
-        row.link_id = "forget".into();
+    if matches!(row.kind, 3 | 7 | 10) {
+        // A long name wraps before what it is set to is cut short.
+        row.wide = (width(&row.text) * 1.1 + 6.0).min((left - 20.0).max(cell * 0.52));
+    } else if row.kind == 5 {
+        row.wide = (left - 24.0).clamp(90.0, 260.0);
     }
     (row, list)
 }
 
-/// A line of the Changes page: what it was, what it is now.
-pub fn change(config: &Config, item: &'static Item, part_of: Option<&'static Item>, packs: &str) -> ui::Row {
-    let mut row = blank(11);
-    row.id = item.id.into();
-    row.title = match part_of {
-        Some(_) => format::full_title(item),
-        None => tr(item.title),
-    }
-    .into();
-    let was = format::shown(item, &item.default(config));
-    let is = format::shown(item, &(item.get)(config));
-    let now = match item.kind {
-        Kind::Mods => tr(packs),
-        Kind::Flags => is.clone(),
-        _ if was == is => tr(&format!("{is}, with other files or values")),
-        _ => tr(&format!("was {was}, now {is}")),
+fn open(item: &Item) -> slint::SharedString {
+    format!("open:{}", model::id_of(item.page)).into()
+}
+
+/// What the overlay itself calls a line.
+fn line_name(item: &Item) -> &'static str {
+    if item.id == Line::Server.setting() { "Server" } else { item.title }
+}
+
+/// Small switches side by side.
+fn chips(config: &Config, items: &[&'static Item]) -> (ui::Row, Vec<ui::Choice>) {
+    let chip = |item: &&'static Item| ui::Choice {
+        changed: item.changed(config),
+        ..choice(item.id, item.title, (item.get)(config) == "true")
     };
-    row.help = format!("{}{}{now}", tr(item.page.title()), lang::colon()).into();
-    row.indent = part_of.is_some();
-    row.wide = 150.0;
+    (ui::Row { id: "chips".into(), ..blank(18) }, items.iter().map(chip).collect())
+}
+
+/// The map with a server on it, as the overlay draws it. Without one it is the world, dimmed.
+fn map(ctx: &mut Context) -> ui::Row {
+    let mut row = blank(22);
+    row.id = "map".into();
+    let mut hud = ctx.config.hud.clone();
+    row.unset = hud.map == Map::Off;
+    if row.unset {
+        hud.map = Map::World;
+    }
+    let look = &ctx.config.look;
+    let job = Job::Map {
+        // Around a server there is sea to cut off at the sides.
+        w: ((ctx.room * look.scale).min(400.0) * if hud.map == Map::World { 1.0 } else { 1.25 } * ctx.dpi) as u32,
+        around: hud.map != Map::World,
+        dots: hud.dots,
+        k: ctx.dpi,
+        colors: [look.muted.clone(), look.text.clone()],
+    };
+    row.picture = ctx.pictures.get(job).unwrap_or_default();
     row
 }
 
-pub fn heading(entry: &Entry, config: &Config) -> ui::Row {
-    let mut row = blank(0);
-    if let Entry::Heading { title, item, link, first } = entry {
-        row.title = tr(title).into();
-        row.open = *first;
-        if let Some(item) = item {
-            row.id = item.id.into();
-            row.changed = item.changed(config);
-        }
-        if let Some(page) = link {
-            row.link = tr("Go to page").into();
-            row.link_id = format!("{page:?}").into();
-        }
+/// A line of the Changes page: what it was, what it is now.
+fn change(config: &Config, item: &'static Item, part_of: Option<&'static Item>, packs: &str) -> ui::Row {
+    let mut row = blank(11);
+    row.id = item.id.into();
+    row.title = if part_of.is_some() { format::full_title(item) } else { tr(item.title) }.into();
+    let was = format::shown(item, &item.default(config));
+    let is = format::shown(item, &(item.get)(config));
+    row.help = match item.kind {
+        Kind::Mods => tr(packs),
+        Kind::Flags => is,
+        _ if was == is => tr(&format!("{is}, with other files or values")),
+        _ => tr(&format!("was {was}, now {is}")),
     }
+    .into();
     row
+}
+
+/// "Overlay: Style", or only the tab where that says it all.
+fn where_is(page: Page) -> String {
+    let tab = tr(page.tab().title());
+    if page.tab().pages().len() == 1 { tab } else { format!("{tab}{}{}", lang::colon(), tr(page.title())) }
+}
+
+/// How many entries like this one go on a line, for the whole row of them. 0 for one that is
+/// never beside another.
+fn class(entry: &Entry) -> u8 {
+    match entry {
+        Entry::Setting(item) => match item.kind {
+            Kind::Color => 2,
+            Kind::Apps | Kind::Flags | Kind::Mods | Kind::Order => 0,
+            _ if model::is_tiles(item) || matches!(item.id, "hud.place" | "screen.place") => 0,
+            _ => 1,
+        },
+        _ => 0,
+    }
+}
+
+/// How many share the line of each entry, so that no line has a hole at its end.
+fn shares(entries: &[Entry], wide: bool) -> Vec<i32> {
+    let mut out = Vec::with_capacity(entries.len());
+    while out.len() < entries.len() {
+        let first = class(&entries[out.len()]);
+        let run = entries[out.len()..].iter().take_while(|e| class(e) == first && first > 0).count().max(1);
+        let most = match (first, wide) {
+            (0, _) | (1, false) => 1,
+            (1, true) | (_, false) => 2,
+            _ if run % 4 == 0 || (run % 3 != 0 && run % 4 > run % 3) => 4,
+            _ => 3,
+        };
+        out.extend((0..run).map(|i| if i < run - run % most { most } else { run % most }).map(|n| n as i32));
+    }
+    out
+}
+
+/// Roughly how high a card gets in half the width, for finding it a place.
+pub fn height(card: &Card, line: f32, ordering: bool) -> f32 {
+    let one = |e: &Entry| match e {
+        Entry::Setting(item) if matches!(item.id, "hud.place" | "screen.place") => 152.0,
+        Entry::Setting(item) if matches!(item.kind, Kind::Color) => line / 2.0,
+        Entry::Setting(item) if matches!(item.kind, Kind::Order) && !ordering => 0.0,
+        Entry::Map => 140.0,
+        Entry::Change { .. } => 58.0,
+        _ => line,
+    };
+    let title = if card.title.is_empty() { 26.0 } else { 56.0 };
+    title + card.entries.iter().map(|e| one(e) + GAP).sum::<f32>()
+}
+
+/// A card with its rows, each with its choices. The rows still have to go into models.
+pub fn card(ctx: &mut Context, card: &Card, packs: &str, wide: bool) -> (ui::Card, Vec<(ui::Row, Vec<ui::Choice>)>) {
+    let title = card.page.map_or_else(|| tr(card.title), where_is);
+    // Two cards without a name can stand on one page.
+    let first = card.entries.first().and_then(|e| e.items().first()).map_or("", |i| i.id);
+    let id = card.page.map_or_else(|| format!("{} {first}", card.title), model::id_of);
+    let mut out = ui::Card { id: id.into(), title: title.into(), ..Default::default() };
+    if let Some(page) = card.page {
+        (out.action, out.verb, out.arg, out.leads) = (tr("Go to page").into(), "nav".into(), model::id_of(page).into(), true);
+    }
+    let mut rows = Vec::with_capacity(card.entries.len());
+    for (entry, share) in card.entries.iter().zip(shares(&card.entries, wide)) {
+        if let Entry::Setting(item) = entry
+            && !ctx.full
+        {
+            let act = match item.kind {
+                Kind::Order if ctx.ordering => Some(("Done".to_string(), "order-open")),
+                Kind::Order => Some(("Change order".into(), "order-open")),
+                Kind::FontTiles if ctx.fonts.len() > FONTS_AT_FIRST && ctx.all_fonts => Some(("Show fewer fonts".into(), "more-fonts")),
+                Kind::FontTiles if ctx.fonts.len() > FONTS_AT_FIRST => Some((format!("Show all {} fonts", ctx.fonts.len()), "more-fonts")),
+                _ => saved_in_use(item, ctx.config).map(|name| (format!("Forget \"{name}\""), "forget")),
+            };
+            if let Some((label, verb)) = act {
+                (out.action, out.verb, out.arg) = (tr(&label).into(), verb.into(), item.id.into());
+                out.leads = verb == "order-open" && !ctx.ordering;
+            }
+            if matches!(item.kind, Kind::Order) && !ctx.ordering {
+                continue;
+            }
+        }
+        let (mut row, choices) = match entry {
+            Entry::Setting(item) => setting(ctx, item, share),
+            Entry::Chips(items) => chips(ctx.config, items),
+            Entry::Map => (map(ctx), Vec::new()),
+            Entry::Change { item, part_of } => (change(ctx.config, item, *part_of, packs), Vec::new()),
+            Entry::Servers => (blank(16), Vec::new()),
+            Entry::Speed => (blank(17), Vec::new()),
+            Entry::Played => (blank(20), Vec::new()),
+            Entry::Message { title, help, button } => {
+                let mut row = blank(12);
+                (row.title, row.help) = (tr(title).into(), tr(help).into());
+                if let Some((label, id)) = button {
+                    (row.link, row.link_id) = (tr(label).into(), (*id).into());
+                }
+                (row, Vec::new())
+            }
+        };
+        row.share = share;
+        rows.push((row, choices));
+    }
+    (out, rows)
+}
+
+/// The names of a tab's pages, and how wide the widest gets.
+pub fn pages(all: &[Page], open: Option<Page>) -> (Vec<ui::Choice>, f32) {
+    let list: Vec<_> = all.iter().map(|p| choice(&model::id_of(*p), p.title(), Some(*p) == open)).collect();
+    let each = list.iter().map(|c| width(&c.label) * 1.05).fold(48.0, f32::max) + 28.0;
+    (list, each)
+}
+
+pub fn swatches(value: &str) -> Vec<ui::Choice> {
+    let one = |(hex, name): &(&str, &str)| ui::Choice { c1: solid(hex), ..choice(hex, name, value.eq_ignore_ascii_case(hex)) };
+    SWATCHES.iter().map(one).collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use fastrap_core::settings::find;
+
+    fn context<'a>(config: &'a Config, notes: &'a HashMap<String, (String, bool)>, pictures: &'a mut Pictures) -> Context<'a> {
+        Context {
+            config,
+            xml: "",
+            fonts: &[],
+            fonts_dir: None,
+            all_fonts: false,
+            notes,
+            pictures,
+            dpi: 1.0,
+            full: false,
+            ordering: false,
+            room: 336.0,
+        }
+    }
+
+    fn kind(id: &str, share: i32, room: f32) -> i32 {
+        let (config, notes, mut pictures) = (Config::default(), HashMap::new(), Pictures::new(|_, _| {}));
+        let mut ctx = context(&config, &notes, &mut pictures);
+        ctx.room = room;
+        setting(&mut ctx, find(id).unwrap(), share).0.kind
+    }
 
     #[test]
-    fn short_lists_are_segments_and_long_ones_drop_down() {
-        let short = |id: &str| segmented(&choices(find(id).unwrap(), &Config::default(), &[], ""));
-        assert!(short("after_start") && short("renderer") && short("roblox.Fullscreen"));
-        assert!(!short("roblox.SavedQualityLevel") && !short("clean_after"));
+    fn short_choices_are_segments_and_the_rest_drops_down() {
+        assert_eq!(kind("roblox.ChatVisible", 1, 336.0), 2);
+        assert_eq!(kind("roblox.SavedQualityLevel", 1, 336.0), 3, "too many");
+        assert_eq!(kind("roblox.ChatVisible", 2, 336.0), 3, "no room");
+        assert_eq!(kind("hud.place", 1, 336.0), 21);
+        assert_eq!(kind("screen.place", 1, 336.0), 21);
+    }
+
+    #[test]
+    fn a_place_the_launch_screen_cannot_have_is_left_out() {
+        let (list, at) = places(find("screen.place").unwrap(), "bottom-right");
+        assert_eq!((list.len(), at), (9, 8));
+        assert_eq!(list.iter().filter(|c| c.id.is_empty()).count(), 4);
+        assert_eq!(places(find("hud.place").unwrap(), "0.2,0.3").1, -1, "dragged somewhere of its own");
+    }
+
+    #[test]
+    fn lines_have_no_holes() {
+        let entry = |id: &str| Entry::Setting(find(id).unwrap());
+        let switches = |n: usize| vec![entry("borderless"); n];
+        let colors = |n: usize| vec![entry("cursor.color"); n];
+        assert_eq!(shares(&switches(3), true), [2, 2, 1]);
+        assert_eq!(shares(&switches(3), false), [1, 1, 1]);
+        assert_eq!(shares(&colors(9), true), [3; 9]);
+        assert_eq!(shares(&colors(8), true), [4; 8]);
+        assert_eq!(shares(&colors(5), true), [3, 3, 3, 2, 2]);
+        assert_eq!(shares(&[switches(2), colors(2)].concat(), false), [1, 1, 2, 2]);
+        assert_eq!(shares(&[vec![Entry::Map], switches(1)].concat(), true), [1, 1]);
+    }
+
+    #[test]
+    fn tiles_end_on_whole_pixels() {
+        assert_eq!(tile_width(700.0, 104.0, 6, 1.0), 106.0);
+        assert_eq!(tile_width(300.0, 104.0, 6, 1.0), 144.0);
+        assert_eq!((tile_width(700.0, 104.0, 6, 1.5) * 1.5).fract(), 0.0);
     }
 
     #[test]
@@ -538,25 +755,10 @@ mod tests {
 
     #[test]
     fn an_unset_slider_says_who_decides() {
-        let config = Config::default();
-        let mut pictures = Pictures::new(|_, _| {});
-        let notes = HashMap::new();
-        let mut ctx = Context {
-            config: &config,
-            xml: "",
-            picker: "",
-            fonts: &[],
-            fonts_dir: None,
-            all_fonts: false,
-            notes: &notes,
-            pictures: &mut pictures,
-            dpi: 1.0,
-            full: false,
-            explained: false,
-        };
-        let (row, _) = setting(&mut ctx, find("roblox.FramerateCap").unwrap(), true);
+        let (config, notes, mut pictures) = (Config::default(), HashMap::new(), Pictures::new(|_, _| {}));
+        let (row, _) = setting(&mut context(&config, &notes, &mut pictures), find("roblox.FramerateCap").unwrap(), 1);
         assert!(row.unset && !row.changed);
-        assert_eq!(row.text, "Roblox decides");
+        assert_eq!(row.text, "Auto");
     }
 
     #[test]

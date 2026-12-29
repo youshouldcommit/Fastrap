@@ -1,18 +1,21 @@
-import { Choice, FlagRow, AppRow, ModRow, HistoryRow } from "types.slint";
+import { Choice, FlagRow, AppRow, ModRow } from "types.slint";
 
 // What every part of the window reads and asks for, so nothing has to be passed down by hand.
 export global Ui {
-    // Width of the settings column, for wrapping tiles and stacking narrow rows.
-    in property <length> width: 632px;
+    // Room inside a card that goes across.
+    in property <length> width: 720px;
     in property <length> window-height: 800px;
     // The screen's own scale, so pictures drawn in Rust stay sharp.
     in property <float> dpi: 1;
     // A setting to scroll to once its row exists.
     in-out property <string> wanted;
+    // The setting under the pointer or the keyboard.
+    in-out property <string> over;
+    // The game behind the overlays in tiles.
+    in property <image> scene;
     in property <[FlagRow]> flags;
     in property <[AppRow]> apps;
     in property <[ModRow]> mods;
-    in property <[HistoryRow]> history;
     in property <string> flag-problem;
     in property <int> ignored;
     in property <int> flag-total;
@@ -20,13 +23,31 @@ export global Ui {
     in-out property <string> menu-id;
     // The row the keys start on, which is the one in use.
     in property <int> menu-at;
+    // Where what opens belongs: a drop-down's list, or the picker of a color.
     in-out property <length> menu-x;
     in-out property <length> menu-y;
     in-out property <length> menu-w;
     in property <[Choice]> menu;
 
+    // The color being picked, or empty.
+    in property <string> color-id;
+    in property <string> color-title;
+    in property <string> color-value;
+    in property <float> hue;
+    in property <float> sat;
+    in property <float> val;
+    in property <[Choice]> swatches;
+
     // What the player did: a verb, the setting or thing, and a value. A number needs
     // `to-string-unlocalized`, or half of the languages send it with a comma.
     callback act(string, string, string);
     callback hsv(string, float, float, float);
+
+    public function point(id: string, on: bool) {
+        if (on) {
+            self.over = id;
+        } else if (self.over == id) {
+            self.over = "";
+        }
+    }
 }

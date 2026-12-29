@@ -2,7 +2,7 @@
 //! work that runs beside the window.
 
 use super::app::{App, later, post};
-use super::model::View;
+use super::model;
 use super::{color, format, platform, rows, tables};
 use crate::ui;
 use fastrap_core::config::{Config, Look};
@@ -13,7 +13,7 @@ use fastrap_core::lang::tr;
 use fastrap_core::link::Link;
 use fastrap_core::paths::Paths;
 use fastrap_core::screen::Screen;
-use fastrap_core::settings::{self, Action, ITEMS, Item, Kind};
+use fastrap_core::settings::{self, Action, ITEMS, Item, Kind, Page};
 use fastrap_core::share::{self, Shared};
 use fastrap_core::system::{self, Folder};
 use fastrap_core::{cleaner, deploy, history, mods, update, web};
@@ -25,8 +25,6 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 use std::time::Duration;
 
 const ANSWER_WITHIN: Duration = Duration::from_secs(8);
-/// A server is likely still there this long after leaving it.
-const SERVER_LASTS: u64 = 2 * 3600 * 1000;
 pub const WELCOME_WIDTH: f32 = 540.0;
 const PROGRAMS: &[&str] = &["exe", "bat", "cmd", "lnk"];
 
@@ -196,23 +194,47 @@ impl App {
     pub fn act(&mut self, verb: &str, id: &str, arg: &str) {
         match verb {
             "nav" => self.nav_to(id),
+            // To the page before or after this one, through every tab.
+            "step" => {
+                let pages: Vec<Page> = Page::all().collect();
+                let at = pages.iter().position(|p| *p == self.view).unwrap_or(0) + pages.len();
+                let to = if id == "back" { at - 1 } else { at + 1 };
+                if let Some(page) = pages.get(to % pages.len()) {
+                    self.nav_to(&model::id_of(*page));
+                }
+            }
+            "order-open" => {
+                self.ordering = !self.ordering;
+                self.selected = "hud.order".into();
+                self.refresh();
+                if self.ordering && let Some(window) = self.ui() {
+                    window.global::<ui::Ui>().set_wanted("hud.order".into());
+                }
+            }
+            // The place in the list, and how far down it goes.
+            "order-move" => {
+                let steps = arg.parse::<f32>().unwrap_or(0.0) as i32;
+                let order = self.config.hud.moved(id.parse().unwrap_or(usize::MAX), steps);
+                self.set("hud.order", &order, false);
+            }
             "search" => {
                 self.query = arg.into();
                 self.picker.clear();
                 self.refresh();
             }
             "escape" => {
-                if self.picker.is_empty() {
-                    self.query.clear();
-                } else {
-                    self.picker.clear();
-                }
+                self.query.clear();
                 self.refresh();
             }
-            "select" => {
-                if self.item(id).is_some() {
+            "hover" => self.point_at(id),
+            "show" => {
+                if let Some(item) = self.item(id) {
+                    self.nav_to(&model::id_of(item.page));
                     self.selected = id.into();
                     self.refresh();
+                    if let Some(window) = self.ui() {
+                        window.global::<ui::Ui>().set_wanted(id.into());
+                    }
                 }
             }
             "set" => self.set(id, arg, false),
@@ -223,9 +245,14 @@ impl App {
             },
             "choose" => self.choose(id, arg),
             "picker" => {
-                self.picker = if self.picker == id { String::new() } else { id.into() };
-                self.selected = id.into();
+                self.picker = id.into();
+                if !id.is_empty() {
+                    self.selected = id.into();
+                }
                 self.refresh();
+                if id.is_empty() && let Some(window) = self.ui() {
+                    window.invoke_focus_keys();
+                }
             }
             "menu" => self.menu(id),
             "menu-search" => {
@@ -273,8 +300,9 @@ impl App {
     }
 
     pub fn nav_to(&mut self, id: &str) {
-        let Some(view) = View::from_id(id) else { return };
-        self.view = view;
+        let Some(page) = model::page_of(id) else { return };
+        self.view = page;
+        self.ordering = false;
         self.query.clear();
         self.picker.clear();
         self.selected.clear();
@@ -289,9 +317,10 @@ impl App {
     /// Looks up what a page shows besides settings.
     pub fn open_view(&mut self) {
         match self.view {
-            View::Page(settings::Page::Mods) => self.scan_mods(),
-            View::Servers => self.open_servers(),
-            View::Speed => self.open_speeds(),
+            Page::Mods => self.scan_mods(),
+            Page::Servers => self.open_servers(),
+            Page::Played => self.open_played(),
+            Page::Speed => self.open_speeds(),
             _ => {}
         }
     }
@@ -321,7 +350,6 @@ impl App {
             // Pressing the picture tile again changes the picture.
             Kind::CursorTiles if choice == "Image" && now == "Image" => self.pick(Pick::CursorImage),
             Kind::SkyTiles if choice == "Your own" => {
-                self.picker = "sky.top".into();
                 self.edit(id, "Sky", false, |c| c.setup.sky.name = "Your own".into());
             }
             _ => self.set(id, choice, false),
@@ -409,7 +437,9 @@ impl App {
             return self.nav_to(page);
         }
         match id {
-            "clear-search" => return self.nav_to(&self.view.id()),
+            "clear-search" => return self.nav_to(&model::id_of(self.view)),
+            "follow-on" => return self.set("follow_games", "true", false),
+            "hud-on" => return self.set("hud_on", "true", false),
             "reset" => return self.action("reset", Action::ResetEverything),
             _ => {}
         }
@@ -468,7 +498,6 @@ impl App {
                 let body = "The kinds of files switched on above are deleted, whatever their age.";
                 self.ask(Pending::CleanNow, question("Clean up now?", body, "Delete the files"), Vec::new());
             }
-            Action::ShowHistory => self.show_history(),
             Action::ClearHistory => {
                 let body = "The list of games you played is emptied. This cannot be undone.";
                 self.ask(Pending::ClearHistory, question("Forget played games?", body, "Forget games"), Vec::new());
@@ -518,7 +547,6 @@ impl App {
                 self.ask(Pending::ResetAll, question("Put everything back?", body, "Put everything back"), Vec::new());
             }
             Action::Uninstall => self.ask_uninstall(),
-            Action::ShowSpeed => self.nav_to(&View::Speed.id()),
             Action::AllowFrames => {
                 if self.read_only {
                     return;
@@ -532,7 +560,7 @@ impl App {
             }
             Action::About => {
                 let title = format!("Fastrap {}", env!("CARGO_PKG_VERSION"));
-                let body = "Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license.\n\nFastrap is not made by Roblox or connected with it.";
+                let body = "Written from scratch. Its ideas come from Fishstrap by returnrqt and Bloxstrap by pizzaboxer, both open source under the MIT license.\n\nThe icons are from the Solar set by 480 Design, under CC BY 4.0.\n\nFastrap is not made by Roblox or connected with it.";
                 self.ask(Pending::Note, ui::Dialog { kind: 8, cancel: tr("Close").into(), ..question(&title, body, "") }, Vec::new());
             }
         }
@@ -697,36 +725,6 @@ impl App {
         );
     }
 
-    fn show_history(&mut self) {
-        let paths = self.paths.clone();
-        later(
-            move || history::games(&paths),
-            |app, games| {
-                let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
-                let list: Vec<ui::HistoryRow> = games
-                    .into_iter()
-                    .take(100)
-                    .map(|g| {
-                        let name = if g.name.is_empty() { tr(&format!("Place {}", g.place)) } else { g.name };
-                        let detail = format!("Last played {}, {}", format::ago(now.saturating_sub(g.last)), format::played(g.sessions));
-                        let there = !g.server.private && !g.server.job.is_empty() && now.saturating_sub(g.last) < SERVER_LASTS;
-                        let job = if there { g.server.job.as_str() } else { "" };
-                        ui::HistoryRow { name: name.into(), detail: tr(&detail).into(), place: g.place.to_string().into(), job: job.into() }
-                    })
-                    .collect();
-                let Some(window) = app.ui() else { return };
-                window.global::<ui::Ui>().set_history(ModelRc::from(Rc::new(VecModel::from(list))));
-                let body = if app.config.keep_history {
-                    "No games yet. They show up here after you play."
-                } else {
-                    "Nothing is remembered. Switch on \"Remember games you played\" to keep a list."
-                };
-                let dialog = ui::Dialog { kind: 5, cancel: tr("Close").into(), ..question("Games you played", body, "") };
-                app.ask(Pending::Note, dialog, Vec::new());
-            },
-        );
-    }
-
     fn rejoin(&mut self, place: &str, job: &str) {
         let Ok(place) = place.parse() else { return };
         if self.read_only {
@@ -857,7 +855,7 @@ impl App {
         window.invoke_focus_keys();
         // The overlay was chosen, but this Windows account may not count frames yet.
         if self.config.hud_on && self.can_count == Some(false) {
-            self.nav_to("Overlay");
+            self.nav_to(&model::id_of(Page::Shows));
             window.global::<ui::Ui>().set_wanted("hud.allow".into());
             self.selected = "hud.allow".into();
         }
@@ -945,6 +943,7 @@ impl App {
             Some(Pending::ClearHistory) => {
                 self.close_dialog();
                 let result = history::clear(&self.paths);
+                self.open_played();
                 match result {
                     Ok(()) => self.note("history.clear", "The list is empty.", false),
                     Err(e) => self.note("history.clear", e.0, true),

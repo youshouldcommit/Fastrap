@@ -2,21 +2,27 @@ import { ListView, AboutSlint, Palette } from "std-widgets.slint";
 import { Theme, Keys } from "theme.slint";
 import { Dialog, HistoryRow } from "types.slint";
 import { Ui } from "ui.slint";
-import { Label, Press, Ring, Button, Link, Field } from "controls.slint";
+import { Label, Press, Ring, Button, Link, Field, Swatch, ColorSquare } from "controls.slint";
+import { Icon } from "icons.slint";
 
 component Sheet inherits Rectangle {
     in property <length> wide: Theme.s(460px);
+    property <float> here;
+    init => { root.here = 1; }
+    animate here { duration: Theme.glide; easing: ease-out-quart; }
+    // Dark at once: only the card moves, so only the card is drawn again.
     background: #000000a0;
     TouchArea { }
     card := Rectangle {
+        opacity: root.here;
         width: min(root.wide, root.width - 40px);
         height: min(body.preferred-height, root.height - 40px);
         x: (root.width - self.width) / 2;
-        y: (root.height - self.height) / 2;
+        y: (root.height - self.height) / 2 + (1 - root.here) * Theme.s(14px);
         background: Theme.card;
-        border-radius: Theme.round(12px, 20px);
+        border-radius: Theme.card-round;
         border-width: 1px;
-        border-color: Theme.control;
+        border-color: Theme.raised;
         clip: true;
         body := VerticalLayout {
             padding: Theme.s(22px);
@@ -116,8 +122,8 @@ export component DialogView inherits Rectangle {
         Words { text: root.dialog.body; }
         Rectangle {
             height: Theme.s(180px);
-            background: Theme.control;
-            border-radius: Theme.round(8px, 16px);
+            background: Theme.box;
+            border-radius: Theme.box-round;
             border-width: area.has-focus ? 2px : 0px;
             border-color: Theme.text;
             Flickable {
@@ -192,71 +198,14 @@ export component DialogView inherits Rectangle {
         }
     }
 
-    if root.dialog.kind == 5: Sheet {
-        wide: Theme.s(560px);
-        Heading { text: root.dialog.title; }
-        if Ui.history.length == 0: Words { text: root.dialog.body; }
-        if Ui.history.length > 0: ListView {
-            height: min(Ui.history.length * Theme.s(54px), Theme.s(324px));
-            for game in Ui.history: Rectangle {
-                height: Theme.s(54px);
-                Rectangle { y: 0px; height: 1px; background: Theme.line; }
-                HorizontalLayout {
-                    spacing: Theme.s(10px);
-                    VerticalLayout {
-                        alignment: center;
-                        horizontal-stretch: 1;
-                        min-width: 0px;
-                        Label {
-                            text: game.name;
-                            font-weight: 650;
-                            overflow: elide;
-                            min-width: 0px;
-                            preferred-width: 0px;
-                        }
-                        Label {
-                            text: game.detail;
-                            color: Theme.muted;
-                            font-size: Theme.s(12.5px);
-                            overflow: elide;
-                            min-width: 0px;
-                            preferred-width: 0px;
-                        }
-                    }
-                    if game.job != "": VerticalLayout {
-                        alignment: center;
-                        Button {
-                            text: @tr("Rejoin server");
-                            name: @tr("Go back to the same server of {}", game.name);
-                            clicked => { Ui.act("rejoin", game.place, game.job); }
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Button {
-                            text: @tr("Play");
-                            name: @tr("Play {}", game.name);
-                            clicked => { Ui.act("rejoin", game.place, ""); }
-                        }
-                    }
-                }
-            }
-        }
-        HorizontalLayout {
-            alignment: end;
-            Button {
-                text: root.dialog.cancel;
-                clicked => { Ui.act("dialog", "cancel", ""); }
-            }
-        }
-    }
-
     if root.dialog.kind == 8: Sheet {
         Heading { text: root.dialog.title; }
         Words { text: root.dialog.body; }
         // Slint's license asks for this credit in an About screen.
         HorizontalLayout {
             alignment: start;
+            // The badge has a margin of its own.
+            padding-left: -12px;
             AboutSlint {
                 init => { Palette.color-scheme = Theme.background.to-hsv().value < 0.5 ? ColorScheme.dark : ColorScheme.light; }
             }
@@ -280,6 +229,9 @@ export component Menu inherits Rectangle {
     property <length> below: root.area-height - Ui.menu-y - 12px;
     property <length> tall: min(root.wanted, max(min(root.wanted, Theme.s(320px)), root.below));
     property <int> cursor: Ui.menu-at;
+    property <float> here;
+    init => { root.here = 1; }
+    animate here { duration: Theme.quick; easing: ease-out-quart; }
 
     function pick(i: int) {
         if (i >= 0 && i < Ui.menu.length) {
@@ -321,11 +273,12 @@ export component Menu inherits Rectangle {
     }
     Rectangle {
         x: max(8px, min(Ui.menu-x, root.area-width - self.width - 8px));
-        y: max(8px, min(Ui.menu-y, root.area-height - root.tall - 8px));
+        y: max(8px, min(Ui.menu-y, root.area-height - root.tall - 8px)) - (1 - root.here) * Theme.s(8px);
         width: max(Ui.menu-w, Theme.s(220px));
         height: root.tall;
-        background: Theme.card;
-        border-radius: Theme.round(10px, 16px);
+        opacity: root.here;
+        background: Theme.hover;
+        border-radius: Theme.round(12px, 18px);
         border-width: 1px;
         border-color: Theme.control;
         clip: true;
@@ -333,6 +286,7 @@ export component Menu inherits Rectangle {
             padding: 5px;
             spacing: 4px;
             if root.searchable: Field {
+                fill: Theme.raised;
                 placeholder: @tr("Type to search");
                 height: root.item;
                 init => { self.grab(); }
@@ -342,7 +296,7 @@ export component Menu inherits Rectangle {
             list := ListView {
                 for option[i] in Ui.menu: Rectangle {
                     height: root.item;
-                    border-radius: Theme.round(7px, 14px);
+                    border-radius: Theme.round(8px, 14px);
                     background: ta.has-hover || (keys.has-focus && root.cursor == i) ? Theme.control : transparent;
                     accessible-role: list-item;
                     accessible-label: option.label;
@@ -350,12 +304,18 @@ export component Menu inherits Rectangle {
                     accessible-action-default => { root.pick(i); }
                     Label {
                         x: Theme.s(10px);
-                        width: parent.width - Theme.s(20px);
+                        width: parent.width - Theme.s(option.selected ? 38px : 20px);
                         height: parent.height;
                         text: option.label;
-                        font-size: Theme.s(14px);
                         font-weight: option.selected ? 700 : 500;
                         overflow: elide;
+                    }
+                    if option.selected: Icon {
+                        name: "check";
+                        size: Theme.s(17px);
+                        tint: Theme.text;
+                        x: parent.width - self.width - Theme.s(9px);
+                        y: (parent.height - self.height) / 2;
                     }
                     ta := TouchArea {
                         mouse-cursor: MouseCursor.pointer;
@@ -364,6 +324,88 @@ export component Menu inherits Rectangle {
                             root.pick(i);
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+// Any color: a square to pick from, its code, and a few to start with.
+export component ColorPicker inherits Rectangle {
+    in property <length> area-width;
+    in property <length> area-height;
+    property <float> here;
+    init => { root.here = 1; }
+    animate here { duration: Theme.quick; easing: ease-out-quart; }
+
+    TouchArea {
+        clicked => { Ui.act("picker", "", ""); }
+        scroll-event(event) => { accept }
+    }
+    FocusScope {
+        width: 0px;
+        init => { self.focus(); }
+        key-pressed(event) => {
+            if (event.text == Key.Escape || event.text == Key.Return) {
+                Ui.act("picker", "", "");
+                return accept;
+            }
+            reject
+        }
+    }
+    Rectangle {
+        x: max(8px, min(Ui.menu-x, root.area-width - self.width - 8px));
+        // Above its color where there is no room below it.
+        y: max(8px, min(Ui.menu-y, root.area-height - self.height - 8px)) - (1 - root.here) * Theme.s(8px);
+        width: Theme.s(264px);
+        height: inside.preferred-height;
+        opacity: root.here;
+        background: Theme.hover;
+        border-radius: Theme.card-round;
+        border-width: 1px;
+        border-color: Theme.control;
+        TouchArea { }
+        inside := VerticalLayout {
+            width: parent.width;
+            padding: Theme.s(14px);
+            spacing: Theme.s(12px);
+            Label {
+                text: Ui.color-title;
+                font-weight: 700;
+                overflow: elide;
+            }
+            ColorSquare {
+                hue: Ui.hue;
+                sat: Ui.sat;
+                val: Ui.val;
+                picked(h, s, v) => { Ui.hsv(Ui.color-id, h, s, v); }
+            }
+            HorizontalLayout {
+                alignment: space-between;
+                padding-left: Theme.s(4px);
+                padding-right: Theme.s(4px);
+                for swatch in Ui.swatches: Swatch {
+                    fill: swatch.c1;
+                    selected: swatch.selected;
+                    name: swatch.label;
+                    clicked => { Ui.act("set", Ui.color-id, swatch.id); }
+                }
+            }
+            HorizontalLayout {
+                spacing: Theme.s(8px);
+                Field {
+                    horizontal-stretch: 1;
+                    preferred-width: 0px;
+                    fill: Theme.raised;
+                    value: Ui.color-value;
+                    weight: 650;
+                    name: @tr("Color code");
+                    committed(t) => { Ui.act("typed", Ui.color-id, t); }
+                }
+                Button {
+                    text: @tr("Done");
+                    primary: true;
+                    clicked => { Ui.act("picker", "", ""); }
                 }
             }
         }

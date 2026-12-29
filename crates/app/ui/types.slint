@@ -21,12 +21,13 @@ export struct Choice {
     c1: color,
     c2: color,
     c3: color,
-    // The words on a sky.
-    ink: color,
-    // Tiles only: 0 text, 1 picture, 2 sky gradient, 3 look, 4 launch screen, 5 overlay
+    // Tiles only: 0 icon, 1 picture, 2 sky gradient, 3 look, 4 launch screen, 5 overlay
     style: int,
+    icon: string,
     shape: int,
     sketch: Sketch,
+    // Chips only: other than the default.
+    changed: bool,
     // Where an overlay sits in the game, as shares of the free room.
     x: float,
     y: float,
@@ -34,10 +35,12 @@ export struct Choice {
 
 export struct Row {
     id: string,
-    // 0 heading, 1 switch, 2 segments, 3 drop-down, 4 number, 5 text, 6 color, 7 file,
-    // 8 tiles, 9 sound, 10 button, 11 change, 12 message, 13 programs, 14 mod packs, 15 flags,
-    // 16 servers, 17 speed reports
+    // 1 switch, 2 segments, 3 drop-down, 4 number, 5 text, 6 color, 7 file, 8 tiles, 10 button,
+    // 11 change, 12 message, 13 programs, 14 mod packs, 15 flags, 16 servers, 17 speed reports,
+    // 18 chips, 19 order, 20 played games, 21 place, 22 map
     kind: int,
+    // How many like it share a line.
+    share: int,
     title: string,
     help: string,
     value: string,
@@ -46,27 +49,47 @@ export struct Row {
     note: string,
     bad: bool,
     changed: bool,
-    divider: bool,
-    // The row the panel on the right describes.
-    selected: bool,
-    indent: bool,
-    open: bool,
     unset: bool,
+    // Left alone, but what Roblox has now is known.
+    known: bool,
     playable: bool,
-    more: bool,
     number: float,
-    // Rough width of the control, to know when it has to go below the title.
-    wide: float,
     min: float,
     max: float,
     step: float,
-    hue: float,
-    sat: float,
-    val: float,
+    // Tiles: their least width and their height. Segments: the width of one.
+    wide: float,
+    tall: float,
+    // Tiles without room for their names.
+    bare: bool,
     tint: color,
+    picture: image,
     choices: [Choice],
+    // The chosen one, or -1.
+    at: int,
     link: string,
     link-id: string,
+}
+
+export struct Card {
+    id: string,
+    title: string,
+    rows: [Row],
+    // A quiet action beside the title.
+    action: string,
+    verb: string,
+    arg: string,
+    // It opens something, rather than doing it here.
+    leads: bool,
+}
+
+// Cards side by side, or one across the whole width while `right` is empty.
+export struct Band {
+    id: string,
+    left: [Card],
+    right: [Card],
+    // Both columns end on one line.
+    level: bool,
 }
 
 export struct Nav {
@@ -75,7 +98,6 @@ export struct Nav {
     icon: string,
     count: string,
     active: bool,
-    bottom: bool,
 }
 
 export struct Fact {
@@ -120,6 +142,8 @@ export struct HistoryRow {
     place: string,
     // The server left a short while ago, or empty.
     job: string,
+    picture: image,
+    has-picture: bool,
 }
 
 export struct GameRow {
@@ -162,7 +186,7 @@ export struct SpeedRow {
 }
 
 export struct Dialog {
-    // 0 none, 1 question, 2 lines, 3 paste flags, 4 game link, 5 played games, 6 progress, 7 welcome, 8 about
+    // 0 none, 1 question, 2 lines, 3 paste flags, 4 game link, 6 progress, 7 welcome, 8 about
     kind: int,
     title: string,
     body: string,

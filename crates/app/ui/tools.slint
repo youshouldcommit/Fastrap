@@ -1,9 +1,9 @@
 import { Theme, Keys } from "theme.slint";
-import { GameRow, ServerRow, FindingRow, SpeedRow, Choice } from "types.slint";
+import { GameRow, ServerRow, FindingRow, SpeedRow, HistoryRow, Choice } from "types.slint";
 import { Ui } from "ui.slint";
 import { Label, Press, Button, Link, Field, Segments } from "controls.slint";
 
-// What the two pages that are not settings show.
+// What the pages with more than settings show.
 export global Tools {
     in property <[GameRow]> games;
     in property <GameRow> chosen;
@@ -20,7 +20,10 @@ export global Tools {
     in property <[FindingRow]> findings;
     in property <[SpeedRow]> speeds;
     in property <bool> speeds-loaded;
+    // Whether games are followed and remembered, which measuring needs.
     in property <bool> measuring;
+
+    in property <[HistoryRow]> played;
 }
 
 component Quiet inherits Text {
@@ -31,8 +34,8 @@ component Quiet inherits Text {
 }
 
 component Card inherits Rectangle {
-    background: Theme.card;
-    border-radius: Theme.round(9px, 16px);
+    background: Theme.box;
+    border-radius: Theme.round(12px, 20px);
 }
 
 // How much of a whole, as a thin line.
@@ -41,7 +44,7 @@ component Share inherits Rectangle {
     in property <color> fill: Theme.accent;
     height: Theme.s(4px);
     border-radius: self.height / 2;
-    background: Theme.line.mix(Theme.text, 0.94);
+    background: Theme.raised;
     Rectangle {
         x: 0px;
         width: max(parent.height, parent.width * clamp(root.share, 0, 1));
@@ -51,16 +54,17 @@ component Share inherits Rectangle {
 }
 
 component Cover inherits Rectangle {
-    in property <GameRow> game;
+    in property <image> picture;
+    in property <bool> known;
     width: Theme.s(44px);
     height: self.width;
     border-radius: Theme.round(8px, 12px);
-    background: Theme.control;
+    background: Theme.raised;
     clip: true;
-    if game.has-picture: Image {
+    if root.known: Image {
         width: parent.width;
         height: parent.height;
-        source: game.picture;
+        source: root.picture;
     }
 }
 
@@ -68,15 +72,16 @@ component GameCard inherits Press {
     in property <GameRow> game;
     name: @tr("Servers of {}", game.name);
     height: Theme.s(64px);
-    corner: Theme.round(9px, 16px);
+    corner: Theme.round(12px, 20px);
     Rectangle {
         border-radius: root.corner;
-        background: root.hovered ? Theme.hover : Theme.card;
+        background: root.hovered ? Theme.hover : Theme.box;
+        animate background { duration: Theme.quick; easing: ease-out; }
     }
     HorizontalLayout {
         padding: Theme.s(10px);
         spacing: Theme.s(12px);
-        Cover { game: root.game; }
+        Cover { picture: game.picture; known: game.has-picture; }
         VerticalLayout {
             alignment: center;
             spacing: Theme.s(2px);
@@ -107,8 +112,11 @@ component ServerLine inherits Rectangle {
     height: Theme.s(server.note != "" && server.slow != "" ? 60px : 48px);
     accessible-role: list-item;
     accessible-label: @tr("{} players, ping {}", server.players, server.ping) + (server.slow == "" ? "" : ", " + server.slow) + (server.note == "" ? "" : ", " + server.note);
-    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    background: Theme.box;
+    border-radius: Theme.round(12px, 20px);
     HorizontalLayout {
+        padding-left: Theme.s(14px);
+        padding-right: Theme.s(10px);
         spacing: Theme.s(16px);
         VerticalLayout {
             alignment: center;
@@ -173,7 +181,6 @@ export component ServersView inherits VerticalLayout {
                 placeholder: @tr("A game's name, or its link from roblox.com");
                 name: @tr("Which game");
                 value: Tools.query;
-                height: Theme.s(36px);
                 horizontal-stretch: 1;
                 preferred-width: 0px;
                 min-width: Theme.s(100px);
@@ -236,14 +243,14 @@ export component ServersView inherits VerticalLayout {
     }
 
     if Tools.chosen.place != "": VerticalLayout {
-        spacing: Theme.s(14px);
+        spacing: Theme.s(12px);
         Card {
             HorizontalLayout {
                 padding: Theme.s(12px);
                 spacing: Theme.s(12px);
                 VerticalLayout {
                     alignment: center;
-                    Cover { game: Tools.chosen; }
+                    Cover { picture: Tools.chosen.picture; known: Tools.chosen.has-picture; }
                 }
                 VerticalLayout {
                     alignment: center;
@@ -290,6 +297,9 @@ export component ServersView inherits VerticalLayout {
         HorizontalLayout {
             alignment: start;
             Segments {
+                fill: Theme.box;
+                cell: min(Theme.s(132px), (Ui.width - Theme.s(6px)) / 4);
+                at: Tools.order == "best" ? 0 : Tools.order == "ping" ? 1 : Tools.order == "few" ? 2 : 3;
                 choices: root.orders;
                 name: @tr("Order");
                 picked(id) => { Ui.act("server-order", id, ""); }
@@ -316,9 +326,10 @@ export component ServersView inherits VerticalLayout {
             }
         }
         if Tools.servers.length > 0: VerticalLayout {
+            spacing: Theme.s(6px);
             HorizontalLayout {
                 spacing: Theme.s(16px);
-                padding-bottom: Theme.s(6px);
+                padding-left: Theme.s(14px);
                 Head { text: @tr("Players"); width: Theme.s(112px); }
                 Head { text: @tr("Players' ping"); width: Theme.s(88px); }
                 Rectangle { horizontal-stretch: 1; }
@@ -392,8 +403,11 @@ component SpeedLine inherits Rectangle {
     height: Theme.s(62px);
     accessible-role: list-item;
     accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping);
-    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    background: Theme.box;
+    border-radius: Theme.round(12px, 20px);
     HorizontalLayout {
+        padding-left: Theme.s(14px);
+        padding-right: Theme.s(10px);
         spacing: Theme.s(16px);
         VerticalLayout {
             alignment: center;
@@ -478,9 +492,10 @@ export component SpeedView inherits VerticalLayout {
     for finding in Tools.findings: FindingCard { finding: finding; }
     if Tools.speeds.length > 0: VerticalLayout {
         padding-top: Theme.s(Tools.findings.length > 0 ? 12px : 0px);
+        spacing: Theme.s(6px);
         HorizontalLayout {
             spacing: Theme.s(16px);
-            padding-bottom: Theme.s(8px);
+            padding-right: Theme.s(10px);
             Label {
                 text: @tr("Games");
                 font-size: Theme.s(15px);
@@ -493,4 +508,66 @@ export component SpeedView inherits VerticalLayout {
         }
         for speed in Tools.speeds: SpeedLine { speed: speed; }
     }
+}
+
+component PlayedLine inherits Rectangle {
+    in property <HistoryRow> game;
+    height: Theme.s(64px);
+    accessible-role: list-item;
+    accessible-label: game.name + ", " + game.detail;
+    background: Theme.box;
+    border-radius: Theme.round(12px, 20px);
+    HorizontalLayout {
+        padding-left: Theme.s(10px);
+        padding-right: Theme.s(12px);
+        spacing: Theme.s(12px);
+        VerticalLayout {
+            alignment: center;
+            Cover { picture: game.picture; known: game.has-picture; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(2px);
+            horizontal-stretch: 1;
+            Label {
+                text: game.name;
+                font-weight: 650;
+                overflow: elide;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            Quiet {
+                text: game.detail;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+        }
+        if game.job != "": VerticalLayout {
+            alignment: center;
+            Button {
+                text: @tr("Rejoin server");
+                name: @tr("Go back to the same server of {}", game.name);
+                clicked => { Ui.act("rejoin", game.place, game.job); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: @tr("Play");
+                name: @tr("Play {}", game.name);
+                clicked => { Ui.act("rejoin", game.place, ""); }
+            }
+        }
+    }
+}
+
+export component PlayedView inherits VerticalLayout {
+    spacing: Theme.s(6px);
+    if Tools.played.length == 0: Text {
+        text: @tr("No games yet. They show up here after you play.");
+        color: Theme.muted;
+        font-size: Theme.s(14px);
+        wrap: word-wrap;
+    }
+    for game in Tools.played: PlayedLine { game: game; }
 }

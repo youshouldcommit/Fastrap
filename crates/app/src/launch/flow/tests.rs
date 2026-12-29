@@ -321,18 +321,20 @@ fn leaving_a_game_is_asked_about() {
     let fake = Arc::new(Fake::new("version-f6"));
     // Without a log, an open Roblox could be in a game. A hidden one cannot.
     *fake.players.lock().unwrap() = vec![player(&paths, "version-old", 7, 1, Stage::Open)];
-    let no = plain(&paths, &fake);
+    let config = Config { ask_before_second: true, ..Default::default() };
+    let go_on = |answer| go(&paths, &config, Link::home(), &fake, Heard { answer, ..Default::default() }, &AtomicBool::new(false));
+    let no = go_on(false);
     assert!(!no.outcome.unwrap());
     assert_eq!(*no.heard.asked.lock().unwrap(), [Question::AlreadyRunning]);
     assert!(fake.started.lock().unwrap().is_empty() && fake.channels.lock().unwrap().is_empty());
 
-    let yes = go(&paths, &Config::default(), Link::home(), &fake, Heard { answer: true, ..Default::default() }, &AtomicBool::new(false));
+    let yes = go_on(true);
     assert!(yes.outcome.unwrap());
     assert_eq!(yes.heard.asked.lock().unwrap().len(), 1);
     assert!(fake.told_to_close.load(Relaxed));
 
     *fake.players.lock().unwrap() = vec![player(&paths, "version-old", 7, 1, Stage::Hidden)];
-    let hidden = plain(&paths, &fake);
+    let hidden = go_on(false);
     assert!(hidden.outcome.unwrap() && hidden.heard.asked.lock().unwrap().is_empty());
 }
 
