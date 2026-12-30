@@ -47,6 +47,19 @@ Turn on **Measure how games run** in **Speed reports**. Compare the same game at
 </details>
 
 <details>
+<summary>When other programs compete with Roblox for CPU time</summary>
+
+Search for **Priority** in Fastrap, select **Adaptive**, then launch Roblox. This works independently of the Home profiles. Your graphics quality, FastFlags and FPS limit stay the same.
+
+With Roblox in front, Fastrap samples CPU use about once a second. After two consecutive readings at or above 85%, it asks Windows to move that Roblox process from **Normal** to **Above normal**. It restores **Normal** when you switch away, after three readings at or below 70%, or when the companion shuts down normally. It leaves other priority choices alone. If Windows refuses the change, Fastrap logs the failure and stops trying for that launch.
+
+This can help when other tasks are competing for CPU time. Those tasks may run more slowly. It won't lift an FPS cap or increase GPU capacity. To compare, play the same scene with **Normal** and **Adaptive**, keeping graphics, window size and other apps the same. Compare average FPS and 1% low in **Speed reports**.
+
+All profiles benefit from lower overhead in Fastrap itself. The overlay reuses its drawing surface and only updates when something visible changes. Hiding it with F8 still allows speed reports to run if you enabled them.
+
+</details>
+
+<details>
 <summary>Good to know about the overlay</summary>
 
 - Windows only lets some accounts count frames. If yours is not one of them, the Overlay page has a button for it.

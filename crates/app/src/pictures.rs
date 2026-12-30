@@ -272,6 +272,38 @@ pub fn without_bars(picture: image::DynamicImage) -> image::DynamicImage {
 #[derive(Default)]
 pub struct Fonts {
     loaded: HashMap<(PathBuf, u16), Option<Rc<FontVec>>>,
+    overlay: Option<Glyphs>,
+}
+
+/// A live counter uses the same few digits at the same subpixel positions.
+/// Keep their coverage, so warning colors and the background can still change.
+#[derive(PartialEq, Eq, Hash)]
+struct GlyphKey {
+    // The loaded fonts stay alive for the lifetime of the cache.
+    font: *const FontVec,
+    id: ab_glyph::GlyphId,
+    size: u32,
+    position: (u32, u32),
+    canvas: (i32, i32),
+    alpha: u8,
+}
+
+#[derive(Default)]
+struct Glyphs {
+    masks: HashMap<GlyphKey, Vec<(u32, u8)>>,
+    pixels: usize,
+}
+
+impl Glyphs {
+    fn keep(&mut self, key: GlyphKey, mask: Vec<(u32, u8)>) {
+        // Bound memory even with a changing window size or an unusual font.
+        if self.masks.len() >= 1024 || self.pixels + mask.capacity() > 48 * 1024 {
+            self.masks.clear();
+            self.pixels = 0;
+        }
+        self.pixels += mask.capacity();
+        self.masks.insert(key, mask);
+    }
 }
 
 pub fn windows_font(file: &str) -> PathBuf {
@@ -283,6 +315,10 @@ pub fn windows_font(file: &str) -> PathBuf {
 pub const DISPLAY: u16 = 10_000;
 
 impl Fonts {
+    pub fn for_overlay() -> Self {
+        Self { overlay: Some(Glyphs::default()), ..Default::default() }
+    }
+
     /// Whether there is a letter for this, in the font or in one that stands in for it.
     pub fn has(&mut self, path: &Path, weight: u16, c: char) -> bool {
         self.holding(path, weight, c).is_some_and(|f| f.glyph_id(c).0 != 0)
@@ -341,21 +377,31 @@ impl Fonts {
         let large = weight >= DISPLAY;
         // Large names stand closer together.
         let closer = if weight >= DISPLAY + 700 { size * 0.028 } else { 0.0 };
-        let digit = ('0'..='9').map(|c| scaled.h_advance(scaled.glyph_id(c))).fold(0.0, f32::max);
-        let mut last: Option<char> = None;
+        let digit = if !large && text.as_bytes().iter().any(u8::is_ascii_digit) {
+            ('0'..='9').map(|c| scaled.h_advance(scaled.glyph_id(c))).fold(0.0, f32::max)
+        } else {
+            0.0
+        };
+        let mut last_digit = false;
         let mut out: Vec<(Rc<FontVec>, ab_glyph::GlyphId, f32)> = Vec::with_capacity(text.len());
         for c in text.chars() {
-            let Some(font) = self.holding(path, weight, c) else { continue };
-            let scaled = font.as_scaled(em(&font, size));
             let id = scaled.glyph_id(c);
-            if let (Some(l), Some(before)) = (last.filter(|l| !l.is_ascii_digit() && !c.is_ascii_digit()), out.last_mut())
-                && Rc::ptr_eq(&before.0, &font)
+            let fallback;
+            let (font, id, face) = if id.0 == 0 && !c.is_whitespace() {
+                let Some(other) = self.holding(path, weight, c) else { continue };
+                fallback = other;
+                (&fallback, fallback.glyph_id(c), fallback.as_scaled(em(&fallback, size)))
+            } else {
+                (&main, id, scaled)
+            };
+            if !last_digit && !c.is_ascii_digit() && let Some(before) = out.last_mut()
+                && Rc::ptr_eq(&before.0, font)
             {
-                before.2 += scaled.kern(scaled.glyph_id(l), id);
+                before.2 += face.kern(before.1, id);
             }
-            let reach = if c.is_ascii_digit() && !large { digit } else { scaled.h_advance(id) - closer };
-            out.push((font, id, reach));
-            last = Some(c);
+            last_digit = c.is_ascii_digit();
+            let reach = if last_digit && !large { digit } else { face.h_advance(id) - closer };
+            out.push((font.clone(), id, reach));
         }
         out
     }
@@ -370,27 +416,49 @@ impl Fonts {
     pub fn write(&mut self, map: &mut Pixmap, path: &Path, weight: u16, size: f32, (mut x, y): (f32, f32), color: Color, text: &str) {
         let (w, h) = (map.width() as i32, map.height() as i32);
         let color = color.to_color_u8();
+        let pixels = map.pixels_mut();
+        let mut blend = |index: u32, coverage: u8| {
+            let Some(p) = pixels.get_mut(index as usize) else { return };
+            let a = u32::from(coverage);
+            let over = |new: u8, old: u8| ((new as u32 * a + old as u32 * (255 - a) + 127) / 255) as u8;
+            let alpha = over(255, p.alpha());
+            let part = |new, old| over(new, old).min(alpha);
+            let mixed = [part(color.red(), p.red()), part(color.green(), p.green()), part(color.blue(), p.blue())];
+            if let Some(new) = tiny_skia::PremultipliedColorU8::from_rgba(mixed[0], mixed[1], mixed[2], alpha) {
+                *p = new;
+            }
+        };
         for (font, id, reach) in self.letters(path, weight, size, text) {
-            let glyph = id.with_scale_and_position(em(&font, size), ab_glyph::point(x, y));
+            let key = GlyphKey {
+                font: Rc::as_ptr(&font), id, size: size.to_bits(), position: (x.to_bits(), y.to_bits()), canvas: (w, h), alpha: color.alpha(),
+            };
+            let position = ab_glyph::point(x, y);
             x += reach;
-            let Some(outline) = font.outline_glyph(glyph) else { continue };
+            if let Some(mask) = self.overlay.as_ref().and_then(|cache| cache.masks.get(&key)) {
+                for &(index, coverage) in mask {
+                    blend(index, coverage);
+                }
+                continue;
+            }
+            let Some(outline) = font.outline_glyph(id.with_scale_and_position(em(&font, size), position)) else { continue };
             let bounds = outline.px_bounds();
-            let pixels = map.pixels_mut();
+            let keep = self.overlay.is_some() && bounds.width() * bounds.height() <= 4096.0;
+            let mut mask = Vec::new();
             outline.draw(|gx, gy, cover| {
                 let (px, py) = (bounds.min.x as i32 + gx as i32, bounds.min.y as i32 + gy as i32);
-                if px < 0 || py < 0 || px >= w || py >= h {
+                let coverage = (cover.clamp(0.0, 1.0) * color.alpha() as f32).round() as u8;
+                if coverage == 0 || px < 0 || py < 0 || px >= w || py >= h {
                     return;
                 }
-                let Some(p) = pixels.get_mut((py * w + px) as usize) else { return };
-                let a = (cover.clamp(0.0, 1.0) * color.alpha() as f32).round() as u32;
-                let over = |new: u8, old: u8| ((new as u32 * a + old as u32 * (255 - a) + 127) / 255) as u8;
-                let alpha = over(255, p.alpha());
-                let part = |new, old| over(new, old).min(alpha);
-                let mixed = [part(color.red(), p.red()), part(color.green(), p.green()), part(color.blue(), p.blue())];
-                if let Some(new) = tiny_skia::PremultipliedColorU8::from_rgba(mixed[0], mixed[1], mixed[2], alpha) {
-                    *p = new;
+                let index = py as u32 * w as u32 + px as u32;
+                if keep {
+                    mask.push((index, coverage));
                 }
+                blend(index, coverage);
             });
+            if keep && let Some(cache) = &mut self.overlay {
+                cache.keep(key, mask);
+            }
         }
     }
 

@@ -6,6 +6,8 @@
 
 pub mod paint;
 
+use crate::canvas::Canvas;
+
 use fastrap_core::config::Setup;
 use fastrap_core::cursor::parse_color;
 use fastrap_core::loading::{Loading, Motion, Stage};
@@ -21,9 +23,7 @@ use tiny_skia::IntRect;
 use windows_sys::Win32::Foundation::{HWND, POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Dwm::DwmFlush;
 use windows_sys::Win32::Graphics::Gdi::{
-    AC_SRC_ALPHA, AC_SRC_OVER, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, ClientToScreen, CreateCompatibleDC, CreateDIBSection,
-    DIB_RGB_COLORS, DeleteDC, DeleteObject, GdiFlush, GetMonitorInfoW, HBITMAP, HDC, HGDIOBJ, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromPoint,
-    SelectObject,
+    AC_SRC_ALPHA, AC_SRC_OVER, BLENDFUNCTION, ClientToScreen, GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromPoint,
 };
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::Threading::GetCurrentThreadId;
@@ -152,78 +152,6 @@ impl Drop for Cover {
     }
 }
 
-/// Pixels that Windows can show, kept between frames.
-struct Canvas {
-    dc: HDC,
-    bitmap: HBITMAP,
-    before: HGDIOBJ,
-    bits: *mut u8,
-    size: (u32, u32),
-}
-
-impl Canvas {
-    fn new((width, height): (u32, u32)) -> Option<Canvas> {
-        // SAFETY: what is made here is given back in `drop`, or here when a part fails.
-        unsafe {
-            let dc = CreateCompatibleDC(null_mut());
-            if dc.is_null() {
-                return None;
-            }
-            let mut info: BITMAPINFO = std::mem::zeroed();
-            info.bmiHeader = BITMAPINFOHEADER {
-                biSize: size_of::<BITMAPINFOHEADER>() as u32,
-                biWidth: width as i32,
-                // Negative for rows from top to bottom.
-                biHeight: -(height as i32),
-                biPlanes: 1,
-                biBitCount: 32,
-                biCompression: BI_RGB,
-                ..std::mem::zeroed()
-            };
-            let mut bits = null_mut();
-            let bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
-            if bitmap.is_null() || bits.is_null() {
-                DeleteDC(dc);
-                return None;
-            }
-            let before = SelectObject(dc, bitmap);
-            Some(Canvas { dc, bitmap, before, bits: bits.cast(), size: (width, height) })
-        }
-    }
-
-    fn pixels(&mut self) -> &mut [u8] {
-        // SAFETY: the bitmap was made with this many pixels of four bytes and lives as long as
-        // `self`; nothing is left in GDI's queue for it.
-        unsafe {
-            GdiFlush();
-            std::slice::from_raw_parts_mut(self.bits, self.size.0 as usize * self.size.1 as usize * 4)
-        }
-    }
-
-    /// `picture` belongs to `part`, which lies inside.
-    fn put(&mut self, part: IntRect, picture: &tiny_skia::Pixmap) {
-        let all = self.size.0 as usize * 4;
-        let (x, row) = (part.x() as usize * 4, part.width() as usize * 4);
-        for (to, from) in self.pixels().chunks_exact_mut(all).skip(part.y() as usize).zip(picture.data().chunks_exact(row)) {
-            let Some(to) = to.get_mut(x..x + row) else { return };
-            for (to, from) in to.as_chunks_mut::<4>().0.iter_mut().zip(from.as_chunks::<4>().0) {
-                *to = [from[2], from[1], from[0], from[3]];
-            }
-        }
-    }
-}
-
-impl Drop for Canvas {
-    fn drop(&mut self) {
-        // SAFETY: made in `new` and given back once.
-        unsafe {
-            SelectObject(self.dc, self.before);
-            DeleteObject(self.bitmap);
-            DeleteDC(self.dc);
-        }
-    }
-}
-
 struct Sheet {
     #[cfg(test)]
     submitted: std::cell::Cell<bool>,
@@ -259,7 +187,7 @@ impl Sheet {
     /// Hands Windows what the canvas holds, or only the part that is new.
     fn send(&self, part: Option<IntRect>) {
         let Some(canvas) = &self.canvas else { return };
-        let (size, from, at) = (SIZE { cx: canvas.size.0 as i32, cy: canvas.size.1 as i32 }, POINT { x: 0, y: 0 }, POINT { x: self.at.0, y: self.at.1 });
+        let (size, from, at) = (SIZE { cx: canvas.size().0 as i32, cy: canvas.size().1 as i32 }, POINT { x: 0, y: 0 }, POINT { x: self.at.0, y: self.at.1 });
         let blend = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: self.alpha, AlphaFormat: AC_SRC_ALPHA as u8 };
         let dirty = part.map(|p| RECT { left: p.left(), top: p.top(), right: p.right(), bottom: p.bottom() });
         let info = UPDATELAYEREDWINDOWINFO {
@@ -500,7 +428,7 @@ impl Runner {
         }
         let Some(sheet) = &mut self.sheets.1 else { return IDLE };
         if self.washed.as_ref().is_none_or(|(wash, old)| *wash != self.wash || (old.size, old.round) != (area.size, area.round)) {
-            if sheet.canvas.as_ref().is_none_or(|c| c.size != area.size) {
+            if sheet.canvas.as_ref().is_none_or(|c| c.size() != area.size) {
                 sheet.canvas = Canvas::new(area.size);
             }
             let Some(canvas) = &mut sheet.canvas else { return IDLE };
@@ -630,7 +558,7 @@ impl Runner {
 fn gradient(canvas: &mut Canvas, wash: &Wash, round: f32) {
     let (top, bottom) = (parse_color(&wash.top).unwrap_or([0; 4]), parse_color(&wash.bottom).unwrap_or([0; 4]));
     let alpha = wash.strength.clamp(0.0, 0.6);
-    let (width, height) = (canvas.size.0 as usize, canvas.size.1 as usize);
+    let (width, height) = (canvas.size().0 as usize, canvas.size().1 as usize);
     for (y, row) in canvas.pixels().chunks_exact_mut(width * 4).enumerate() {
         let t = y as f32 / height.max(1) as f32;
         let part = |i: usize| ((f32::from(top[i]) + (f32::from(bottom[i]) - f32::from(top[i])) * t) * alpha).round() as u8;

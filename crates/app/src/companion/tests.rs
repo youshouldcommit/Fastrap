@@ -115,6 +115,58 @@ fn session_for(game: &FakeGame) -> Session {
 }
 
 #[test]
+#[ignore = "times the companion on generated log bursts and overlay readings"]
+fn runtime_cost() {
+    use crate::{hud::paint, pictures::Fonts};
+    use fastrap_core::hud::Hud;
+
+    fn time(label: &str, count: usize, mut run: impl FnMut(usize) -> bool) {
+        run(0);
+        let mut elapsed = Vec::with_capacity(count);
+        let mut changes = 0;
+        for n in 1..=count {
+            let start = Instant::now();
+            changes += usize::from(run(n));
+            elapsed.push(start.elapsed().as_secs_f64() * 1e6);
+        }
+        elapsed.sort_by(f64::total_cmp);
+        let at = |p: usize| elapsed[(count * p / 100) - 1];
+        println!("{label} n={count} changes={changes} total_ms={:.2} p50_us={:.1} p95_us={:.1} p99_us={:.1} max_us={:.1}",
+            elapsed.iter().sum::<f64>() / 1000.0, at(50), at(95), at(99), at(100));
+    }
+
+    let dir = tempfile::tempdir().unwrap();
+    let paths = Paths::at(dir.path());
+    let file = paths.roblox_logs().join("Player.log");
+    let noise = "[FLog::Output] A line of routine game output while frames are being drawn.";
+    append(&file, &vec![noise; 8000]);
+    join_lines(&file, "aa-1");
+    time("log 8000 lines", 100, |_| {
+        assert!(matches!(Follow::new(0).poll(&paths).last(), Some(Event::Joined(_))));
+        true
+    });
+
+    for (name, jitter) in [("Card", true), ("Card", false), ("Just FPS", true), ("Everything", false)] {
+        let hud = Hud::preset(name).unwrap();
+        let mut reading = paint::Reading::example(120.0);
+        let mut fonts = Fonts::for_overlay();
+        let mut last = None;
+        time(&format!("{name} jitter={jitter}"), 600, |n| {
+            reading.fps = Some(120.0 + (n % 7) as f32 * if jitter { 0.04 } else { 1.0 });
+            reading.played = Some((n / 2) as u64);
+            let content = paint::content(&hud, &reading);
+            if last.as_ref() == Some(&content) {
+                return false;
+            }
+            let pic = paint::draw_inside(&hud, &content, (1920.0, 1080.0), 1.0, &mut fonts).unwrap();
+            std::hint::black_box(pic);
+            last = Some(content);
+            true
+        });
+    }
+}
+
+#[test]
 fn loading_starts_with_the_cached_game_even_without_play_time() {
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::at(dir.path());
@@ -150,6 +202,11 @@ fn needed_only_when_something_is_on() {
     let off = Config { follow_games: false, ..Default::default() };
     assert!(needed(&Config::default()));
     assert!(!needed(&off));
+    let mut adaptive = off.clone();
+    adaptive.setup.priority = "adaptive".into();
+    assert!(needed(&adaptive));
+    adaptive.setup.priority = "above".into();
+    assert!(!needed(&adaptive), "fixed priority is set at launch");
     let following = Config { keep_history: false, remember_servers: false, count_time: false, tray_icon: false, hud_on: false, ..Default::default() };
     assert!(needed(&Config { remember_servers: true, ..following.clone() }));
     assert!(needed(&Config { hud_on: true, ..following.clone() }));

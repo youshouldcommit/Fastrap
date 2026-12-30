@@ -1,7 +1,7 @@
 //! The overlay in the game, and measuring how the game runs.
 //!
 //! A thread of its own with a see-through window of its own, laid over Roblox while it is in
-//! front. Clicks go through it. Roblox is never opened, changed or read.
+//! front. Clicks go through it. Frame counts come from Windows, without reading game memory.
 
 mod allow;
 pub mod frames;
@@ -10,9 +10,11 @@ mod ping;
 
 pub use allow::{ask as ask_to_count, join as allow};
 
+use crate::canvas::Canvas;
 use crate::pictures::Fonts;
 use fastrap_core::config::Config;
 use fastrap_core::log;
+use fastrap_core::system::{Busy, yield_to_game};
 use fastrap_core::speed::{self, Speed, Tally};
 use frames::{Frames, Pace, Problem};
 use paint::Reading;
@@ -24,15 +26,14 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tiny_skia::Pixmap;
-use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HWND, POINT, RECT, SIZE};
+use windows_sys::Win32::Foundation::{CloseHandle, HWND, POINT, RECT, SIZE};
 use windows_sys::Win32::Globalization::{GetTimeFormatEx, TIME_NOSECONDS};
 use windows_sys::Win32::Graphics::Gdi::{
-    AC_SRC_ALPHA, AC_SRC_OVER, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, ClientToScreen, CreateCompatibleDC, CreateDIBSection,
-    DIB_RGB_COLORS, DeleteDC, DeleteObject, SelectObject,
+    AC_SRC_ALPHA, AC_SRC_OVER, BLENDFUNCTION, ClientToScreen,
 };
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::ProcessStatus::{GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS};
-use windows_sys::Win32::System::Threading::{GetCurrentThreadId, GetSystemTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
+use windows_sys::Win32::System::Threading::{GetCurrentThreadId, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForWindow, SetThreadDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
@@ -68,7 +69,7 @@ struct Measured {
 #[derive(Default)]
 struct State {
     pid: u32,
-    game: Option<Game>,
+    game: Option<Arc<Game>>,
     /// Settings changed since the last look.
     config: Option<Config>,
     measured: Measured,
@@ -122,8 +123,10 @@ impl Live {
     /// The Roblox to draw over, and what is being played in it.
     pub fn show(&self, pid: u32, game: Option<Game>) {
         let mut state = self.shared.state();
-        let changed = state.pid != pid || state.game != game;
-        (state.pid, state.game) = (pid, game);
+        let changed = state.pid != pid || state.game.as_deref() != game.as_ref();
+        if changed {
+            (state.pid, state.game) = (pid, game.map(Arc::new));
+        }
         drop(state);
         if changed {
             self.wake();
@@ -191,6 +194,7 @@ unsafe extern "system" fn front_changed(_: HWINEVENTHOOK, _: u32, _: HWND, _: i3
 /// The see-through window. It never takes the mouse or the keyboard.
 struct Glass {
     window: HWND,
+    canvas: Option<Canvas>,
     shown: bool,
     place: (i32, i32),
 }
@@ -219,7 +223,7 @@ impl Glass {
             // SAFETY: a window of this thread.
             unsafe { SetWindowDisplayAffinity(window, WDA_EXCLUDEFROMCAPTURE) };
         }
-        Some(Glass { window, shown: false, place: (0, 0) })
+        Some(Glass { window, canvas: None, shown: false, place: (0, 0) })
     }
 
     fn hide(&mut self) {
@@ -239,45 +243,19 @@ impl Glass {
         unsafe { SetWindowPos(self.window, HWND_TOPMOST, place.0, place.1, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_NOOWNERZORDER) };
     }
 
-    fn paint(&self, picture: &Pixmap) {
-        let (width, height) = (picture.width() as i32, picture.height() as i32);
-        // SAFETY: everything made here is given back here, and the pixels are written within
-        // the size the bitmap was made with.
-        unsafe {
-            let canvas = CreateCompatibleDC(null_mut());
-            if canvas.is_null() {
-                return;
-            }
-            let mut info: BITMAPINFO = std::mem::zeroed();
-            info.bmiHeader = BITMAPINFOHEADER {
-                biSize: size_of::<BITMAPINFOHEADER>() as u32,
-                biWidth: width,
-                // Negative for rows from top to bottom.
-                biHeight: -height,
-                biPlanes: 1,
-                biBitCount: 32,
-                biCompression: BI_RGB,
-                ..std::mem::zeroed()
-            };
-            let mut bits = null_mut();
-            let bitmap = CreateDIBSection(canvas, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
-            if !bitmap.is_null() && !bits.is_null() {
-                let to = std::slice::from_raw_parts_mut(bits as *mut u8, picture.data().len());
-                for (to, from) in to.as_chunks_mut::<4>().0.iter_mut().zip(picture.data().as_chunks::<4>().0) {
-                    *to = [from[2], from[1], from[0], from[3]];
-                }
-                let before = SelectObject(canvas, bitmap);
-                let size = SIZE { cx: width, cy: height };
-                let from = POINT { x: 0, y: 0 };
-                let blend = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: 255, AlphaFormat: AC_SRC_ALPHA as u8 };
-                UpdateLayeredWindow(self.window, null_mut(), std::ptr::null(), &size, canvas, &from, 0, &blend, ULW_ALPHA);
-                SelectObject(canvas, before);
-            }
-            if !bitmap.is_null() {
-                DeleteObject(bitmap);
-            }
-            DeleteDC(canvas);
+    fn paint(&mut self, picture: &Pixmap) -> bool {
+        let dimensions = (picture.width(), picture.height());
+        if self.canvas.as_ref().is_none_or(|canvas| canvas.size() != dimensions) {
+            self.canvas = Canvas::new(dimensions);
         }
+        let Some(canvas) = &mut self.canvas else { return false };
+        let Some(whole) = tiny_skia::IntRect::from_xywh(0, 0, dimensions.0, dimensions.1) else { return false };
+        canvas.put(whole, picture);
+        let size = SIZE { cx: dimensions.0 as i32, cy: dimensions.1 as i32 };
+        let from = POINT { x: 0, y: 0 };
+        let blend = BLENDFUNCTION { BlendOp: AC_SRC_OVER as u8, BlendFlags: 0, SourceConstantAlpha: 255, AlphaFormat: AC_SRC_ALPHA as u8 };
+        // SAFETY: the window and its selected bitmap stay on this thread and outlive the call.
+        unsafe { UpdateLayeredWindow(self.window, null_mut(), std::ptr::null(), &size, canvas.dc, &from, 0, &blend, ULW_ALPHA) != 0 }
     }
 }
 
@@ -285,33 +263,6 @@ impl Drop for Glass {
     fn drop(&mut self) {
         // SAFETY: a window of this thread, destroyed once.
         unsafe { DestroyWindow(self.window) };
-    }
-}
-
-fn ticks(time: FILETIME) -> u64 {
-    u64::from(time.dwHighDateTime) << 32 | u64::from(time.dwLowDateTime)
-}
-
-/// Share of the processor in use since the last look.
-#[derive(Default)]
-struct Busy {
-    before: (u64, u64),
-}
-
-impl Busy {
-    fn look(&mut self) -> Option<f32> {
-        // SAFETY: fills three plain structures.
-        let (idle, all) = unsafe {
-            let (mut idle, mut kernel, mut user): (FILETIME, FILETIME, FILETIME) = std::mem::zeroed();
-            if GetSystemTimes(&mut idle, &mut kernel, &mut user) == 0 {
-                return None;
-            }
-            // The kernel's time includes the idle time.
-            (ticks(idle), ticks(kernel) + ticks(user))
-        };
-        let before = std::mem::replace(&mut self.before, (idle, all));
-        let (rest, total) = (idle.saturating_sub(before.0), all.saturating_sub(before.1));
-        (before.1 > 0 && total > 0).then(|| 1.0 - (rest as f32 / total as f32).clamp(0.0, 1.0))
     }
 }
 
@@ -344,6 +295,7 @@ struct Runner {
     glass: Option<Glass>,
     fonts: Fonts,
     frames: Option<Frames>,
+    times: Vec<i64>,
     /// Counting did not work for this Roblox, so it is not tried again.
     failed: u32,
     pace: Pace,
@@ -354,7 +306,7 @@ struct Runner {
     hidden: bool,
     key: Option<(HOT_KEY_MODIFIERS, u32)>,
     key_on: bool,
-    drawn: Option<(Reading, f32, (f32, f32))>,
+    drawn: Option<(paint::Content, f32, (f32, f32))>,
     /// Where it sits inside the game.
     offset: (i32, i32),
     due: Instant,
@@ -364,8 +316,9 @@ impl Runner {
     fn new(shared: Arc<Shared>, config: Config, name: String) -> Runner {
         let mut runner = Runner {
             glass: None,
-            fonts: Fonts::default(),
+            fonts: Fonts::for_overlay(),
             frames: None,
+            times: Vec::new(),
             failed: 0,
             pace: Pace::default(),
             ping: None,
@@ -400,6 +353,7 @@ impl Runner {
     }
 
     fn run(mut self) {
+        yield_to_game();
         // SAFETY: calls about this thread only; the hook's callback lives as long as the program.
         let hook = unsafe {
             SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
@@ -449,7 +403,7 @@ impl Runner {
         self.key_on = on;
     }
 
-    /// One round. True while Roblox is in front with a game.
+    /// Only the visible overlay needs to follow a moving window.
     fn look(&mut self) -> bool {
         let (pid, game, config, boundary) = {
             let mut state = self.shared.state();
@@ -467,30 +421,33 @@ impl Runner {
         };
         let playing = game.is_some() && pid != 0 && owner == pid && !front.is_null();
         self.listen(playing);
-        self.count(pid, game.is_some());
+        let visible = playing && self.config.hud_on && !self.hidden;
+        let reporting = measures(&self.config);
+        // Stopping a trace can wait for Windows to flush its last batch. Never
+        // leave a topmost window on another application while waiting.
+        if !visible {
+            if let Some(glass) = &mut self.glass {
+                glass.hide();
+            }
+            self.drawn = None;
+        }
+        self.count(pid, game.is_some() && (reporting || (visible && self.config.hud.counts())));
         if let Some(ping) = &self.ping {
-            let ip = game.as_ref().map(|g| g.ip.clone());
-            if self.aimed != ip {
-                ping.aim(ip.as_deref());
-                self.aimed = ip;
+            let ip = game.as_ref().filter(|_| playing && (visible || reporting)).map(|g| g.ip.as_str());
+            if self.aimed.as_deref() != ip {
+                ping.aim(ip);
+                self.aimed = ip.map(str::to_owned);
             }
         }
         self.measure(playing, boundary);
-        match game.filter(|_| playing && !self.hidden) {
-            Some(game) if self.config.hud_on => self.show(front, pid, &game),
-            _ => {
-                if let Some(glass) = &mut self.glass {
-                    glass.hide();
-                }
-                self.drawn = None;
-            }
+        if let Some(game) = game.filter(|_| visible) {
+            self.show(front, pid, &game);
         }
-        playing
+        visible
     }
 
-    fn count(&mut self, pid: u32, in_game: bool) {
-        let wanted = self.config.hud.counts() && self.config.hud_on || measures(&self.config);
-        if !in_game || pid == 0 || !wanted {
+    fn count(&mut self, pid: u32, wanted: bool) {
+        if pid == 0 || !wanted {
             if self.frames.take().is_some() {
                 self.pace = Pace::default();
             }
@@ -515,12 +472,14 @@ impl Runner {
 
     fn measure(&mut self, playing: bool, boundary: i64) {
         let Some(frames) = &self.frames else { return };
-        let times = frames.take();
+        frames.drain_into(&mut self.times);
         if !playing {
             self.pace.pause();
             return;
         }
-        let took = self.pace.playing(&times, boundary);
+        let hud = &self.config.hud;
+        self.pace.display(self.config.hud_on && hud.low, self.config.hud_on && hud.graph);
+        let took = self.pace.playing(&self.times, boundary);
         if took.is_empty() || !measures(&self.config) {
             return;
         }
@@ -530,7 +489,7 @@ impl Runner {
             return;
         }
         let measured = &mut state.measured;
-        took.into_iter().for_each(|ms| measured.tally.add(ms));
+        took.iter().for_each(|&ms| measured.tally.add(ms));
         if let Some(ms) = reading.ms {
             measured.pings = (measured.pings.0 + u64::from(ms), measured.pings.1 + 1);
         }
@@ -579,19 +538,26 @@ impl Runner {
         if now >= self.due || moved {
             self.due = now + Duration::from_millis(self.config.hud.every.clamp(250, 5000).into());
             let reading = self.reading(pid, game);
-            if moved || self.drawn.as_ref().is_none_or(|(old, ..)| *old != reading) {
-                let picture = paint::draw_inside(&self.config.hud, &reading, room, scale, &mut self.fonts);
+            let content = paint::content(&self.config.hud, &reading);
+            if moved || self.drawn.as_ref().is_none_or(|(old, ..)| *old != content) {
+                let picture = paint::draw_inside(&self.config.hud, &content, room, scale, &mut self.fonts);
                 let Some(glass) = &mut self.glass else { return };
-                let Some(picture) = picture else { return glass.hide() };
+                let Some(picture) = picture else {
+                    self.drawn = Some((content, scale, room));
+                    return glass.hide();
+                };
                 let (x, y) = paint::spot(&self.config.hud, room, (picture.width() as f32, picture.height() as f32), scale);
-                glass.paint(&picture);
+                if !glass.paint(&picture) {
+                    self.drawn = None;
+                    return glass.hide();
+                }
                 glass.put((at.0 + x.round() as i32, at.1 + y.round() as i32));
-                self.drawn = Some((reading, scale, room));
+                self.drawn = Some((content, scale, room));
                 self.offset = (x.round() as i32, y.round() as i32);
                 return;
             }
         }
-        if let Some(glass) = &mut self.glass {
+        if let Some(glass) = self.glass.as_mut().filter(|g| g.shown) {
             glass.put((at.0 + self.offset.0, at.1 + self.offset.1));
         }
     }
@@ -608,6 +574,19 @@ pub fn may_count() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn overlay_reuses_the_bitmap_until_the_window_size_changes() {
+        let mut glass = Glass::new(false).unwrap();
+        let first = Pixmap::new(96, 48).unwrap();
+        assert!(glass.paint(&first));
+        let dc = glass.canvas.as_ref().unwrap().dc;
+        assert!(glass.paint(&first));
+        assert_eq!(glass.canvas.as_ref().unwrap().dc, dc);
+        assert!(glass.paint(&Pixmap::new(128, 64).unwrap()));
+        assert_eq!(glass.canvas.as_ref().unwrap().size(), (128, 64));
+        assert!(!glass.shown);
+    }
 
     #[test]
     fn keys_are_understood() {

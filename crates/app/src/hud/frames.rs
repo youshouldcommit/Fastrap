@@ -146,6 +146,7 @@ impl Frames {
             return failed(unsafe { windows_sys::Win32::Foundation::GetLastError() });
         }
         let reader = std::thread::spawn(move || {
+            fastrap_core::system::yield_to_game();
             // SAFETY: returns once the session is stopped, and the handle stays valid until then.
             unsafe { ProcessTrace(&trace, 1, null(), null()) };
         });
@@ -156,14 +157,14 @@ impl Frames {
         self.seen.pid
     }
 
-    /// The times of the frames since the last call, in 100 nanoseconds.
-    pub fn take(&self) -> Vec<i64> {
-        let mut times = std::mem::take(&mut *self.seen.times.lock().unwrap_or_else(PoisonError::into_inner));
+    /// Swap two reusable buffers. Sorting and measuring never hold up the ETW callback.
+    pub fn drain_into(&self, times: &mut Vec<i64>) {
+        times.clear();
+        std::mem::swap(times, &mut *self.seen.times.lock().unwrap_or_else(PoisonError::into_inner));
         // ETW can deliver events from different threads slightly out of order.
         if !times.is_sorted() {
             times.sort_unstable();
         }
-        times
     }
 }
 
@@ -189,6 +190,11 @@ pub struct Pace {
     /// The slowest frame of each short stretch.
     line: std::collections::VecDeque<f32>,
     stretch: (i64, f32),
+    intervals: Vec<f32>,
+    slowest: Vec<f32>,
+    /// Most overlays only need the last second. Reports use their own running tally.
+    short: bool,
+    skip_graph: bool,
 }
 
 const SECOND: i64 = 10_000_000;
@@ -205,9 +211,18 @@ pub fn timestamp() -> i64 {
 }
 
 impl Pace {
+    pub fn display(&mut self, low: bool, graph: bool) {
+        self.short = !low;
+        self.skip_graph = !graph;
+        if !graph {
+            self.line.clear();
+            self.stretch = (0, 0.0);
+        }
+    }
+
     /// ETW batches its events. After switching back or changing server, ignore frames
     /// drawn before this stretch of play, even if they arrive several polls later.
-    pub fn playing(&mut self, times: &[i64], boundary: i64) -> Vec<f32> {
+    pub fn playing(&mut self, times: &[i64], boundary: i64) -> &[f32] {
         if self.foreground.is_some_and(|since| since < boundary) {
             self.pause();
         }
@@ -216,8 +231,8 @@ impl Pace {
     }
 
     /// Takes new frames and returns how long each took.
-    pub fn feed(&mut self, times: &[i64]) -> Vec<f32> {
-        let mut took = Vec::with_capacity(times.len());
+    fn feed(&mut self, times: &[i64]) -> &[f32] {
+        self.intervals.clear();
         for &time in times {
             // A late event must not move the clock back and lengthen the next frame.
             if self.last.is_some_and(|last| time <= last) {
@@ -231,8 +246,11 @@ impl Pace {
                 continue;
             }
             let ms = ticks as f32 / 10_000.0;
-            took.push(ms);
+            self.intervals.push(ms);
             self.recent.push_back((time, ms));
+            if self.skip_graph {
+                continue;
+            }
             if time - self.stretch.0 >= STRETCH {
                 if self.stretch.0 != 0 {
                     self.line.push_back(self.stretch.1);
@@ -243,14 +261,15 @@ impl Pace {
             }
         }
         if let Some(last) = self.last {
-            while self.recent.front().is_some_and(|(at, _)| last - at > WINDOW) {
+            let history = if self.short { SECOND } else { WINDOW };
+            while self.recent.front().is_some_and(|(at, _)| last - at > history) {
                 self.recent.pop_front();
             }
         }
         while self.line.len() > POINTS {
             self.line.pop_front();
         }
-        took
+        &self.intervals
     }
 
     /// Forgets a stretch that was not play, such as another window in front.
@@ -276,12 +295,14 @@ impl Pace {
         (time > 0.0).then(|| frames as f32 * 1000.0 / time)
     }
 
-    pub fn low(&self) -> Option<f32> {
+    pub fn low(&mut self) -> Option<f32> {
         // Less than this and the slowest hundredth is one single frame.
         if self.recent.len() < 200 {
             return None;
         }
-        let mut all: Vec<f32> = self.recent.iter().map(|(_, ms)| *ms).collect();
+        let all = &mut self.slowest;
+        all.clear();
+        all.extend(self.recent.iter().map(|(_, ms)| *ms));
         let some = all.len().div_ceil(100);
         all.select_nth_unstable_by(some, |a, b| b.total_cmp(a));
         let time: f32 = all[..some].iter().sum();
@@ -383,17 +404,39 @@ mod tests {
         let mut times = Vec::new();
         let start = timestamp();
         let deadline = Instant::now() + Duration::from_secs(seconds.into());
+        let mut batch = Vec::new();
         // Drain during long runs to stay below KEPT. Stop and join the ETW reader before
         // taking the last buffered events, then cut the sample at the requested time.
         while let Some(left) = deadline.checked_duration_since(Instant::now()) {
             std::thread::sleep(left.min(Duration::from_secs(1)));
-            times.extend(frames.take());
+            frames.drain_into(&mut batch);
+            times.append(&mut batch);
         }
         let seen = Arc::clone(&frames.seen);
         drop(frames);
         times.append(&mut seen.times.lock().unwrap_or_else(PoisonError::into_inner));
         println!("{}", sample(times, start, seconds)?);
         Ok(())
+    }
+
+    #[test]
+    fn short_history_keeps_the_same_fps_and_every_interval_for_reports() {
+        let mut full = Pace::default();
+        let mut simple = Pace::default();
+        simple.display(false, false);
+        let mut time = SECOND;
+        for batch in 0..160 {
+            let times: Vec<_> = (0..90).map(|n| {
+                time += if n == batch % 90 { 310_000 } else { 20_000 };
+                time
+            }).collect();
+            assert_eq!(full.feed(&times), simple.feed(&times));
+            assert_eq!(full.fps(), simple.fps());
+        }
+        assert!(simple.line().is_empty());
+        assert!(simple.recent.len() <= 501);
+        assert!(full.recent.len() > 5000);
+        assert!(!full.line().is_empty());
     }
 
     #[test]

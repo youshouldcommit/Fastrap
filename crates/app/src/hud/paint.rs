@@ -71,6 +71,7 @@ impl Reading {
     }
 }
 
+#[derive(PartialEq)]
 struct Part {
     label: String,
     value: String,
@@ -118,6 +119,7 @@ fn part(line: Line, hud: &Hud, now: &Reading) -> Option<Part> {
     }
 }
 
+#[derive(PartialEq)]
 enum Block {
     Text(Line, Part),
     Graph,
@@ -125,8 +127,15 @@ enum Block {
     Server(String),
 }
 
-/// What there is to draw, from top to bottom.
-fn blocks(hud: &Hud, now: &Reading) -> Vec<Block> {
+/// Compare what the player sees. Fractional FPS changes, hidden counters and seconds
+/// on a minute clock should not wake the compositor. Warning colors still count.
+#[derive(PartialEq)]
+pub struct Content {
+    blocks: Vec<Block>,
+    line: Vec<f32>,
+}
+
+pub fn content(hud: &Hud, now: &Reading) -> Content {
     let block = |line| match line {
         Line::Graph => Some(Block::Graph),
         Line::Map => now.at.map(Block::Map),
@@ -139,7 +148,9 @@ fn blocks(hud: &Hud, now: &Reading) -> Vec<Block> {
         }
         line => part(line, hud, now).map(|p| Block::Text(line, p)),
     };
-    hud.lines().into_iter().filter(|l| hud.shows(*l)).filter_map(block).collect()
+    let blocks = hud.lines().into_iter().filter(|l| hud.shows(*l)).filter_map(block).collect();
+    let line = if hud.graph { now.line.clone() } else { Vec::new() };
+    Content { blocks, line }
 }
 
 /// The file of the chosen font, and whether its weight can be changed.
@@ -366,8 +377,8 @@ fn sheet(width: f32, height: f32, k: f32, hud: &Hud) -> Option<Pixmap> {
     Some(map)
 }
 
-fn card(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
-    let all = blocks(hud, now);
+fn card(hud: &Hud, now: &Content, pen: &mut Pen) -> Option<Pixmap> {
+    let all = &now.blocks;
     let (wide, big, line) = (hud.width.clamp(120.0, 400.0), hud.number.clamp(12.0, 100.0), hud.spacing.clamp(16.0, 60.0));
     let inner = wide - 2.0 * PAD;
     // Every block says how much room it takes, with what it needs above it.
@@ -447,23 +458,23 @@ fn card(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
 }
 
 /// One piece of the bar or one line of numbers: its texts, with their size, weight and color.
-type Piece = Vec<(String, f32, u16, Color)>;
+type Piece<'a> = Vec<(&'a str, f32, u16, Color)>;
 
 /// In order, with `None` where the graph goes.
-fn pieces(hud: &Hud, now: &Reading, pen: &Pen, sizes: [f32; 2]) -> Vec<Option<Piece>> {
-    let piece = |block| match block {
+fn pieces<'a>(now: &'a Content, pen: &Pen, sizes: [f32; 2]) -> Vec<Option<Piece<'a>>> {
+    let piece = |block: &'a Block| match block {
         Block::Graph | Block::Map(_) => None,
-        Block::Server(place) => Some(vec![(place, sizes[1] + 1.0, 600, pen.text)]),
+        Block::Server(place) => Some(vec![(place.as_str(), sizes[1] + 1.0, 600, pen.text)]),
         Block::Text(_, part) => {
-            let color = pen.color(&part);
-            let mut piece = vec![(part.value, sizes[0], 700, color)];
+            let color = pen.color(part);
+            let mut piece = vec![(part.value.as_str(), sizes[0], 700, color)];
             if !part.unit.is_empty() {
-                piece.push((part.unit, sizes[1], 500, pen.muted));
+                piece.push((part.unit.as_str(), sizes[1], 500, pen.muted));
             }
             Some(piece)
         }
     };
-    blocks(hud, now).into_iter().map(piece).collect()
+    now.blocks.iter().map(piece).collect()
 }
 
 const BETWEEN: f32 = 5.0;
@@ -479,11 +490,11 @@ fn put(map: &mut Pixmap, piece: &Piece, mut x: f32, y: f32, pen: &mut Pen) {
     }
 }
 
-fn bar(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
+fn bar(hud: &Hud, now: &Content, pen: &mut Pen) -> Option<Pixmap> {
     const SIDE: f32 = 18.0;
     const GAP: f32 = 26.0;
     const GRAPH: f32 = 74.0;
-    let all = pieces(hud, now, pen, [15.0, 13.0]);
+    let all = pieces(now, pen, [15.0, 13.0]);
     let widths: Vec<f32> = all.iter().map(|p| p.as_ref().map_or(GRAPH, |p| length(p, pen))).collect();
     // The graph belongs to the FPS when it comes right after them.
     let order: Vec<Line> = hud.lines().into_iter().filter(|l| hud.shows(*l)).collect();
@@ -512,13 +523,13 @@ fn bar(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
     Some(map)
 }
 
-fn numbers(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
+fn numbers(hud: &Hud, now: &Content, pen: &mut Pen) -> Option<Pixmap> {
     const LINE: f32 = 25.0;
     const GRAPH: (f32, f32) = (110.0, 34.0);
     /// Room for the dark edge around the letters.
     const EDGE: f32 = 4.0;
     pen.halo = true;
-    let all = pieces(hud, now, pen, [20.0, 16.0]);
+    let all = pieces(now, pen, [20.0, 16.0]);
     let sizes: Vec<(f32, f32)> = all.iter().map(|p| p.as_ref().map_or(GRAPH, |p| (length(p, pen), LINE))).collect();
     let widest = sizes.iter().map(|(w, _)| *w).fold(1.0, f32::max);
     let (width, height) = (widest + 2.0 * EDGE, sizes.iter().map(|(_, h)| h).sum::<f32>() + 2.0 * EDGE);
@@ -541,7 +552,11 @@ fn numbers(hud: &Hud, now: &Reading, pen: &mut Pen) -> Option<Pixmap> {
 
 /// The overlay with `scale` pixels for each of its own, or `None` when it shows nothing.
 pub fn draw(hud: &Hud, now: &Reading, scale: f32, fonts: &mut Fonts) -> Option<Pixmap> {
-    if blocks(hud, now).is_empty() {
+    render(hud, &content(hud, now), scale, fonts)
+}
+
+fn render(hud: &Hud, now: &Content, scale: f32, fonts: &mut Fonts) -> Option<Pixmap> {
+    if now.blocks.is_empty() {
         return None;
     }
     let mut pen = Pen {
@@ -562,12 +577,12 @@ pub fn draw(hud: &Hud, now: &Reading, scale: f32, fonts: &mut Fonts) -> Option<P
 }
 
 /// The same, but smaller when a game of `room` has no place for all of it.
-pub fn draw_inside(hud: &Hud, now: &Reading, room: (f32, f32), scale: f32, fonts: &mut Fonts) -> Option<Pixmap> {
-    let picture = draw(hud, now, scale, fonts)?;
+pub fn draw_inside(hud: &Hud, now: &Content, room: (f32, f32), scale: f32, fonts: &mut Fonts) -> Option<Pixmap> {
+    let picture = render(hud, now, scale, fonts)?;
     let share = |room: f32, size: u32| (room - 2.0 * hud.margin.clamp(0.0, 400.0) * scale).max(room * 0.5) / size.max(1) as f32;
     let fit = share(room.0, picture.width()).min(share(room.1, picture.height()));
     // Below a third nobody could read it, and a game that is minimized has no room at all.
-    if fit >= 1.0 { Some(picture) } else { draw(hud, now, scale * fit.max(0.33), fonts) }
+    if fit >= 1.0 { Some(picture) } else { render(hud, now, scale * fit.max(0.33), fonts) }
 }
 
 /// Its top left corner inside a game of `room`.
@@ -583,6 +598,42 @@ pub fn spot(hud: &Hud, room: (f32, f32), size: (f32, f32), scale: f32) -> (f32, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn repaint_only_for_visible_changes_including_warnings_and_graphs() {
+        let mut hud = Hud::preset("Just FPS").unwrap();
+        hud.warn = true;
+        hud.warn_fps = 60.0;
+        let mut now = Reading { fps: Some(60.1), ..Default::default() };
+        let first = content(&hud, &now);
+        now.fps = Some(60.3);
+        now.played = Some(5);
+        now.ping = Some(40);
+        now.line = vec![16.6];
+        assert!(first == content(&hud, &now));
+        now.fps = Some(59.9);
+        assert!(first != content(&hud, &now), "same digits, different warning");
+        now.fps = Some(60.1);
+        hud.graph = true;
+        let graph = content(&hud, &now);
+        now.line.push(32.0);
+        assert!(graph != content(&hud, &now));
+    }
+
+    #[test]
+    fn warm_overlay_and_uncached_preview_agree_pixel_for_pixel() {
+        let mut live = Fonts::for_overlay();
+        let mut preview = Fonts::default();
+        for name in Hud::PRESETS {
+            let hud = Hud::preset(name).unwrap();
+            for (fps, scale) in [(61.0, 1.0), (60.9, 1.0), (29.0, 1.0), (299.0, 1.25), (299.0, 1.25)] {
+                let now = Reading::example(fps);
+                let expected = draw(&hud, &now, scale, &mut preview).unwrap();
+                let actual = draw(&hud, &now, scale, &mut live).unwrap();
+                assert!(expected.data() == actual.data(), "{name}, {fps}, {scale}");
+            }
+        }
+    }
 
     #[test]
     fn every_style_draws_with_and_without_readings() {
@@ -618,7 +669,7 @@ mod tests {
             let back = stage.render(610, 570, 8.0, 1.0, &sky(if i % 2 == 0 { "Roblox" } else { "Midnight" })).unwrap();
             all.draw_pixmap(column * 620, row * 580, back.as_ref(), &paint, Transform::identity(), None);
             let hud = Hud::preset(name).unwrap();
-            let picture = draw_inside(&hud, &Reading::example(240.0), (610.0, 570.0), scale, &mut fonts).unwrap();
+            let picture = draw_inside(&hud, &content(&hud, &Reading::example(240.0)), (610.0, 570.0), scale, &mut fonts).unwrap();
             let (x, y) = spot(&hud, (610.0, 570.0), (picture.width() as f32, picture.height() as f32), scale);
             all.draw_pixmap(column * 620 + x as i32, row * 580 + y as i32, picture.as_ref(), &paint, Transform::identity(), None);
         }
@@ -671,6 +722,7 @@ mod tests {
         for name in Hud::PRESETS {
             let hud = Hud::preset(name).unwrap();
             let usual = draw(&hud, &now, 1.0, &mut fonts).unwrap();
+            let now = content(&hud, &now);
             let large = draw_inside(&hud, &now, (1920.0, 1080.0), 1.0, &mut fonts).unwrap();
             assert_eq!((large.width(), large.height()), (usual.width(), usual.height()), "{name}");
             let small = draw_inside(&hud, &now, (480.0, 320.0), 1.0, &mut fonts).unwrap();
@@ -714,7 +766,7 @@ mod tests {
     #[test]
     fn the_location_goes_as_far_as_the_player_wants() {
         let now = Reading::example(60.0);
-        let place = |server| blocks(&Hud { server, map: Map::Off, ..Default::default() }, &now).into_iter().find_map(|b| match b {
+        let place = |server| content(&Hud { server, map: Map::Off, ..Default::default() }, &now).blocks.into_iter().find_map(|b| match b {
             Block::Server(place) => Some(place),
             _ => None,
         });
@@ -722,6 +774,6 @@ mod tests {
         assert_eq!(place(Where::Country).as_deref(), Some("United States"));
         assert_eq!(place(Where::Off), None);
         let hud = Hud { graph: true, server: Where::Off, map: Map::Off, ..Default::default() };
-        assert!(matches!(blocks(&hud, &now)[..], [Block::Text(Line::Fps, _), Block::Graph, ..]), "everything else stays");
+        assert!(matches!(content(&hud, &now).blocks[..], [Block::Text(Line::Fps, _), Block::Graph, ..]), "everything else stays");
     }
 }
