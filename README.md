@@ -14,7 +14,7 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 - **Go back in one press.** Rejoin your last server, choose any available server in the same game, or copy a link for a friend. Server history and play time are optional.
 - **Dress up Roblox.** Fold pairs black-and-white game artwork with solid monochrome icons, including the selected page, chat and voice controls. Pick **Monochrome** under **Icon colors** to use the same treatment with other looks.
 - **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
-- **Run it your way.** FPS limit, graphics and FastFlags. Each flag says whether Roblox still listens to it.
+- **Run it your way.** Set the FPS limit and graphics quality. Under **FastFlags**, search by name or effect, then pick a value for the next launch. **Your flags** keeps manual editing, JSON import and export, and marks flags Roblox ignores.
 - **See what's going on.** An overlay with FPS, ping and your server's city, plus a speed report for each game.
 - **Find a server.** Open **Activity** to compare servers by player count and ping, see games you played, or check speed reports. You can also search for each tool by name.
 - **Start in style.** Seven launch screens, and it works with Play on roblox.com.

@@ -2,22 +2,52 @@
 
 use fastrap_core::config::{Config, HelperApp, ModChoice};
 use fastrap_core::flags::{self, Allowlist};
+use fastrap_core::lang::{plain, tr};
 use fastrap_core::mods::Pack;
 use fastrap_core::settings::NAMED_FLAGS;
 use fastrap_core::{Error, Result};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-/// (name, value, works, set on the Graphics page), filtered by what was typed.
-pub fn flag_rows(config: &Config, allow: &Allowlist, filter: &str) -> Vec<(String, String, bool, bool)> {
-    let filter = filter.trim().to_lowercase();
-    config
-        .setup
-        .flags
-        .iter()
-        .filter(|(name, value)| filter.is_empty() || name.to_lowercase().contains(&filter) || value.to_lowercase().contains(&filter))
-        .map(|(name, value)| (name.clone(), value.clone(), allow.allows(name), NAMED_FLAGS.contains(&name.as_str())))
-        .collect()
+pub struct FlagRow<'a> {
+    pub name: &'a str,
+    pub value: Option<&'a str>,
+    pub title: String,
+    pub help: String,
+    pub allowed: bool,
+    pub named: bool,
+}
+
+pub fn flag_rows<'a>(config: &'a Config, allow: &'a Allowlist, filter: &str, saved: bool) -> Vec<FlagRow<'a>> {
+    let filter = plain(filter);
+    let row = |name: &'a str| {
+        let allowed = allow.allows(name);
+        let value = config.setup.flags.get(name).map(String::as_str);
+        let description = flags::description(name);
+        let title = description.map_or_else(String::new, |d| tr(d.title));
+        let help = match description {
+            Some(d) if allowed => tr(d.help),
+            None if allowed => tr("Fastrap has no description for this flag yet."),
+            _ => String::new(),
+        };
+        if !filter.trim().is_empty() {
+            let mut search = format!("{name} {} {title} {help}", value.unwrap_or_default());
+            if let Some(d) = description {
+                search.push_str(&format!(" {} {} {}", d.title, d.help, d.keywords()));
+            }
+            let search = plain(&search);
+            if !filter.split_whitespace().all(|word| search.contains(word)) {
+                return None;
+            }
+        }
+        Some(FlagRow { name, value, title, help, allowed, named: NAMED_FLAGS.contains(&name) })
+    };
+    if saved {
+        return config.setup.flags.keys().filter_map(|name| row(name)).collect();
+    }
+    let known = flags::CATALOG.iter().map(|flag| flag.name).filter(|name| allow.allows(name));
+    let new = allow.names().iter().map(String::as_str).filter(|name| flags::description(name).is_none());
+    known.chain(new).filter_map(row).collect()
 }
 
 pub fn ignored(config: &Config, allow: &Allowlist) -> usize {
@@ -121,12 +151,37 @@ mod tests {
         assert_eq!(paste_flags(&mut c, "\"FFlagY\": true, \"DFIntZ\": 3").unwrap(), 2);
         assert!(paste_flags(&mut c, "junk").is_err());
         assert_eq!(ignored(&c, &allow), 2);
-        assert_eq!(flag_rows(&c, &allow, "sky"), [("FFlagDebugSkyGray".into(), "True".into(), true, true)]);
+        let rows = flag_rows(&c, &allow, "sky", true);
+        assert_eq!(rows.len(), 1);
+        assert_eq!((rows[0].name, rows[0].value, rows[0].allowed, rows[0].named), ("FFlagDebugSkyGray", Some("True"), true, true));
         set_flag(&mut c, "FFlagY", " false ");
         assert_eq!(c.setup.flags["FFlagY"], "false");
         remove_ignored(&mut c, &allow);
         assert_eq!(c.setup.flags.len(), 1);
         assert!(flags_json(&c).contains("\"FFlagDebugSkyGray\": \"True\""));
+    }
+
+    #[test]
+    fn browse_searches_effects_and_saved_search_includes_ignored_flags() {
+        let mut c = Config::default();
+        let allow = Allowlist::default();
+        assert_eq!(flag_rows(&c, &allow, "", false).len(), 18);
+        assert!(flag_rows(&c, &allow, "", true).is_empty());
+        add_flag(&mut c, "FFlagCustom", "True").unwrap();
+        add_flag(&mut c, "FFlagDebugSkyGray", "False").unwrap();
+        for term in ["Skybox", "gray  PLAIN", "  fflagdebugskygray  "] {
+            let results = flag_rows(&c, &allow, term, false);
+            assert_eq!(results.len(), 1);
+            assert_eq!(results[0].value, Some("False"));
+            assert!(!results[0].help.is_empty());
+        }
+        for term in ["jagged", "anti aliasing", "MSAA"] {
+            assert_eq!(flag_rows(&c, &allow, term, false)[0].name, "FIntDebugForceMSAASamples");
+        }
+        assert!(flag_rows(&c, &allow, "FFlagCustom", false).is_empty());
+        let saved = flag_rows(&c, &allow, "FFlagCustom", true);
+        assert_eq!(saved.len(), 1);
+        assert!(!saved[0].allowed);
     }
 
     #[test]

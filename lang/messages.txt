@@ -180,6 +180,10 @@ This program is not there any more
 {n} GB
 {} also changes {t}, and wins
 # Adding a flag
+This flag is no longer available.
+Choose a value from the list.
+Enter a whole number from {n} to {n}.
+Fastrap has no description for this flag yet.
 A flag name starts with FFlag, DFFlag, FInt, DFInt, FString or FLog and has only letters, numbers and underscores.
 Give the flag a value, such as True or 240.
 {} is already in the list. Change its value there.

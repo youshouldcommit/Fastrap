@@ -1451,10 +1451,6 @@ msgstr "끄면 플래그를 지우지 않고 플래그 없이 Roblox를 실행�
 msgid "Your flags"
 msgstr "내 플래그"
 
-#. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
-msgstr "숨겨진 Roblox 설정이에요. Roblox는 직접 공개한 목록에 있는 것만 받아들여요. 나머지는 Fastrap이 무시됨으로 표시해요."
-
 #. Heading on the page "Controls"
 msgid "Mouse and camera"
 msgstr "마우스와 카메라"
@@ -2915,10 +2911,6 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr "아직 모드 팩이 없어요. 아래에서 폴더나 .zip을 추가하면 여기에 나타나요."
 
 #. In the window (lists.slint)
-msgid "Works"
-msgstr "작동함"
-
-#. In the window (lists.slint)
 msgid "Ignored by Roblox"
 msgstr "Roblox가 무시함"
 
@@ -2929,10 +2921,6 @@ msgstr "그래픽에서도 설정할 수 있어요"
 #. In the window (lists.slint)
 msgid "Value of {}"
 msgstr "{} 값"
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr "무시됨"
 
 #. In the window (lists.slint)
 msgid "Remove {}"
@@ -2969,11 +2957,6 @@ msgstr "플래그 추가"
 #. In the window (lists.slint)
 msgid "No flags yet"
 msgstr "아직 플래그가 없어요"
-
-#. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] "플래그 {n}개. Roblox가 모두 받아들여요."
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -5473,3 +5456,132 @@ msgstr "활동 추적 켜기"
 #. On Home
 msgid "Install and start Roblox"
 msgstr "Roblox 설치 및 실행"
+
+
+#. FastFlags
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
+msgstr "값을 선택하면 다음 실행을 위해 저장됩니다. Roblox에서 허용한 플래그라도 게임, 기기, 클라이언트 버전에 따라 효과가 다를 수 있습니다."
+
+#. FastFlags
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr "MSAA는 계단처럼 보이는 모서리를 부드럽게 합니다. 1은 끄기입니다. 2와 4는 픽셀당 샘플을 늘려 모서리를 더 부드럽게 만들지만 GPU 부하도 늘어납니다."
+
+#. FastFlags
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr "텍스처는 0에서 가장 흐리고 3에서 가장 선명합니다. 단계가 높을수록 비디오 메모리를 더 씁니다. 단계를 선택하면 품질 지정도 켜집니다."
+
+#. FastFlags
+msgid "Use texture override"
+msgstr "텍스처 품질 지정"
+
+#. FastFlags
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr "True는 선택한 텍스처 단계를 적용합니다. False는 선택한 단계를 지우지 않고 Roblox가 품질을 정하도록 합니다."
+
+#. FastFlags
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr "게임 내 슬라이더 대신 1~21 사이의 고정 렌더링 단계를 적용합니다. 높이면 먼 곳의 세부 묘사와 효과가 늘어날 수 있습니다."
+
+#. FastFlags
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr "True는 Windows 배율이 100%를 넘어도 전체 해상도로 그립니다. 화면이 더 선명해지고 GPU 부하가 증가할 수 있습니다. False는 배율 조정을 허용합니다."
+
+#. FastFlags
+msgid "Alt+Enter fullscreen"
+msgstr "Alt+Enter 전체 화면"
+
+#. FastFlags
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr "True는 Roblox가 Alt+Enter를 처리하게 합니다. False는 지원되는 경우 시스템에 전체 화면 전환을 맡깁니다. 일부 버전은 이 단축키를 무시합니다."
+
+#. FastFlags
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr "True는 이 렌더러를 우선하고 다른 두 렌더러의 우선 설정을 지웁니다. False는 우선 설정을 해제합니다. GPU에서 지원하지 않으면 Roblox가 다른 렌더러를 사용할 수 있습니다."
+
+#. FastFlags
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr "True는 게임의 스카이박스를 단색 회색 하늘로 바꿉니다. False는 게임 자체의 하늘을 표시합니다."
+
+#. FastFlags
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr "True는 기존 복셀 조명 업데이트를 멈춥니다. 물체가 움직여도 그림자가 제자리에 남을 수 있습니다. False는 업데이트를 재개합니다."
+
+#. FastFlags
+msgid "Minimum grass distance"
+msgstr "최소 잔디 거리"
+
+#. FastFlags
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr "지형의 잔디를 표시할 거리의 하한을 스터드 단위로 정합니다. 최댓값 이하로 설정하세요. 두 거리를 모두 0으로 설정하면 잔디가 숨겨집니다."
+
+#. FastFlags
+msgid "Maximum grass distance"
+msgstr "최대 잔디 거리"
+
+#. FastFlags
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr "지형의 잔디를 표시할 거리의 상한을 스터드 단위로 정합니다. 높일수록 더 멀리까지 보입니다. 두 거리를 모두 0으로 설정하면 잔디가 숨겨집니다."
+
+#. FastFlags
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr "동작 줄이기를 켰을 때 잔디의 흔들림을 조절합니다. 0이면 움직이지 않고 100에 가까울수록 더 많이 흔들립니다."
+
+#. FastFlags
+msgid "CSG detail 0–1"
+msgstr "CSG 세부 단계 0–1"
+
+#. FastFlags
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr "CSG 결합체가 두 세부 단계 사이를 전환하는 거리를 스터드 단위로 정합니다. 높을수록 더 먼 곳에서도 정밀한 모양을 유지합니다."
+
+#. FastFlags
+msgid "CSG detail 1–2"
+msgstr "CSG 세부 단계 1–2"
+
+#. FastFlags
+msgid "CSG detail 2–3"
+msgstr "CSG 세부 단계 2–3"
+
+#. FastFlags
+msgid "CSG detail 3–4"
+msgstr "CSG 세부 단계 3–4"
+
+#. FastFlags
+msgid "Set {}"
+msgstr "{} 설정"
+
+#. FastFlags
+msgid "Allowed"
+msgstr "허용됨"
+
+#. FastFlags
+msgid "Browse flags"
+msgstr "플래그 목록"
+
+#. FastFlags
+msgid "Search by name or effect"
+msgstr "이름이나 효과로 검색"
+
+#. FastFlags
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr "FastFlags가 꺼져 있습니다. 선택한 값은 저장되며 다시 켜면 적용됩니다."
+
+#. FastFlags
+msgid "No flags match your search."
+msgstr "검색과 일치하는 플래그가 없습니다."
+
+#. FastFlags
+msgid "This flag is no longer available."
+msgstr "이 플래그는 더 이상 사용할 수 없습니다."
+
+#. FastFlags
+msgid "Choose a value from the list."
+msgstr "목록에서 값을 선택하세요."
+
+#. FastFlags
+msgid "Enter a whole number from {n} to {n}."
+msgstr "{n}에서 {n} 사이의 정수를 입력하세요."
+
+#. FastFlags
+msgid "Fastrap has no description for this flag yet."
+msgstr "Fastrap에 이 플래그의 설명이 아직 없습니다."

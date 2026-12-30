@@ -1451,10 +1451,6 @@ msgstr "关闭后，启动 Roblox 时不带任何 FastFlag，但 FastFlag 不会
 msgid "Your flags"
 msgstr "你的 FastFlag"
 
-#. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
-msgstr "Roblox 的隐藏设置。Roblox 只认它公开列表里的 FastFlag，其余的会被 Fastrap 标为已忽略。"
-
 #. Heading on the page "Controls"
 msgid "Mouse and camera"
 msgstr "鼠标和镜头"
@@ -2915,10 +2911,6 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr "还没有模组包。在下面添加文件夹或 .zip，就会显示在这里。"
 
 #. In the window (lists.slint)
-msgid "Works"
-msgstr "有效"
-
-#. In the window (lists.slint)
 msgid "Ignored by Roblox"
 msgstr "被 Roblox 忽略"
 
@@ -2929,10 +2921,6 @@ msgstr "也可在“画面”中设置"
 #. In the window (lists.slint)
 msgid "Value of {}"
 msgstr "{} 的值"
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr "已忽略"
 
 #. In the window (lists.slint)
 msgid "Remove {}"
@@ -2969,11 +2957,6 @@ msgstr "添加这个 FastFlag"
 #. In the window (lists.slint)
 msgid "No flags yet"
 msgstr "还没有 FastFlag"
-
-#. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] "{n} 个 FastFlag。在 Roblox 中全部有效。"
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -5473,3 +5456,132 @@ msgstr "启用活动记录"
 #. On Home
 msgid "Install and start Roblox"
 msgstr "安装并启动 Roblox"
+
+
+#. FastFlags
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
+msgstr "选择的值会保存到下次启动时使用。Roblox 允许设置这些标志，但实际效果可能因游戏、设备和客户端版本而异。"
+
+#. FastFlags
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr "MSAA 可平滑锯齿状边缘。设为 1 即关闭。设为 2 或 4 会增加每个像素的采样次数，让边缘更平滑，同时增加 GPU 负载。"
+
+#. FastFlags
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr "0 的纹理最模糊，3 最清晰。级别越高，占用的显存越多。选择级别也会自动启用纹理质量覆盖。"
+
+#. FastFlags
+msgid "Use texture override"
+msgstr "覆盖纹理质量"
+
+#. FastFlags
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr "True 应用所选的纹理级别。False 让 Roblox 自行决定质量，同时保留你选的级别。"
+
+#. FastFlags
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr "用 1 到 21 之间的固定渲染级别代替游戏内的滑块设置。调高后可能会显示更多远处的细节和特效。"
+
+#. FastFlags
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr "Windows 缩放比例超过 100% 时，True 仍以完整分辨率渲染。这可能让画面更清晰，也会增加 GPU 负载。False 允许缩放。"
+
+#. FastFlags
+msgid "Alt+Enter fullscreen"
+msgstr "用 Alt+Enter 切换全屏"
+
+#. FastFlags
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr "True 让 Roblox 处理 Alt+Enter。False 在系统支持时交由系统切换全屏。部分版本会忽略此快捷键。"
+
+#. FastFlags
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr "True 优先使用此渲染器并清除另外两项偏好。False 取消此偏好。如果 GPU 不支持，Roblox 可能改用其他渲染器。"
+
+#. FastFlags
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr "True 将游戏天空盒换成纯灰色天空。False 显示游戏本身的天空。"
+
+#. FastFlags
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr "True 暂停旧版体素光照更新。物体移动时，阴影可能留在原地。False 恢复更新。"
+
+#. FastFlags
+msgid "Minimum grass distance"
+msgstr "最小草地绘制距离"
+
+#. FastFlags
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr "以 stud 为单位设置地形草地绘制距离的下限。请勿超过上限。两项距离都设为 0 即可隐藏草地。"
+
+#. FastFlags
+msgid "Maximum grass distance"
+msgstr "最大草地绘制距离"
+
+#. FastFlags
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr "以 stud 为单位设置地形草地绘制距离的上限。值越高，看得越远。两项距离都设为 0 即可隐藏草地。"
+
+#. FastFlags
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr "控制开启减少动态效果时草的摆动幅度。0 使草静止。数值越接近 100，允许的摆动越大。"
+
+#. FastFlags
+msgid "CSG detail 0–1"
+msgstr "CSG 细节级别 0–1"
+
+#. FastFlags
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr "以 stud 为单位设置 CSG 联合体在这两个细节级别之间切换的距离。值越高，在更远处也能保留精细的形状。"
+
+#. FastFlags
+msgid "CSG detail 1–2"
+msgstr "CSG 细节级别 1–2"
+
+#. FastFlags
+msgid "CSG detail 2–3"
+msgstr "CSG 细节级别 2–3"
+
+#. FastFlags
+msgid "CSG detail 3–4"
+msgstr "CSG 细节级别 3–4"
+
+#. FastFlags
+msgid "Set {}"
+msgstr "设置 {}"
+
+#. FastFlags
+msgid "Allowed"
+msgstr "已允许"
+
+#. FastFlags
+msgid "Browse flags"
+msgstr "浏览标志"
+
+#. FastFlags
+msgid "Search by name or effect"
+msgstr "按名称或效果搜索"
+
+#. FastFlags
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr "FastFlags 已关闭。所选值会保留，开启后生效。"
+
+#. FastFlags
+msgid "No flags match your search."
+msgstr "没有匹配的标志。"
+
+#. FastFlags
+msgid "This flag is no longer available."
+msgstr "此标志已不可用。"
+
+#. FastFlags
+msgid "Choose a value from the list."
+msgstr "请从列表中选择一个值。"
+
+#. FastFlags
+msgid "Enter a whole number from {n} to {n}."
+msgstr "请输入 {n} 到 {n} 之间的整数。"
+
+#. FastFlags
+msgid "Fastrap has no description for this flag yet."
+msgstr "Fastrap 暂时没有此标志的说明。"

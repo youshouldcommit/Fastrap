@@ -15,7 +15,7 @@ use super::{format, platform, rows, tables};
 use crate::ui;
 use fastrap_core::config::{Config, Look, ModChoice, Setup};
 use fastrap_core::cursor::{Cursor, Shape as CursorShape};
-use fastrap_core::flags::Allowlist;
+use fastrap_core::flags::{self, Allowlist, Values};
 use fastrap_core::fonts::{self, Emoji, Font};
 use fastrap_core::lang::{self, tr};
 use fastrap_core::mods::{self, Pack};
@@ -139,6 +139,8 @@ pub struct App {
     /// The editor for the order of the overlay's lines is open.
     pub ordering: bool,
     pub open_app: Option<usize>,
+    pub flag_saved: bool,
+    pub flag_error_name: String,
     pub flag_filter: String,
     pub flag_problem: String,
     pub menu_filter: String,
@@ -263,6 +265,8 @@ impl App {
             all_fonts: false,
             ordering: false,
             open_app: None,
+            flag_saved: false,
+            flag_error_name: String::new(),
             flag_filter: String::new(),
             flag_problem: String::new(),
             menu_filter: String::new(),
@@ -765,11 +769,35 @@ impl App {
     fn list_flags(&self) {
         let Some(window) = self.window.upgrade() else { return };
         let ui = window.global::<ui::Ui>();
-        let flags = tables::flag_rows(&self.config, &self.allow, &self.flag_filter)
+        let flags = tables::flag_rows(&self.config, &self.allow, &self.flag_filter, self.flag_saved)
             .into_iter()
-            .map(|(name, value, works, named)| ui::FlagRow { name: name.into(), value: value.into(), works, named })
+            .map(|row| {
+                let value = row.value.unwrap_or_default();
+                let mut flag = ui::FlagRow {
+                    name: row.name.into(), value: value.into(), title: row.title.into(), help: row.help.into(),
+                    allowed: row.allowed, named: row.named, saved: row.value.is_some(), at: -1, ..Default::default()
+                };
+                if !self.flag_saved {
+                    let values = flags::values(row.name);
+                    let picks = values.picks();
+                    flag.at = picks.iter().position(|v| v.eq_ignore_ascii_case(value)).map_or(-1, |i| i as i32);
+                    flag.choices = ModelRc::new(VecModel::from(picks.iter().map(|&v| ui::Choice {
+                        id: v.into(), label: v.into(), selected: v.eq_ignore_ascii_case(value), ..Default::default()
+                    }).collect::<Vec<_>>()));
+                    flag.custom = !matches!(values, Values::Choices(_));
+                    if let Values::Number { min, max, .. } = values && !picks.is_empty() {
+                        flag.hint = format!("{min}–{max}").into();
+                    }
+                }
+                flag
+            })
             .collect();
         sync_by(&self.models.flags, flags, |f| f.name.clone());
+        ui.set_flag_saved(self.flag_saved);
+        ui.set_flag_filter(self.flag_filter.as_str().into());
+        ui.set_flags_on(self.config.setup.flags_on);
+        ui.set_flag_error_name(self.flag_error_name.as_str().into());
+        ui.set_flag_count(self.allow.names().len() as i32);
         ui.set_flag_total(self.config.setup.flags.len() as i32);
         ui.set_ignored(tables::ignored(&self.config, &self.allow) as i32);
         ui.set_flag_problem(tr(&self.flag_problem).into());
@@ -853,7 +881,10 @@ impl App {
                 window.set_about_id(item.id.into());
                 window.set_about_favorite(self.config.favorites.iter().any(|f| f == item.id));
                 window.set_about_can_reset(!matches!(item.kind, Kind::Button(_)) && item.changed(&self.config));
-                if !matches!(item.kind, Kind::Button(_)) {
+                if matches!(item.kind, Kind::Flags) {
+                    facts.push(fact("Your flags", self.config.setup.flags.len().to_string()));
+                    facts.push(fact("Ignored by Roblox", tables::ignored(&self.config, &self.allow).to_string()));
+                } else if !matches!(item.kind, Kind::Button(_)) {
                     let now = (item.get)(&self.config);
                     let left_alone = if now.is_empty() { rows::roblox_value(item, &self.xml) } else { None };
                     let packs = matches!(item.kind, Kind::Mods).then(|| format::packs_on(&self.pack_order()));

@@ -2,7 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { Theme, Keys } from "theme.slint";
 import { AppRow, ModRow, FlagRow } from "types.slint";
 import { Ui } from "ui.slint";
-import { Label, Press, Ring, Toggle, Button, Link, IconButton, Field } from "controls.slint";
+import { Label, Press, Ring, Toggle, Button, Link, IconButton, Field, Segments } from "controls.slint";
 import { Icon } from "icons.slint";
 
 component Card inherits Rectangle {
@@ -313,94 +313,153 @@ export component ModsEditor inherits VerticalLayout {
     for pack in Ui.mods: ModCard { pack: pack; }
 }
 
+component FlagChoices inherits HorizontalLayout {
+    in property <FlagRow> flag;
+    spacing: Theme.s(6px);
+    alignment: end;
+
+    if flag.choices.length > 0: Segments {
+        choices: root.flag.choices;
+        at: root.flag.at;
+        cell: Theme.s(root.flag.choices.length == 2 ? 58px : 44px);
+        fill: Theme.box;
+        name: root.flag.title == "" ? root.flag.name : root.flag.title;
+        picked(v) => { Ui.act("flag-pick", root.flag.name, v); }
+    }
+    if flag.custom: HorizontalLayout {
+        property <string> draft;
+        property <bool> editing;
+        changed flag-value => { self.editing = false; }
+        in property <string> flag-value: root.flag.value;
+        spacing: Theme.s(3px);
+        input := Field {
+            width: Theme.s(root.flag.choices.length == 0 ? 130px : 76px);
+            height: Theme.s(32px);
+            name: @tr("Value of {}", root.flag.name);
+            placeholder: root.flag.hint == "" ? @tr("Value") : root.flag.hint;
+            value: parent.editing ? parent.draft : root.flag.at < 0 ? root.flag.value : "";
+            size: Theme.s(13px);
+            edited(t) => { parent.draft = t; parent.editing = true; }
+            accepted(t) => { Ui.act("flag-pick", root.flag.name, t); }
+        }
+        IconButton {
+            icon: "check";
+            size: Theme.s(32px);
+            tint: Theme.accent;
+            name: @tr("Set {}", root.flag.name);
+            enabled: input.text != "" && input.text != root.flag.value;
+            clicked => { Ui.act("flag-pick", root.flag.name, input.text); }
+        }
+    }
+    IconButton {
+        visible: root.flag.saved;
+        enabled: root.flag.saved;
+        size: Theme.s(32px);
+        icon: "close";
+        name: @tr("Remove {}", root.flag.name);
+        clicked => { Ui.act("flag-remove", root.flag.name, ""); }
+    }
+}
+
 component FlagLine inherits Rectangle {
     in property <FlagRow> flag;
-    height: Theme.s(42px);
+    in property <bool> raw;
+    property <bool> stacked: Ui.width < Theme.s(460px);
     accessible-role: list-item;
-    accessible-label: flag.name + ", " + flag.value + ", " + (flag.works ? @tr("Works") : @tr("Ignored by Roblox"));
+    accessible-label: flag.title + ", " + flag.name + ", " + flag.value + ", " + flag.help;
     Rectangle { y: 0px; height: 1px; background: Theme.line; }
-    HorizontalLayout {
-        spacing: Theme.s(10px);
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 1;
-            min-width: Theme.s(100px);
-            Label {
-                text: flag.name;
-                font-size: Theme.s(13.5px);
-                overflow: elide;
+    VerticalLayout {
+        padding-top: Theme.s(10px);
+        padding-bottom: Theme.s(11px);
+        spacing: Theme.s(4px);
+        HorizontalLayout {
+            spacing: Theme.s(8px);
+            if root.flag.title != "": Label {
+                text: root.flag.title;
+                font-weight: 700;
+                font-size: Theme.s(15.5px);
+                wrap: word-wrap;
+                horizontal-stretch: 1;
                 min-width: 0px;
-                preferred-width: 0px;
             }
-            if flag.named: Quiet {
-                text: @tr("Also set under Graphics");
-                font-size: Theme.s(11.5px);
-            }
-        }
-        VerticalLayout {
-            alignment: center;
-            Field {
-                width: Theme.s(110px);
-                value: flag.value;
-                name: @tr("Value of {}", flag.name);
-                edited(t) => { Ui.act("flag-value", flag.name, t); }
+            if !root.raw && !root.stacked: FlagChoices { flag: root.flag; }
+            if root.raw: Label {
+                text: root.flag.allowed ? @tr("Allowed") : @tr("Ignored by Roblox");
+                color: root.flag.allowed ? Theme.muted : Theme.warn;
+                font-size: Theme.s(13px);
             }
         }
         Label {
-            width: Theme.s(Ui.width < 520px ? 62px : 122px);
-            text: flag.works ? @tr("Works") : Ui.width < 520px ? @tr("Ignored") : @tr("Ignored by Roblox");
-            color: flag.works ? Theme.text : Theme.muted;
-            font-size: Theme.s(13px);
-            overflow: elide;
+            text: root.flag.name;
+            font-size: Theme.s(12.5px);
+            color: Theme.muted;
+            wrap: char-wrap;
+            min-width: 0px;
         }
-        VerticalLayout {
-            alignment: center;
-            VerticalLayout {
-                alignment: center;
-                IconButton {
-                    icon: "close";
-                    name: @tr("Remove {}", flag.name);
-                    clicked => { Ui.act("flag-remove", flag.name, ""); }
-                }
+        if root.flag.help != "": Text {
+            text: root.flag.help;
+            font-size: Theme.s(13.5px);
+            color: Theme.text;
+            wrap: word-wrap;
+            min-width: 0px;
+        }
+        if !root.raw && root.stacked: FlagChoices { flag: root.flag; }
+        if !root.raw && root.flag.saved && !root.flag.custom && root.flag.at < 0: Label {
+            text: @tr("Value") + "  " + root.flag.value;
+            color: Theme.warn;
+            overflow: elide;
+            min-width: 0px;
+        }
+        if !root.raw && Ui.flag-error-name == root.flag.name && Ui.flag-problem != "": Text {
+            text: Ui.flag-problem;
+            color: Theme.warn;
+            font-size: Theme.s(13px);
+            wrap: word-wrap;
+        }
+        if root.raw: HorizontalLayout {
+            spacing: Theme.s(8px);
+            Field {
+                width: Theme.s(116px);
+                value: root.flag.value;
+                name: @tr("Value of {}", root.flag.name);
+                edited(t) => { Ui.act("flag-value", root.flag.name, t); }
+            }
+            Quiet {
+                text: root.flag.named ? @tr("Also set under Graphics") : "";
+                vertical-alignment: center;
+            }
+            IconButton {
+                size: Theme.s(32px);
+                icon: "close";
+                name: @tr("Remove {}", root.flag.name);
+                clicked => { Ui.act("flag-remove", root.flag.name, ""); }
             }
         }
     }
 }
 
-export component FlagsEditor inherits VerticalLayout {
-    spacing: Theme.s(10px);
+component ManualFlags inherits VerticalLayout {
+    property <string> draft-name;
+    property <string> draft-value;
+    spacing: Theme.s(8px);
     HorizontalLayout {
         spacing: Theme.s(8px);
         Field {
-            placeholder: @tr("Search your flags");
-            horizontal-stretch: 1;
-            preferred-width: 0px;
-            min-width: Theme.s(100px);
-            edited(t) => { Ui.act("flag-search", "", t); }
-        }
-        Button {
-            text: @tr("Paste JSON");
-            clicked => { Ui.act("flag-paste", "", ""); }
-        }
-        Button {
-            text: @tr("Copy as JSON");
-            clicked => { Ui.act("flag-copy", "", ""); }
-        }
-    }
-    HorizontalLayout {
-        spacing: Theme.s(8px);
-        name := Field {
             placeholder: @tr("New flag name");
+            value: root.draft-name;
             horizontal-stretch: 2;
             preferred-width: 0px;
             min-width: Theme.s(90px);
+            edited(t) => { root.draft-name = t; }
             accepted => { root.add(); }
         }
-        value := Field {
+        Field {
             placeholder: @tr("Value");
+            value: root.draft-value;
             horizontal-stretch: 1;
             preferred-width: 0px;
             min-width: Theme.s(60px);
+            edited(t) => { root.draft-value = t; }
             accepted => { root.add(); }
         }
         Button {
@@ -410,10 +469,10 @@ export component FlagsEditor inherits VerticalLayout {
         }
     }
     public function add() {
-        Ui.act("flag-add", name.text, value.text);
+        Ui.act("flag-add", root.draft-name, root.draft-value);
         if (Ui.flag-problem == "") {
-            name.clear();
-            value.clear();
+            root.draft-name = "";
+            root.draft-value = "";
         }
     }
     if Ui.flag-problem != "": Text {
@@ -423,19 +482,77 @@ export component FlagsEditor inherits VerticalLayout {
         wrap: word-wrap;
     }
     HorizontalLayout {
+        spacing: Theme.s(8px);
+        Button {
+            text: @tr("Paste JSON");
+            clicked => { Ui.act("flag-paste", "", ""); }
+        }
+        Button {
+            text: @tr("Copy as JSON");
+            enabled: Ui.flag-total > 0;
+            clicked => { Ui.act("flag-copy", "", ""); }
+        }
+        Rectangle { horizontal-stretch: 1; }
+    }
+    if Ui.ignored > 0: HorizontalLayout {
         spacing: Theme.s(10px);
         Quiet {
-            text: Ui.flag-total == 0 ? @tr("No flags yet") : Ui.ignored == 0 ? @tr("{n} flag. Roblox listens to it." | "{n} flags. Roblox listens to all of them." % Ui.flag-total) :
-                @tr("{n} flag that Roblox ignores." | "{n} flags that Roblox ignores." % Ui.ignored);
+            text: @tr("{n} flag that Roblox ignores." | "{n} flags that Roblox ignores." % Ui.ignored);
             vertical-alignment: center;
         }
-        if Ui.ignored > 0: Link {
+        Link {
             text: @tr("Remove all ignored");
             clicked => { Ui.act("flag-prune", "", ""); }
         }
     }
-    if Ui.flags.length > 0: ListView {
-        height: min(Ui.flags.length * Theme.s(42px), max(Theme.s(230px), Ui.window-height - Theme.s(420px)));
+}
+
+export component FlagsEditor inherits VerticalLayout {
+    spacing: Theme.s(10px);
+    Segments {
+        name: @tr("FastFlags");
+        fill: Theme.box;
+        height: Theme.s(38px);
+        at: Ui.flag-saved ? 1 : 0;
+        choices: [
+            { id: "browse", label: @tr("Browse flags") + "  " + Ui.flag-count, selected: !Ui.flag-saved },
+            { id: "saved", label: @tr("Your flags") + "  " + Ui.flag-total, selected: Ui.flag-saved },
+        ];
+        picked(id) => { Ui.act("flag-tab", id, ""); }
+    }
+    HorizontalLayout {
+        spacing: Theme.s(6px);
+        search := Field {
+            value: Ui.flag-filter;
+            placeholder: Ui.flag-saved ? @tr("Search your flags") : @tr("Search by name or effect");
+            horizontal-stretch: 1;
+            preferred-width: 0px;
+            min-width: Theme.s(100px);
+            edited(t) => { Ui.act("flag-search", "", t); }
+        }
+        if Ui.flag-filter != "": IconButton {
+            icon: "close";
+            name: @tr("Clear the search");
+            clicked => { search.clear(); Ui.act("flag-search", "", ""); search.grab(); }
+        }
+    }
+    if !Ui.flags-on: Text {
+        text: @tr("FastFlags are off. Your choices are saved for when you turn them on.");
+        color: Theme.warn;
+        font-size: Theme.s(13px);
+        wrap: word-wrap;
+    }
+    if Ui.flag-saved: ManualFlags {}
+    if Ui.flags.length == 0: Label {
+        text: Ui.flag-filter == "" ? @tr("No flags yet") : @tr("No flags match your search.");
+        color: Theme.muted;
+        font-size: Theme.s(13.5px);
+    }
+    if !Ui.flag-saved: VerticalLayout {
         for flag in Ui.flags: FlagLine { flag: flag; }
+    }
+    if Ui.flag-saved && Ui.flags.length > 0: ListView {
+        height: min(Ui.flags.length * Theme.s(170px), max(Theme.s(240px), Ui.window-height - Theme.s(400px)));
+        for flag in Ui.flags: FlagLine { flag: flag; raw: true; }
     }
 }

@@ -8,6 +8,7 @@ use super::{color, format, platform, rows, tables};
 use crate::ui;
 use fastrap_core::config::{Config, Look};
 use fastrap_core::cursor::Shape as CursorShape;
+use fastrap_core::flags;
 use fastrap_core::hud::Hud;
 use fastrap_core::import::{self, Found};
 use fastrap_core::lang::tr;
@@ -983,6 +984,8 @@ impl App {
                 let mut new = self.config.clone();
                 match tables::paste_flags(&mut new, text) {
                     Ok(n) => {
+                        self.flag_filter.clear();
+                        self.flag_saved = true;
                         self.close_dialog();
                         if self.edit("flags", "Flags", false, |c| *c = new) {
                             self.toast(format!("Added {}", format::count(n, "flag", "flags")), "Undo");
@@ -1180,8 +1183,28 @@ impl App {
 
     fn flags(&mut self, verb: &str, name: &str, arg: &str) {
         self.flag_problem.clear();
+        self.flag_error_name.clear();
         self.selected = "flags".into();
         match verb {
+            "flag-tab" => {
+                self.flag_saved = name == "saved";
+                self.flag_filter.clear();
+                self.refresh();
+            }
+            "flag-pick" => {
+                let mut new = self.config.clone();
+                match settings::pick_flag(&mut new, &self.allow, name, arg) {
+                    Ok(()) => {
+                        let title = flags::description(name).map_or(name, |d| d.title);
+                        self.edit("flags", title, false, |c| *c = new);
+                    }
+                    Err(e) => {
+                        self.flag_error_name = name.into();
+                        self.flag_problem = e.0;
+                        self.refresh();
+                    }
+                }
+            }
             "flag-search" => {
                 self.flag_filter = arg.into();
                 self.refresh();
@@ -1195,6 +1218,7 @@ impl App {
                 match tables::add_flag(&mut new, name, arg) {
                     Ok(()) => {
                         self.flag_filter.clear();
+                        self.flag_saved = true;
                         self.edit("flags", name.trim(), false, |c| *c = new);
                     }
                     Err(e) => {

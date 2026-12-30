@@ -167,6 +167,11 @@ fn setting_texts() -> Vec<(String, String)> {
             all.push((hint.into(), format!("Example in the empty box of \"{}\": {at}", item.title)));
         }
     }
+    for flag in crate::flags::CATALOG {
+        let at = format!("FastFlags picker, {}", flag.name);
+        all.push((flag.title.into(), at.clone()));
+        all.push((flag.help.into(), at));
+    }
     all.retain(|(text, _)| text.as_bytes().windows(2).any(|pair| pair.iter().all(u8::is_ascii_alphabetic)));
     all
 }

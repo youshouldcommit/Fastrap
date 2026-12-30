@@ -111,8 +111,15 @@ export struct Fact {
 export struct FlagRow {
     name: string,
     value: string,
-    works: bool,
+    title: string,
+    help: string,
+    allowed: bool,
     named: bool,
+    saved: bool,
+    choices: [Choice],
+    at: int,
+    custom: bool,
+    hint: string,
 }
 
 export struct AppRow {

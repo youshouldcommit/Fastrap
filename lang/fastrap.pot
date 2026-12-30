@@ -1219,6 +1219,7 @@ msgid "Looks"
 msgstr ""
 
 #. Name of a setting: page "Quality", section "FPS and quality"
+#. FastFlags picker, DFIntDebugFRMQualityLevelOverride
 msgid "Force a quality level"
 msgstr ""
 
@@ -1227,6 +1228,7 @@ msgid "Fixes the detail level from 1 to 21, whatever the graphics level says. Th
 msgstr ""
 
 #. Name of a setting: page "Quality", section "FPS and quality"
+#. FastFlags picker, FIntDebugForceMSAASamples
 msgid "Smooth edges"
 msgstr ""
 
@@ -1241,6 +1243,7 @@ msgid "Off"
 msgstr ""
 
 #. Name of a setting: page "Quality", section "FPS and quality"
+#. FastFlags picker, DFIntTextureQualityOverride
 msgid "Texture quality"
 msgstr ""
 
@@ -1282,14 +1285,17 @@ msgid "How Roblox talks to your graphics card. Try another one if you see glitch
 msgstr ""
 
 #. Choice of "Renderer": page "Quality", section "Graphics card"
+#. FastFlags picker, FFlagDebugGraphicsPreferD3D11
 msgid "Direct3D 11"
 msgstr ""
 
 #. Choice of "Renderer": page "Quality", section "Graphics card"
+#. FastFlags picker, FFlagDebugGraphicsPreferVulkan
 msgid "Vulkan"
 msgstr ""
 
 #. Choice of "Renderer": page "Quality", section "Graphics card"
+#. FastFlags picker, FFlagDebugGraphicsPreferOpenGL
 msgid "OpenGL"
 msgstr ""
 
@@ -1343,6 +1349,7 @@ msgid "How far away terrain grass is drawn. 0 removes it."
 msgstr ""
 
 #. Name of a setting: page "Quality", section "Grass and lighting"
+#. FastFlags picker, FIntGrassMovementReducedMotionFactor
 msgid "Grass movement"
 msgstr ""
 
@@ -1351,6 +1358,7 @@ msgid "How much grass sways while \"Reduce motion\" is on. 0 keeps it still."
 msgstr ""
 
 #. Name of a setting: page "Quality", section "Grass and lighting"
+#. FastFlags picker, FFlagDebugSkyGray
 msgid "Plain gray sky"
 msgstr ""
 
@@ -1359,6 +1367,7 @@ msgid "Replaces every sky with flat gray, also in games that bring their own."
 msgstr ""
 
 #. Name of a setting: page "Quality", section "Grass and lighting"
+#. FastFlags picker, DFFlagDebugPauseVoxelizer
 msgid "Freeze lighting updates"
 msgstr ""
 
@@ -1447,6 +1456,7 @@ msgid "A Windows feature that can add input delay on some PCs."
 msgstr ""
 
 #. Name of a setting: page "Window", section "Display"
+#. FastFlags picker, DFFlagDisableDPIScale
 msgid "Ignore display scaling"
 msgstr ""
 
@@ -1463,11 +1473,12 @@ msgid "Turn this off to start Roblox without any of your flags, without losing t
 msgstr ""
 
 #. Name of a setting: page "FastFlags", section "FastFlags"
+#. In the window (lists.slint)
 msgid "Your flags"
 msgstr ""
 
 #. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
 msgstr ""
 
 #. Heading on the page "Controls"
@@ -2781,6 +2792,94 @@ msgstr ""
 msgid "Useful when something goes wrong."
 msgstr ""
 
+#. FastFlags picker, FIntDebugForceMSAASamples
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr ""
+
+#. FastFlags picker, DFIntTextureQualityOverride
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr ""
+
+#. FastFlags picker, DFFlagTextureQualityOverrideEnabled
+msgid "Use texture override"
+msgstr ""
+
+#. FastFlags picker, DFFlagTextureQualityOverrideEnabled
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr ""
+
+#. FastFlags picker, DFIntDebugFRMQualityLevelOverride
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr ""
+
+#. FastFlags picker, DFFlagDisableDPIScale
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr ""
+
+#. FastFlags picker, FFlagHandleAltEnterFullscreenManually
+msgid "Alt+Enter fullscreen"
+msgstr ""
+
+#. FastFlags picker, FFlagHandleAltEnterFullscreenManually
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr ""
+
+#. FastFlags picker, FFlagDebugGraphicsPreferD3D11
+#. FastFlags picker, FFlagDebugGraphicsPreferVulkan
+#. FastFlags picker, FFlagDebugGraphicsPreferOpenGL
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr ""
+
+#. FastFlags picker, FFlagDebugSkyGray
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr ""
+
+#. FastFlags picker, DFFlagDebugPauseVoxelizer
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr ""
+
+#. FastFlags picker, FIntFRMMinGrassDistance
+msgid "Minimum grass distance"
+msgstr ""
+
+#. FastFlags picker, FIntFRMMinGrassDistance
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr ""
+
+#. FastFlags picker, FIntFRMMaxGrassDistance
+msgid "Maximum grass distance"
+msgstr ""
+
+#. FastFlags picker, FIntFRMMaxGrassDistance
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr ""
+
+#. FastFlags picker, FIntGrassMovementReducedMotionFactor
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr ""
+
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistance
+msgid "CSG detail 0–1"
+msgstr ""
+
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistance
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistanceL12
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistanceL23
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr ""
+
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistanceL12
+msgid "CSG detail 1–2"
+msgstr ""
+
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistanceL23
+msgid "CSG detail 2–3"
+msgstr ""
+
+#. FastFlags picker, DFIntCSGLevelOfDetailSwitchingDistanceL34
+msgid "CSG detail 3–4"
+msgstr ""
+
 #. In the window (controls.slint)
 msgid "{}, type a number"
 msgstr ""
@@ -2960,7 +3059,23 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr ""
 
 #. In the window (lists.slint)
-msgid "Works"
+msgid "Value of {}"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Value"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Set {}"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Remove {}"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Allowed"
 msgstr ""
 
 #. In the window (lists.slint)
@@ -2972,35 +3087,7 @@ msgid "Also set under Graphics"
 msgstr ""
 
 #. In the window (lists.slint)
-msgid "Value of {}"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Remove {}"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Search your flags"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Paste JSON"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Copy as JSON"
-msgstr ""
-
-#. In the window (lists.slint)
 msgid "New flag name"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Value"
 msgstr ""
 
 #. In the window (lists.slint)
@@ -3012,14 +3099,12 @@ msgid "Add the flag"
 msgstr ""
 
 #. In the window (lists.slint)
-msgid "No flags yet"
+msgid "Paste JSON"
 msgstr ""
 
 #. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] ""
-msgstr[1] ""
+msgid "Copy as JSON"
+msgstr ""
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -3029,6 +3114,36 @@ msgstr[1] ""
 
 #. In the window (lists.slint)
 msgid "Remove all ignored"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Browse flags"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Search your flags"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "Search by name or effect"
+msgstr ""
+
+#. In the window (lists.slint)
+#. In the window (tools.slint)
+#. A message on a page: a title, then a sentence, then maybe a button
+msgid "Clear the search"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "No flags yet"
+msgstr ""
+
+#. In the window (lists.slint)
+msgid "No flags match your search."
 msgstr ""
 
 #. In the window (overlays.slint)
@@ -3188,11 +3303,6 @@ msgstr ""
 
 #. In the window (tools.slint)
 msgid "Clear"
-msgstr ""
-
-#. In the window (tools.slint)
-#. A message on a page: a title, then a sentence, then maybe a button
-msgid "Clear the search"
 msgstr ""
 
 #. In the window (tools.slint)
@@ -3827,6 +3937,22 @@ msgstr ""
 
 #. A list of programs or mod packs
 msgid "{} also changes {t}, and wins"
+msgstr ""
+
+#. Adding a flag
+msgid "This flag is no longer available."
+msgstr ""
+
+#. Adding a flag
+msgid "Choose a value from the list."
+msgstr ""
+
+#. Adding a flag
+msgid "Enter a whole number from {n} to {n}."
+msgstr ""
+
+#. Adding a flag
+msgid "Fastrap has no description for this flag yet."
 msgstr ""
 
 #. Adding a flag

@@ -1451,10 +1451,6 @@ msgstr "Roblox'u flag'lerin olmadan başlatmak için bunu kapat. Flag'lerin sili
 msgid "Your flags"
 msgstr "Flag'lerin"
 
-#. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
-msgstr "Gizli Roblox ayarları. Roblox yalnızca kendi yayımladığı listedekileri dikkate alır, Fastrap diğerlerini yok sayılıyor diye işaretler."
-
 #. Heading on the page "Controls"
 msgid "Mouse and camera"
 msgstr "Fare ve kamera"
@@ -2915,10 +2911,6 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr "Henüz mod paketi yok. Aşağıdan bir klasör ya da .zip ekle, burada görünür."
 
 #. In the window (lists.slint)
-msgid "Works"
-msgstr "Çalışıyor"
-
-#. In the window (lists.slint)
 msgid "Ignored by Roblox"
 msgstr "Roblox yok sayıyor"
 
@@ -2929,10 +2921,6 @@ msgstr "Grafikler altında da ayarlanır"
 #. In the window (lists.slint)
 msgid "Value of {}"
 msgstr "Değer: {}"
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr "Yok sayılıyor"
 
 #. In the window (lists.slint)
 msgid "Remove {}"
@@ -2969,12 +2957,6 @@ msgstr "Flag'i ekle"
 #. In the window (lists.slint)
 msgid "No flags yet"
 msgstr "Henüz flag yok"
-
-#. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] "{n} flag. Roblox bunu dikkate alıyor."
-msgstr[1] "{n} flag. Roblox hepsini dikkate alıyor."
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -5491,3 +5473,132 @@ msgstr "Etkinliği aç"
 #. On Home
 msgid "Install and start Roblox"
 msgstr "Roblox’u yükle ve başlat"
+
+
+#. FastFlags
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
+msgstr "Bir sonraki açılış için bir değer seç. Roblox bu bayraklara izin veriyor, ancak etkileri oyuna, cihaza ve istemci sürümüne göre değişebilir."
+
+#. FastFlags
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr "MSAA tırtıklı kenarları yumuşatır. 1 kapatır. 2 ve 4 piksel başına daha çok örnek alarak kenarları yumuşatır ve GPU yükünü artırır."
+
+#. FastFlags
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr "0 en bulanık, 3 en keskin dokuları verir. Yüksek düzeyler daha fazla ekran belleği kullanır. Düzey seçmek bu ayarı da etkinleştirir."
+
+#. FastFlags
+msgid "Use texture override"
+msgstr "Doku kalitesini sabitle"
+
+#. FastFlags
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr "True seçtiğin doku düzeyini uygular. False seçimini silmeden kaliteyi Roblox’a bırakır."
+
+#. FastFlags
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr "Oyundaki kaydırıcının yerine 1 ile 21 arasında sabit bir çizim düzeyi kullanır. Daha yüksek düzeyler uzakta daha fazla ayrıntı gösterebilir ve efekt ekleyebilir."
+
+#. FastFlags
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr "True, Windows ölçeği %100’ü aştığında tam çözünürlükte çizer. Görüntü netleşebilir ve GPU kullanımı artabilir. False ölçeklemeye izin verir."
+
+#. FastFlags
+msgid "Alt+Enter fullscreen"
+msgstr "Alt+Enter ile tam ekran"
+
+#. FastFlags
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr "True, Alt+Enter tuşlarını Roblox’un yönetmesini ister. False, destekleniyorsa tam ekran geçişini sisteme bırakır. Bazı sürümlerde bu kısayol çalışmaz."
+
+#. FastFlags
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr "True bu çizim motoruna öncelik verir ve diğer iki tercihi temizler. False tercihi kaldırır. GPU desteklemiyorsa Roblox başka bir motor kullanabilir."
+
+#. FastFlags
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr "True, oyunun gökyüzünü düz gri bir gökyüzüyle değiştirir. False oyunun kendi gökyüzünü gösterir."
+
+#. FastFlags
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr "True eski voksel aydınlatmasının güncellenmesini duraklatır. Nesneler hareket ettiğinde gölgeler yerinde kalabilir. False güncellemeleri sürdürür."
+
+#. FastFlags
+msgid "Minimum grass distance"
+msgstr "En düşük çim mesafesi"
+
+#. FastFlags
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr "Arazide çimlerin çizim mesafesinin alt sınırını stud cinsinden ayarlar. Üst sınırı aşma. Çimleri gizlemek için iki mesafeyi de 0 yap."
+
+#. FastFlags
+msgid "Maximum grass distance"
+msgstr "En yüksek çim mesafesi"
+
+#. FastFlags
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr "Arazide çimlerin çizim mesafesinin üst sınırını stud cinsinden ayarlar. Artırınca çimler daha uzaktan görünür. Çimleri gizlemek için iki mesafeyi de 0 yap."
+
+#. FastFlags
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr "Hareketi azalt açıkken çimlerin sallanmasını ayarlar. 0 çimleri sabit tutar. Değer 100’e yaklaştıkça hareket artar."
+
+#. FastFlags
+msgid "CSG detail 0–1"
+msgstr "CSG ayrıntısı 0–1"
+
+#. FastFlags
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr "Bir CSG birleşiminin bu iki ayrıntı düzeyi arasında geçiş yaptığı mesafeyi stud cinsinden belirler. Yüksek değerler ince ayrıntıları daha uzaktan gösterir."
+
+#. FastFlags
+msgid "CSG detail 1–2"
+msgstr "CSG ayrıntısı 1–2"
+
+#. FastFlags
+msgid "CSG detail 2–3"
+msgstr "CSG ayrıntısı 2–3"
+
+#. FastFlags
+msgid "CSG detail 3–4"
+msgstr "CSG ayrıntısı 3–4"
+
+#. FastFlags
+msgid "Set {}"
+msgstr "{} değerini ayarla"
+
+#. FastFlags
+msgid "Allowed"
+msgstr "İzinli"
+
+#. FastFlags
+msgid "Browse flags"
+msgstr "Bayraklara göz at"
+
+#. FastFlags
+msgid "Search by name or effect"
+msgstr "Ada veya etkiye göre ara"
+
+#. FastFlags
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr "FastFlags kapalı. Seçimlerin yeniden açtığında kullanılmak üzere kaydedilir."
+
+#. FastFlags
+msgid "No flags match your search."
+msgstr "Aramana uyan bayrak yok."
+
+#. FastFlags
+msgid "This flag is no longer available."
+msgstr "Bu bayrak artık kullanılamıyor."
+
+#. FastFlags
+msgid "Choose a value from the list."
+msgstr "Listeden bir değer seç."
+
+#. FastFlags
+msgid "Enter a whole number from {n} to {n}."
+msgstr "{n} ile {n} arasında bir tam sayı gir."
+
+#. FastFlags
+msgid "Fastrap has no description for this flag yet."
+msgstr "Fastrap’ta bu bayrak için henüz açıklama yok."

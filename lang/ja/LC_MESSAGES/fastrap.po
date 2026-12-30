@@ -1451,10 +1451,6 @@ msgstr "オフにすると、フラグを残したまま、フラグなしでRob
 msgid "Your flags"
 msgstr "自分のフラグ"
 
-#. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
-msgstr "Robloxの隠し設定です。Robloxは公開リストにあるものだけを受け付けます。それ以外には、Fastrapが無視されるという印を付けます。"
-
 #. Heading on the page "Controls"
 msgid "Mouse and camera"
 msgstr "マウスとカメラ"
@@ -2915,10 +2911,6 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr "まだMODパックがありません。下でフォルダーか.zipを追加すると、ここに表示されます。"
 
 #. In the window (lists.slint)
-msgid "Works"
-msgstr "有効"
-
-#. In the window (lists.slint)
 msgid "Ignored by Roblox"
 msgstr "Robloxに無視されます"
 
@@ -2929,10 +2921,6 @@ msgstr "「グラフィック」でも設定できます"
 #. In the window (lists.slint)
 msgid "Value of {}"
 msgstr "{}の値"
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr "無視"
 
 #. In the window (lists.slint)
 msgid "Remove {}"
@@ -2969,11 +2957,6 @@ msgstr "フラグを追加"
 #. In the window (lists.slint)
 msgid "No flags yet"
 msgstr "まだフラグがありません"
-
-#. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] "フラグ{n}個。すべてRobloxで有効です。"
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -5473,3 +5456,132 @@ msgstr "アクティビティを有効にする"
 #. On Home
 msgid "Install and start Roblox"
 msgstr "Robloxをインストールして起動"
+
+
+#. FastFlags
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
+msgstr "値を選ぶと次回起動用に保存されます。Roblox が許可しているフラグでも、効果はゲーム、端末、クライアントのバージョンによって異なります。"
+
+#. FastFlags
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr "MSAA は輪郭のギザギザを抑えます。1 でオフ。2、4 と上げるほど 1 ピクセルのサンプル数が増え、輪郭が滑らかになりますが、GPU 負荷も増えます。"
+
+#. FastFlags
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr "テクスチャは 0 で最も粗く、3 で最も鮮明になります。高いほどビデオメモリを使います。レベルを選ぶと上書きも有効になります。"
+
+#. FastFlags
+msgid "Use texture override"
+msgstr "テクスチャ品質を上書き"
+
+#. FastFlags
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr "True で選んだテクスチャレベルを適用します。False では設定値を残したまま Roblox が品質を決めます。"
+
+#. FastFlags
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr "ゲーム内のスライダーに代わり、描画レベルを 1～21 に固定します。高くすると遠くの細部や追加のエフェクトが見えることがあります。"
+
+#. FastFlags
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr "True では Windows の拡大率が 100% を超えてもフル解像度で描画します。画質が鮮明になる一方、GPU 負荷が増す場合があります。False で拡大縮小を許可します。"
+
+#. FastFlags
+msgid "Alt+Enter fullscreen"
+msgstr "Alt+Enter で全画面表示"
+
+#. FastFlags
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr "True では Roblox が Alt+Enter を処理します。False では対応するシステムに全画面の切り替えを任せます。このキーが効かないバージョンもあります。"
+
+#. FastFlags
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr "True でこのレンダラーを優先し、他の 2 つの指定を解除します。False で優先を解除します。GPU が非対応なら Roblox が別の方式を選ぶことがあります。"
+
+#. FastFlags
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr "True でゲームのスカイボックスを一面の灰色に置き換えます。False でゲーム本来の空を表示します。"
+
+#. FastFlags
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr "True で旧式のボクセル照明の更新を止めます。物が動いても影が残ることがあります。False で更新を再開します。"
+
+#. FastFlags
+msgid "Minimum grass distance"
+msgstr "草の最小描画距離"
+
+#. FastFlags
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr "地形の草を描画する距離の下限をスタッド単位で指定します。上限以下にしてください。両方を 0 にすると草を非表示にできます。"
+
+#. FastFlags
+msgid "Maximum grass distance"
+msgstr "草の最大描画距離"
+
+#. FastFlags
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr "地形の草を描画する距離の上限をスタッド単位で指定します。大きいほど遠くまで草が見えます。両方を 0 にすると草を非表示にできます。"
+
+#. FastFlags
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr "動きを減らす設定がオンのときの草の揺れを調整します。0 で静止し、100 に近いほど大きく揺れます。"
+
+#. FastFlags
+msgid "CSG detail 0–1"
+msgstr "CSG 詳細度 0–1"
+
+#. FastFlags
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr "CSG で結合した形状がこの 2 段階の詳細度を切り替える距離をスタッド単位で指定します。大きいほど遠くまで細かな形状を保ちます。"
+
+#. FastFlags
+msgid "CSG detail 1–2"
+msgstr "CSG 詳細度 1–2"
+
+#. FastFlags
+msgid "CSG detail 2–3"
+msgstr "CSG 詳細度 2–3"
+
+#. FastFlags
+msgid "CSG detail 3–4"
+msgstr "CSG 詳細度 3–4"
+
+#. FastFlags
+msgid "Set {}"
+msgstr "{} を設定"
+
+#. FastFlags
+msgid "Allowed"
+msgstr "許可済み"
+
+#. FastFlags
+msgid "Browse flags"
+msgstr "フラグ一覧"
+
+#. FastFlags
+msgid "Search by name or effect"
+msgstr "名前や効果で検索"
+
+#. FastFlags
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr "FastFlags はオフです。選択内容は保存され、オンにすると適用されます。"
+
+#. FastFlags
+msgid "No flags match your search."
+msgstr "一致するフラグはありません。"
+
+#. FastFlags
+msgid "This flag is no longer available."
+msgstr "このフラグは利用できなくなりました。"
+
+#. FastFlags
+msgid "Choose a value from the list."
+msgstr "リストから値を選んでください。"
+
+#. FastFlags
+msgid "Enter a whole number from {n} to {n}."
+msgstr "{n} から {n} までの整数を入力してください。"
+
+#. FastFlags
+msgid "Fastrap has no description for this flag yet."
+msgstr "このフラグの説明はまだ Fastrap にありません。"

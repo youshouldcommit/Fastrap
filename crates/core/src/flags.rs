@@ -8,34 +8,35 @@ use std::time::Duration;
 pub const FILE: &str = "ClientSettings/ClientAppSettings.json";
 const SOURCE: &str = "https://devforum.roblox.com/raw/3966569/1";
 
-/// The allowlist as published by Roblox on the DevForum.
-const BUILT_IN: [&str; 18] = [
+pub(crate) const VULKAN: &str = "FFlagDebugGraphicsPreferVulkan";
+pub(crate) const D3D11: &str = "FFlagDebugGraphicsPreferD3D11";
+pub(crate) const OPENGL: &str = "FFlagDebugGraphicsPreferOpenGL";
+pub(crate) const MSAA: &str = "FIntDebugForceMSAASamples";
+pub(crate) const TEXTURE_ON: &str = "DFFlagTextureQualityOverrideEnabled";
+pub(crate) const TEXTURE: &str = "DFIntTextureQualityOverride";
+pub(crate) const DPI: &str = "DFFlagDisableDPIScale";
+pub(crate) const FRM: &str = "DFIntDebugFRMQualityLevelOverride";
+pub(crate) const GRASS_MIN: &str = "FIntFRMMinGrassDistance";
+pub(crate) const GRASS_MAX: &str = "FIntFRMMaxGrassDistance";
+pub(crate) const GRASS_MOVE: &str = "FIntGrassMovementReducedMotionFactor";
+pub(crate) const SKY_GRAY: &str = "FFlagDebugSkyGray";
+pub(crate) const VOXELS: &str = "DFFlagDebugPauseVoxelizer";
+pub(crate) const LODS: [&str; 4] = [
     "DFIntCSGLevelOfDetailSwitchingDistance",
     "DFIntCSGLevelOfDetailSwitchingDistanceL12",
     "DFIntCSGLevelOfDetailSwitchingDistanceL23",
     "DFIntCSGLevelOfDetailSwitchingDistanceL34",
-    "FFlagHandleAltEnterFullscreenManually",
-    "DFFlagTextureQualityOverrideEnabled",
-    "DFIntTextureQualityOverride",
-    "FIntDebugForceMSAASamples",
-    "DFFlagDisableDPIScale",
-    "FFlagDebugGraphicsPreferD3D11",
-    "FFlagDebugSkyGray",
-    "DFFlagDebugPauseVoxelizer",
-    "DFIntDebugFRMQualityLevelOverride",
-    "FIntFRMMaxGrassDistance",
-    "FIntFRMMinGrassDistance",
-    "FFlagDebugGraphicsPreferVulkan",
-    "FFlagDebugGraphicsPreferOpenGL",
-    "FIntGrassMovementReducedMotionFactor",
 ];
+
+mod catalog;
+pub use catalog::{CATALOG, Flag, Values, description, values};
 
 #[derive(Debug, Clone)]
 pub struct Allowlist(Vec<String>);
 
 impl Default for Allowlist {
     fn default() -> Self {
-        Self(BUILT_IN.map(String::from).to_vec())
+        Self(CATALOG.iter().map(|flag| flag.name.to_string()).collect())
     }
 }
 
@@ -61,11 +62,13 @@ impl Allowlist {
     }
 
     fn from_post(text: &str) -> Option<Self> {
+        let mut seen = std::collections::BTreeSet::new();
         let names: Vec<String> = text
             .lines()
             .filter_map(|l| l.trim().strip_prefix(['*', '-']))
-            .map(|l| l.trim().trim_matches('`').to_string())
-            .filter(|l| is_flag_name(l))
+            .map(|l| l.trim().trim_matches('`'))
+            .filter(|l| is_flag_name(l) && seen.insert(*l))
+            .map(str::to_owned)
             .collect();
         (names.len() >= 5).then_some(Self(names))
     }
@@ -106,6 +109,42 @@ mod tests {
         assert!(Allowlist::from_post("<html>gone</html>").is_none());
         assert!(Allowlist::default().allows("FFlagDebugGraphicsPreferD3D11"));
         assert!(!Allowlist::default().allows("FFlagDisableDepthOfField"));
+    }
+
+    #[test]
+    fn every_bundled_flag_has_guidance_and_valid_picks() {
+        let mut names = std::collections::BTreeSet::new();
+        for flag in CATALOG {
+            assert!(names.insert(flag.name) && is_flag_name(flag.name));
+            assert!(!flag.title.is_empty() && !flag.help.is_empty());
+            assert!(flag.values.picks().len() >= 2);
+            for &pick in flag.values.picks() {
+                assert_eq!(values(flag.name).validate(pick).unwrap(), pick);
+            }
+        }
+        assert_eq!(names.len(), 18);
+        assert!(crate::settings::NAMED_FLAGS.iter().all(|name| names.contains(name)));
+    }
+
+    #[test]
+    fn a_refresh_can_retire_or_add_a_flag_without_guessing_its_effect() {
+        let post = "* FFlagNew\n* FFlagNew\n* DFIntNew\n* SFStringNew\n* FIntC\n* DFIntTextureQualityOverride";
+        let list = Allowlist::from_post(post).unwrap();
+        assert_eq!(list.names().len(), 5);
+        assert!(!list.allows(MSAA));
+        assert!(description("FFlagNew").is_none());
+        let mut c = crate::config::Config::default();
+        let mut pick = |name, value| crate::settings::pick_flag(&mut c, &list, name, value);
+        assert!(pick(MSAA, "2").is_err());
+        assert!(pick(TEXTURE, "2").is_err(), "the companion flag was retired");
+        assert!(pick("DFIntNew", "3.5").is_err());
+        assert!(pick("FFlagNew", "maybe").is_err());
+        pick("FFlagNew", "true").unwrap();
+        pick("DFIntNew", " -42 ").unwrap();
+        pick("SFStringNew", "test").unwrap();
+        assert_eq!(c.setup.flags.len(), 3);
+        assert_eq!(c.setup.flags["FFlagNew"], "True");
+        assert_eq!(c.setup.flags["DFIntNew"], "-42");
     }
 
     #[test]

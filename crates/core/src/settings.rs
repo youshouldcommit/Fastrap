@@ -6,7 +6,7 @@
 
 use crate::config::{Config, HelperApp, Look, ModChoice, Setup};
 use crate::cursor::{Shape as CursorShape, parse_color};
-use crate::flags;
+use crate::flags::{self, Allowlist, D3D11, DPI, FRM, GRASS_MAX, GRASS_MIN, GRASS_MOVE, LODS, MSAA, OPENGL, SKY_GRAY, TEXTURE, TEXTURE_ON, VOXELS, VULKAN};
 use crate::fonts::{Emoji, Font};
 use crate::icons::{Paint, Set, Style};
 use crate::hud::{self, Dots, Map, Shape as HudShape, Where};
@@ -462,35 +462,65 @@ fn flag(c: &Config, name: &str) -> String {
 pub const NAMED_FLAGS: [&str; 17] = [
     VULKAN, D3D11, OPENGL, MSAA, TEXTURE_ON, TEXTURE, DPI, FRM, GRASS_MIN, GRASS_MAX, GRASS_MOVE, SKY_GRAY, VOXELS, LODS[0], LODS[1], LODS[2], LODS[3],
 ];
-const VULKAN: &str = "FFlagDebugGraphicsPreferVulkan";
-const D3D11: &str = "FFlagDebugGraphicsPreferD3D11";
-const OPENGL: &str = "FFlagDebugGraphicsPreferOpenGL";
-const MSAA: &str = "FIntDebugForceMSAASamples";
-const TEXTURE_ON: &str = "DFFlagTextureQualityOverrideEnabled";
-const TEXTURE: &str = "DFIntTextureQualityOverride";
-const DPI: &str = "DFFlagDisableDPIScale";
-const FRM: &str = "DFIntDebugFRMQualityLevelOverride";
-const GRASS_MIN: &str = "FIntFRMMinGrassDistance";
-const GRASS_MAX: &str = "FIntFRMMaxGrassDistance";
-const GRASS_MOVE: &str = "FIntGrassMovementReducedMotionFactor";
-const SKY_GRAY: &str = "FFlagDebugSkyGray";
-const VOXELS: &str = "DFFlagDebugPauseVoxelizer";
-const LODS: [&str; 4] = [
-    "DFIntCSGLevelOfDetailSwitchingDistance",
-    "DFIntCSGLevelOfDetailSwitchingDistanceL12",
-    "DFIntCSGLevelOfDetailSwitchingDistanceL23",
-    "DFIntCSGLevelOfDetailSwitchingDistanceL34",
-];
 const RENDERERS: [(&str, &str); 3] = [("d3d11", D3D11), ("vulkan", VULKAN), ("opengl", OPENGL)];
 
+fn set_texture(c: &mut Config, level: &str) {
+    put(&mut c.setup.flags, TEXTURE, level);
+    put(&mut c.setup.flags, TEXTURE_ON, if level.is_empty() { "" } else { "True" });
+}
+
+fn set_renderer(c: &mut Config, renderer: &str) {
+    for (name, flag) in RENDERERS {
+        put(&mut c.setup.flags, flag, if name == renderer { "True" } else { "" });
+    }
+}
+
+/// A choice in the browser is one edit, including any linked Graphics settings.
+/// Manual entry and JSON deliberately keep the exact keys and values the user supplied.
+pub fn pick_flag(c: &mut Config, allow: &Allowlist, name: &str, value: &str) -> crate::Result<()> {
+    if !allow.allows(name) || (name == TEXTURE && !allow.allows(TEXTURE_ON)) {
+        return Err("This flag is no longer available.".into());
+    }
+    let value = flags::values(name).validate(value)?;
+    if name == TEXTURE {
+        set_texture(c, &value);
+    } else if let Some((renderer, _)) = RENDERERS.iter().find(|(_, f)| *f == name && value == "True") {
+        set_renderer(c, renderer);
+    } else {
+        put(&mut c.setup.flags, name, &value);
+    }
+    Ok(())
+}
+
+/// Only leave a flag out of Changes if a Graphics control actually accounts for it.
+/// The picker can save a single distance or an explicit False where Graphics has one switch.
+fn extra_flags(c: &Config) -> impl Iterator<Item = (&String, &String)> {
+    let map = &c.setup.flags;
+    let has = move |key: &str| map.get(key).is_some_and(|v| !v.is_empty());
+    let texture = has(TEXTURE) && map.get(TEXTURE_ON).is_some_and(|v| v.eq_ignore_ascii_case("true"));
+    map.iter().filter(move |(key, value)| {
+        let name = key.as_str();
+        match name {
+            TEXTURE | TEXTURE_ON => !texture,
+            GRASS_MIN | GRASS_MAX => !has(GRASS_MAX),
+            DPI | SKY_GRAY | VOXELS | D3D11 | VULKAN | OPENGL => !value.eq_ignore_ascii_case("true"),
+            _ if LODS.contains(&name) => !has(LODS[0]),
+            _ => value.is_empty() || !NAMED_FLAGS.contains(&name),
+        }
+    })
+}
+
 fn other_flags(c: &Config) -> String {
-    let rest: BTreeMap<_, _> = c.setup.flags.iter().filter(|(k, _)| !NAMED_FLAGS.contains(&k.as_str())).collect();
+    let rest: BTreeMap<_, _> = extra_flags(c).collect();
     if rest.is_empty() { String::new() } else { serde_json::to_string(&rest).unwrap_or_default() }
 }
 
 fn set_other_flags(c: &mut Config, text: &str) {
     let Ok(new) = (if text.is_empty() { Ok(BTreeMap::new()) } else { flags::parse_pasted(text) }) else { return };
-    c.setup.flags.retain(|k, _| NAMED_FLAGS.contains(&k.as_str()));
+    let old: Vec<_> = extra_flags(c).map(|(key, _)| key.clone()).collect();
+    for key in old {
+        c.setup.flags.remove(&key);
+    }
     c.setup.flags.extend(new);
 }
 
@@ -849,10 +879,7 @@ fn build() -> Vec<Item> {
     flag!("msaa", MSAA, "Smooth edges", "Anti-aliasing. 4x looks smoothest and costs the most.", "anti-aliasing msaa jagged", Kind::Choice(&[("", "Auto"), ("1", "Off"), ("2", "2x"), ("4", "4x")]));
     add!("texture", "Texture quality", "How sharp surfaces are. Lower needs less graphics memory.", "blurry vram", Kind::Choice(LOW_TO_HIGH),
         |c| if flag(c, TEXTURE_ON).eq_ignore_ascii_case("true") { flag(c, TEXTURE) } else { String::new() },
-        |c, v| {
-            put(&mut c.setup.flags, TEXTURE, v);
-            put(&mut c.setup.flags, TEXTURE_ON, if v.is_empty() { "" } else { "True" });
-        });
+        set_texture);
     add!("mesh_detail", "Keep detail on far objects", "How far away built shapes keep their full detail. Higher looks better and runs slower.", "lod mesh distance csg", leave(0.0, 1000.0, 50.0, Unit::Studs),
         |c| flag(c, LODS[0]), |c, v| {
             // Each lower level of detail starts one step further away.
@@ -866,9 +893,7 @@ fn build() -> Vec<Item> {
     add!("renderer", "Renderer", "How Roblox talks to your graphics card. Try another one if you see glitches or stutter.", "vulkan directx d3d11 opengl rendering mode",
         Kind::Choice(&[("", "Auto"), ("d3d11", "Direct3D 11"), ("vulkan", "Vulkan"), ("opengl", "OpenGL")]),
         |c| RENDERERS.iter().find(|(_, f)| flag(c, f).eq_ignore_ascii_case("true")).map(|(v, _)| v.to_string()).unwrap_or_default(),
-        |c, v| for (name, f) in RENDERERS {
-            put(&mut c.setup.flags, f, if name == v { "True" } else { "" });
-        });
+        set_renderer);
     field!("gpu", "Which graphics card", "On laptops with two graphics cards, picks the one Windows gives Roblox.", "gpu nvidia integrated laptop", Kind::Choice(&[("", "Windows decides"), ("saving", "Power saving"), ("fast", "Fastest")]), setup.gpu);
     field!("priority", "Priority", "Lets Roblox go first when the processor is busy.", "cpu process fps", Kind::Choice(&[("", "Normal"), ("above", "Above normal"), ("high", "High")]), setup.priority);
 
@@ -896,7 +921,7 @@ fn build() -> Vec<Item> {
     page = Page::Flags;
     section = "FastFlags";
     field!("flags_on", "Use FastFlags", "Turn this off to start Roblox without any of your flags, without losing them.", "allow fast flags ffl manager", Kind::Switch, setup.flags_on);
-    add!("flags", "Your flags", "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored.", "fast flags fflag json editor paste", Kind::Flags, other_flags, set_other_flags);
+    add!("flags", "Your flags", "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version.", "fast flags fflag list picker json editor paste", Kind::Flags, other_flags, set_other_flags);
 
     // ---- Controls
     page = Page::Controls;
@@ -1463,6 +1488,45 @@ mod tests {
         (find(id).unwrap().get)(c)
     }
 
+    #[test]
+    fn picks_and_graphics_share_linked_settings() {
+        let mut c = Config::default();
+        let allow = Allowlist::default();
+        c.setup.flags_on = false;
+        pick_flag(&mut c, &allow, TEXTURE, "0").unwrap();
+        assert_eq!(get(&c, "texture"), "0");
+        assert_eq!(c.setup.flags[TEXTURE_ON], "True");
+        pick_flag(&mut c, &allow, TEXTURE_ON, "False").unwrap();
+        assert_eq!(get(&c, "texture"), "");
+        assert_eq!(c.setup.flags[TEXTURE], "0");
+        set(&mut c, "renderer", "d3d11");
+        pick_flag(&mut c, &allow, VULKAN, "true").unwrap();
+        assert_eq!(get(&c, "renderer"), "vulkan");
+        assert!(!c.setup.flags.contains_key(D3D11));
+        pick_flag(&mut c, &allow, OPENGL, "False").unwrap();
+        assert_eq!(get(&c, "renderer"), "vulkan");
+        pick_flag(&mut c, &allow, LODS[2], "456").unwrap();
+        assert!(!c.setup.flags.contains_key(LODS[0]));
+        assert!(active_flags(&c.setup).is_empty());
+        c.setup.flags_on = true;
+        assert_eq!(active_flags(&c.setup)[LODS[2]], "456");
+    }
+
+    #[test]
+    fn invalid_picks_do_not_change_any_setting() {
+        let mut c = Config::default();
+        let allow = Allowlist::default();
+        set(&mut c, "texture", "3");
+        let before = c.clone();
+        for (name, value) in [
+            ("FFlagUnknown", "True"), (MSAA, "3"), (TEXTURE, "4"), (FRM, "22"), (FRM, "0"),
+            (GRASS_MAX, "-1"), (GRASS_MOVE, "1.5"), (SKY_GRAY, "yes"), (LODS[0], "999999999999"),
+        ] {
+            assert!(pick_flag(&mut c, &allow, name, value).is_err());
+            assert_eq!(c, before);
+        }
+    }
+
     /// A value other than the default that the setting must accept.
     fn other(item: &Item, now: &str) -> Option<String> {
         Some(match item.kind {
@@ -1569,6 +1633,20 @@ mod tests {
         part.reset(&mut c);
         assert_eq!(c.setup.screen, Screen::preset("Paper").unwrap());
         assert_eq!(changes(&c).len(), 1);
+    }
+
+    #[test]
+    fn individual_picks_remain_visible_and_resettable_in_changes() {
+        let allow = Allowlist::default();
+        for flag in flags::CATALOG {
+            for &pick in flag.values.picks() {
+                let mut c = Config::default();
+                pick_flag(&mut c, &allow, flag.name, pick).unwrap();
+                assert_eq!(changes(&c).len(), 1, "{} = {pick}", flag.name);
+                reset_all(&mut c);
+                assert!(c.setup.flags.is_empty(), "{} = {pick}", flag.name);
+            }
+        }
     }
 
     #[test]

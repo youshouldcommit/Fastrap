@@ -1451,10 +1451,6 @@ msgstr "Schalte das aus, um Roblox ohne deine Flags zu starten. Sie bleiben gesp
 msgid "Your flags"
 msgstr "Deine Flags"
 
-#. Explains "Your flags": page "FastFlags", section "FastFlags"
-msgid "Hidden Roblox settings. Roblox only listens to the ones on its own published list; Fastrap marks the rest as ignored."
-msgstr "Versteckte Einstellungen von Roblox. Roblox beachtet nur die auf seiner eigenen veröffentlichten Liste; Fastrap markiert den Rest als ignoriert."
-
 #. Heading on the page "Controls"
 msgid "Mouse and camera"
 msgstr "Maus und Kamera"
@@ -2915,10 +2911,6 @@ msgid "No mod packs yet. Add a folder or a .zip below, and it shows up here."
 msgstr "Noch keine Modpacks. Füg unten einen Ordner oder eine .zip hinzu, dann taucht das Pack hier auf."
 
 #. In the window (lists.slint)
-msgid "Works"
-msgstr "Funktioniert"
-
-#. In the window (lists.slint)
 msgid "Ignored by Roblox"
 msgstr "Von Roblox ignoriert"
 
@@ -2929,10 +2921,6 @@ msgstr "Auch unter Grafik einstellbar"
 #. In the window (lists.slint)
 msgid "Value of {}"
 msgstr "Wert von {}"
-
-#. In the window (lists.slint)
-msgid "Ignored"
-msgstr "Ignoriert"
 
 #. In the window (lists.slint)
 msgid "Remove {}"
@@ -2969,12 +2957,6 @@ msgstr "Flag hinzufügen"
 #. In the window (lists.slint)
 msgid "No flags yet"
 msgstr "Noch keine Flags"
-
-#. In the window (lists.slint)
-msgid "{n} flag. Roblox listens to it."
-msgid_plural "{n} flags. Roblox listens to all of them."
-msgstr[0] "{n} Flag. Roblox beachtet es."
-msgstr[1] "{n} Flags. Roblox beachtet sie alle."
 
 #. In the window (lists.slint)
 msgid "{n} flag that Roblox ignores."
@@ -5491,3 +5473,132 @@ msgstr "Aktivität aktivieren"
 #. On Home
 msgid "Install and start Roblox"
 msgstr "Roblox installieren und starten"
+
+
+#. FastFlags
+msgid "Choose a value to save it for the next launch. Roblox allows these flags, but the effect can vary by game, device and client version."
+msgstr "Wähle einen Wert für den nächsten Start. Roblox erlaubt diese Flags. Ihre Wirkung kann je nach Spiel, Gerät und Clientversion variieren."
+
+#. FastFlags
+msgid "MSAA smooths jagged edges. 1 turns it off. 2 and 4 take more samples per pixel for smoother edges at a higher GPU cost."
+msgstr "MSAA glättet gezackte Kanten. 1 schaltet es aus. 2 und 4 nehmen mehr Proben pro Pixel und belasten die GPU stärker."
+
+#. FastFlags
+msgid "Choose 0 for the blurriest textures or 3 for the sharpest. Higher levels use more video memory. Picking a level also enables the override."
+msgstr "0 liefert die unschärfsten Texturen, 3 die schärfsten. Höhere Stufen brauchen mehr Grafikspeicher. Die Wahl einer Stufe aktiviert auch die Vorgabe."
+
+#. FastFlags
+msgid "Use texture override"
+msgstr "Texturstufe vorgeben"
+
+#. FastFlags
+msgid "True applies the texture level you picked. False lets Roblox choose the quality without deleting your level."
+msgstr "True verwendet deine gewählte Texturstufe. Bei False bestimmt Roblox die Qualität und deine Stufe bleibt gespeichert."
+
+#. FastFlags
+msgid "Overrides the in-game slider with a fixed rendering level from 1 to 21. Higher levels can draw more distant detail and add effects."
+msgstr "Ersetzt den Regler im Spiel durch eine feste Grafikstufe von 1 bis 21. Höhere Stufen können weiter entfernte Details und zusätzliche Effekte zeigen."
+
+#. FastFlags
+msgid "True draws at full resolution when Windows scaling exceeds 100%. This can sharpen the picture and increase GPU use. False allows scaling."
+msgstr "True nutzt bei einer Windows-Skalierung über 100 % die volle Auflösung. Das Bild kann schärfer werden und die GPU stärker belasten. False erlaubt die Skalierung."
+
+#. FastFlags
+msgid "Alt+Enter fullscreen"
+msgstr "Vollbild mit Alt+Enter"
+
+#. FastFlags
+msgid "True asks Roblox to handle Alt+Enter. False leaves fullscreen switching to the system where supported. Some versions ignore this shortcut."
+msgstr "Mit True übernimmt Roblox Alt+Enter. Bei False schaltet das System den Vollbildmodus um, sofern unterstützt. Manche Versionen ignorieren die Tastenkombination."
+
+#. FastFlags
+msgid "True requests this renderer and clears the other two preferences. False removes the preference. Roblox can fall back if your GPU lacks support."
+msgstr "True bevorzugt diesen Renderer und löscht die beiden anderen Vorgaben. False hebt die Bevorzugung auf. Wenn deine GPU ihn nicht unterstützt, kann Roblox ausweichen."
+
+#. FastFlags
+msgid "True replaces the game's skybox with a flat gray sky. False lets the game draw its own sky."
+msgstr "True ersetzt die Skybox des Spiels durch einen grauen Himmel. False zeigt den Himmel des Spiels."
+
+#. FastFlags
+msgid "True pauses updates to older voxel lighting. Shadows can stay in place when objects move. False resumes updates."
+msgstr "True pausiert die ältere Voxelbeleuchtung. Schatten können stehen bleiben, wenn sich Objekte bewegen. False setzt die Aktualisierung fort."
+
+#. FastFlags
+msgid "Minimum grass distance"
+msgstr "Minimale Grasdistanz"
+
+#. FastFlags
+msgid "Sets the lower limit in studs for terrain grass draw distance. Keep it at or below the maximum. Set both distances to 0 to hide grass."
+msgstr "Legt die Untergrenze der Sichtweite für Geländegras in Studs fest. Sie darf das Maximum nicht übersteigen. Setze beide Werte auf 0, um Gras auszublenden."
+
+#. FastFlags
+msgid "Maximum grass distance"
+msgstr "Maximale Grasdistanz"
+
+#. FastFlags
+msgid "Sets the upper limit in studs for terrain grass draw distance. Higher values show grass farther away. Set both distances to 0 to hide grass."
+msgstr "Legt die Obergrenze der Sichtweite für Geländegras in Studs fest. Höhere Werte zeigen Gras in größerer Entfernung. Setze beide Werte auf 0, um Gras auszublenden."
+
+#. FastFlags
+msgid "Controls grass sway when Reduce Motion is on. 0 keeps grass still. Higher values up to 100 allow more movement."
+msgstr "Regelt bei reduzierter Bewegung, wie stark Gras schwankt. Bei 0 steht es still. Höhere Werte bis 100 erlauben mehr Bewegung."
+
+#. FastFlags
+msgid "CSG detail 0–1"
+msgstr "CSG-Detailstufe 0–1"
+
+#. FastFlags
+msgid "Distance in studs where a CSG union switches between these detail levels. Higher values keep the finer shape visible farther away."
+msgstr "Entfernung in Studs, bei der eine CSG-Vereinigung zwischen diesen Detailstufen wechselt. Höhere Werte erhalten die feinere Form über größere Entfernungen."
+
+#. FastFlags
+msgid "CSG detail 1–2"
+msgstr "CSG-Detailstufe 1–2"
+
+#. FastFlags
+msgid "CSG detail 2–3"
+msgstr "CSG-Detailstufe 2–3"
+
+#. FastFlags
+msgid "CSG detail 3–4"
+msgstr "CSG-Detailstufe 3–4"
+
+#. FastFlags
+msgid "Set {}"
+msgstr "{} festlegen"
+
+#. FastFlags
+msgid "Allowed"
+msgstr "Erlaubt"
+
+#. FastFlags
+msgid "Browse flags"
+msgstr "Flags durchsuchen"
+
+#. FastFlags
+msgid "Search by name or effect"
+msgstr "Nach Name oder Wirkung suchen"
+
+#. FastFlags
+msgid "FastFlags are off. Your choices are saved for when you turn them on."
+msgstr "FastFlags sind aus. Deine Auswahl bleibt gespeichert, bis du sie einschaltest."
+
+#. FastFlags
+msgid "No flags match your search."
+msgstr "Keine Flags passen zu deiner Suche."
+
+#. FastFlags
+msgid "This flag is no longer available."
+msgstr "Dieses Flag ist nicht mehr verfügbar."
+
+#. FastFlags
+msgid "Choose a value from the list."
+msgstr "Wähle einen Wert aus der Liste."
+
+#. FastFlags
+msgid "Enter a whole number from {n} to {n}."
+msgstr "Gib eine ganze Zahl von {n} bis {n} ein."
+
+#. FastFlags
+msgid "Fastrap has no description for this flag yet."
+msgstr "Fastrap hat noch keine Beschreibung für dieses Flag."
