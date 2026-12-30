@@ -4,7 +4,7 @@ use crate::log::days;
 use crate::paths::Paths;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File, OpenOptions};
-use std::io::Read;
+use std::io::{BufRead, BufReader};
 use std::os::windows::fs::OpenOptionsExt;
 use std::path::PathBuf;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -65,10 +65,12 @@ impl Follower {
 
     fn feed_at(&mut self, line: &str, clock: u64) -> Option<Event> {
         let (head, text) = line.trim_end().split_once(' ')?;
-        // Lines without a timestamp are the tail of a multi-line message.
-        let now = millis(head.split(',').next()?)?;
+        // Most lines are unrelated output. Only parse a date for a recognized event,
+        // still rejecting continuations without a timestamp before changing state.
+        let stamp = || millis(head.split(',').next()?);
 
         if let Some(rest) = text.strip_prefix("[FLog::Output] ! Joining game '") {
+            let now = stamp()?;
             let too_soon = self.last_join.is_some_and(|last| now < last.saturating_add(JOIN_APART));
             if too_soon || now > clock.saturating_add(CLOCK_SLACK) {
                 return None;
@@ -82,6 +84,7 @@ impl Follower {
             return (!self.teleports).then_some(Event::Joining(server));
         }
         if let Some(rest) = text.strip_prefix("[FLog::GameJoinLoadTime] Report game_join_loadtime:") {
+            stamp()?;
             let server = self.pending.as_mut()?;
             for (key, value) in rest.split(',').filter_map(|p| p.trim().split_once(':')) {
                 match key {
@@ -91,8 +94,10 @@ impl Follower {
                 }
             }
         } else if let Some(rest) = text.strip_prefix("[FLog::Network] UDMUX Address = ") {
+            stamp()?;
             self.pending.as_mut()?.ip = rest.split(',').next()?.trim().into();
         } else if let Some(rest) = text.strip_prefix("[FLog::Network] serverId: ") {
+            let now = stamp()?;
             let mut server = self.pending.take()?;
             if let Some((ip, _)) = rest.split_once('|') {
                 server.ip = ip.trim().into();
@@ -103,6 +108,7 @@ impl Follower {
             self.current = Some(server.clone());
             return Some(Event::Joined(server));
         } else if let Some(rest) = text.strip_prefix("[FLog::Output] Server Prefix: ") {
+            stamp()?;
             let started = rest.split('_').find_map(compact_millis)?;
             if let Some(server) = self.pending.as_mut() {
                 server.started = Some(started);
@@ -111,18 +117,23 @@ impl Follower {
                 return Some(Event::ServerStarted(started));
             }
         } else if text.starts_with("[FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl") {
+            stamp()?;
             self.teleports = true;
             self.reserved_next = join_type(text).is_some_and(|t| RESERVED_JOINS.contains(&t));
         } else if text.starts_with("[FLog::Network] Time to disconnect replication data:") {
+            stamp()?;
             return self.current.take().map(Event::Left);
         } else if text.starts_with("[FLog::SingleSurfaceApp] launchUGCGame:") {
+            stamp()?;
             return (self.current.is_none() && self.pending.is_none() && !self.teleports).then_some(Event::Launching);
         } else if text.starts_with("[FLog::SingleSurfaceApp] leaveUGCGameInternal") {
+            stamp()?;
             self.teleports = false;
             self.pending = None;
             self.reserved_next = false;
             return self.current.take().map(Event::Left);
         } else if let Some(json) = text.strip_prefix("[FLog::CreatorOutput] [BloxstrapRPC] ") {
+            let now = stamp()?;
             if now > clock.saturating_add(CLOCK_SLACK) {
                 return None;
             }
@@ -193,14 +204,14 @@ fn compact_millis(t: &str) -> Option<u64> {
 }
 
 const LINE_LIMIT: usize = 64 * 1024;
-const READ_LIMIT: u64 = 1024 * 1024;
+const READ_LIMIT: usize = 1024 * 1024;
 /// The note of when a Roblox was started can be a moment late.
 const LOG_SLACK: u64 = 500;
 
 /// Reads new complete lines from a growing file.
 #[derive(Debug)]
 pub struct Tail {
-    file: File,
+    file: BufReader<File>,
     partial: Vec<u8>,
 }
 
@@ -208,27 +219,60 @@ impl Tail {
     pub fn open(path: PathBuf) -> std::io::Result<Self> {
         // Read, write and delete sharing, so Roblox can still write, rename and clean up its log.
         let file = OpenOptions::new().read(true).share_mode(1 | 2 | 4).open(path)?;
-        Ok(Self { file, partial: Vec::new() })
+        Ok(Self { file: BufReader::with_capacity(LINE_LIMIT, file), partial: Vec::new() })
     }
 
-    pub fn lines(&mut self) -> Vec<String> {
-        let mut new = Vec::new();
-        // A failed read keeps whatever arrived; the next call carries on from there.
-        let _ = (&mut self.file).take(READ_LIMIT).read_to_end(&mut new);
-        let mut lines = Vec::new();
-        for piece in new.split_inclusive(|b| *b == b'\n') {
-            let (body, complete) = match piece.strip_suffix(b"\n") {
-                Some(body) => (body, true),
-                None => (piece, false),
-            };
-            let room = LINE_LIMIT.saturating_sub(self.partial.len());
-            self.partial.extend_from_slice(&body[..body.len().min(room)]);
-            if complete {
-                let line = std::mem::take(&mut self.partial);
-                lines.push(String::from_utf8_lossy(line.strip_suffix(b"\r").unwrap_or(&line)).into_owned());
+    /// Borrows complete lines straight from the read buffer. A line spanning reads
+    /// needs its own buffer, including when a UTF-8 character straddles two reads.
+    fn visit(&mut self, limit: usize, mut visit: impl FnMut(&str)) -> std::io::Result<()> {
+        let mut left = limit;
+        while left > 0 {
+            let bytes = self.file.fill_buf()?;
+            if bytes.is_empty() {
+                break;
             }
+            let n = bytes.len().min(left);
+            for piece in bytes[..n].split_inclusive(|b| *b == b'\n') {
+                let complete = piece.strip_suffix(b"\n");
+                let body = complete.unwrap_or(piece);
+                let line = if self.partial.is_empty() && complete.is_some() {
+                    body
+                } else {
+                    let room = LINE_LIMIT.saturating_sub(self.partial.len());
+                    self.partial.extend_from_slice(&body[..body.len().min(room)]);
+                    if complete.is_none() {
+                        continue;
+                    }
+                    &self.partial
+                };
+                visit(&String::from_utf8_lossy(line.strip_suffix(b"\r").unwrap_or(line)));
+                self.partial.clear();
+            }
+            self.file.consume(n);
+            left -= n;
         }
+        Ok(())
+    }
+
+    /// A failed read keeps whatever arrived. The next call carries on from there.
+    pub fn lines(&mut self) -> Vec<String> {
+        let mut lines = Vec::new();
+        let _ = self.visit(READ_LIMIT, |line| lines.push(line.to_owned()));
         lines
+    }
+
+    /// Follow up to the end seen at the start of this poll. A game continuously
+    /// writing more output must not keep the companion from handling other work.
+    pub fn follow(&mut self, follower: &mut Follower, events: &mut Vec<Event>) -> std::io::Result<()> {
+        use std::io::Seek;
+        let end = self.file.get_ref().metadata()?.len();
+        let available = end.saturating_sub(self.file.stream_position()?);
+        let clock = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
+        self.visit(available.min(usize::MAX as u64) as usize, |line| {
+            if let Some(event) = follower.feed_at(line, clock) {
+                events.push(event);
+            }
+        })
     }
 }
 
@@ -415,6 +459,28 @@ mod tests {
             "2026-12-28T04:28:50.572Z [FLog::Output] ! Joining game '", "2026-12-28T04:28:50.572Z [FLog::Network] serverId: "] {
             assert_eq!(f.feed(bad), None, "{bad}");
         }
+    }
+
+    #[test]
+    fn following_skips_noise_and_waits_for_complete_events_across_reads() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("a.log");
+        let mut file = File::create(&path).unwrap();
+        let mut tail = Tail::open(path).unwrap();
+        let mut follower = Follower::default();
+        let mut events = Vec::new();
+        file.write_all(&vec![b'x'; READ_LIMIT + LINE_LIMIT - 20]).unwrap();
+        write!(file, "\n{JOIN}\r\n{SERVER_ID}").unwrap();
+        tail.follow(&mut follower, &mut events).unwrap();
+        assert!(matches!(events.as_slice(), [Event::Joining(_)]));
+        file.write_all(b"\ninvalid [FLog::SingleSurfaceApp] leaveUGCGameInternal\n").unwrap();
+        tail.follow(&mut follower, &mut events).unwrap();
+        tail.follow(&mut follower, &mut events).unwrap();
+        assert!(matches!(events.as_slice(), [Event::Joining(_), Event::Joined(_)]));
+        assert!(follower.current().is_some());
+        writeln!(file, "{LEAVE}").unwrap();
+        tail.follow(&mut follower, &mut events).unwrap();
+        assert!(matches!(events.last(), Some(Event::Left(_))));
     }
 
     #[test]

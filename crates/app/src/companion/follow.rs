@@ -7,12 +7,13 @@ pub struct Follow {
     born: u64,
     tail: Option<Tail>,
     follower: Follower,
+    read_failed: bool,
 }
 
 impl Follow {
     /// Follows the Roblox started at `born`, in milliseconds since 1970.
     pub fn new(born: u64) -> Self {
-        Self { born, tail: None, follower: Follower::default() }
+        Self { born, tail: None, follower: Follower::default(), read_failed: false }
     }
 
     pub fn poll(&mut self, paths: &Paths) -> Vec<Event> {
@@ -21,13 +22,14 @@ impl Follow {
         }
         let Some(tail) = &mut self.tail else { return Vec::new() };
         let mut events = Vec::new();
-        // A long log comes in parts, and only its end says where the player is now.
-        loop {
-            let lines = tail.lines();
-            if lines.is_empty() {
-                return events;
+        match tail.follow(&mut self.follower, &mut events) {
+            Ok(()) => self.read_failed = false,
+            Err(error) if !self.read_failed => {
+                fastrap_core::log::line(format!("Could not read the Roblox log. Will try again. {error}"));
+                self.read_failed = true;
             }
-            events.extend(lines.iter().filter_map(|line| self.follower.feed(line)));
+            Err(_) => {}
         }
+        events
     }
 }
