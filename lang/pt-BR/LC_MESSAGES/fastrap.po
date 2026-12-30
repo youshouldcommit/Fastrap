@@ -5622,3 +5622,31 @@ msgstr "O último teste da CPU escolheu os núcleos rápidos"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "O último teste da CPU deixou a escolha com o Windows"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "Modo do overlay"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "FPS alto usa “Sob demanda” por padrão. Pressione a tecla do overlay para ver a última medição por seis segundos. “Segunda tela” exibe os dados em tempo real."
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "Seguir o perfil"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "Sobre o jogo"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "Segunda tela"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "Sob demanda"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "Pressione {} para ver a última medição."

@@ -105,6 +105,7 @@ pub fn setup(config: &Config) -> BTreeMap<String, String> {
         .iter()
         .filter(|i| matches!(i.page, Page::Quality | Page::Window) && (i.shown)(config) && !matches!(i.kind, Kind::Button(_)))
         .chain(find("flags"))
+        .chain(["hud_on", "hud_mode"].into_iter().filter_map(find).filter(|i| (i.shown)(config)))
         .filter_map(|i| {
             let value = (i.get)(config);
             (value != i.default(config)).then(|| (i.id.to_string(), value))
@@ -355,6 +356,16 @@ mod tests {
         let found = findings(&[played(1, 109.0, 300, &[]), played(1, 100.0, 300, &[("msaa", "4")])]);
         assert!(!found[0].clear);
         assert_eq!(found[0].changes, ["Smooth edges: Auto"]);
+    }
+
+    #[test]
+    fn reports_distinguish_overlay_modes_only_while_enabled() {
+        let mut c = Config { hud_mode: crate::hud::Mode::Second, ..Config::default() };
+        assert_eq!(described(&BTreeMap::new(), &setup(&c)), ["Overlay mode: Second screen"]);
+        c.hud_on = false;
+        assert_eq!(setup(&c).into_keys().collect::<Vec<_>>(), ["hud_on"]);
+        c.follow_games = false;
+        assert!(setup(&c).is_empty());
     }
 
     #[test]

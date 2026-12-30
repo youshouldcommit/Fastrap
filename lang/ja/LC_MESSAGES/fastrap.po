@@ -5605,3 +5605,31 @@ msgstr "前回の CPU テストでは高性能コアを選択"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "前回の CPU テストでは Windows におまかせ"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "オーバーレイの表示方法"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "高FPSでは「必要なときだけ」が既定です。オーバーレイキーを押すと、表示直前の測定値が6秒間表示されます。「別の画面」では常に最新の値を確認できます。"
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "プロファイルに従う"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "ゲーム画面上"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "別の画面"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "必要なときだけ"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "{} キーで直前の測定値を表示します。"

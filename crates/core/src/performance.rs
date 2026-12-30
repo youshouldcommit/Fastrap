@@ -94,8 +94,34 @@ pub fn choose(config: &mut Config, id: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::hud::Mode;
     use crate::{gbs, settings};
     use std::collections::BTreeMap;
+
+    #[test]
+    fn high_fps_prefers_snapshots_but_respects_explicit_choices_and_restore() {
+        let mut c: Config = serde_json::from_str("{}").unwrap();
+        assert_eq!(c.hud_mode, Mode::Profile);
+        assert_eq!(c.overlay_mode(), Mode::Game);
+        choose(&mut c, "fast");
+        assert_eq!(c.overlay_mode(), Mode::Snapshot);
+        choose(&mut c, "restore");
+        assert_eq!(c.overlay_mode(), Mode::Game);
+
+        let item = find("hud_mode").unwrap();
+        for (value, mode) in [("Game", Mode::Game), ("Second", Mode::Second), ("Snapshot", Mode::Snapshot)] {
+            (item.set)(&mut c, value);
+            for profile in PROFILES {
+                choose(&mut c, profile.id);
+                assert_eq!(c.overlay_mode(), mode);
+                assert_eq!((item.get)(&c), value);
+                assert_eq!(selected(&c).unwrap().id, profile.id);
+            }
+        }
+        c.hud_key.clear();
+        assert_eq!(c.overlay_mode(), Mode::Game);
+        assert_eq!(c.hud_mode, Mode::Snapshot);
+    }
 
     #[test]
     fn changes_are_visible_to_roblox_and_restore_exactly_even_after_a_restart() {

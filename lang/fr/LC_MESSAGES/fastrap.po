@@ -5622,3 +5622,31 @@ msgstr "Dernier test CPU en faveur des cœurs rapides"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "Dernier test CPU en faveur du choix de Windows"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "Mode de l’overlay"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "FPS élevés utilise « À la demande » par défaut. La touche de l’overlay affiche les dernières mesures pendant six secondes. « Second écran » les affiche en direct."
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "Selon le profil"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "Sur le jeu"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "Second écran"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "À la demande"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "Appuyez sur {} pour voir les dernières mesures."

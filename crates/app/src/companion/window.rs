@@ -122,6 +122,23 @@ fn screens() -> Vec<Screen> {
     screens
 }
 
+/// Prefer the primary display when the game is elsewhere. A window can span
+/// displays, so excluding just its nearest monitor can still cover the game.
+fn separate(screens: &[Screen], game: Area) -> Option<Area> {
+    screens.iter().find(|screen| {
+        let area = screen.whole;
+        screen.work.width > 0 && screen.work.height > 0 && (
+            area.left >= game.left + game.width || game.left >= area.left + area.width ||
+            area.top >= game.top + game.height || game.top >= area.top + area.height
+        )
+    }).map(|screen| screen.work)
+}
+
+pub(crate) fn other_screen(game: RECT) -> Option<RECT> {
+    let area = separate(&screens(), game.into())?;
+    Some(RECT { left: area.left, top: area.top, right: area.left + area.width, bottom: area.top + area.height })
+}
+
 fn area(window: HWND) -> Area {
     // SAFETY: fills the structure, or leaves it empty for a window that has gone.
     unsafe {
@@ -369,6 +386,22 @@ impl Keeper {
 pub mod tests {
     use super::*;
     use std::path::PathBuf;
+
+    #[test]
+    fn second_screen_uses_only_unused_work_areas() {
+        let main = Area { left: 0, top: 0, width: 2560, height: 1440 };
+        let side = Area { left: -1080, top: -400, width: 1080, height: 1920 };
+        let work = Area { height: 1880, ..side };
+        let primary = Screen { whole: main, work: main, primary: true };
+        let portrait = Screen { whole: side, work, primary: false };
+        assert_eq!(separate(&[primary], main), None);
+        assert_eq!(separate(&[primary, primary], main), None);
+        assert_eq!(separate(&[primary, portrait], main), Some(work));
+        assert_eq!(separate(&[primary, portrait], side), Some(main));
+        assert_eq!(separate(&[primary, portrait], Area { left: -1, ..main }), None);
+        let above = Area { top: -1440, ..main };
+        assert_eq!(separate(&[primary, Screen { whole: above, work: above, primary: false }], main), Some(above));
+    }
 
     /// A window of our own that is never shown.
     pub struct Own(pub HWND);

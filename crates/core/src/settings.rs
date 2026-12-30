@@ -9,7 +9,7 @@ use crate::cursor::{Shape as CursorShape, parse_color};
 use crate::flags::{self, Allowlist, D3D11, DPI, FRM, GRASS_MAX, GRASS_MIN, GRASS_MOVE, LODS, MSAA, OPENGL, SKY_GRAY, TEXTURE, TEXTURE_ON, VOXELS, VULKAN};
 use crate::fonts::{Emoji, Font};
 use crate::icons::{Paint, Set, Style};
-use crate::hud::{self, Dots, Map, Shape as HudShape, Where};
+use crate::hud::{self, Dots, Map, Mode as HudMode, Shape as HudShape, Where};
 use crate::lang;
 use crate::loading::{self, Art, Bar, Layout, Loading, Motion};
 use crate::screen::{PLACES, Progress, Screen, Shape};
@@ -400,6 +400,7 @@ names!(CursorShape: Roblox Arrow Pointer Dot Cross Plus Tee X Target Image);
 names!(Shape: Card Strip Poster Full);
 names!(Progress: Bar Edge Ring Dots None);
 names!(HudShape: Card Bar Numbers);
+names!(HudMode: Profile Game Second Snapshot);
 names!(Where: Off Country City);
 names!(Map: Off Region World);
 names!(Dots: Large Small Solid);
@@ -1046,6 +1047,8 @@ fn build() -> Vec<Item> {
     section = "What it shows";
     field!("hud_on", "Show the overlay", "FPS, ping and where the server is, drawn over the game. Windows counts the frames and Fastrap only draws a window on top, so nothing touches Roblox.", "fps counter hud stats performance", Kind::Switch, hud_on);
     shown!(ON_WHEN_FOLLOWING);
+    field!("hud_mode", "Overlay mode", "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live.", "fps performance monitor display stats hotkey f8 snapshot", Kind::Choice(&[("Profile", "Follow profile"), ("Game", "Over the game"), ("Second", "Second screen"), ("Snapshot", "On demand")]), hud_mode);
+    shown!(WITH_HUD);
     button!("hud.allow", "Allow frame counting", "Windows only lets some accounts count the frames of other programs. This asks for an administrator once, then takes effect the next time you sign in to Windows.", "fps permission administrator", AllowFrames);
     shown!(WITH_HUD);
     macro_rules! hud {

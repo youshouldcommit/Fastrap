@@ -14,6 +14,7 @@ pub use allow::{ask as ask_to_count, join as allow};
 use crate::canvas::Canvas;
 use crate::pictures::Fonts;
 use fastrap_core::config::Config;
+use fastrap_core::hud::Mode;
 use fastrap_core::log;
 use fastrap_core::system::{Busy, CorePreference, yield_to_game};
 use trial::Trial;
@@ -48,6 +49,7 @@ use windows_sys::w;
 const LOOK: u32 = 125;
 const IDLE: u32 = 1000;
 const HOTKEY: i32 = 1;
+const SNAPSHOT: Duration = Duration::from_secs(6);
 
 /// The game being played, as the companion knows it.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -292,6 +294,43 @@ fn clock() -> String {
     String::from_utf16_lossy(text.get(..(length - 1).max(0) as usize).unwrap_or_default())
 }
 
+#[derive(Default)]
+struct Visibility {
+    hidden: bool,
+    until: Option<Instant>,
+    visit: Option<(u64, i64)>,
+}
+
+impl Visibility {
+    fn press(&mut self, mode: Mode, now: Instant) {
+        if mode == Mode::Snapshot {
+            self.until = if self.until.is_some_and(|end| now < end) { None } else { Some(now + SNAPSHOT) };
+        } else {
+            self.hidden = !self.hidden;
+        }
+    }
+
+    fn visible(&mut self, mode: Mode, visit: Option<(u64, i64)>, now: Instant) -> bool {
+        if self.visit != visit || self.until.is_some_and(|end| now >= end) {
+            self.until = None;
+            self.visit = visit;
+        }
+        visit.is_some() && if mode == Mode::Snapshot { self.until.is_some() } else { !self.hidden }
+    }
+}
+
+/// The game's client area in screen coordinates, without its title bar.
+fn client(window: HWND) -> Option<RECT> {
+    let mut inside = RECT::default();
+    let mut corner = POINT::default();
+    // SAFETY: both calls write to local storage. The window may have gone away.
+    if unsafe { GetClientRect(window, &mut inside) == 0 || ClientToScreen(window, &mut corner) == 0 }
+        || inside.right <= 0 || inside.bottom <= 0 {
+        return None;
+    }
+    Some(RECT { left: corner.x, top: corner.y, right: corner.x + inside.right, bottom: corner.y + inside.bottom })
+}
+
 struct Runner {
     shared: Arc<Shared>,
     config: Config,
@@ -307,13 +346,12 @@ struct Runner {
     ping: Option<Ping>,
     aimed: Option<String>,
     busy: Busy,
-    /// The player pressed the key to hide it.
-    hidden: bool,
+    visibility: Visibility,
     key: Option<(HOT_KEY_MODIFIERS, u32)>,
     key_on: bool,
     drawn: Option<(paint::Content, f32, (f32, f32))>,
     /// Where it sits inside the game.
-    offset: (i32, i32),
+    offset: Option<(i32, i32)>,
     due: Instant,
 }
 
@@ -330,11 +368,11 @@ impl Runner {
             ping: None,
             aimed: None,
             busy: Busy::default(),
-            hidden: false,
+            visibility: Visibility::default(),
             key: None,
             key_on: false,
             drawn: None,
-            offset: (0, 0),
+            offset: None,
             due: Instant::now(),
             shared,
             config: Config::default(),
@@ -344,20 +382,34 @@ impl Runner {
         runner
     }
 
-    fn adopt(&mut self, config: Config) {
+    fn adopt(&mut self, mut config: Config) {
         if !config.setup.cpu_trial || !config.follow_games {
             self.trial = None;
         }
-        self.listen(false);
-        self.key = hotkey(&config.hud_key).filter(|_| config.hud_on);
-        // Made anew, because Windows only keeps a window out of recordings from its start.
-        self.glass = None;
+        let key = hotkey(&config.hud_key).filter(|_| config.hud_on);
+        config.hud_mode = config.overlay_mode();
+        if key.is_none() && config.hud_mode == Mode::Snapshot {
+            config.hud_mode = Mode::Game;
+        }
+        if key != self.key || config.hud_mode != self.config.hud_mode || config.hud_on != self.config.hud_on {
+            self.listen(false);
+            self.key = key;
+            self.visibility = Visibility::default();
+            self.drawn = None;
+        }
+        // Windows only keeps a window out of recordings from its start.
+        if config.hud_private != self.config.hud_private || !config.hud_on {
+            self.glass = None;
+            self.drawn = None;
+        }
+        if config.hud != self.config.hud || config.language != self.config.language {
+            self.drawn = None;
+        }
         let pings = (config.hud_on && config.hud.pings()) || measures(&config);
         if pings != self.ping.is_some() {
             self.ping = pings.then(Ping::new);
             self.aimed = None;
         }
-        self.drawn = None;
         self.config = config;
     }
 
@@ -373,15 +425,26 @@ impl Runner {
             SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, null_mut(), Some(front_changed), 0, 0, WINEVENT_OUTOFCONTEXT)
         };
         while !self.shared.stop.load(Relaxed) {
-            let wait = if self.look() { LOOK } else { IDLE };
+            let wait = if !self.look() {
+                IDLE
+            } else if self.config.hud_mode == Mode::Second {
+                // No need to follow every movement when stats stay on a separate screen.
+                let left = self.due.saturating_duration_since(Instant::now());
+                (left.as_millis() + 1).clamp(LOOK.into(), IDLE.into()) as u32
+            } else {
+                LOOK
+            };
             // SAFETY: waits for messages only, then handles them.
             unsafe {
                 MsgWaitForMultipleObjects(0, std::ptr::null(), 0, wait, QS_ALLINPUT);
                 let mut message: MSG = std::mem::zeroed();
                 while PeekMessageW(&mut message, null_mut(), 0, 0, PM_REMOVE) != 0 {
-                    if message.message == WM_HOTKEY {
-                        self.hidden = !self.hidden;
+                    if message.message == WM_HOTKEY && message.wParam == HOTKEY as usize && self.key_on {
                         self.due = Instant::now();
+                        self.visibility.press(self.config.hud_mode, self.due);
+                        if self.config.hud_mode == Mode::Snapshot {
+                            self.drawn = None;
+                        }
                     }
                     DispatchMessageW(&message);
                 }
@@ -401,7 +464,11 @@ impl Runner {
         unsafe {
             if on {
                 if RegisterHotKey(null_mut(), HOTKEY, with, key) == 0 {
-                    log::line(format!("{} is used by another program, so it cannot hide the overlay", self.config.hud_key));
+                    log::line(format!("{} is unavailable, so the overlay will stay visible", self.config.hud_key));
+                    if self.config.hud_mode == Mode::Snapshot {
+                        self.config.hud_mode = Mode::Game;
+                    }
+                    self.visibility = Visibility::default();
                     self.key = None;
                     return;
                 }
@@ -431,7 +498,11 @@ impl Runner {
         // SAFETY: IsIconic only queries the same foreground window.
         let playing = game.is_some() && pid != 0 && owner == pid && !front.is_null() && unsafe { IsIconic(front) } == 0;
         self.listen(playing);
-        let visible = playing && self.config.hud_on && !self.hidden;
+        let visit = game.as_ref().map(|game| (game.joined, boundary));
+        let active = playing && self.config.hud_on;
+        let visible = self.visibility.visible(self.config.hud_mode, visit.filter(|_| active), Instant::now());
+        // Keep the requested counters warm without creating a window or rendering anything.
+        let collect = visible || (active && self.config.hud_mode == Mode::Snapshot);
         let reporting = measures(&self.config);
         // Stopping a trace can wait for Windows to flush its last batch. Never
         // leave a topmost window on another application while waiting.
@@ -441,7 +512,6 @@ impl Runner {
             }
             self.drawn = None;
         }
-        let visit = game.as_ref().map(|game| (game.joined, boundary));
         let testing = if let Some(trial) = &mut self.trial {
             match trial.follow(pid, visit, playing, Instant::now()) {
                 Ok(active) => active,
@@ -454,17 +524,25 @@ impl Runner {
         } else {
             false
         };
-        self.count(pid, game.is_some() && (testing || reporting || (visible && self.config.hud.counts())));
+        self.count(pid, game.is_some() && (testing || reporting || (collect && self.config.hud.counts())));
         if let Some(ping) = &self.ping {
-            let ip = game.as_ref().filter(|_| playing && (visible || reporting)).map(|g| g.ip.as_str());
+            let ip = game.as_ref().filter(|_| playing && (collect || reporting)).map(|g| g.ip.as_str());
             if self.aimed.as_deref() != ip {
                 ping.aim(ip);
                 self.aimed = ip.map(str::to_owned);
             }
         }
-        self.measure(playing, visible, boundary);
+        self.measure(playing, collect, boundary);
         if let Some(game) = game.filter(|_| visible) {
-            self.show(front, pid, &game);
+            let place = self.prepare(front, pid, &game);
+            if let Some(glass) = &mut self.glass {
+                match place {
+                    Some(place) => glass.put(place),
+                    None => glass.hide(),
+                }
+            }
+        } else if collect && self.config.hud.cpu {
+            self.busy.look();
         }
         visible
     }
@@ -494,7 +572,7 @@ impl Runner {
         }
     }
 
-    fn measure(&mut self, playing: bool, visible: bool, boundary: i64) {
+    fn measure(&mut self, playing: bool, collect: bool, boundary: i64) {
         let Some(frames) = &self.frames else { return };
         frames.drain_into(&mut self.times);
         if !playing {
@@ -502,7 +580,7 @@ impl Runner {
             return;
         }
         let hud = &self.config.hud;
-        self.pace.display(visible && (hud.fps || hud.frame_time), visible && hud.low, visible && hud.graph);
+        self.pace.display(collect && (hud.fps || hud.frame_time), collect && hud.low, collect && hud.graph);
         let took = self.pace.playing(&self.times, boundary);
         if let Some(trial) = &mut self.trial {
             match trial.feed(Instant::now(), took) {
@@ -559,46 +637,52 @@ impl Runner {
         }
     }
 
-    fn show(&mut self, over: HWND, pid: u32, game: &Game) {
+    /// Prepare the bitmap before showing the window, so the reading excludes the overlay.
+    fn prepare(&mut self, over: HWND, pid: u32, game: &Game) -> Option<(i32, i32)> {
+        let client = client(over)?;
         if self.glass.is_none() {
             self.glass = Glass::new(self.config.hud_private);
         }
-        // The game's picture without the title bar.
-        // SAFETY: fills plain structures, or leaves them empty for a window that has gone.
-        let (at, room, scale) = unsafe {
-            let mut inside: RECT = std::mem::zeroed();
-            let mut corner = POINT { x: 0, y: 0 };
-            GetClientRect(over, &mut inside);
-            ClientToScreen(over, &mut corner);
-            ((corner.x, corner.y), (inside.right as f32, inside.bottom as f32), GetDpiForWindow(over).max(96) as f32 / 96.0)
-        };
+        let glass = self.glass.as_ref()?;
+        let other = if self.config.hud_mode == Mode::Second { crate::companion::other_screen(client) } else { None };
+        let target = other.unwrap_or(client);
+        let at = (target.left, target.top);
+        let room = ((target.right - target.left) as f32, (target.bottom - target.top) as f32);
+        // SAFETY: once placed, our own window tracks DPI changes on the other display.
+        let scale = unsafe { GetDpiForWindow(if other.is_some() { glass.window } else { over }) }.max(96) as f32 / 96.0;
         let now = Instant::now();
         let moved = self.drawn.as_ref().is_none_or(|(_, s, r)| *s != scale || *r != room);
-        if now >= self.due || moved {
+        let snapshot = self.config.hud_mode == Mode::Snapshot;
+        if moved || (!snapshot && now >= self.due) {
             self.due = now + Duration::from_millis(self.config.hud.every.clamp(250, 5000).into());
-            let reading = self.reading(pid, game);
-            let content = paint::content(&self.config.hud, &reading);
+            // Freeze the pre-overlay sample even when a resize requires a new bitmap.
+            let content = if snapshot && let Some((content, ..)) = self.drawn.take() {
+                content
+            } else {
+                let reading = self.reading(pid, game);
+                // A key pressed just after joining can beat Windows' first batch of frames.
+                if snapshot && self.frames.is_some() && (self.config.hud.fps || self.config.hud.frame_time)
+                    && reading.fps.is_none() && self.visibility.until.is_some_and(|end| end > now + SNAPSHOT - Duration::from_millis(500)) {
+                    return None;
+                }
+                paint::content(&self.config.hud, &reading)
+            };
             if moved || self.drawn.as_ref().is_none_or(|(old, ..)| *old != content) {
                 let picture = paint::draw_inside(&self.config.hud, &content, room, scale, &mut self.fonts);
-                let Some(glass) = &mut self.glass else { return };
-                let Some(picture) = picture else {
-                    self.drawn = Some((content, scale, room));
-                    return glass.hide();
+                self.offset = if let Some(picture) = picture {
+                    if !self.glass.as_mut()?.paint(&picture) {
+                        self.drawn = None;
+                        return None;
+                    }
+                    let (x, y) = paint::spot(&self.config.hud, room, (picture.width() as f32, picture.height() as f32), scale);
+                    Some((x.round() as i32, y.round() as i32))
+                } else {
+                    None
                 };
-                let (x, y) = paint::spot(&self.config.hud, room, (picture.width() as f32, picture.height() as f32), scale);
-                if !glass.paint(&picture) {
-                    self.drawn = None;
-                    return glass.hide();
-                }
-                glass.put((at.0 + x.round() as i32, at.1 + y.round() as i32));
                 self.drawn = Some((content, scale, room));
-                self.offset = (x.round() as i32, y.round() as i32);
-                return;
             }
         }
-        if let Some(glass) = self.glass.as_mut().filter(|g| g.shown) {
-            glass.put((at.0 + self.offset.0, at.1 + self.offset.1));
-        }
+        self.offset.map(|(x, y)| (at.0 + x, at.1 + y))
     }
 }
 
@@ -613,6 +697,95 @@ pub fn may_count() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn snapshots_expire_and_never_outlive_focus_or_a_visit() {
+        let start = Instant::now();
+        let visit = Some((42, 1));
+        let mut view = Visibility::default();
+        assert!(!view.visible(Mode::Snapshot, visit, start));
+        view.press(Mode::Snapshot, start);
+        assert!(view.visible(Mode::Snapshot, visit, start + Duration::from_secs(5)));
+        assert!(!view.visible(Mode::Snapshot, visit, start + SNAPSHOT));
+        let later = start + SNAPSHOT;
+        view.press(Mode::Snapshot, later);
+        assert!(view.visible(Mode::Snapshot, visit, later));
+        view.press(Mode::Snapshot, later);
+        assert!(!view.visible(Mode::Snapshot, visit, later));
+        for changed in [None, Some((42, 2)), Some((43, 1))] {
+            view.press(Mode::Snapshot, later);
+            assert!(!view.visible(Mode::Snapshot, changed, later));
+            assert!(!view.visible(Mode::Snapshot, visit, later));
+        }
+        for mode in [Mode::Game, Mode::Second] {
+            assert!(view.visible(mode, visit, start));
+            view.press(mode, start);
+            assert!(!view.visible(mode, visit, later));
+            view.press(mode, later);
+            assert!(view.visible(mode, visit, later));
+        }
+    }
+
+    fn runner(mode: Mode) -> Runner {
+        let shared = Arc::new(Shared { state: Mutex::default(), stop: AtomicBool::new(false), thread: Default::default() });
+        let config = Config {
+            hud: fastrap_core::hud::Hud::preset("Just FPS").unwrap(),
+            hud_mode: mode,
+            measure_speed: false,
+            ..Config::default()
+        };
+        Runner::new(shared, config, "overlay test".into(), None)
+    }
+
+    #[test]
+    fn snapshots_hold_the_measured_fps_through_refresh_and_resize() {
+        let mut runner = runner(Mode::Snapshot);
+        let game = Game::default();
+        let over = Glass::new(false).unwrap();
+        let resize = |width| {
+            // SAFETY: resize only this test's own hidden window.
+            assert_ne!(unsafe { SetWindowPos(over.window, null_mut(), 40, 40, width, 480, SWP_NOACTIVATE | SWP_NOZORDER) }, 0);
+        };
+        resize(640);
+        assert!(!runner.look());
+        assert!(runner.glass.is_none());
+        let start = frames::timestamp() + 10_000_000;
+        runner.pace.playing(&[start, start + 50_000], 0);
+        let expected = paint::content(&runner.config.hud, &Reading { fps: Some(200.0), ..Default::default() });
+        assert!(runner.prepare(over.window, 0, &game).is_some());
+        runner.pace.playing(&[start + 250_000], 0);
+        assert_ne!(runner.pace.fps(), Some(200.0));
+        runner.due = Instant::now();
+        let expired = runner.due;
+        assert!(runner.prepare(over.window, 0, &game).is_some());
+        assert_eq!(runner.due, expired, "no scheduled paints while frozen");
+        resize(800);
+        assert!(runner.prepare(over.window, 0, &game).is_some());
+        let (content, _, room) = runner.drawn.as_ref().unwrap();
+        assert_eq!(room.0, 800.0);
+        assert!(*content == expected);
+        assert!(!runner.glass.as_ref().unwrap().shown);
+        let mut config = runner.config.clone();
+        config.hud_key = "not a key".into();
+        runner.adopt(config);
+        assert_eq!(runner.config.hud_mode, Mode::Game);
+        assert!(runner.drawn.is_none());
+    }
+
+    #[test]
+    fn live_overlay_fits_the_other_work_area_or_the_game_on_one_screen() {
+        let mut runner = runner(Mode::Second);
+        let over = Glass::new(false).unwrap();
+        // SAFETY: a hidden test window on the primary monitor.
+        assert_ne!(unsafe { SetWindowPos(over.window, null_mut(), 40, 40, 640, 480, SWP_NOACTIVATE | SWP_NOZORDER) }, 0);
+        let client = client(over.window).unwrap();
+        let target = crate::companion::other_screen(client).unwrap_or(client);
+        let (x, y) = runner.prepare(over.window, 0, &Game::default()).unwrap();
+        let glass = runner.glass.as_ref().unwrap();
+        let (width, height) = glass.canvas.as_ref().unwrap().size();
+        assert!(x >= target.left && y >= target.top && x + width as i32 <= target.right && y + height as i32 <= target.bottom);
+        assert!(!glass.shown);
+    }
 
     #[test]
     fn overlay_reuses_the_bitmap_until_the_window_size_changes() {

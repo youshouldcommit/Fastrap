@@ -2,6 +2,16 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
+/// Kept separate from the overlay's appearance so a new look doesn't move it.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Mode {
+    #[default]
+    Profile,
+    Game,
+    Second,
+    Snapshot,
+}
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Shape {
     /// A corner card with one large number.

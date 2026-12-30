@@ -5605,3 +5605,31 @@ msgstr "上次 CPU 测试选择了高性能核心"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "上次 CPU 测试保留了 Windows 调度"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "悬浮窗模式"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "高帧率默认使用“按需显示”。按下悬浮窗快捷键可查看显示前测得的数据，持续 6 秒。“第二屏幕”会实时显示数据。"
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "跟随配置"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "游戏画面上方"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "第二屏幕"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "按需显示"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "按 {} 查看最近一次测量结果。"

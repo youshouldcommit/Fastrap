@@ -11,6 +11,8 @@ mod tray;
 mod web;
 mod window;
 
+pub(crate) use window::other_screen;
+
 use fastrap_core::activity::{Event, Server};
 use fastrap_core::config::{Config, load_json, save_json};
 use fastrap_core::lang::{self, tr};
@@ -591,6 +593,8 @@ impl Companion {
         self.saved = saved;
         let Ok(new) = Config::load(&self.paths.config()) else { return };
         lang::set(&new.language);
+        // Resolve the profile from the new settings without applying other launch changes.
+        self.config.hud_mode = new.overlay_mode();
         (self.config.hud, self.config.hud_on) = (new.hud, new.hud_on);
         (self.config.hud_key, self.config.hud_private) = (new.hud_key, new.hud_private);
         (self.config.measure_speed, self.config.speed_note) = (new.measure_speed, new.speed_note);

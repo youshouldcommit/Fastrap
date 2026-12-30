@@ -70,12 +70,19 @@ With Roblox in front, Fastrap samples CPU use about once a second. After two con
 
 This can help when other tasks are competing for CPU time. Those tasks may run more slowly. It won't lift an FPS cap or increase GPU capacity. To compare, play the same scene with **Normal** and **Adaptive**, keeping graphics, window size and other apps the same. Compare average FPS and 1% low in **Speed reports**.
 
-All profiles benefit from lower overhead in Fastrap itself. The overlay reuses its drawing surface and only updates when something visible changes. Hiding it with F8 still allows speed reports to run if you enabled them.
-
 </details>
 
 <details>
 <summary>Good to know about the overlay</summary>
+
+Search for **Overlay mode** to choose where and when to see stats. Changing the mode keeps your graphics quality and FPS limit intact.
+
+- **Follow profile** uses **On demand** for High FPS and **Over the game** for other profiles and custom settings.
+- **On demand** keeps counting in the background without drawing over the game. Press **F8** to see the latest reading from before the overlay appeared. It stays still for six seconds. Press the key again to dismiss it early. Switching away or joining another server clears it.
+- **Second screen** puts live stats on a display the game doesn't touch, clear of the taskbar. If no separate display is available, stats appear over the game.
+- **Over the game** shows live stats in the usual position. In either live mode, **F8** hides or shows them.
+
+You can change the key in **Overlay**. If the key is off or unavailable, On demand falls back to live stats over the game. Speed reports continue while stats are hidden if you have them enabled. How much keeping the overlay off the game helps depends on your PC and the game.
 
 - Windows only lets some accounts count frames. If yours is not one of them, the Overlay page has a button for it.
 - With Vulkan or OpenGL, Windows may not count any.

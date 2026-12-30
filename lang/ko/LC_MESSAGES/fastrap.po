@@ -5605,3 +5605,31 @@ msgstr "지난 CPU 테스트에서 고성능 코어를 선택함"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "지난 CPU 테스트에서 Windows 스케줄링을 유지함"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "오버레이 모드"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "높은 FPS는 기본적으로 ‘필요할 때만’을 사용합니다. 오버레이 키를 누르면 표시 직전의 측정값을 6초 동안 보여 줍니다. ‘두 번째 화면’에서는 실시간으로 볼 수 있습니다."
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "프로필에 따름"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "게임 위에 표시"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "두 번째 화면"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "필요할 때만"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "{} 키로 직전 측정값을 확인하세요."

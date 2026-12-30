@@ -601,6 +601,8 @@ impl App {
         }).collect();
         sync(&self.models.profiles, choices);
         home.set_profiles(ModelRc::from(self.models.profiles.clone()));
+        let snapshot = self.config.hud_on && self.config.follow_games && self.config.overlay_mode() == fastrap_core::hud::Mode::Snapshot;
+        home.set_stats_key(if snapshot { self.config.hud_key.as_str().into() } else { Default::default() });
         home.set_can_restore(self.config.before_profile.is_some());
         home.set_custom(active.is_none());
     }

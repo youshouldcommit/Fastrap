@@ -2116,6 +2116,30 @@ msgid "FPS, ping and where the server is, drawn over the game. Windows counts th
 msgstr ""
 
 #. Name of a setting: page "What it shows", section "What it shows"
+msgid "Overlay mode"
+msgstr ""
+
+#. Explains "Overlay mode": page "What it shows", section "What it shows"
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr ""
+
+#. Choice of "Overlay mode": page "What it shows", section "What it shows"
+msgid "Follow profile"
+msgstr ""
+
+#. Choice of "Overlay mode": page "What it shows", section "What it shows"
+msgid "Over the game"
+msgstr ""
+
+#. Choice of "Overlay mode": page "What it shows", section "What it shows"
+msgid "Second screen"
+msgstr ""
+
+#. Choice of "Overlay mode": page "What it shows", section "What it shows"
+msgid "On demand"
+msgstr ""
+
+#. Name of a setting: page "What it shows", section "What it shows"
 msgid "Allow frame counting"
 msgstr ""
 
@@ -2906,6 +2930,10 @@ msgstr ""
 
 #. In the window (home.slint)
 msgid "Only Power saving sets an FPS limit."
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Press {} for a stats snapshot."
 msgstr ""
 
 #. In the window (home.slint)

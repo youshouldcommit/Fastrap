@@ -2,7 +2,7 @@
 
 use crate::cursor::Cursor;
 use crate::fonts::{Emoji, Font};
-use crate::hud::Hud;
+use crate::hud::{Hud, Mode as HudMode};
 use crate::icons::Icons;
 use crate::loading::Loading;
 use crate::paths::write_atomic;
@@ -282,6 +282,7 @@ pub struct Config {
     pub hud: Hud,
     /// Whether the overlay is shown in games.
     pub hud_on: bool,
+    pub hud_mode: HudMode,
     /// The key that shows and hides it, such as `F8`, or empty.
     pub hud_key: String,
     /// Leaves the overlay out of screenshots and recordings.
@@ -350,6 +351,7 @@ impl Default for Config {
             look: Look::default(),
             hud: Hud::default(),
             hud_on: true,
+            hud_mode: HudMode::Profile,
             hud_key: "F8".into(),
             hud_private: false,
             remember_servers: true,
@@ -390,6 +392,16 @@ impl Default for Config {
 const DISCORD_APP: &str = "1587272997016829975";
 
 impl Config {
+    /// A manual choice wins over Home. Never hide the only way to see stats.
+    pub fn overlay_mode(&self) -> HudMode {
+        let mode = match self.hud_mode {
+            HudMode::Profile if crate::performance::selected(self).is_some_and(|p| p.id == "fast") => HudMode::Snapshot,
+            HudMode::Profile => HudMode::Game,
+            mode => mode,
+        };
+        if mode == HudMode::Snapshot && self.hud_key.is_empty() { HudMode::Game } else { mode }
+    }
+
     /// The Discord application whose name the profile shows.
     pub fn discord_app(&self) -> &str {
         match self.discord_app_id.trim() {

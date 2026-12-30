@@ -5639,3 +5639,31 @@ msgstr "Последний тест ЦП выбрал быстрые ядра"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "Последний тест ЦП оставил выбор за Windows"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "Режим оверлея"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "По умолчанию «Высокий FPS» использует режим «По запросу». Клавиша оверлея на шесть секунд показывает последние замеры. На втором экране данные обновляются постоянно."
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "Как в профиле"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "Поверх игры"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "Второй экран"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "По запросу"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "Нажмите {}, чтобы увидеть последние замеры."

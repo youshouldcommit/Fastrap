@@ -143,7 +143,13 @@ impl App {
             self.read_recent();
         }
         self.home.timer.start(slint::TimerMode::Repeated, AGAIN, || {
-            with_app(|app| if app.view == Page::Home { app.read_recent() } else { app.home.timer.stop() });
+            with_app(|app| {
+                if app.view != Page::Home {
+                    app.home.timer.stop();
+                } else if app.window.upgrade().is_some_and(|w| !w.window().is_minimized()) {
+                    app.read_recent();
+                }
+            });
         });
         if self.home.asked.is_none_or(|at| at.elapsed() > STATUS_LASTS) {
             self.home.asked = Some(Instant::now());

@@ -12,6 +12,7 @@ export global Home {
     in property <bool> activity;
     in property <image> art;
     in property <[PerformanceChoice]> profiles;
+    in property <string> stats-key;
     in property <bool> can-restore;
     in property <bool> custom;
     in property <ServerCard> last;
@@ -124,7 +125,7 @@ export component Profiles inherits Card {
             }
         }
         Text {
-            text: @tr("Only Power saving sets an FPS limit.");
+            text: Home.stats-key == "" ? @tr("Only Power saving sets an FPS limit.") : @tr("Press {} for a stats snapshot.", Home.stats-key);
             color: Theme.muted;
             font-size: Theme.s(13px);
             wrap: word-wrap;

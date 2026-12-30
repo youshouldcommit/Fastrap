@@ -5622,3 +5622,31 @@ msgstr "Son işlemci testi hızlı çekirdekleri seçti"
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"
 msgstr "Son işlemci testi seçimi Windows’a bıraktı"
+
+#. Overlay mode
+msgid "Overlay mode"
+msgstr "Gösterge modu"
+
+#. Overlay mode
+msgid "High FPS uses On demand by default. Press the overlay key for a six-second snapshot taken before the overlay appears. Second screen keeps stats live."
+msgstr "Yüksek FPS varsayılan olarak “İsteğe bağlı” modunu kullanır. Gösterge tuşu son ölçümleri altı saniye boyunca gösterir. “İkinci ekran” verileri canlı gösterir."
+
+#. Overlay mode
+msgid "Follow profile"
+msgstr "Profile göre"
+
+#. Overlay mode
+msgid "Over the game"
+msgstr "Oyunun üstünde"
+
+#. Overlay mode
+msgid "Second screen"
+msgstr "İkinci ekran"
+
+#. Overlay mode
+msgid "On demand"
+msgstr "İsteğe bağlı"
+
+#. Overlay mode
+msgid "Press {} for a stats snapshot."
+msgstr "Son ölçümleri görmek için {} tuşuna basın."
