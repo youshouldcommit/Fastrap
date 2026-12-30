@@ -10,7 +10,7 @@ mod pictures;
 mod speech;
 mod window;
 
-use fastrap_core::{Result, config::Config, lang, link::Link, log, paths::Paths, update};
+use fastrap_core::{Result, config::Config, lang, link::Link, log, paths::Paths};
 use std::process::ExitCode;
 
 mod ui {
@@ -73,7 +73,6 @@ fn main() -> ExitCode {
     log::init(paths.log());
     lang::set(&Config::load(&paths.config()).unwrap_or_default().language);
     let done = run(paths, mode(&args));
-    update::settle();
     match done {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

@@ -85,6 +85,52 @@ component BandView inherits HorizontalLayout {
     }
 }
 
+component ReleaseNotice inherits Rectangle {
+    in property <string> version;
+    property <bool> compact: self.width < Theme.s(390px);
+    height: Theme.s(self.compact ? 48px : 56px);
+    background: Theme.box;
+    border-radius: Theme.round(14px, 22px);
+    border-width: 1px;
+    border-color: Theme.control;
+    HorizontalLayout {
+        padding-left: Theme.s(root.compact ? 12px : 16px);
+        padding-right: Theme.s(10px);
+        spacing: Theme.s(root.compact ? 6px : 10px);
+        if root.width > Theme.s(475px): VerticalLayout {
+            alignment: center;
+            Icon { name: "launch"; tint: Theme.text; size: Theme.s(21px); }
+        }
+        Label {
+            text: @tr("Fastrap {} is available", root.version);
+            accessible-role: text;
+            font-size: Theme.s(root.compact ? 13px : 14px);
+            font-weight: 650;
+            min-width: 0px;
+            horizontal-stretch: 1;
+            wrap: word-wrap;
+            overflow: elide;
+        }
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: root.compact ? "GitHub" : @tr("View on GitHub");
+                name: @tr("View on GitHub");
+                primary: true;
+                clicked => { Ui.act("view-release", "", ""); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            IconButton {
+                icon: "close";
+                name: @tr("Dismiss this version");
+                clicked => { Ui.act("dismiss-release", "", ""); }
+            }
+        }
+    }
+}
+
 export component SettingsWindow inherits Window {
     in property <image> app-icon;
     in property <image> logo;
@@ -134,6 +180,7 @@ export component SettingsWindow inherits Window {
     in property <string> search-note;
     in property <string> toast;
     in property <string> toast-action;
+    in property <string> available-version;
     in property <Dialog> dialog;
     in property <[string]> dialog-lines;
     in property <float> progress;
@@ -381,6 +428,10 @@ export component SettingsWindow inherits Window {
                 height: self.preferred-height;
                 alignment: start;
                 spacing: Theme.gap;
+                if root.available-version != "" && !root.welcome: ReleaseNotice {
+                    width: flick.width;
+                    version: root.available-version;
+                }
                 if root.home: HomeView { room: flick.width; inline-profiles: !root.side-profiles; }
                 for band in root.bands: BandView {
                     band: band;
@@ -508,9 +559,9 @@ export component SettingsWindow inherits Window {
                 if root.toast-action != "": VerticalLayout {
                     alignment: center;
                     Link {
-                        text: root.toast-action == "Restart" ? @tr("Restart") : root.toast-action == "Redo" ? @tr("Redo") : @tr("Undo");
+                        text: root.toast-action == "Redo" ? @tr("Redo") : @tr("Undo");
                         tint: Theme.text;
-                        clicked => { Ui.act(root.toast-action == "Restart" ? "restart" : root.toast-action == "Redo" ? "redo" : "undo", "", ""); }
+                        clicked => { Ui.act(root.toast-action == "Redo" ? "redo" : "undo", "", ""); }
                     }
                 }
                 VerticalLayout {

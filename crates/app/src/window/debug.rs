@@ -247,7 +247,7 @@ fn play(window: &ui::SettingsWindow, step: &str) {
                 send(WindowEvent::KeyReleased { text: Key::Control.into() });
             }
         }
-        "updated" => with_app(|app| app.toast(format!("Fastrap {rest} is installed"), "Restart")),
+        "updated" => with_app(|app| app.offer_release(fastrap_core::update::Release::from_tag(rest.into()), super::releases::Check::Manual)),
         "trouble" => with_app(|app| app.trouble(rest)),
         "act" => {
             let mut parts = rest.split('|');

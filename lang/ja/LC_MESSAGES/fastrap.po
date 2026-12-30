@@ -2666,16 +2666,16 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "Fastrapのウィンドウ、起動画面、オーバーレイの言語です。Roblox自体の言語はRobloxで設定します。"
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "Fastrapを最新に保つ"
+msgid "Fastrap update notices"
+msgstr "Fastrap の更新通知"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "FastrapかRobloxを開いている間に、新しいFastrapをインストールします。次回の起動から使われます。"
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "このウィンドウが開いている間、GitHub で新しいバージョンを確認します。ダウンロードとインストールは好きなときに行えます。"
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
-msgstr "新しいFastrapを確認"
+msgid "Check for Fastrap updates"
+msgstr "Fastrap の更新を確認"
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "About Fastrap"
@@ -3060,8 +3060,16 @@ msgid "Search every setting"
 msgstr "すべての設定を検索"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "再起動"
+msgid "Fastrap {} is available"
+msgstr "Fastrap {} が利用できます"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "GitHub で見る"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "このバージョンを非表示にする"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3631,10 +3639,6 @@ msgid "The font file is gone"
 msgstr "フォントファイルが見つかりません"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "Fastrap {}をインストールしました"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "{t}を変更しました"
 
@@ -4052,8 +4056,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "最新のFastrap {}を使用しています。"
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "Fastrap {}をインストールしました。次回の起動から使われます。"
+msgid "Could not open the browser"
+msgstr "ブラウザーを開けませんでした"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4526,8 +4530,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "参加したときに、Fastrapがサーバーの場所を知らせます。"
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "Fastrapは自動でアップデートされません。"
+msgid "Fastrap update notices are off."
+msgstr "Fastrap の更新通知はオフです。"
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4638,32 +4642,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "Fastrapに関するGitHubの応答を読み取れませんでした"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "新しいFastrapをダウンロードできませんでした"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "ダウンロードしたファイルが壊れていたため、何も変更していません"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "ファイルが大きすぎて確認できません"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "Windowsがファイルを確認できませんでした"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "FastrapはRobloxのファイルを処理中のため、あとでアップデートします"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "Fastrapのプログラムファイルが見つからないため、アップデートされませんでした"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "新しいFastrapに置き換えられませんでした"
+msgid "Could not read Fastrap's version"
+msgstr "Fastrap のバージョンを読み取れませんでした"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

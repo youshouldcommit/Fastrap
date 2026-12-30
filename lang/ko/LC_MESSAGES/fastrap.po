@@ -2666,16 +2666,16 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "Fastrap의 창, 시작 화면, 오버레이에 쓰는 언어예요. Roblox의 언어는 Roblox에서 바꾸세요."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "Fastrap을 최신으로 유지"
+msgid "Fastrap update notices"
+msgstr "Fastrap 업데이트 알림"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "Fastrap이나 Roblox가 열려 있는 동안 새 Fastrap을 설치해요. 다음에 시작할 때부터 사용돼요."
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "이 창이 열려 있는 동안 GitHub에서 새 버전을 확인합니다. 다운로드와 설치 시점은 직접 선택할 수 있습니다."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
-msgstr "새 Fastrap 확인"
+msgid "Check for Fastrap updates"
+msgstr "Fastrap 업데이트 확인"
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "About Fastrap"
@@ -3060,8 +3060,16 @@ msgid "Search every setting"
 msgstr "모든 설정 검색"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "다시 시작"
+msgid "Fastrap {} is available"
+msgstr "Fastrap {} 버전이 출시되었습니다"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "GitHub에서 보기"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "이 버전 숨기기"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3631,10 +3639,6 @@ msgid "The font file is gone"
 msgstr "글꼴 파일이 없어졌어요"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "Fastrap {}이 설치되었어요"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "{t} 변경됨"
 
@@ -4052,8 +4056,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "최신 Fastrap({})을 사용하고 있어요."
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "Fastrap {}이 설치되었어요. 다음에 시작할 때부터 사용돼요."
+msgid "Could not open the browser"
+msgstr "브라우저를 열 수 없습니다"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4526,8 +4530,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "게임에 들어가면 Fastrap이 서버 위치를 알려 줘요."
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "Fastrap이 스스로 업데이트하지 않아요."
+msgid "Fastrap update notices are off."
+msgstr "Fastrap 업데이트 알림이 꺼져 있습니다."
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4638,32 +4642,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "Fastrap에 대한 GitHub의 응답을 읽지 못했어요"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "새 Fastrap을 다운로드하지 못했어요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "다운로드한 파일이 손상되어 아무것도 바꾸지 않았어요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "파일이 너무 커서 확인할 수 없어요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "Windows가 파일을 확인하지 못했어요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "Fastrap이 Roblox 파일을 처리하는 중이라 나중에 업데이트해요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "Fastrap 프로그램 파일이 없어서 업데이트하지 않았어요"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "새 Fastrap으로 바꾸지 못했어요"
+msgid "Could not read Fastrap's version"
+msgstr "Fastrap 버전을 읽을 수 없습니다"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

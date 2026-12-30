@@ -3,6 +3,7 @@
 
 use super::app::{App, later, post};
 use super::model;
+use super::releases::Check;
 use super::{color, format, platform, rows, tables};
 use crate::ui;
 use fastrap_core::config::{Config, Look};
@@ -16,7 +17,7 @@ use fastrap_core::screen::Screen;
 use fastrap_core::settings::{self, Action, ITEMS, Item, Kind, Page};
 use fastrap_core::share::{self, Shared};
 use fastrap_core::system::{self, Folder};
-use fastrap_core::{cleaner, deploy, history, mods, recent, update, web};
+use fastrap_core::{cleaner, deploy, history, mods, recent, web};
 use slint::{CloseRequestResponse, ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -278,10 +279,8 @@ impl App {
             "undo" => self.undo(false),
             "redo" => self.undo(true),
             "toast" => self.hide_toast(),
-            "restart" => {
-                self.restart = true;
-                let _ = slint::quit_event_loop();
-            }
+            "view-release" => self.view_release(),
+            "dismiss-release" => self.dismiss_release(),
             "start" => self.start(),
             "dialog" => self.answer(id, arg),
             "welcome" => self.welcome(id, arg),
@@ -486,10 +485,7 @@ impl App {
                 self.ask(Pending::ModSource, dialog, Vec::new());
             }
             Action::CheckRobloxUpdate => self.check_version(id),
-            Action::CheckFastrapUpdate => {
-                self.note(id, "Asking GitHub for a newer Fastrap.", false);
-                self.update_fastrap(true);
-            }
+            Action::CheckFastrapUpdate => self.check_fastrap(Check::Manual),
             Action::ReinstallRoblox => {
                 let body = "Every file of Roblox is downloaded again. Your settings and mod packs stay.";
                 self.ask(Pending::Reinstall, question("Reinstall Roblox?", body, "Reinstall Roblox"), Vec::new());
@@ -656,30 +652,6 @@ impl App {
         );
     }
 
-    /// Gets a new Fastrap. Only somebody who asked hears that there is none.
-    pub fn update_fastrap(&mut self, asked: bool) {
-        const ID: &str = "fastrap.check";
-        if self.read_only {
-            return;
-        }
-        let paths = self.paths.clone();
-        later(
-            move || update::run(&paths, asked),
-            move |app, done| match done {
-                Ok(Some(version)) => {
-                    if asked {
-                        app.note(ID, format!("Fastrap {version} is installed. It is used from the next start."), false);
-                    }
-                    app.toast(format!("Fastrap {version} is installed"), "Restart");
-                }
-                Ok(None) if asked => app.note(ID, format!("You have the newest Fastrap, {}.", update::VERSION), false),
-                Ok(None) => {}
-                Err(e) if asked => app.note(ID, e.0, true),
-                Err(e) => fastrap_core::log::line(e),
-            },
-        );
-    }
-
     fn reinstall(&mut self) {
         const ID: &str = "version.reinstall";
         if system::roblox_open() {
@@ -796,8 +768,8 @@ impl App {
                 }
             });
         }
-        if self.config.update_fastrap {
-            self.update_fastrap(false);
+        if self.config.notify_fastrap {
+            self.check_fastrap(Check::Automatic);
         }
     }
 

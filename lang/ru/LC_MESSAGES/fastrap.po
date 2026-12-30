@@ -2666,15 +2666,15 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "Окно, экран запуска и оверлей Fastrap. Язык самого Roblox меняется в Roblox."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "Обновлять Fastrap"
+msgid "Fastrap update notices"
+msgstr "Уведомления об обновлениях Fastrap"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "Устанавливает новый Fastrap, пока открыт Fastrap или Roblox. Он заработает со следующего запуска."
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "Пока это окно открыто, Fastrap проверяет наличие новых версий на GitHub. Вы сами решаете, когда их скачать и установить."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
+msgid "Check for Fastrap updates"
 msgstr "Проверить обновления Fastrap"
 
 #. Name of a setting: page "General", section "Language and updates"
@@ -3064,8 +3064,16 @@ msgid "Search every setting"
 msgstr "Поиск по настройкам"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "Перезапустить"
+msgid "Fastrap {} is available"
+msgstr "Доступна версия Fastrap {}"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "Открыть на GitHub"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "Пропустить эту версию"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3637,10 +3645,6 @@ msgid "The font file is gone"
 msgstr "Файла шрифта больше нет"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "Fastrap {} установлен"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "Изменено: {t}"
 
@@ -4068,8 +4072,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "У вас самая новая версия Fastrap, {}."
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "Fastrap {} установлен. Он заработает со следующего запуска."
+msgid "Could not open the browser"
+msgstr "Не удалось открыть браузер"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4562,8 +4566,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "Fastrap сообщит, где сервер, когда вы на него зайдёте."
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "Fastrap не будет обновляться сам."
+msgid "Fastrap update notices are off."
+msgstr "Уведомления об обновлениях Fastrap отключены."
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4674,32 +4678,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "Не удалось прочитать ответ GitHub о Fastrap"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "Не удалось скачать новый Fastrap"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "Скачанный файл повреждён, поэтому ничего не изменилось"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "Файл слишком большой для проверки"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "Windows не удалось проверить файл"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "Fastrap занят файлами Roblox, поэтому обновится позже"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "Файл программы Fastrap пропал, поэтому обновления не было"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "Не удалось заменить Fastrap новой версией"
+msgid "Could not read Fastrap's version"
+msgstr "Не удалось определить версию Fastrap"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

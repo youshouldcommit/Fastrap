@@ -25,11 +25,17 @@ Fastrap never reads your login or cookies. It puts nothing into Roblox and never
 
 ## Get it
 
-**[Download Fastrap.exe](https://github.com/youshouldcommit/Fastrap/releases/latest/download/Fastrap.exe)** for 64-bit Windows 10 or 11, and open it. It isn't signed yet, so Windows may say it doesn't know the publisher.
+See the [GitHub releases](https://github.com/youshouldcommit/Fastrap/releases) for Windows 10 or 11 (64-bit). Fastrap is unsigned. If Windows Security quarantines a file, leave it in quarantine.
 
-On the first start it can bring your settings over from Fishstrap or Bloxstrap. After that it keeps itself up to date.
+On the first start, you can bring your settings over from Fishstrap or Bloxstrap.
 
-To build it yourself, install [Rust](https://rustup.rs) and run `powershell -File tools\release.ps1`.
+### Fastrap updates
+
+Starting with 1.3.1, Fastrap checks for new stable versions while the settings window is open. Choose **View on GitHub** to read the release notes and decide whether to download the update yourself. Fastrap never downloads or installs its own updates.
+
+Dismiss the notice to skip that version. Under **General**, you can turn off **Fastrap update notices** or use **Check for Fastrap updates** at any time, even for a version you dismissed. Roblox updates have their own settings.
+
+To build it yourself, install [Rust](https://rustup.rs) and run `powershell -File tools\release.ps1`. Keep the version in the Windows download's filename when publishing. Older launchers automatically install release assets named exactly `Fastrap.exe`.
 
 <details>
 <summary>How to compare profiles</summary>

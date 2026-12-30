@@ -2679,15 +2679,15 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr ""
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
+msgid "Fastrap update notices"
 msgstr ""
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
 msgstr ""
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
+msgid "Check for Fastrap updates"
 msgstr ""
 
 #. Name of a setting: page "General", section "Language and updates"
@@ -3085,15 +3085,23 @@ msgid "Choose {}"
 msgstr ""
 
 #. In the window (settings.slint)
+msgid "Fastrap {} is available"
+msgstr ""
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr ""
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr ""
+
+#. In the window (settings.slint)
 msgid "Pages"
 msgstr ""
 
 #. In the window (settings.slint)
 msgid "Search every setting"
-msgstr ""
-
-#. In the window (settings.slint)
-msgid "Restart"
 msgstr ""
 
 #. In the window (settings.slint)
@@ -3670,10 +3678,6 @@ msgid "The font file is gone"
 msgstr ""
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr ""
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr ""
 
@@ -4096,7 +4100,7 @@ msgid "You have the newest Fastrap, {}."
 msgstr ""
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
+msgid "Could not open the browser"
 msgstr ""
 
 #. After a button was pressed, below it
@@ -4580,7 +4584,7 @@ msgid "Fastrap will say where the server is when you join."
 msgstr ""
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
+msgid "Fastrap update notices are off."
 msgstr ""
 
 #. What came over from Fishstrap or another launcher
@@ -4692,31 +4696,7 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr ""
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr ""
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
+msgid "Could not read Fastrap's version"
 msgstr ""
 
 #. Something went wrong. A colon and the reason may follow

@@ -2666,16 +2666,16 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "Fastrap 的窗口、启动画面和悬浮窗的语言。Roblox 自己的语言要在 Roblox 里设置。"
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "让 Fastrap 保持最新"
+msgid "Fastrap update notices"
+msgstr "Fastrap 更新提醒"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "在 Fastrap 或 Roblox 打开期间安装新版 Fastrap。下次启动时开始使用。"
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "此窗口打开时，Fastrap 会在 GitHub 上检查新版本。你可以自行决定何时下载和安装。"
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
-msgstr "检查新版 Fastrap"
+msgid "Check for Fastrap updates"
+msgstr "检查 Fastrap 更新"
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "About Fastrap"
@@ -3060,8 +3060,16 @@ msgid "Search every setting"
 msgstr "搜索所有设置"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "重新启动"
+msgid "Fastrap {} is available"
+msgstr "Fastrap {} 已发布"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "在 GitHub 上查看"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "跳过此版本"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3631,10 +3639,6 @@ msgid "The font file is gone"
 msgstr "字体文件不见了"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "Fastrap {} 已安装"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "已更改：{t}"
 
@@ -4052,8 +4056,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "你使用的已是最新的 Fastrap {}。"
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "Fastrap {} 已安装。下次启动时开始使用。"
+msgid "Could not open the browser"
+msgstr "无法打开浏览器"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4526,8 +4530,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "你加入时，Fastrap 会提示服务器在哪里。"
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "Fastrap 不会自动更新自己。"
+msgid "Fastrap update notices are off."
+msgstr "Fastrap 更新提醒已关闭。"
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4638,32 +4642,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "无法读取 GitHub 关于 Fastrap 的回复"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "无法下载新版 Fastrap"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "下载的文件已损坏，因此未做任何更改"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "文件太大，无法检查"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "Windows 无法检查该文件"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "Fastrap 正在处理 Roblox 的文件，稍后再更新"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "Fastrap 的程序文件不见了，因此没有更新"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "无法换上新版 Fastrap"
+msgid "Could not read Fastrap's version"
+msgstr "无法读取 Fastrap 版本"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

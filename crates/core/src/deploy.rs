@@ -48,6 +48,10 @@ pub struct State {
     pub handlers: BTreeMap<String, String>,
     /// When Fastrap last asked for a newer version of itself, in milliseconds since 1970.
     pub fastrap_checked: u64,
+    /// A release tag, never a download URL or a program.
+    pub fastrap_release: String,
+    /// The version whose notice was dismissed.
+    pub fastrap_dismissed: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

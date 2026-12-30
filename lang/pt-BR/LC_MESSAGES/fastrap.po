@@ -2666,16 +2666,16 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "O da janela, da tela de carregamento e do overlay do Fastrap. O idioma do Roblox é definido no Roblox."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "Manter o Fastrap atualizado"
+msgid "Fastrap update notices"
+msgstr "Avisos de atualização do Fastrap"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "Instala um Fastrap novo enquanto o Fastrap ou o Roblox está aberto. Ele é usado a partir do próximo início."
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "Enquanto esta janela estiver aberta, o Fastrap procura novas versões no GitHub. Você escolhe quando baixar e instalar."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
-msgstr "Procurar um Fastrap novo"
+msgid "Check for Fastrap updates"
+msgstr "Verificar atualizações do Fastrap"
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "About Fastrap"
@@ -3062,8 +3062,16 @@ msgid "Search every setting"
 msgstr "Buscar em todas as configurações"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "Reiniciar"
+msgid "Fastrap {} is available"
+msgstr "Fastrap {} já está disponível"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "Ver no GitHub"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "Ignorar esta versão"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3634,10 +3642,6 @@ msgid "The font file is gone"
 msgstr "O arquivo da fonte sumiu"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "O Fastrap {} está instalado"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "Alterado: {t}"
 
@@ -4060,8 +4064,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "Você tem o Fastrap mais novo, {}."
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "O Fastrap {} está instalado. Ele é usado a partir do próximo início."
+msgid "Could not open the browser"
+msgstr "Não foi possível abrir o navegador"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4544,8 +4548,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "O Fastrap vai dizer onde fica o servidor quando você entrar."
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "O Fastrap não vai se atualizar sozinho."
+msgid "Fastrap update notices are off."
+msgstr "Os avisos de atualização do Fastrap estão desativados."
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4656,32 +4660,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "Não foi possível ler a resposta do GitHub sobre o Fastrap"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "Não foi possível baixar o Fastrap novo"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "O download estava danificado, então nada foi alterado"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "O arquivo é grande demais para ser verificado"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "O Windows não conseguiu verificar o arquivo"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "O Fastrap está ocupado com os arquivos do Roblox, então vai se atualizar mais tarde"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "O arquivo de programa do Fastrap sumiu, então ele não foi atualizado"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "Não foi possível colocar o Fastrap novo no lugar"
+msgid "Could not read Fastrap's version"
+msgstr "Não foi possível ler a versão do Fastrap"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

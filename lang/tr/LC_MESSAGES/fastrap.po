@@ -2666,16 +2666,16 @@ msgid "Fastrap's window, launch screen and overlay. Roblox's own language is set
 msgstr "Fastrap'in penceresi, açılış ekranı ve göstergesi. Roblox'un kendi dili Roblox'ta ayarlanır."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Keep Fastrap up to date"
-msgstr "Fastrap'i güncel tut"
+msgid "Fastrap update notices"
+msgstr "Fastrap güncelleme bildirimleri"
 
-#. Explains "Keep Fastrap up to date": page "General", section "Language and updates"
-msgid "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start."
-msgstr "Fastrap ya da Roblox açıkken yeni Fastrap sürümünü kurar. Bir sonraki başlatmadan itibaren kullanılır."
+#. Explains "Fastrap update notices": page "General", section "Language and updates"
+msgid "Check GitHub for new versions while this window is open. You choose when to download and install them."
+msgstr "Bu pencere açıkken Fastrap, GitHub’da yeni sürümleri kontrol eder. Ne zaman indirip yükleyeceğine sen karar verirsin."
 
 #. Name of a setting: page "General", section "Language and updates"
-msgid "Check for a new Fastrap"
-msgstr "Yeni Fastrap var mı bak"
+msgid "Check for Fastrap updates"
+msgstr "Fastrap güncellemelerini denetle"
 
 #. Name of a setting: page "General", section "Language and updates"
 msgid "About Fastrap"
@@ -3062,8 +3062,16 @@ msgid "Search every setting"
 msgstr "Bütün ayarlarda ara"
 
 #. In the window (settings.slint)
-msgid "Restart"
-msgstr "Yeniden başlat"
+msgid "Fastrap {} is available"
+msgstr "Fastrap {} çıktı"
+
+#. In the window (settings.slint)
+msgid "View on GitHub"
+msgstr "GitHub’da görüntüle"
+
+#. In the window (settings.slint)
+msgid "Dismiss this version"
+msgstr "Bu sürümü atla"
 
 #. In the window (settings.slint)
 msgid "Redo"
@@ -3634,10 +3642,6 @@ msgid "The font file is gone"
 msgstr "Yazı tipi dosyası artık yok"
 
 #. A short message at the bottom of the window. {t} is the name of a setting
-msgid "Fastrap {} is installed"
-msgstr "Fastrap {} kuruldu"
-
-#. A short message at the bottom of the window. {t} is the name of a setting
 msgid "{t} changed"
 msgstr "Değişti: {t}"
 
@@ -4060,8 +4064,8 @@ msgid "You have the newest Fastrap, {}."
 msgstr "En yeni Fastrap sende, {}."
 
 #. After a button was pressed, below it
-msgid "Fastrap {} is installed. It is used from the next start."
-msgstr "Fastrap {} kuruldu. Bir sonraki başlatmadan itibaren kullanılır."
+msgid "Could not open the browser"
+msgstr "Tarayıcı açılamadı"
 
 #. After a button was pressed, below it
 msgid "Version {} is out. You have {}; the next start updates it."
@@ -4544,8 +4548,8 @@ msgid "Fastrap will say where the server is when you join."
 msgstr "Oyuna girince Fastrap sunucunun yerini söyleyecek."
 
 #. What came over from Fishstrap or another launcher
-msgid "Fastrap will not update itself."
-msgstr "Fastrap kendini güncellemeyecek."
+msgid "Fastrap update notices are off."
+msgstr "Fastrap güncelleme bildirimleri kapalı."
 
 #. What came over from Fishstrap or another launcher
 msgid "Showing Roblox on Discord is off."
@@ -4656,32 +4660,8 @@ msgid "GitHub's answer about Fastrap could not be read"
 msgstr "GitHub'ın Fastrap hakkındaki yanıtı okunamadı"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be downloaded"
-msgstr "Yeni Fastrap indirilemedi"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The download was damaged, so nothing was changed"
-msgstr "İndirilen dosya hasarlıydı, bu yüzden hiçbir şey değiştirilmedi"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The file is too large to check"
-msgstr "Dosya denetlenemeyecek kadar büyük"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Windows could not check the file"
-msgstr "Windows dosyayı denetleyemedi"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap is busy with Roblox's files, so it updates later"
-msgstr "Fastrap şu anda Roblox dosyalarıyla meşgul, bu yüzden daha sonra güncellenecek"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "Fastrap's program file is gone, so it was not updated"
-msgstr "Fastrap'in program dosyası yok, bu yüzden güncellenmedi"
-
-#. Something went wrong. A colon and the reason may follow
-msgid "The new Fastrap could not be put in place"
-msgstr "Yeni Fastrap yerine konulamadı"
+msgid "Could not read Fastrap's version"
+msgstr "Fastrap sürümü okunamadı"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "The window could not be opened"

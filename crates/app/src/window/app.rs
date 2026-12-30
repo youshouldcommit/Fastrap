@@ -7,6 +7,7 @@ use super::home::Home;
 use super::model::{self, Card, Entry};
 use super::preview::{self, Job, Pictures};
 use super::played::Played;
+use super::releases::Notices;
 use crate::miniature::{Files, Parts};
 use super::servers::Servers;
 use super::speeds::Speeds;
@@ -156,8 +157,7 @@ pub struct App {
     pub pending: Option<Pending>,
     /// Opened only to ask about uninstalling.
     pub quit_after_dialog: bool,
-    /// Opens the new Fastrap once this one has ended.
-    pub restart: bool,
+    pub notices: Notices,
     /// A file dialog is open.
     pub picking: bool,
     dirty: bool,
@@ -274,7 +274,7 @@ impl App {
             installed_fonts: Vec::new(),
             pending: None,
             quit_after_dialog: false,
-            restart: false,
+            notices: Notices::default(),
             picking: false,
             dirty: false,
             save_timer: slint::Timer::default(),
@@ -398,11 +398,7 @@ impl App {
         let Some(window) = self.window.upgrade() else { return };
         window.set_toast(tr(&text).into());
         window.set_toast_action(action.into());
-        // An update is worth more than a glance, so that one stays until it is answered.
-        match action {
-            "Restart" => self.toast_timer.stop(),
-            _ => self.toast_timer.start(slint::TimerMode::SingleShot, TOAST_FOR, || with_app(|a| a.hide_toast())),
-        }
+        self.toast_timer.start(slint::TimerMode::SingleShot, TOAST_FOR, || with_app(|a| a.hide_toast()));
     }
 
     pub fn hide_toast(&mut self) {
@@ -515,6 +511,7 @@ impl App {
         let Some(window) = self.window.upgrade() else { return };
         self.speak();
         self.theme(&window);
+        window.set_available_version(self.notices.version(self.config.notify_fastrap).into());
         let (inner, preview_h) = self.layout(&window);
         let cards = self.cards();
         let view_key = format!("{:?} {}", self.view, self.query);

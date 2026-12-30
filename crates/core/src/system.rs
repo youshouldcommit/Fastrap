@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::ffi::{OsStr, OsString, c_void};
 use std::fs;
-use std::io::{ErrorKind, Write};
+use std::io::ErrorKind;
 use std::os::windows::ffi::{OsStrExt, OsStringExt};
 use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
@@ -233,51 +233,9 @@ fn same_file(a: &Path, b: &Path) -> bool {
 /// Copies beside the program first, so a copy that fails leaves the installed one alone.
 fn put_program(source: &Path, exe: &Path) -> std::io::Result<()> {
     let new = exe.with_extension("exe.new");
-    fs::copy(source, &new).inspect_err(|_| {
+    fs::copy(source, &new).and_then(|_| fs::rename(&new, exe)).inspect_err(|_| {
         let _ = fs::remove_file(&new);
-    })?;
-    swap_program(&new, exe)
-}
-
-fn swap_program(new: &Path, exe: &Path) -> std::io::Result<()> {
-    if fs::rename(new, exe).is_ok() {
-        return Ok(());
-    }
-    // A running program cannot be overwritten, but it can be moved out of the way.
-    let old = exe.with_extension("exe.old");
-    let _ = fs::remove_file(&old);
-    fs::rename(exe, &old)?;
-    fs::rename(new, exe).inspect_err(|_| {
-        let _ = fs::rename(&old, exe);
     })
-}
-
-/// Puts another version of Fastrap in place of `exe`, which may be running.
-pub fn replace_program(paths: &Paths, exe: &Path, bytes: &[u8], version: &str) -> Result<()> {
-    replace_at(paths, exe, bytes, version, UNINSTALL)
-}
-
-fn replace_at(paths: &Paths, exe: &Path, bytes: &[u8], version: &str, entry: &str) -> Result<()> {
-    // Uninstalling may have been quicker.
-    if !exe.is_file() {
-        return Err("Fastrap's program file is gone, so it was not updated".into());
-    }
-    let new = exe.with_extension("exe.new");
-    let write = || {
-        let mut file = fs::File::create(&new)?;
-        file.write_all(bytes)?;
-        file.sync_all()?;
-        drop(file);
-        swap_program(&new, exe)
-    };
-    write().inspect_err(|_| drop(fs::remove_file(&new))).context("The new Fastrap could not be put in place")?;
-    if same_file(exe, &paths.exe())
-        && let Ok(key) = CURRENT_USER.options().read().write().open(entry)
-    {
-        // Only what Windows' list of apps says, so not worth failing for.
-        let _ = key.set_string("DisplayVersion", version);
-    }
-    Ok(())
 }
 
 fn install_at(paths: &Paths, source: &Path, shortcut: &Path, entry: &str) -> Result<()> {
@@ -1306,11 +1264,19 @@ fn openable(target: &str) -> Option<String> {
 
 /// Opens a web page or folder.
 pub fn open(target: &str) {
-    let Some(target) = openable(target) else { return };
+    if !try_open(target) {
+        crate::log::line("Windows could not open the page or folder");
+    }
+}
+
+/// Whether Windows accepted the request to open the page or folder.
+pub fn try_open(target: &str) -> bool {
+    let Some(target) = openable(target) else { return false };
     let _com = Com::new();
     let (verb, target) = (wide("open"), wide(target));
     // SAFETY: NUL terminated strings that outlive the call.
-    unsafe { ShellExecuteW(null_mut(), verb.as_ptr(), target.as_ptr(), null(), null(), SW_SHOWNORMAL) };
+    let status = unsafe { ShellExecuteW(null_mut(), verb.as_ptr(), target.as_ptr(), null(), null(), SW_SHOWNORMAL) };
+    status as isize > 32
 }
 
 #[cfg(test)]
@@ -1423,42 +1389,6 @@ mod tests {
         fs::write(&source, "new").unwrap();
         put_program(&source, &exe).unwrap();
         assert_eq!(fs::read(&exe).unwrap(), b"new");
-    }
-
-    #[test]
-    #[ignore = "started by the test below"]
-    fn stays_open() {
-        std::thread::sleep(Duration::from_secs(60));
-    }
-
-    #[test]
-    fn an_update_replaces_a_running_program() {
-        let root = TestKey::new();
-        let dir = tempfile::tempdir().unwrap();
-        let paths = Paths::at(dir.path());
-        let exe = paths.exe();
-        fs::create_dir_all(&paths.root).unwrap();
-        fs::copy(std::env::current_exe().unwrap(), &exe).unwrap();
-        let mut running = Command::new(&exe).args(["--ignored", "--exact", "system::tests::stays_open"]).creation_flags(CREATE_NO_WINDOW_FLAG).stdout(std::process::Stdio::null()).spawn().unwrap();
-
-        // Without an entry in Windows' list of apps, none is made.
-        replace_at(&paths, &exe, b"second", "1.2.0", &root.0).unwrap();
-        assert!(CURRENT_USER.open(&root.0).is_err());
-        CURRENT_USER.create(&root.0).unwrap().set_string("DisplayVersion", "1.1.0").unwrap();
-        replace_at(&paths, &exe, b"third", "1.3.0", &root.0).unwrap();
-        assert_eq!(fs::read(&exe).unwrap(), b"third");
-        assert_eq!(CURRENT_USER.open(&root.0).unwrap().get_string("DisplayVersion").unwrap(), "1.3.0");
-        assert!(running.try_wait().unwrap().is_none(), "what was running carries on");
-        running.kill().unwrap();
-        running.wait().unwrap();
-
-        // A copy elsewhere is not the one Windows lists, and a missing one is not brought back.
-        let other = dir.path().join("other.exe");
-        fs::write(&other, "old").unwrap();
-        replace_at(&paths, &other, b"new", "1.4.0", &root.0).unwrap();
-        assert_eq!(CURRENT_USER.open(&root.0).unwrap().get_string("DisplayVersion").unwrap(), "1.3.0");
-        fs::remove_file(&other).unwrap();
-        assert!(replace_at(&paths, &other, b"new", "1.4.0", &root.0).is_err() && !other.exists());
     }
 
     #[test]

@@ -12,6 +12,7 @@ mod model;
 mod platform;
 mod played;
 mod preview;
+mod releases;
 mod rows;
 mod servers;
 mod speeds;
@@ -24,7 +25,7 @@ use fastrap_core::config::{Config, load_json};
 use fastrap_core::flags::Allowlist;
 use fastrap_core::paths::Paths;
 use fastrap_core::lang::tr;
-use fastrap_core::{Context as _, Result, import, recent::Recent, settings, system, update, web};
+use fastrap_core::{Context as _, Result, import, recent::Recent, settings, system, web};
 use slint::{ComponentHandle, Image, Rgba8Pixel, SharedPixelBuffer};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -155,7 +156,6 @@ fn start_background(app: &mut App) {
         // Late enough not to slow down the window, or a quick change of one setting.
         slint::Timer::single_shot(Duration::from_secs(5), || {
             with_app(|app| {
-                update::tidy();
                 app.look_for_updates();
                 app.update_timer.start(slint::TimerMode::Repeated, LOOK_AGAIN, || with_app(|app| app.look_for_updates()));
             });
@@ -186,7 +186,7 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
         Purpose::Settings(at) => at.as_deref().filter(|id| settings::find(id).is_some()),
         Purpose::Uninstall => None,
     };
-    let only = match &purpose {
+    let _only = match &purpose {
         Purpose::Settings(_) if !capturing => match platform::only_window(&paths, at) {
             Some(only) => Some(only),
             None => return Ok(()),
@@ -261,7 +261,9 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
     first.start(slint::TimerMode::SingleShot, Duration::from_millis(1), move || {
         with_app(|app| {
             app.redraw_all();
-            start_background(app);
+            if !uninstalling {
+                start_background(app);
+            }
             if let Some(problem) = &unreadable {
                 app.quit_after_dialog = uninstalling;
                 app.tell("Your settings could not be read", &format!("{problem}. Nothing is changed or saved until Fastrap can read them."));
@@ -284,11 +286,6 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
     slint::run_event_loop().context("The window stopped unexpectedly")?;
     app.borrow_mut().save_now();
     app::set_current(None);
-    if app.borrow().restart {
-        // The new one would only wake this window while its name is still held.
-        drop(only);
-        actions::start_self(&[]).map_err(fastrap_core::Error)?;
-    }
     Ok(())
 }
 

@@ -20,7 +20,7 @@ use fastrap_core::recent::{self, Recent, Visit};
 use fastrap_core::session::{self, Session};
 use fastrap_core::system::{self, Only};
 use fastrap_core::speed::{self, Speed};
-use fastrap_core::{Result, cleaner, deploy, history, link::Link, log, update};
+use fastrap_core::{Result, cleaner, deploy, history, link::Link, log};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -57,8 +57,6 @@ const TELEPORT: Duration = Duration::from_secs(60);
 /// Start-up and web requests touch far more memory than waiting does, so it is given back
 /// this long afterwards.
 const SETTLE: Duration = Duration::from_secs(10);
-/// Roblox has finished starting by then, so looking for a new Fastrap does not slow it down.
-const UPDATE_WAIT: Duration = Duration::from_secs(60);
 /// This long after leaving a game the player is in Roblox's menus and not on the way to
 /// another server.
 const MENU_WAIT: Duration = Duration::from_secs(10);
@@ -231,8 +229,8 @@ struct Companion {
     saved: Option<SystemTime>,
     /// When to hand unused memory back to Windows.
     trim: Option<Instant>,
-    /// When to look for a new Fastrap, and for a new Roblox.
-    updates: (Option<Instant>, Option<Instant>),
+    /// When to look for a new Roblox after leaving a game.
+    fetch_at: Option<Instant>,
     /// Stops the Roblox download that is running.
     fetching: Option<Arc<AtomicBool>>,
 }
@@ -277,7 +275,7 @@ impl Companion {
             started: Instant::now(),
             live,
             trim: Some(Instant::now() + SETTLE),
-            updates: (Some(Instant::now() + UPDATE_WAIT), None),
+            fetch_at: None,
             fetching: None,
             cover,
             joining: 0,
@@ -334,20 +332,11 @@ impl Companion {
         self.follow.is_some() || self.helpers.busy() || cleans(&self.config) || !self.keeper.finished(now)
     }
 
-    /// Looks for new versions while Roblox is open. This process ends with Roblox, and
-    /// nothing is left running to finish them.
+    /// Fetch the next Roblox version while the player is back in the menus.
     fn update(&mut self, now: Instant) {
-        let due = |at: &mut Option<Instant>| at.take_if(|at| now >= *at).is_some();
-        if due(&mut self.updates.0) && self.config.update_fastrap {
-            let paths = self.paths.clone();
-            std::thread::spawn(move || match update::run(&paths, false) {
-                Ok(Some(version)) => log::line(format!("Fastrap {version} is installed")),
-                Ok(None) => {}
-                Err(e) => log::line(e),
-            });
-        }
+        let due = self.fetch_at.take_if(|at| now >= *at).is_some();
         // Another Roblox may be in a game this one knows nothing about.
-        if due(&mut self.updates.1) && self.config.update_roblox && self.config.update_ahead && self.games.len() == 1 {
+        if due && self.config.update_roblox && self.config.update_ahead && self.games.len() == 1 {
             let (paths, channel, stop) = (self.paths.clone(), self.config.channel.clone(), Arc::new(AtomicBool::new(false)));
             self.fetching = Some(stop.clone());
             std::thread::spawn(move || crate::launch::fetch_ahead(&paths, &channel, &stop));
@@ -356,7 +345,7 @@ impl Companion {
 
     /// A game is starting or Roblox has ended, so a Roblox download must not go on.
     fn stop_fetching(&mut self) {
-        self.updates.1 = None;
+        self.fetch_at = None;
         if let Some(stop) = self.fetching.take() {
             stop.store(true, Relaxed);
         }
@@ -463,7 +452,7 @@ impl Companion {
                 let speed = self.speed();
                 self.record(server, speed);
                 self.left = Some(now);
-                self.updates.1 = Some(now + MENU_WAIT);
+                self.fetch_at = Some(now + MENU_WAIT);
                 self.playing = None;
                 self.hold = None;
                 self.show_name();

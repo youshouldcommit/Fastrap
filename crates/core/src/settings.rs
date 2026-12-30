@@ -1179,8 +1179,8 @@ fn build() -> Vec<Item> {
     page = Page::General;
     section = "Language and updates";
     field!("language", "Language", "Fastrap's window, launch screen and overlay. Roblox's own language is set in Roblox.", "translate idioma sprache langue język dil язык 言語 언어 语言", Kind::Choice(&LANGUAGES), language);
-    field!("update_fastrap", "Keep Fastrap up to date", "Installs a new Fastrap while Fastrap or Roblox is open. It is used from the next start.", "auto update upgrade itself version", Kind::Switch, update_fastrap);
-    button!("fastrap.check", "Check for a new Fastrap", "", "update version upgrade", CheckFastrapUpdate);
+    field!("update_fastrap", "Fastrap update notices", "Check GitHub for new versions while this window is open. You choose when to download and install them.", "auto update upgrade notify version github", Kind::Switch, notify_fastrap);
+    button!("fastrap.check", "Check for Fastrap updates", "", "update version upgrade github release", CheckFastrapUpdate);
     button!("about", "About Fastrap", "Its version, and whose work it builds on.", "credits version license slint bloxstrap", About);
 
     section = "Backup and reset";

@@ -176,8 +176,8 @@ fn import_following(old: Old, config: &mut Config, notes: &mut Vec<String>) {
         notes.push("Fastrap will say where the server is when you join.".into());
     }
     if old.is("CheckForUpdates") == Some(false) {
-        config.update_fastrap = false;
-        notes.push("Fastrap will not update itself.".into());
+        config.notify_fastrap = false;
+        notes.push("Fastrap update notices are off.".into());
     }
     if old.is("UseDiscordRichPresence") == Some(false) {
         config.discord = false;
@@ -429,7 +429,7 @@ mod tests {
         let mut config = Config::default();
         let notes = import(&paths, &from, &mut config).unwrap();
         assert!(!config.ask_before_second && !config.follow_games && !config.keep_history && config.show_server_location);
-        assert!(config.discord_join_button && config.discord && config.discord_app_id.is_empty() && config.update_roblox && !config.update_fastrap);
+        assert!(config.discord_join_button && config.discord && config.discord_app_id.is_empty() && config.update_roblox && !config.notify_fastrap);
         assert_eq!((config.channel.as_str(), config.channel_links.as_str(), config.clean_after), ("zlive-1", "ask", 30));
         assert!(config.clean_roblox_logs && !config.clean_roblox_cache && !config.clean_own_logs);
         assert_eq!((config.setup.app_theme.as_str(), config.setup.background_app, config.setup.force_language), ("dark", Some(true), true));

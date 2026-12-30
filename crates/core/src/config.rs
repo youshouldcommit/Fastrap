@@ -318,8 +318,9 @@ pub struct Config {
     pub discord_show_game: bool,
     pub discord_join_button: bool,
 
-    /// Install new versions of Fastrap itself.
-    pub update_fastrap: bool,
+    /// Show release notices in the settings window. Keep existing opt-outs.
+    #[serde(rename = "update_fastrap")]
+    pub notify_fastrap: bool,
     /// Install new Roblox versions when they come out.
     pub update_roblox: bool,
     /// Download them before they are needed.
@@ -367,7 +368,7 @@ impl Default for Config {
             discord_app_id: String::new(),
             discord_show_game: true,
             discord_join_button: false,
-            update_fastrap: true,
+            notify_fastrap: true,
             update_roblox: true,
             update_ahead: true,
             channel: "production".into(),
@@ -464,6 +465,14 @@ pub fn save_json<T: Serialize>(path: &Path, value: &T) -> crate::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn existing_update_preferences_control_notices_only() {
+        assert!(Config::default().notify_fastrap);
+        let old: Config = serde_json::from_str(r#"{"update_fastrap":false}"#).unwrap();
+        assert!(!old.notify_fastrap);
+        assert_eq!(serde_json::to_value(old).unwrap()["update_fastrap"], false);
+    }
 
     fn sample() -> Config {
         let mut c = Config::default();

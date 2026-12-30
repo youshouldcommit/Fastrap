@@ -338,9 +338,9 @@ fn updates_wait_for_the_menus_and_end_with_roblox() {
     let server = Server { place: 77, job: "ab-1".into(), ..Default::default() };
     let now = Instant::now();
     companion.update(now);
-    assert!(companion.updates.0.is_some() && companion.fetching.is_none(), "not while Roblox starts");
-    companion.update(now + UPDATE_WAIT + SETTLE);
-    assert!(companion.updates.0.is_none(), "one look for a new Fastrap");
+    assert!(companion.fetch_at.is_none() && companion.fetching.is_none(), "not while Roblox starts");
+    companion.update(now + Duration::from_secs(120));
+    assert!(!paths.state().exists() && companion.fetching.is_none(), "no launcher checks during play");
 
     companion.event(Event::Left(server.clone()), now);
     companion.update(now + MENU_WAIT / 2);
