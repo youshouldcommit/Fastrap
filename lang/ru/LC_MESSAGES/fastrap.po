@@ -6,6 +6,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #. Name of a page
+msgid "Overview"
+msgstr "Обзор"
+
+#. Name of a page
+#. When there is no last server yet
 msgid "Find a server"
 msgstr "Найти сервер"
 
@@ -16,6 +21,7 @@ msgstr "Недавние игры"
 
 #. Name of a page
 #. Heading on the page "Speed reports"
+#. In the window (home.slint)
 msgid "Speed reports"
 msgstr "Отчёты о FPS"
 
@@ -24,6 +30,14 @@ msgstr "Отчёты о FPS"
 #. Name of a setting: page "Cursor", section "Cursor"
 msgid "Cursor"
 msgstr "Курсор"
+
+#. Name of a page
+msgid "Roblox app"
+msgstr "Приложение"
+
+#. Name of a page
+msgid "Game loading"
+msgstr "Загрузка игры"
 
 #. Name of a page
 #. Heading on the page "Sky"
@@ -46,13 +60,14 @@ msgstr "Звуки"
 #. Heading on the page "Mod packs"
 #. Name of a setting: page "Mod packs", section "Mod packs"
 msgid "Mod packs"
-msgstr "Наборы модов"
+msgstr "Моды"
 
 #. Name of a page
 msgid "Quality"
 msgstr "Качество"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 msgid "Window"
 msgstr "Окно"
 
@@ -74,6 +89,7 @@ msgid "What it shows"
 msgstr "Что показывать"
 
 #. Name of a page
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
 msgid "Style"
 msgstr "Стиль"
@@ -100,16 +116,17 @@ msgid "Activity"
 msgstr "Активность"
 
 #. Name of a page
+#. How Roblox is doing
 msgid "Changed settings"
-msgstr "Изменённые"
+msgstr "Изменённые настройки"
 
 #. Name of a page
 msgid "Favorites"
 msgstr "Избранное"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 #. Name of a setting: page "Look", section "Fastrap's look"
-#. In the window (welcome.slint)
 msgid "Look"
 msgstr "Тема"
 
@@ -118,9 +135,9 @@ msgid "General"
 msgstr "Общие"
 
 #. Name of a tab in the sidebar
-#. In the window (tools.slint)
-msgid "Games"
-msgstr "Игры"
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+msgid "Home"
+msgstr "Главная"
 
 #. Name of a tab in the sidebar
 msgid "Look and sounds"
@@ -144,6 +161,7 @@ msgid "My changes"
 msgstr "Изменения"
 
 #. Name of a tab in the sidebar
+#. Choice of "Logo": page "Roblox app", section "Look"
 msgid "Fastrap"
 msgstr "Fastrap"
 
@@ -220,8 +238,8 @@ msgid "Shows this cursor while shift lock is on too, unless you pick a shift loc
 msgstr "Показывает этот курсор и при Shift Lock, если для него не выбрана картинка."
 
 #. Heading on the page "Cursor"
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
-#. Heading on the page "Look"
 msgid "Colors"
 msgstr "Цвета"
 
@@ -302,6 +320,591 @@ msgstr "Картинка текстового курсора"
 msgid "What the mouse turns into over a text box."
 msgstr "Во что превращается курсор над полем для текста."
 
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Look of the Roblox app"
+msgstr "Вид приложения Roblox"
+
+#. Explains "Look of the Roblox app": page "Roblox app", section "Look"
+msgid "Changes the icons, the logo, the title bar and the screen while a game loads, all at once. You can change each of them below."
+msgstr "Меняет сразу значки, логотип, заголовок окна и экран загрузки игры. Ниже всё это можно изменить по отдельности."
+
+#. Name of a setting: page "Roblox app", section "Look"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo"
+msgstr "Логотип"
+
+#. Explains "Logo": page "Roblox app", section "Look"
+msgid "The name at the top of the app, the icon of the window, and the Roblox sign, which is also the menu button in games."
+msgstr "Название вверху приложения, значок окна и знак Roblox, который в играх служит кнопкой меню."
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+#. Example in the empty box of "Window title": page "Roblox app", section "Window"
+msgid "Roblox"
+msgstr "Roblox"
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+msgid "No name"
+msgstr "Без названия"
+
+#. Heading on the page "Roblox app"
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icons"
+msgstr "Значки"
+
+#. Explains "Icons": page "Roblox app", section "Icons"
+msgid "In the Roblox app, its menus and the top bar in games. A few that only Roblox has keep their shape."
+msgstr "В приложении Roblox, его меню и верхней панели в играх. Несколько значков, которые есть только у Roblox, сохраняют форму."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon colors"
+msgstr "Цвета значков"
+
+#. Explains "Icon colors": page "Roblox app", section "Icons"
+msgid "Every icon can have one color, or all of them many."
+msgstr "Все значки могут быть одного цвета или вместе разных."
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+msgid "Roblox's own"
+msgstr "Из Roblox"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Monochrome"
+msgstr "Монохромные"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "One color"
+msgstr "Один цвет"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Mix of two"
+msgstr "Смесь двух"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Rainbow"
+msgstr "Радуга"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon color"
+msgstr "Цвет значков"
+
+#. Explains "Icon color": page "Roblox app", section "Icons"
+msgid "The voice chat microphone gets it too."
+msgstr "Микрофон голосового чата тоже его получит."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Second color"
+msgstr "Второй цвет"
+
+#. Explains "Second color": page "Roblox app", section "Icons"
+msgid "Every icon gets a color somewhere between the two."
+msgstr "Каждый значок получает цвет между этими двумя."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Another color for selected icons"
+msgstr "Другой цвет для выбранных значков"
+
+#. Explains "Another color for selected icons": page "Roblox app", section "Icons"
+msgid "Such as the page that is open in the Roblox app."
+msgstr "Например, открытая страница в приложении Roblox."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Selected icons"
+msgstr "Выбранные значки"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon style"
+msgstr "Стиль значков"
+
+#. Explains "Icon style": page "Roblox app", section "Icons"
+msgid "Roblox draws its icons as outlines and fills the selected one."
+msgstr "Roblox рисует значки контуром, а выбранный заливает."
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Outlined"
+msgstr "Контур"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Solid"
+msgstr "Сплошная"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Two-tone"
+msgstr "Двухцветные"
+
+#. Heading on the page "Roblox app"
+msgid "Color over the app"
+msgstr "Цвет поверх приложения"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Lay a color over the app"
+msgstr "Наложить цвет на приложение"
+
+#. Explains "Lay a color over the app": page "Roblox app", section "Color over the app"
+msgid "A soft color from top to bottom over Roblox's menus, but not over games. Roblox's own black or white stays below it."
+msgstr "Мягкий цвет сверху донизу поверх меню Roblox, но не поверх игр. Чёрный или белый фон Roblox остаётся под ним."
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Top color"
+msgstr "Цвет вверху"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Bottom color"
+msgstr "Цвет внизу"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Strength"
+msgstr "Сила"
+
+#. Explains "Strength": page "Roblox app", section "Color over the app"
+msgid "Lower keeps pictures closer to their real colors."
+msgstr "Чем меньше, тем ближе картинки к своим настоящим цветам."
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Slowly grow and fade"
+msgstr "Медленно усиливаться и слабеть"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window title"
+msgstr "Заголовок окна"
+
+#. Explains "Window title": page "Roblox app", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr "Название в заголовке окна Roblox и на панели задач."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window icon"
+msgstr "Значок окна"
+
+#. Explains "Window icon": page "Roblox app", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr "Картинка на панели задач, пока Roblox запущен."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Color the title bar"
+msgstr "Цветная строка заголовка"
+
+#. Explains "Color the title bar": page "Roblox app", section "Window"
+msgid "In games, while Roblox is not in fullscreen. The Roblox app draws a bar of its own. Needs Windows 11."
+msgstr "В играх, пока Roblox не на весь экран. Приложение Roblox рисует свою строку. Нужна Windows 11."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title bar"
+msgstr "Строка заголовка"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title text"
+msgstr "Текст заголовка"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window border"
+msgstr "Рамка окна"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window corners"
+msgstr "Углы окна"
+
+#. Explains "Window corners": page "Roblox app", section "Window"
+msgid "Needs Windows 11."
+msgstr "Нужна Windows 11."
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Auto"
+msgstr "Авто"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+msgid "Square"
+msgstr "Прямые"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Small"
+msgstr "Мелкие"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Round"
+msgstr "Круглые"
+
+#. Heading on the page "Roblox app"
+msgid "Menus"
+msgstr "Меню"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox opens on"
+msgstr "Roblox открывает"
+
+#. Explains "Roblox opens on": page "Roblox app", section "Menus"
+msgid "The page you see after Start Roblox."
+msgstr "Страница, которую вы видите после запуска Roblox."
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Avatar"
+msgstr "Аватар"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Friends"
+msgstr "Друзья"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Marketplace"
+msgstr "Магазин"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Chat"
+msgstr "Чат"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox app theme"
+msgstr "Тема приложения Roblox"
+
+#. Explains "Roblox app theme": page "Roblox app", section "Menus"
+msgid "The colors of Roblox's own menus."
+msgstr "Цвета меню самого Roblox."
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Dark"
+msgstr "Тёмная"
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Light"
+msgstr "Светлая"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Menu background"
+msgstr "Фон меню"
+
+#. Explains "Menu background": page "Roblox app", section "Menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Насколько плотный фон у меню Roblox."
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "People in the menu"
+msgstr "Игроки в меню"
+
+#. Explains "People in the menu": page "Roblox app", section "Menus"
+msgid "How the menu you open with Esc shows the players."
+msgstr "Как меню по клавише Esc показывает игроков."
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Tiles"
+msgstr "Плитки"
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "List"
+msgstr "Список"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Reduce motion"
+msgstr "Меньше движения"
+
+#. Explains "Reduce motion": page "Roblox app", section "Menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "Меньше подвижных эффектов в меню Roblox."
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Keyboard menu navigation"
+msgstr "Меню с клавиатуры"
+
+#. Explains "Keyboard menu navigation": page "Roblox app", section "Menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "Переводит ли клавиша \\ выбор на кнопки на экране."
+
+#. Heading on the page "Roblox app"
+msgid "On the screen in a game"
+msgstr "На экране в игре"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show chat"
+msgstr "Показывать чат"
+
+#. Explains "Show chat": page "Roblox app", section "On the screen in a game"
+msgid "Whether the chat starts open."
+msgstr "Открыт ли чат в начале игры."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show the player list"
+msgstr "Показывать список игроков"
+
+#. Explains "Show the player list": page "Roblox app", section "On the screen in a game"
+msgid "Whether the leaderboard starts open."
+msgstr "Открыта ли таблица лидеров в начале игры."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show player names"
+msgstr "Показывать имена игроков"
+
+#. Explains "Show player names": page "Roblox app", section "On the screen in a game"
+msgid "The names above characters."
+msgstr "Имена над персонажами."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show performance stats"
+msgstr "Показывать статистику"
+
+#. Explains "Show performance stats": page "Roblox app", section "On the screen in a game"
+msgid "The bar with memory, processor and ping."
+msgstr "Панель с памятью, процессором и пингом."
+
+#. Name of a setting: page "Game loading", section "Style"
+msgid "Game loading screen"
+msgstr "Экран загрузки игры"
+
+#. Explains "Game loading screen": page "Game loading", section "Style"
+msgid "What covers Roblox while it joins a game. It needs Activity to be on."
+msgstr "Что закрывает Roblox, пока он заходит в игру. Нужно, чтобы была включена активность."
+
+#. Name of a setting: page "Game loading", section "Style"
+#. Name of a setting: page "Launch screen", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "Проверить"
+
+#. Explains "Try it": page "Game loading", section "Style"
+msgid "Shows it for a few seconds, without starting Roblox."
+msgstr "Показывает его несколько секунд, не запуская Roblox."
+
+#. Heading on the page "Game loading"
+#. Name of a setting: page "Game loading", section "Colors"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Background"
+msgstr "Фон"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Picture"
+msgstr "Картинка"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Paper planes"
+msgstr "Бумажные плоскости"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass panes"
+msgstr "Стеклянные панели"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass waves"
+msgstr "Стеклянные волны"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel city"
+msgstr "Пиксельный город"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel mountains"
+msgstr "Пиксельные горы"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "The game's own"
+msgstr "Картинка игры"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr "Своё"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "None"
+msgstr "Нет"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Your own picture"
+msgstr "Своя картинка"
+
+#. Explains "Your own picture": page "Game loading", section "Background"
+msgid "Fills the screen, cut where it does not fit."
+msgstr "Заполняет экран, лишнее обрезается."
+
+#. Name of a setting: page "Game loading", section "Background"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Darken the picture"
+msgstr "Затемнить картинку"
+
+#. Explains "Darken the picture": page "Game loading", section "Background"
+msgid "Towards the background color, so that the words are easier to read."
+msgstr "Ближе к цвету фона, чтобы слова легче читались."
+
+#. Heading on the page "Game loading"
+msgid "Layout"
+msgstr "Расположение"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+msgid "Place"
+msgstr "Положение"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom left"
+msgstr "Снизу слева"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Center"
+msgstr "По центру"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Progress bar"
+msgstr "Полоса загрузки"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Line"
+msgstr "Линия"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Blocks"
+msgstr "Блоки"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Heading on the page "Fonts"
+#. Name of a setting: page "Fonts", section "Font"
+msgid "Font"
+msgstr "Шрифт"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+msgid "Pixels"
+msgstr "Пиксели"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Your own font"
+msgstr "Свой шрифт"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Animation"
+msgstr "Анимация"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Smooth"
+msgstr "Плавная"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Only fades"
+msgstr "Только затухание"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Stay after joining"
+msgstr "Оставаться после входа"
+
+#. Explains "Stay after joining": page "Game loading", section "Layout"
+msgid "Roblox does not say when a game has finished loading, so it goes this long after the server has answered."
+msgstr "Roblox не сообщает, когда игра загрузилась, поэтому экран исчезает через это время после ответа сервера."
+
+#. Heading on the page "Game loading"
+msgid "Shown"
+msgstr "Что показано"
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Names of looks of the Roblox app and the loading screen
+msgid "Game picture"
+msgstr "Картинка игры"
+
+#. Explains "Game picture": page "Game loading", section "Shown"
+msgid "The thumbnail of the game you join."
+msgstr "Картинка игры, в которую вы заходите."
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Black and white picture"
+msgstr "Чёрно-белая картинка"
+
+#. Explains "Black and white picture": page "Game loading", section "Shown"
+msgid "Takes the colors out of the picture of the game."
+msgstr "Убирает цвета с картинки игры."
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "What it shows", section "Location"
+#. A Windows notification
+msgid "Server location"
+msgstr "Место сервера"
+
+#. Explains "Server location": page "Game loading", section "Shown"
+msgid "The city the server is in."
+msgstr "Город, в котором стоит сервер."
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Your time in the game"
+msgstr "Ваше время в игре"
+
+#. Explains "Your time in the game": page "Game loading", section "Shown"
+msgid "Counted by Fastrap since it was installed."
+msgstr "Fastrap считает его с момента установки."
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What is happening"
+msgstr "Что происходит"
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Fastrap's sign"
+msgstr "Знак Fastrap"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. In the window (lists.slint)
+msgid "Name"
+msgstr "Имя"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "Other text"
+msgstr "Остальной текст"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "Полоса"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "End of the bar"
+msgstr "Конец полосы"
+
+#. Explains "End of the bar": page "Game loading", section "Colors"
+msgid "The bar goes from one color to the other."
+msgstr "Полоса переходит от одного цвета к другому."
+
 #. Explains "Sky": page "Sky", section "Sky"
 msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
 msgstr "Заменяет стандартное небо Roblox. В играх со своим небом останется их небо."
@@ -371,12 +974,6 @@ msgstr "Картинка луны"
 msgid "Shown in games that use Roblox's default moon."
 msgstr "Видна в играх, где стоит стандартная луна Roblox."
 
-#. Heading on the page "Fonts"
-#. Name of a setting: page "Fonts", section "Font"
-#. Name of a setting: page "Style", section "Shape and font"
-msgid "Font"
-msgstr "Шрифт"
-
 #. Explains "Font": page "Fonts", section "Font"
 msgid "Used for chat, menus and names. Games that bring their own font keep it."
 msgstr "Для чата, меню и имён. В играх со своим шрифтом останется их шрифт."
@@ -394,20 +991,9 @@ msgid "Roblox's emoji, or those of another font."
 msgstr "Эмодзи Roblox или из другого шрифта."
 
 #. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. The value of a setting
-msgid "Roblox's own"
-msgstr "Из Roblox"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
 #. Choice of "Language": page "General", section "Language and updates"
 msgid "Windows"
 msgstr "Windows"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. Choice of "Font": page "Style", section "Shape and font"
-#. A sound, cursor, sky or font to choose
-msgid "Your own font"
-msgstr "Свой шрифт"
 
 #. Name of a setting: page "Fonts", section "Text and emoji"
 msgid "Text size"
@@ -416,12 +1002,6 @@ msgstr "Размер текста"
 #. Explains "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger text in Roblox's menus and in games that support it."
 msgstr "Крупный текст в меню Roblox и в играх, которые это поддерживают."
-
-#. Choice of "Text size": page "Fonts", section "Text and emoji"
-#. Choice of "Graphics level": page "Quality", section "FPS and quality"
-#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
-msgid "Auto"
-msgstr "Авто"
 
 #. Choice of "Text size": page "Fonts", section "Text and emoji"
 #. Choice of "Texture quality": page "Quality", section "FPS and quality"
@@ -504,6 +1084,22 @@ msgstr "Взрыв"
 #. Explains "Explosion": page "Sounds", section "Sounds"
 msgid "Played by Roblox's built-in explosion."
 msgstr "Звук встроенного взрыва Roblox."
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Getting up"
+msgstr "Подъём на ноги"
+
+#. Explains "Getting up": page "Sounds", section "Sounds"
+msgid "Played when a character gets back on its feet."
+msgstr "Звучит, когда персонаж снова встаёт на ноги."
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Volume slider"
+msgstr "Ползунок громкости"
+
+#. Explains "Volume slider": page "Sounds", section "Sounds"
+msgid "Played when you move the volume in Roblox's menu."
+msgstr "Звучит, когда вы меняете громкость в меню Roblox."
 
 #. Heading on the page "Sounds"
 #. Name of a setting: page "Sounds", section "Volume"
@@ -824,30 +1420,6 @@ msgid "Screen 6"
 msgstr "Экран 6"
 
 #. Heading on the page "Window"
-msgid "Name and picture"
-msgstr "Название и картинка"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window title"
-msgstr "Заголовок окна"
-
-#. Explains "Window title": page "Window", section "Name and picture"
-msgid "The name in Roblox's title bar and on the taskbar."
-msgstr "Название в заголовке окна Roblox и на панели задач."
-
-#. Example in the empty box of "Window title": page "Window", section "Name and picture"
-msgid "Roblox"
-msgstr "Roblox"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window icon"
-msgstr "Значок окна"
-
-#. Explains "Window icon": page "Window", section "Name and picture"
-msgid "The picture on the taskbar while Roblox runs."
-msgstr "Картинка на панели задач, пока Roblox запущен."
-
-#. Heading on the page "Window"
 msgid "Display"
 msgstr "Отображение"
 
@@ -1000,86 +1572,6 @@ msgid "Darkens the edges while moving in VR."
 msgstr "Затемняет края при движении в VR."
 
 #. Heading on the page "Controls"
-msgid "Roblox's menus"
-msgstr "Меню Roblox"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Roblox app theme"
-msgstr "Тема приложения Roblox"
-
-#. Explains "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "The colors of Roblox's own menus."
-msgstr "Цвета меню самого Roblox."
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Dark"
-msgstr "Тёмная"
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Light"
-msgstr "Светлая"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Menu background"
-msgstr "Фон меню"
-
-#. Explains "Menu background": page "Controls", section "Roblox's menus"
-msgid "How solid the background of Roblox's menus is."
-msgstr "Насколько плотный фон у меню Roblox."
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Reduce motion"
-msgstr "Меньше движения"
-
-#. Explains "Reduce motion": page "Controls", section "Roblox's menus"
-msgid "Fewer moving effects in Roblox's menus."
-msgstr "Меньше подвижных эффектов в меню Roblox."
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Keyboard menu navigation"
-msgstr "Меню с клавиатуры"
-
-#. Explains "Keyboard menu navigation": page "Controls", section "Roblox's menus"
-msgid "Whether the \\ key moves the selection to on-screen buttons."
-msgstr "Переводит ли клавиша \\ выбор на кнопки на экране."
-
-#. Heading on the page "Controls"
-msgid "On the screen in a game"
-msgstr "На экране в игре"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show chat"
-msgstr "Показывать чат"
-
-#. Explains "Show chat": page "Controls", section "On the screen in a game"
-msgid "Whether the chat starts open."
-msgstr "Открыт ли чат в начале игры."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show the player list"
-msgstr "Показывать список игроков"
-
-#. Explains "Show the player list": page "Controls", section "On the screen in a game"
-msgid "Whether the leaderboard starts open."
-msgstr "Открыта ли таблица лидеров в начале игры."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show player names"
-msgstr "Показывать имена игроков"
-
-#. Explains "Show player names": page "Controls", section "On the screen in a game"
-msgid "The names above characters."
-msgstr "Имена над персонажами."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show performance stats"
-msgstr "Показывать статистику"
-
-#. Explains "Show performance stats": page "Controls", section "On the screen in a game"
-msgid "The bar with memory, processor and ping."
-msgstr "Панель с памятью, процессором и пингом."
-
-#. Heading on the page "Controls"
 msgid "Roblox's settings file"
 msgstr "Файл настроек Roblox"
 
@@ -1226,11 +1718,6 @@ msgstr "Программы, которые запускаются с Roblox и �
 msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
 msgstr "То, что вы видите, пока запускается Roblox. Выберите стиль, а потом измените ниже всё, что захотите."
 
-#. Name of a setting: page "Launch screen", section "Launch screen"
-#. A button beside a setting
-msgid "Try it"
-msgstr "Проверить"
-
 #. Explains "Try it": page "Launch screen", section "Launch screen"
 msgid "Shows the launch screen for a few seconds without starting Roblox."
 msgstr "Показывает экран запуска на несколько секунд, не запуская Roblox."
@@ -1271,20 +1758,9 @@ msgstr "Постер"
 msgid "Whole screen"
 msgstr "Весь экран"
 
-#. Name of a setting: page "Launch screen", section "Size and place"
-#. Heading on the page "Style"
-#. Name of a setting: page "Style", section "Place"
-msgid "Place"
-msgstr "Положение"
-
 #. Explains "Place": page "Launch screen", section "Size and place"
 msgid "Where it appears."
 msgstr "Где он появляется."
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Center"
-msgstr "По центру"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1295,11 +1771,6 @@ msgstr "Сверху"
 #. Choice of "Place": page "Style", section "Place"
 msgid "Bottom"
 msgstr "Снизу"
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Bottom left"
-msgstr "Снизу слева"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1336,12 +1807,6 @@ msgid "Colors and picture"
 msgstr "Цвета и картинка"
 
 #. Name of a setting: page "Launch screen", section "Colors and picture"
-#. Name of a setting: page "Style", section "Colors"
-#. Name of a setting: page "Look", section "Colors"
-msgid "Background"
-msgstr "Фон"
-
-#. Name of a setting: page "Launch screen", section "Colors and picture"
 msgid "Text color"
 msgstr "Цвет текста"
 
@@ -1369,10 +1834,6 @@ msgstr "Фоновая картинка"
 msgid "Fills the launch screen behind the text."
 msgstr "Заполняет экран запуска позади текста."
 
-#. Name of a setting: page "Launch screen", section "Colors and picture"
-msgid "Darken the picture"
-msgstr "Затемнить картинку"
-
 #. Explains "Darken the picture": page "Launch screen", section "Colors and picture"
 msgid "Keeps the text readable on a busy picture."
 msgstr "Чтобы текст читался даже на пёстрой картинке."
@@ -1398,10 +1859,6 @@ msgstr "Держать поверх других окон"
 msgid "Text"
 msgstr "Текст"
 
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "What is happening"
-msgstr "Что происходит"
-
 #. Explains "What is happening": page "Launch screen", section "What it shows"
 msgid "The line under the text, such as \"Downloading\"."
 msgstr "Строка под текстом, например «Скачивание»."
@@ -1417,10 +1874,6 @@ msgstr "Видны только во время скачивания."
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Cancel button"
 msgstr "Кнопка «Отмена»"
-
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "Logo"
-msgstr "Логотип"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "What the text says"
@@ -1447,11 +1900,6 @@ msgid "How progress is drawn."
 msgstr "Как показывается прогресс."
 
 #. Choice of "Progress": page "Launch screen", section "What it shows"
-#. The name of an overlay style
-msgid "Bar"
-msgstr "Полоса"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Edge"
 msgstr "По краю"
 
@@ -1463,12 +1911,6 @@ msgstr "Кольцо"
 #. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Dots"
 msgstr "Точки"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
-#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
-#. The value of a setting
-msgid "None"
-msgstr "Нет"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Launch screen font"
@@ -1648,8 +2090,8 @@ msgid "On the overlay"
 msgstr "На оверлее"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
 msgid "FPS"
 msgstr "FPS"
 
@@ -1666,8 +2108,8 @@ msgid "A line of how long the slowest frames took. Peaks are the stutters you fe
 msgstr "Линия показывает, сколько длились самые медленные кадры. Пики — это рывки, которые вы чувствуете."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "1% low"
 msgstr "1% low"
 
@@ -1685,8 +2127,8 @@ msgid "How many milliseconds one frame takes."
 msgstr "Сколько миллисекунд занимает один кадр."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "Ping"
 msgstr "Пинг"
 
@@ -1704,6 +2146,7 @@ msgid "The share of pings that did not come back in the last minute. Anything ab
 msgstr "Какая доля пингов не вернулась за последнюю минуту. Если больше 0, персонажа может отбрасывать назад."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 msgid "Time played"
 msgstr "Время в игре"
 
@@ -1759,11 +2202,6 @@ msgstr "Перетащите, чтобы изменить порядок."
 msgid "Location"
 msgstr "Местоположение"
 
-#. Name of a setting: page "What it shows", section "Location"
-#. A Windows notification
-msgid "Server location"
-msgstr "Место сервера"
-
 #. Explains "Server location": page "What it shows", section "Location"
 msgid "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io."
 msgstr "Город и страна, только страна или ничего. Fastrap узнаёт место по адресу сервера на ipinfo.io."
@@ -1799,14 +2237,6 @@ msgstr "Точки карты"
 #. Explains "Map dots": page "What it shows", section "Location"
 msgid "Small dots show more of the coast. Solid fills the land instead."
 msgstr "Мелкие точки лучше показывают берега. Сплошная заливает сушу целиком."
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Small"
-msgstr "Мелкие"
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Solid"
-msgstr "Сплошная"
 
 #. Heading on the page "What it shows"
 msgid "While playing"
@@ -1956,30 +2386,6 @@ msgstr "Одна строка"
 msgid "Text only"
 msgstr "Только текст"
 
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Segoe UI"
-msgstr "Segoe UI"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Bahnschrift"
-msgstr "Bahnschrift"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Consolas"
-msgstr "Consolas"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Comic Sans"
-msgstr "Comic Sans"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Impact"
-msgstr "Impact"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Georgia"
-msgstr "Georgia"
-
 #. Name of a setting: page "Style", section "Colors"
 #. The name of an overlay style
 msgid "Numbers"
@@ -2009,6 +2415,34 @@ msgstr "Плотность фона"
 msgid "0% leaves only the text."
 msgstr "При 0% остаётся только текст."
 
+#. Heading on the page "Played games"
+msgid "On the overview"
+msgstr "В обзоре"
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Remember the last servers"
+msgstr "Запоминать последние серверы"
+
+#. Explains "Remember the last servers": page "Played games", section "On the overview"
+msgid "Keeps the last three you were on, so one press takes you back. On this PC only."
+msgstr "Хранит три последних, чтобы вернуться одним нажатием. Только на этом ПК."
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Count your play time"
+msgstr "Считать время в игре"
+
+#. Explains "Count your play time": page "Played games", section "On the overview"
+msgid "Adds up the time you spend in games. On this PC only."
+msgstr "Складывает время, проведённое в играх. Только на этом ПК."
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Forget servers and play time"
+msgstr "Забыть серверы и время в игре"
+
+#. Explains "Forget servers and play time": page "Played games", section "On the overview"
+msgid "Empties both and starts counting again."
+msgstr "Очищает и то и другое и начинает счёт заново."
+
 #. Name of a setting: page "Played games", section "Played games"
 msgid "Remember games you played"
 msgstr "Запоминать недавние игры"
@@ -2030,8 +2464,8 @@ msgid "Measure how games run"
 msgstr "Измерять, как идут игры"
 
 #. Explains "Measure how games run": page "Speed reports", section "Speed reports"
-msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
-msgstr "Хранит вместе с недавними играми средний FPS, самые медленные моменты и пинг. Только на этом компьютере."
+msgid "Keeps the average FPS, the slowest moments and the ping of your games, on this PC only."
+msgstr "Хранит средний FPS, самые медленные моменты и пинг ваших игр только на этом ПК."
 
 #. Name of a setting: page "Speed reports", section "Speed reports"
 msgid "Sum it up after each game"
@@ -2301,6 +2735,14 @@ msgid "Open Fastrap's folder"
 msgstr "Открыть папку Fastrap"
 
 #. Name of a setting: page "General", section "Files"
+msgid "Open your Roblox screenshots"
+msgstr "Открыть скриншоты Roblox"
+
+#. Explains "Open your Roblox screenshots": page "General", section "Files"
+msgid "The folder where Roblox saves the pictures you take in games."
+msgstr "Папка, куда Roblox сохраняет снимки из игр."
+
+#. Name of a setting: page "General", section "Files"
 msgid "Open the log"
 msgstr "Открыть лог"
 
@@ -2315,6 +2757,63 @@ msgstr "{}, введите число"
 #. In the window (controls.slint)
 msgid "Hue"
 msgstr "Оттенок"
+
+#. In the window (home.slint)
+#. In the window (rows.slint)
+#. In the window (tools.slint)
+msgid "Play {}"
+msgstr "Играть: {}"
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+msgid "Go back to the same server of {}"
+msgstr "Вернуться на тот же сервер: {}"
+
+#. In the window (home.slint)
+msgid "Copy a link that takes a friend to this server"
+msgstr "Скопировать ссылку, ведущую друга на этот сервер"
+
+#. In the window (home.slint)
+msgid "Time played on the last seven days"
+msgstr "Время в игре за последние семь дней"
+
+#. In the window (home.slint)
+msgid "Your play time is not being counted."
+msgstr "Время в игре сейчас не считается."
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+#. On a page that has nothing to show yet, with a button
+msgid "Switch it on"
+msgstr "Включить"
+
+#. In the window (home.slint)
+msgid "Most played"
+msgstr "Чаще всего"
+
+#. In the window (home.slint)
+msgid "All games"
+msgstr "Все игры"
+
+#. In the window (home.slint)
+msgid "Games you play show up here, with the time you spent in them."
+msgstr "Здесь появятся ваши игры и время, проведённое в них."
+
+#. In the window (home.slint)
+msgid "How your last game ran"
+msgstr "Как шла последняя игра"
+
+#. In the window (home.slint)
+msgid "Details"
+msgstr "Подробнее"
+
+#. In the window (home.slint)
+msgid "Open in Roblox"
+msgstr "Открыть в Roblox"
+
+#. In the window (home.slint)
+msgid "Screenshots"
+msgstr "Скриншоты"
 
 #. In the window (lists.slint)
 msgid "Start {} with Roblox"
@@ -2350,10 +2849,6 @@ msgstr "Изменить: {}"
 #. In the window (rows.slint)
 msgid "Remove"
 msgstr "Удалить"
-
-#. In the window (lists.slint)
-msgid "Name"
-msgstr "Имя"
 
 #. In the window (lists.slint)
 msgid "Program name"
@@ -2553,11 +3048,6 @@ msgid "Back to default, {}"
 msgstr "Вернуть по умолчанию: {}"
 
 #. In the window (rows.slint)
-#. In the window (tools.slint)
-msgid "Play {}"
-msgstr "Играть: {}"
-
-#. In the window (rows.slint)
 msgid "Pick {}, now {}"
 msgstr "Выбрать: {}, сейчас: {}"
 
@@ -2720,11 +3210,6 @@ msgid "Measuring is off, so nothing new is added here."
 msgstr "Измерения выключены, поэтому ничего нового здесь не появится."
 
 #. In the window (tools.slint)
-#. On a page that has nothing to show yet, with a button
-msgid "Switch it on"
-msgstr "Включить"
-
-#. In the window (tools.slint)
 msgid "No reports yet"
 msgstr "Отчётов пока нет"
 
@@ -2737,12 +3222,12 @@ msgid "What your changes did"
 msgstr "Что дали ваши изменения"
 
 #. In the window (tools.slint)
-msgid "Rejoin server"
-msgstr "Вернуться на сервер"
+msgid "Games"
+msgstr "Игры"
 
 #. In the window (tools.slint)
-msgid "Go back to the same server of {}"
-msgstr "Вернуться на тот же сервер: {}"
+msgid "Rejoin server"
+msgstr "Вернуться на сервер"
 
 #. In the window (tools.slint)
 msgid "Play"
@@ -2803,6 +3288,10 @@ msgstr "Все настройки, которые отличаются от ис
 #. What a page is about, in the panel on the right
 msgid "The settings you gave a star, together on one page."
 msgstr "Настройки, которые вы отметили звездой, вместе на одной странице."
+
+#. What a page is about, in the panel on the right
+msgid "The servers you were on last, the time you played, and the settings you gave a star."
+msgstr "Последние серверы, время в игре и настройки со звездой."
 
 #. A message on a page: a title, then a sentence, then maybe a button
 msgid "No setting matches that"
@@ -2946,10 +3435,6 @@ msgstr "Свой файл"
 #. A sound, cursor, sky or font to choose
 msgid "Image"
 msgstr "Картинка"
-
-#. A sound, cursor, sky or font to choose
-msgid "Your own"
-msgstr "Своё"
 
 #. A sound, cursor, sky or font to choose
 msgid "Arrow"
@@ -3427,6 +3912,10 @@ msgstr "Плейс {n}"
 #. A dialog: its title, what it says, and its buttons
 msgid "Last played {t}, {t}"
 msgstr "Последний раз: {t}, {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}"
+msgstr "Последняя игра: {t}"
 
 #. A dialog: its title, what it says, and its buttons
 msgid "played once"
@@ -4617,8 +5106,8 @@ msgid "Could not give the Roblox links back"
 msgstr "Не удалось вернуть ссылки Roblox"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "Windows did not say where the desktop or Start menu is"
-msgstr "Windows не сообщила, где рабочий стол или меню «Пуск»"
+msgid "Windows did not say where that folder is"
+msgstr "Windows не сообщила, где находится эта папка"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "Could not install Fastrap. Close it everywhere and try again"
@@ -4811,3 +5300,232 @@ msgstr "Свой порядок"
 #. Button: opens a list to drag into another order
 msgid "Change order"
 msgstr "Изменить порядок"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Playing now"
+msgstr "Сейчас в игре"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last server"
+msgstr "Последний сервер"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last game"
+msgstr "Последняя игра"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Private server"
+msgstr "Приватный сервер"
+
+#. How long the player has been in the game, such as "For 12 minutes"
+msgid "For {t}"
+msgstr "Уже {t}"
+
+#. Buttons: back to the same server, or into the game
+msgid "Rejoin"
+msgstr "Вернуться"
+
+#. Under a game's name: how long its speed was measured
+msgid "{}, {t} measured"
+msgstr "{}, измерено: {t}"
+
+#. When there is no last server yet
+msgid "The last servers are not remembered"
+msgstr "Последние серверы не запоминаются"
+
+#. Next to the time played, with a date
+msgid "since {}"
+msgstr "с {}"
+
+#. Time played, such as "12 h in the last 7 days"
+msgid "{t} in the last 7 days"
+msgstr "{t} за 7 дней"
+
+#. Below the last bar of the play time
+msgid "Today"
+msgstr "Сегодня"
+
+#. How Roblox is doing
+msgid "Roblox's servers are working."
+msgstr "Серверы Roblox работают."
+
+#. How Roblox is doing
+msgid "Roblox is having problems. Affected: {}"
+msgstr "У Roblox неполадки. Затронуто: {}"
+
+#. How Roblox is doing
+msgid "Not installed yet"
+msgstr "Ещё не установлен"
+
+#. How Roblox is doing
+msgid "Up to date"
+msgstr "Актуальная"
+
+#. How Roblox is doing
+msgid "Updates on the next start"
+msgstr "Обновится при следующем запуске"
+
+#. How Roblox is doing
+msgid "Version"
+msgstr "Версия"
+
+#. How Roblox is doing
+msgid "Play on roblox.com opens"
+msgstr "Играть на roblox.com открывает"
+
+#. How Roblox is doing
+msgid "Another program"
+msgstr "Другую программу"
+
+#. How Roblox is doing
+msgid "Copied a link to this server"
+msgstr "Ссылка на этот сервер скопирована"
+
+#. How Roblox is doing
+msgid "Roblox has not saved any screenshots yet"
+msgstr "Roblox ещё не сохранял скриншотов"
+
+#. Asked before forgetting
+msgid "Forget servers and play time?"
+msgstr "Забыть серверы и время в игре?"
+
+#. Asked before forgetting
+msgid "The last servers and your play time are emptied, and counting starts again. This cannot be undone."
+msgstr "Последние серверы и время в игре будут удалены, и счёт начнётся заново. Это нельзя отменить."
+
+#. Asked before forgetting
+msgid "Forget them"
+msgstr "Забыть"
+
+#. Asked before forgetting
+msgid "Forgotten. Counting starts again now."
+msgstr "Забыто. Счёт начинается заново."
+
+#. Asked before forgetting
+msgid "Play time"
+msgstr "Время в игре"
+
+#. Asked before forgetting
+msgid "Quick settings"
+msgstr "Быстрые настройки"
+
+#. In the menu next to the clock: back to the last server, with the game's name
+msgid "Rejoin {}"
+msgstr "Вернуться в {}"
+
+#. On the screen shown while a game loads: the time spent in it, such as "2 h 10 min played"
+msgid "{} played"
+msgstr "Сыграно {}"
+
+#. On the same screen, with a city
+msgid "Server in {}"
+msgstr "Сервер: {}"
+
+#. On the same screen: what is happening
+msgid "Finding a server"
+msgstr "Поиск сервера"
+
+#. On the same screen: what is happening
+msgid "Joining the server"
+msgstr "Вход на сервер"
+
+#. On the same screen: what is happening
+msgid "Loading the game"
+msgstr "Загрузка игры"
+
+#. In place of a picture of the loading screen, while it is off
+msgid "Roblox shows its own"
+msgstr "Roblox показывает свой"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Fold"
+msgstr "Складка"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Night glass"
+msgstr "Ночное стекло"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Pixel night"
+msgstr "Пиксельная ночь"
+
+#. Names of icon sets
+msgid "Soft"
+msgstr "Мягкие"
+
+#. Names of icon sets
+msgid "Pixel"
+msgstr "Пиксели"
+
+#. Names of icon sets
+msgid "Stickers"
+msgstr "Наклейки"
+
+#. On the page of the loading screen
+msgid "Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."
+msgstr "Fastrap накладывает это поверх окна Roblox, пока он заходит в игру. Под ним Roblox продолжает загрузку."
+
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Keep my loading screen"
+msgstr "Сохранить экран загрузки"
+
+#. Explains "Keep my loading screen": page "Roblox app", section "Look"
+msgid "Keep your game loading screen when switching app looks."
+msgstr "Оставить экран загрузки игры при смене темы приложения."
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Game scene"
+msgstr "Сцена из игры"
+
+#. In the window (home.slint)
+msgid "Performance profile"
+msgstr "Профиль производительности"
+
+#. In the window (home.slint)
+msgid "Only Power saving sets an FPS limit."
+msgstr "Только «Экономная» ограничивает FPS."
+
+#. In the window (home.slint)
+msgid "Your settings"
+msgstr "Ваши настройки"
+
+#. In the window (home.slint)
+msgid "Restore my settings"
+msgstr "Вернуть мои настройки"
+
+#. In the window (home.slint)
+msgid "Any server"
+msgstr "Любой сервер"
+
+#. When there is no last server yet
+msgid "Ready to play?"
+msgstr "Хотите поиграть?"
+
+#. When there is no last server yet
+msgid "Choose a profile, then start Roblox. Your last three servers will appear here."
+msgstr "Выберите профиль и запустите Roblox. Здесь появятся три последних сервера."
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Alpine"
+msgstr "Альпы"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Gallery"
+msgstr "Галерея"
+
+#. Home performance profiles
+msgid "Balanced"
+msgstr "Баланс"
+
+#. Home performance profiles
+msgid "High FPS"
+msgstr "Высокий FPS"
+
+
+#. On Home
+msgid "Enable activity"
+msgstr "Включить учёт игр"
+
+#. On Home
+msgid "Install and start Roblox"
+msgstr "Установить и запустить Roblox"

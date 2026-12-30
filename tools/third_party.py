@@ -19,11 +19,13 @@ for p in packages:
         text = '\n'.join(line.rstrip() for line in f.read_text('utf-8', 'replace').strip().splitlines())
         texts[text].append(f"{p['name']} {p['version']}")
 
+# Written by hand, so it is kept.
+icons = re.search(r'## Icons\n.*?(?=## Libraries)', (root / 'THIRD-PARTY.md').read_text('utf-8'), re.S)[0].rstrip() + '\n'
 out = ['# Third-party software in Fastrap', '',
        'Fastrap is a program of its own. Its ideas come from [Fishstrap](https://github.com/fishstrap/fishstrap) (MIT, Copyright (c) 2025 returnrqt)',
        'and [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) (MIT, Copyright (c) 2022 pizzaboxer).', '',
        'The interface is made with [Slint](https://slint.dev), used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0.', '',
-       '## Libraries', '', '| Library | License |', '|---|---|']
+       icons, '## Libraries', '', '| Library | License |', '|---|---|']
 out += [f"| [{p['name']}]({p['repository'] or 'https://crates.io/crates/' + p['name']}) {p['version']} | {p['license'] or 'see below'} |" for p in packages]
 out += ['', 'These carry no license file of their own; the name in the table is what they declare: ' + ', '.join(p['name'] for p in missing if 'Slint' not in (p['license'] or '')) + '.', '', '## License texts', '']
 for text, names in sorted(texts.items(), key=lambda t: t[1][0]):

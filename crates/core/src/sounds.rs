@@ -13,7 +13,7 @@ pub enum Sound {
 pub const DIR: &str = "content/sounds";
 
 /// What the player hears, and the file Roblox plays for it.
-pub const SLOTS: [(&str, &str); 8] = [
+pub const SLOTS: [(&str, &str); 10] = [
     ("Death", "ouch.ogg"),
     ("Footsteps", "action_footsteps_plastic.mp3"),
     ("Jump", "action_jump.mp3"),
@@ -22,6 +22,8 @@ pub const SLOTS: [(&str, &str); 8] = [
     ("Swimming", "action_swim.mp3"),
     ("Splash", "impact_water.mp3"),
     ("Explosion", "impact_explosion_03.mp3"),
+    ("Getting up", "action_get_up.mp3"),
+    ("Volume slider", "volume_slider.ogg"),
 ];
 
 impl Sound {

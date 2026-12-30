@@ -332,7 +332,8 @@ pub mod tests {
     fn the_real_discord_shows_fastraps_application() {
         use crate::companion::{presence, web::{Online, Source}};
         use fastrap_core::{activity::Server, config::Config};
-        let game = Online.game(0, 17625359962, true);
+        let dir = tempfile::tempdir().unwrap();
+        let game = Online(fastrap_core::paths::Paths::at(dir.path())).game(0, 17625359962, true);
         assert!(!game.name.is_empty() && game.icon.is_some(), "{game:?}");
         let since = std::time::SystemTime::UNIX_EPOCH.elapsed().unwrap().as_millis() as u64;
         let server = Server { place: 17625359962, job: "00000000-0000-0000-0000-000000000000".into(), ..Default::default() };

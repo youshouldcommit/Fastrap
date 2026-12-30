@@ -1,10 +1,14 @@
 //! The pictures of the window, drawn on a thread of their own, and the panel on the right.
 
+use crate::cover::paint::{self as loading, Facts};
 use crate::hud::paint::{self, Reading};
+use crate::miniature::{self, Files, Parts};
 use crate::pictures::{self, Fonts, Stage};
 use fastrap_core::cursor::Cursor;
 use fastrap_core::hud::{Dots, Hud, Map};
+use fastrap_core::icons::Icons;
 use fastrap_core::lang;
+use fastrap_core::loading::Loading;
 use fastrap_core::sky::Sky;
 use slint::{Image, Rgba8Pixel, SharedPixelBuffer};
 use std::collections::{HashMap, HashSet};
@@ -26,7 +30,14 @@ pub enum Job {
     Sample { file: PathBuf, size: u32, color: String },
     /// The overlay, as large as fits in `w` by `h` but no larger than `most`.
     Hud { hud: Box<Hud>, fps: f32, w: u32, h: u32, most: f32, slot: u8 },
-    /// The world with a server on it, or the part of it around the server.
+    Hero { file: Option<PathBuf>, w: u32, h: u32, radius: f32, fade: [u8; 3] },
+    Cover { file: PathBuf, w: u32, h: u32, radius: f32 },
+    /// The Roblox app in small. `Tile` pictures are of the parts that tell looks apart.
+    App { parts: Box<Parts>, files: Files, facts: Box<Facts>, w: u32, h: u32, top: u32, radius: u32 },
+    AppTile { parts: Box<Parts>, look: Box<Loading>, files: Files, w: u32, h: u32, radius: u32 },
+    IconTile { icons: Icons, files: Files, w: u32, h: u32 },
+    /// Only the large preview uses the last game. Tiles stay stable as you switch looks.
+    Loading { look: Box<Loading>, fonts: Option<PathBuf>, w: u32, h: u32, radius: u32, game: Option<Box<Facts>> },
     Map { w: u32, around: bool, dots: Dots, k: f32, colors: [String; 2] },
 }
 
@@ -82,7 +93,9 @@ fn slot(job: &Job) -> Option<u8> {
         Job::Chat { .. } => Some(1),
         Job::Pointer { .. } => Some(2),
         Job::Hud { slot, .. } if *slot == 0 => Some(3),
-        Job::Scene { .. } | Job::Tile { .. } | Job::Sample { .. } | Job::Hud { .. } | Job::Map { .. } => None,
+        Job::App { .. } | Job::Loading { game: Some(_), .. } => Some(4),
+        Job::Hero { .. } => Some(5),
+        Job::Scene { .. } | Job::Tile { .. } | Job::Sample { .. } | Job::Hud { .. } | Job::Map { .. } | Job::Cover { .. } | Job::AppTile { .. } | Job::IconTile { .. } | Job::Loading { .. } => None,
     }
 }
 
@@ -109,6 +122,15 @@ fn draw(jobs: Receiver<(String, Job)>, deliver: impl Fn(String, Option<Drawn>)) 
                     let hud = Hud { map: if around { Map::Region } else { Map::World }, dots, ..Default::default() };
                     paint::map(&hud, &Reading::example(60.0), w as f32, k, [&land, &mark])
                 }
+                Job::App { parts, files, facts, w, h, top, radius } => miniature::app(&parts, &files, &facts, (w, h), top, radius as f32),
+                Job::AppTile { parts, look, files, w, h, radius } => miniature::tile(&parts, &look, &files, (w, h), radius as f32),
+                Job::IconTile { icons, files, w, h } => miniature::icons(&icons, &files, (w, h)),
+                Job::Loading { look, fonts, w, h, radius, game } => {
+                    let facts = game.map_or_else(Facts::example, |facts| *facts);
+                    loading::picture(&look, &facts, (w, h), radius as f32, fonts.as_deref())
+                }
+                Job::Hero { file, w, h, radius, fade } => pictures::hero(file.as_deref(), w, h, radius, fade, true),
+                Job::Cover { file, w, h, radius } => pictures::cover(&file, w, h, radius),
                 Job::Sample { file, size, color } => fonts.text(&file, size as f32, size as f32 * 1.4, &color, &["Ag"]),
             };
             deliver(key, Some(map.as_ref().map(pictures::buffer)));

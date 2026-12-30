@@ -8,6 +8,7 @@ import { Panel, Preview, Star } from "panel.slint";
 import { DialogView, Menu, ColorPicker } from "overlays.slint";
 import { Welcome } from "welcome.slint";
 import { FaceData } from "face.slint";
+import { HomeView } from "home.slint";
 
 component NavItem inherits Press {
     in property <Nav> item;
@@ -105,6 +106,8 @@ export component SettingsWindow inherits Window {
     // From here on they stand at the bottom.
     in property <int> nav-split: 8;
     in property <[Band]> bands;
+    // The first page has more than settings above them.
+    in property <bool> home;
     in property <string> heading;
     // The pages of the open tab, the open one, and the width of each name.
     in property <[Choice]> pages;
@@ -163,6 +166,8 @@ export component SettingsWindow inherits Window {
     property <bool> blocked: root.welcome || root.dialog.kind != 0;
     // Without the panel, what it says moves to a bar under the settings.
     property <length> bar: root.show-panel ? 0px : Theme.s(66px);
+    property <bool> side-profiles: root.show-panel && root.panel-width >= Theme.s(285px)
+        && root.height - root.head-h - root.edge >= Theme.s(545px);
 
     changed width => { root.resized(); }
     changed height => { root.resized(); }
@@ -376,6 +381,7 @@ export component SettingsWindow inherits Window {
                 height: self.preferred-height;
                 alignment: start;
                 spacing: Theme.gap;
+                if root.home: HomeView { room: flick.width; inline-profiles: !root.side-profiles; }
                 for band in root.bands: BandView {
                     band: band;
                     room: flick.width;
@@ -459,6 +465,8 @@ export component SettingsWindow inherits Window {
 
         // Preview and explanation
         if root.show-panel: Panel {
+            home: root.home;
+            side-profiles: root.side-profiles;
             x: root.panel-left ? root.head-x : root.width - root.edge - root.panel-width;
             y: root.head-h;
             width: root.panel-width;

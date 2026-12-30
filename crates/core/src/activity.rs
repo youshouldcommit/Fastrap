@@ -25,6 +25,10 @@ pub struct Server {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Event {
+    /// The player picked a game, and Roblox looks for a server.
+    Launching,
+    /// It found one. Only the place and the job are known for sure.
+    Joining(Server),
     Joined(Server),
     /// The server's start time arrived after joining.
     ServerStarted(u64),
@@ -47,6 +51,8 @@ pub struct Follower {
     current: Option<Server>,
     pending: Option<Server>,
     reserved_next: bool,
+    /// A game is sending the player on, which it shows in its own way.
+    teleports: bool,
     last_message: Option<u64>,
     last_join: Option<u64>,
 }
@@ -69,8 +75,11 @@ impl Follower {
             }
             let mut server = joining(rest)?;
             server.private = std::mem::take(&mut self.reserved_next);
-            self.pending = Some(server);
-            return self.current.take().map(Event::Left);
+            self.pending = Some(server.clone());
+            if let Some(left) = self.current.take() {
+                return Some(Event::Left(left));
+            }
+            return (!self.teleports).then_some(Event::Joining(server));
         }
         if let Some(rest) = text.strip_prefix("[FLog::GameJoinLoadTime] Report game_join_loadtime:") {
             let server = self.pending.as_mut()?;
@@ -90,6 +99,7 @@ impl Follower {
             }
             server.joined = now;
             self.last_join = Some(now);
+            self.teleports = false;
             self.current = Some(server.clone());
             return Some(Event::Joined(server));
         } else if let Some(rest) = text.strip_prefix("[FLog::Output] Server Prefix: ") {
@@ -101,10 +111,14 @@ impl Follower {
                 return Some(Event::ServerStarted(started));
             }
         } else if text.starts_with("[FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl") {
+            self.teleports = true;
             self.reserved_next = join_type(text).is_some_and(|t| RESERVED_JOINS.contains(&t));
         } else if text.starts_with("[FLog::Network] Time to disconnect replication data:") {
             return self.current.take().map(Event::Left);
+        } else if text.starts_with("[FLog::SingleSurfaceApp] launchUGCGame:") {
+            return (self.current.is_none() && self.pending.is_none() && !self.teleports).then_some(Event::Launching);
         } else if text.starts_with("[FLog::SingleSurfaceApp] leaveUGCGameInternal") {
+            self.teleports = false;
             self.pending = None;
             self.reserved_next = false;
             return self.current.take().map(Event::Left);
@@ -222,17 +236,42 @@ impl Tail {
 /// after that. A later launch can hand its game to a running Roblox and leaves a short log too.
 pub fn log_of(paths: &Paths, born: u64) -> Option<PathBuf> {
     let from = UNIX_EPOCH.checked_add(Duration::from_millis(born.saturating_sub(LOG_SLACK)))?;
-    fs::read_dir(paths.roblox_logs())
-        .ok()?
-        .flatten()
-        .filter(|entry| {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            name.contains("Player") && name.ends_with(".log") && !name.contains("CrashHandler")
-        })
-        .filter_map(|entry| Some((entry.metadata().ok()?.created().ok()?, entry.path())))
-        .filter(|(created, _)| *created >= from)
-        .min()
-        .map(|(_, path)| path)
+    dated_logs(paths).filter(|(created, _)| *created >= from).min().map(|(_, path)| path)
+}
+
+fn dated_logs(paths: &Paths) -> impl Iterator<Item = (SystemTime, PathBuf)> {
+    let player = |entry: &fs::DirEntry| {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        name.contains("Player") && name.ends_with(".log") && !name.contains("CrashHandler")
+    };
+    let all = fs::read_dir(paths.roblox_logs()).into_iter().flatten().flatten();
+    all.filter(player).filter_map(|entry| Some((entry.metadata().ok()?.created().ok()?, entry.path())))
+}
+
+/// Every log Roblox still has.
+pub fn logs(paths: &Paths) -> Vec<PathBuf> {
+    dated_logs(paths).map(|(_, path)| path).collect()
+}
+
+/// The servers in a log, when each was left, and whether the log says so. After a crash it is
+/// the time of the last line.
+pub fn sessions_in(log: PathBuf) -> Vec<(Server, u64, bool)> {
+    let Ok(mut tail) = Tail::open(log) else { return Vec::new() };
+    let (mut follower, mut found, mut now) = (Follower::default(), Vec::new(), 0);
+    loop {
+        let lines = tail.lines();
+        if lines.is_empty() {
+            break;
+        }
+        for line in lines {
+            now = line.split(',').next().and_then(millis).unwrap_or(now);
+            if let Some(Event::Left(server)) = follower.feed(&line) {
+                found.push((server, now, true));
+            }
+        }
+    }
+    found.extend(follower.current.map(|server| (server, now, false)));
+    found
 }
 
 /// Whether the Roblox started at `born` is in a game. `None` without a log to tell from.
@@ -262,9 +301,16 @@ mod tests {
     const DISCONNECT: &str = "2026-12-28T04:29:16.667Z,27.667280,2ce0,7 [FLog::Network] Time to disconnect replication data: 0.070900";
     const LEAVE: &str = "2026-12-28T04:41:13.692Z,744.692749,5728,6 [FLog::SingleSurfaceApp] leaveUGCGameInternal";
 
-    fn feed(f: &mut Follower, lines: &[&str]) -> Vec<Event> {
+    fn all(f: &mut Follower, lines: &[&str]) -> Vec<Event> {
         // The fixtures' dates may be ahead of this PC's clock.
         lines.iter().filter_map(|l| f.feed_at(l, u64::MAX)).collect()
+    }
+
+    /// What happens apart from the way into a game.
+    fn feed(f: &mut Follower, lines: &[&str]) -> Vec<Event> {
+        let mut events = all(f, lines);
+        events.retain(|e| !matches!(e, Event::Launching | Event::Joining(_)));
+        events
     }
 
     /// The same line a few minutes later.
@@ -295,6 +341,17 @@ mod tests {
         assert!(matches!(&events[..], [Event::Left(a), Event::Joined(b)] if !a.private && b.private));
         assert!(matches!(&feed(&mut f, &[LEAVE, DISCONNECT])[..], [Event::Left(_)]));
         assert!(f.current().is_none());
+    }
+
+    #[test]
+    fn the_way_into_a_game_is_told_unless_a_game_leads_there() {
+        const LAUNCH: &str = "2026-12-28T04:28:50.001Z,1.001606,4e2c,6 [FLog::SingleSurfaceApp] launchUGCGame: (stage:LuaApp).";
+        let mut f = Follower::default();
+        let events = all(&mut f, &[LAUNCH, JOIN, SERVER_ID]);
+        assert!(matches!(&events[..], [Event::Launching, Event::Joining(a), Event::Joined(_)] if a.place == 17844293708));
+        let onward = [TELEPORT, DISCONNECT, &at(LAUNCH, "30"), &at(JOIN, "30"), &at(SERVER_ID, "30")];
+        assert!(matches!(&all(&mut f, &onward)[..], [Event::Left(_), Event::Joined(_)]));
+        assert!(matches!(&all(&mut f, &[LEAVE, &at(LAUNCH, "50")])[..], [Event::Left(_), Event::Launching]));
     }
 
     #[test]

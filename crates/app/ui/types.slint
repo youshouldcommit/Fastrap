@@ -21,7 +21,7 @@ export struct Choice {
     c1: color,
     c2: color,
     c3: color,
-    // Tiles only: 0 icon, 1 picture, 2 sky gradient, 3 look, 4 launch screen, 5 overlay
+    // Tiles only: 0 icon, 1 picture, 2 sky gradient, 3 look, 4 launch screen, 5 overlay, 6 cursor, 7 picture of the whole tile
     style: int,
     icon: string,
     shape: int,
@@ -31,6 +31,9 @@ export struct Choice {
     // Where an overlay sits in the game, as shares of the free room.
     x: float,
     y: float,
+    // Pages only: how long its name is, and all names before it.
+    start: float,
+    long: float,
 }
 
 export struct Row {
@@ -142,6 +145,45 @@ export struct HistoryRow {
     place: string,
     // The server left a short while ago, or empty.
     job: string,
+    picture: image,
+    has-picture: bool,
+}
+
+// One of the last servers, on the first page.
+export struct PerformanceChoice {
+    id: string,
+    label: string,
+    fps: string,
+    level: string,
+    quality: string,
+    selected: bool,
+}
+
+export struct ServerCard {
+    label: string,
+    name: string,
+    where: string,
+    when: string,
+    // What its button says.
+    action: string,
+    place: string,
+    // Empty when only the game can be opened.
+    job: string,
+    picture: image,
+    has-picture: bool,
+}
+
+export struct DayBar {
+    name: string,
+    time: string,
+    share: float,
+    today: bool,
+}
+
+export struct TopGame {
+    name: string,
+    time: string,
+    place: string,
     picture: image,
     has-picture: bool,
 }

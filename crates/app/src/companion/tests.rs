@@ -43,6 +43,10 @@ impl Drop for FakeGame {
 struct Canned;
 
 impl web::Source for Canned {
+    fn universe(&self, _: u64) -> u64 {
+        5
+    }
+
     fn game(&self, universe: u64, _: u64, icon: bool) -> web::Game {
         web::Game { universe, name: "Doors".into(), icon: icon.then(|| "https://tr.rbxcdn.com/d".into()) }
     }
@@ -52,6 +56,10 @@ impl web::Source for Canned {
     }
 
     fn picture(&self, _: u64) -> Option<String> {
+        None
+    }
+
+    fn cover(&self, _: u64) -> Option<PathBuf> {
         None
     }
 }
@@ -107,11 +115,43 @@ fn session_for(game: &FakeGame) -> Session {
 }
 
 #[test]
+fn loading_starts_with_the_cached_game_even_without_play_time() {
+    let dir = tempfile::tempdir().unwrap();
+    let paths = Paths::at(dir.path());
+    let game = FakeGame::new();
+    let host = Host::new(&format!("Fastrap.CoverTest.{}", std::process::id())).unwrap();
+    let mut config = Config { tray_icon: false, hud_on: false, measure_speed: false, count_time: false, ..Default::default() };
+    config.setup.loading = fastrap_core::loading::Loading::preset("Game picture").unwrap();
+    let server = Server { place: 77, universe: 5, job: "aa-1".into(), ..Default::default() };
+    recent::change(&paths, |r| {
+        r.enter(Visit { server: server.clone(), name: "Last game".into(), ..Default::default() });
+        r.count(&Server { joined: 1, ..server.clone() }, "Old name", 90_000);
+    }).unwrap();
+    let first = paths.cache().join("covers/5.png");
+    let second = paths.cache().join("covers/9.png");
+    fastrap_core::paths::write_atomic(&first, b"x").unwrap();
+    fastrap_core::paths::write_atomic(&second, b"y").unwrap();
+    let session = Session { place: Some(77), ..session_for(&game) };
+    let mut companion = Companion::new(paths, config, &session, Handover::default(), host.0, Box::new(Canned), "unused", quick());
+    // No answer has been processed: the server alone gives us its universe and artwork.
+    assert_eq!(companion.loading, Facts { name: "Last game".into(), cover: Some(first.clone()), ..Default::default() });
+    companion.join(88, 0, Stage::Joining);
+    assert_eq!(companion.loading, Facts::default());
+    companion.event(Event::Joined(Server { place: 88, universe: 9, ..Default::default() }), Instant::now());
+    assert_eq!(companion.loading.cover.as_ref(), Some(&second), "the log supplied the universe");
+    companion.answer(Answer::Cover { universe: 5, file: first });
+    companion.answer(Answer::Universe { place: 88, universe: 5 });
+    companion.answer(Answer::Game { place: 77, game: web::Game { universe: 5, name: "Late".into(), ..Default::default() } });
+    assert_eq!(companion.loading, Facts { cover: Some(second), ..Default::default() }, "late answers from the previous game are ignored");
+}
+
+#[test]
 fn needed_only_when_something_is_on() {
     let off = Config { follow_games: false, ..Default::default() };
     assert!(needed(&Config::default()));
     assert!(!needed(&off));
-    let following = Config { keep_history: false, tray_icon: false, hud_on: false, ..Default::default() };
+    let following = Config { keep_history: false, remember_servers: false, count_time: false, tray_icon: false, hud_on: false, ..Default::default() };
+    assert!(needed(&Config { remember_servers: true, ..following.clone() }));
     assert!(needed(&Config { hud_on: true, ..following.clone() }));
     assert!(!needed(&following));
     assert!(needed(&Config { discord: true, ..following.clone() }));
@@ -146,6 +186,7 @@ fn a_whole_game_from_join_to_cleaning_up() {
     drop(file);
 
     let host = Host::new(&format!("Fastrap.GameTest.{}", std::process::id())).unwrap();
+    session::save(&paths, &session_for(&game)).unwrap();
     let mut companion = Companion::new(paths.clone(), config, &session_for(&game), Handover::default(), host.0, Box::new(Canned), &fake.name, quick());
     let log = paths.roblox_logs().join("new_Player_1_last.log");
     join_lines(&log, "ab-1");
@@ -164,6 +205,8 @@ fn a_whole_game_from_join_to_cleaning_up() {
     assert_eq!(shown["buttons"][0]["label"], "Join server");
 
     let message = json!({"command": "SetRichPresence", "data": {"details": "Room 50"}});
+    let visit = recent::load(&paths).unwrap().servers.remove(0);
+    assert_eq!((visit.name.as_str(), visit.server.job.as_str(), visit.left), ("Doors", "ab-1", 0), "remembered while playing");
     append(&log, &[&format!("[FLog::CreatorOutput] [BloxstrapRPC] {message}")]);
     companion.tick(Instant::now());
     assert_eq!(fake.next().1["args"]["activity"]["details"], "Room 50");
@@ -173,6 +216,8 @@ fn a_whole_game_from_join_to_cleaning_up() {
     let played = history::sessions(&paths, 10);
     assert_eq!(played.len(), 1);
     assert_eq!((played[0].name.as_str(), played[0].server.place, played[0].server.job.as_str()), ("Doors", 77, "ab-1"));
+    let recent = recent::load(&paths).unwrap();
+    assert!(recent.servers[0].left > 0 && recent.total > 0 && recent.games[0].name == "Doors");
     assert_eq!(fake.next().1["args"]["activity"], Value::Null);
     wait_until(|| system::program_of(&helper).is_none() || !system::is_running(helper.pid));
     assert!(!old_log.exists() && log.exists(), "only the old log was cleaned");

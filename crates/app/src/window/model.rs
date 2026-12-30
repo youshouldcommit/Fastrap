@@ -21,10 +21,12 @@ pub fn page_of(id: &str) -> Option<Page> {
 /// What the panel says on a page while no setting is chosen, for pages with more than settings.
 pub fn about(page: Page) -> Option<&'static str> {
     match page {
+        Page::Home => Some("The servers you were on last, the time you played, and the settings you gave a star."),
         Page::Servers => Some("The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."),
         Page::Played => Some("The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."),
         Page::Speed => Some("Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."),
         Page::Changes => Some("Every setting that differs from how it came, and what it was before. Click one to go to it."),
+        Page::Loading => Some("Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."),
         Page::Favorites => Some("The settings you gave a star, together on one page."),
         _ => None,
     }
@@ -88,7 +90,7 @@ pub fn visible(config: &Config, item: &Item) -> bool {
 }
 
 pub fn is_tiles(item: &Item) -> bool {
-    matches!(item.kind, Kind::CursorTiles | Kind::SkyTiles | Kind::FontTiles | Kind::ScreenTiles | Kind::LookTiles | Kind::HudTiles)
+    matches!(item.kind, Kind::CursorTiles | Kind::SkyTiles | Kind::FontTiles | Kind::ScreenTiles | Kind::LookTiles | Kind::HudTiles | Kind::AppTiles | Kind::IconTiles | Kind::LoadingTiles)
 }
 
 fn page(config: &Config, page: Page) -> Vec<Card> {
@@ -129,6 +131,22 @@ fn page(config: &Config, page: Page) -> Vec<Card> {
         })),
     }
     out
+}
+
+/// Shown on the first page until the player gives settings of their own a star.
+const QUICK: [&str; 4] = ["hud_on", "discord", "roblox.FramerateCap", "roblox.SavedQualityLevel"];
+/// More of them would make the first page a list again.
+const QUICK_AT_MOST: usize = 8;
+
+/// A few settings on the first page. Large ones, such as pictures to pick from, stay on theirs.
+fn quick(config: &Config) -> Vec<Card> {
+    let small = |i: &&'static Item| visible(config, i) && !Card::untitled(Entry::Setting(i)).wide() && !matches!(i.kind, Kind::Button(_) | Kind::Order);
+    let named = |ids: &mut dyn Iterator<Item = &str>| ids.filter_map(find).filter(small).take(QUICK_AT_MOST).map(Entry::Setting).collect::<Vec<_>>();
+    let mut entries = named(&mut config.favorites.iter().map(String::as_str));
+    if entries.is_empty() {
+        entries = named(&mut QUICK.into_iter());
+    }
+    vec![Card { title: "Quick settings", page: None, entries }]
 }
 
 /// One card for each page, in the order the pages come up.
@@ -206,6 +224,7 @@ pub fn cards(config: &Config, shown: Page, query: &str) -> Vec<Card> {
         return results(config, query);
     }
     match shown {
+        Page::Home => quick(config),
         Page::Favorites => favorites(config),
         Page::Changes => changes_page(config),
         shown => page(config, shown),
@@ -374,6 +393,16 @@ mod tests {
         let c = Config { favorites: vec!["sky".into(), "cursor".into(), "gone".into()], ..Default::default() };
         assert_eq!(ids(&cards(&c, Page::Favorites, "")), ["sky", "cursor"]);
         assert!(matches!(first(&cards(&Config::default(), Page::Favorites, "")), Entry::Message { .. }));
+    }
+
+    #[test]
+    fn the_first_page_has_a_few_settings_and_then_the_ones_with_a_star() {
+        let mut c = Config::default();
+        assert_eq!(ids(&cards(&c, Page::Home, "")), QUICK);
+        c.favorites = vec!["cursor".into(), "reset".into(), "version.reinstall".into()];
+        assert_eq!(ids(&cards(&c, Page::Home, "")), QUICK, "none of these fits there");
+        c.favorites.push("borderless".into());
+        assert_eq!(ids(&cards(&c, Page::Home, "")), ["borderless"]);
     }
 
     #[test]

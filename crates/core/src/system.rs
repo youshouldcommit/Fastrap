@@ -15,10 +15,12 @@ use std::ptr::{null, null_mut};
 use std::time::{Duration, Instant};
 use windows_registry::CURRENT_USER;
 use windows_sys::Win32::Foundation::*;
+use windows_sys::Win32::Globalization::GetDateFormatEx;
 use windows_sys::Win32::Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow};
 use windows_sys::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize};
 use windows_sys::Win32::System::Diagnostics::ToolHelp::*;
 use windows_sys::Win32::System::Threading::*;
+use windows_sys::Win32::System::Time::{FileTimeToSystemTime, SystemTimeToFileTime, SystemTimeToTzSpecificLocalTime};
 use windows_sys::Win32::UI::Shell::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::core::{BOOL, GUID, HRESULT, PCWSTR};
@@ -192,6 +194,7 @@ fn known_folder(folder: Folder) -> Result<PathBuf> {
     let id = match folder {
         Folder::Desktop => &FOLDERID_Desktop,
         Folder::StartMenu => &FOLDERID_Programs,
+        Folder::Pictures => &FOLDERID_Pictures,
     };
     let mut text = null_mut();
     // SAFETY: `text` receives a NUL terminated string that is freed below, also after a failure.
@@ -203,8 +206,14 @@ fn known_folder(folder: Folder) -> Result<PathBuf> {
         }
         let path = (result >= 0 && length > 0).then(|| PathBuf::from(OsString::from_wide(std::slice::from_raw_parts(text, length))));
         CoTaskMemFree(text.cast());
-        path.ok_or_else(|| "Windows did not say where the desktop or Start menu is".into())
+        path.ok_or_else(|| "Windows did not say where that folder is".into())
     }
+}
+
+/// Where Roblox saves the pictures taken in games.
+pub fn screenshots() -> Result<PathBuf> {
+    let folder = known_folder(Folder::Pictures)?.join("Roblox");
+    if folder.is_dir() { Ok(folder) } else { Err("Roblox has not saved any screenshots yet".into()) }
 }
 
 fn start_menu_shortcut() -> Result<PathBuf> {
@@ -391,7 +400,8 @@ fn uninstall_at(paths: &Paths, previous: &BTreeMap<String, String>, places: &Pla
         }
         // The settings window's place and errand, and what one companion leaves for the next.
         let extras = ["window.json", "window.goto", "handover.json"].map(|name| paths.root.join(name));
-        for file in [paths.lock(), paths.session(), paths.history(), paths.log()].into_iter().chain(extras) {
+        let recent = paths.recent();
+        for file in [paths.lock(), paths.session(), paths.history(), paths.log(), recent.with_extension("lock"), recent].into_iter().chain(extras) {
             stuck |= remove_kept(&file).is_err();
         }
         let _ = fs::remove_file(paths.root.join("fastrap.old.log"));
@@ -580,6 +590,7 @@ fn read_shortcut(shortcut: &Path) -> Option<(String, String)> {
 pub enum Folder {
     Desktop,
     StartMenu,
+    Pictures,
 }
 
 /// A file name Windows accepts, made from any text such as a game's name.
@@ -971,7 +982,41 @@ fn end(app: &Started) {
 
 /// Windows counts 100 ns from 1601.
 fn since_1970(filetime: u64) -> Option<u64> {
-    (filetime / 10_000).checked_sub(11_644_473_600_000)
+    (filetime / 10_000).checked_sub(FROM_1601)
+}
+
+const FROM_1601: u64 = 11_644_473_600_000;
+
+/// The same moment on the clock of this PC, as milliseconds since 1970.
+pub fn local_ms(ms: u64) -> u64 {
+    let ticks = ms.saturating_add(FROM_1601).saturating_mul(10_000);
+    let time = FILETIME { dwLowDateTime: ticks as u32, dwHighDateTime: (ticks >> 32) as u32 };
+    // SAFETY: valid structures on the stack; a null time zone is the current one.
+    unsafe {
+        let (mut utc, mut local, mut out): (SYSTEMTIME, SYSTEMTIME, FILETIME) = std::mem::zeroed();
+        if FileTimeToSystemTime(&time, &mut utc) == 0
+            || SystemTimeToTzSpecificLocalTime(null(), &utc, &mut local) == 0
+            || SystemTimeToFileTime(&local, &mut out) == 0
+        {
+            return ms;
+        }
+        let ticks = u64::from(out.dwHighDateTime) << 32 | u64::from(out.dwLowDateTime);
+        since_1970(ticks).unwrap_or(ms)
+    }
+}
+
+/// A day, counted from 1970, the way people who speak the language write it. `picture` is one
+/// of Windows' date pictures, such as `ddd` for the weekday.
+pub fn date(day: u64, language: &str, picture: &str) -> String {
+    let (year, month, day) = crate::log::civil(day as i64);
+    // SAFETY: a plain structure for which zero is valid.
+    let mut time: SYSTEMTIME = unsafe { std::mem::zeroed() };
+    (time.wYear, time.wMonth, time.wDay) = (year as u16, month as u16, day as u16);
+    let (language, picture) = (wide(language), wide(picture));
+    let mut out = [0u16; 80];
+    // SAFETY: NUL terminated texts, and the buffer's length is passed along.
+    let length = unsafe { GetDateFormatEx(language.as_ptr(), 0, &time, picture.as_ptr(), out.as_mut_ptr(), out.len() as i32, null()) };
+    String::from_utf16_lossy(out.get(..(length as usize).saturating_sub(1)).unwrap_or_default())
 }
 
 pub fn is_running(pid: u32) -> bool {
@@ -1271,6 +1316,15 @@ pub fn open(target: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dates_are_written_in_the_language() {
+        // 28 December 2026 was a Monday.
+        assert_eq!([date(20_815, "en", "ddd"), date(20_815, "de", "ddd"), date(20_815, "ja", "ddd")], ["Mon", "Mo", "月"]);
+        assert_eq!(date(20_815, "en", "d MMM yyyy"), "28 Dec 2026");
+        let day = 86_400_000;
+        assert!(local_ms(100 * day).abs_diff(100 * day) <= 14 * 3_600_000 && local_ms(100 * day).is_multiple_of(60_000));
+    }
     use std::time::{SystemTime, UNIX_EPOCH};
 
     /// A registry branch of our own, removed afterwards.
@@ -1486,7 +1540,7 @@ mod tests {
         let desktop = dir.path().join("desktop");
         let ours = shortcut_in(&desktop, &paths.exe(), "A game", "roblox://x", None).unwrap();
         let theirs = shortcut_in(&desktop, &source, "Other", "", None).unwrap();
-        for extra in ["window.json", "window.goto", "handover.json", "state.lock.tmp"] {
+        for extra in ["window.json", "window.goto", "handover.json", "state.lock.tmp", "recent.json", "recent.lock", "recent.bak"] {
             fs::write(paths.root.join(extra), "{}").unwrap();
         }
         let folders = [desktop];

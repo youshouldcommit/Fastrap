@@ -72,6 +72,8 @@ struct State {
     /// Settings changed since the last look.
     config: Option<Config>,
     measured: Measured,
+    /// ETW can still be delivering frames from the previous server.
+    boundary: i64,
 }
 
 struct Shared {
@@ -92,7 +94,7 @@ pub fn wanted(config: &Config) -> bool {
 }
 
 fn measures(config: &Config) -> bool {
-    config.keep_history && config.measure_speed
+    (config.keep_history || config.remember_servers) && config.measure_speed
 }
 
 pub struct Live {
@@ -136,7 +138,11 @@ impl Live {
 
     /// How the game ran since the last call.
     pub fn take(&self) -> Option<Speed> {
-        let measured = std::mem::take(&mut self.shared.state().measured);
+        let measured = {
+            let mut state = self.shared.state();
+            state.boundary = frames::timestamp();
+            std::mem::take(&mut state.measured)
+        };
         let tally = &measured.tally;
         Some(Speed {
             seconds: tally.seconds(),
@@ -257,8 +263,8 @@ impl Glass {
             let bitmap = CreateDIBSection(canvas, &info, DIB_RGB_COLORS, &mut bits, null_mut(), 0);
             if !bitmap.is_null() && !bits.is_null() {
                 let to = std::slice::from_raw_parts_mut(bits as *mut u8, picture.data().len());
-                for (to, from) in to.chunks_exact_mut(4).zip(picture.data().chunks_exact(4)) {
-                    to.copy_from_slice(&[from[2], from[1], from[0], from[3]]);
+                for (to, from) in to.as_chunks_mut::<4>().0.iter_mut().zip(picture.data().as_chunks::<4>().0) {
+                    *to = [from[2], from[1], from[0], from[3]];
                 }
                 let before = SelectObject(canvas, bitmap);
                 let size = SIZE { cx: width, cy: height };
@@ -445,9 +451,9 @@ impl Runner {
 
     /// One round. True while Roblox is in front with a game.
     fn look(&mut self) -> bool {
-        let (pid, game, config) = {
+        let (pid, game, config, boundary) = {
             let mut state = self.shared.state();
-            (state.pid, state.game.clone(), state.config.take())
+            (state.pid, state.game.clone(), state.config.take(), state.boundary)
         };
         if let Some(config) = config {
             self.adopt(config);
@@ -469,7 +475,7 @@ impl Runner {
                 self.aimed = ip;
             }
         }
-        self.measure(playing);
+        self.measure(playing, boundary);
         match game.filter(|_| playing && !self.hidden) {
             Some(game) if self.config.hud_on => self.show(front, pid, &game),
             _ => {
@@ -483,13 +489,14 @@ impl Runner {
     }
 
     fn count(&mut self, pid: u32, in_game: bool) {
-        if !in_game || pid == 0 {
+        let wanted = self.config.hud.counts() && self.config.hud_on || measures(&self.config);
+        if !in_game || pid == 0 || !wanted {
             if self.frames.take().is_some() {
                 self.pace = Pace::default();
             }
             return;
         }
-        if self.frames.as_ref().is_some_and(|f| f.pid() == pid) || self.failed == pid || !(self.config.hud.counts() && self.config.hud_on || measures(&self.config)) {
+        if self.frames.as_ref().is_some_and(|f| f.pid() == pid) || self.failed == pid {
             return;
         }
         self.frames = None;
@@ -506,19 +513,22 @@ impl Runner {
         }
     }
 
-    fn measure(&mut self, playing: bool) {
+    fn measure(&mut self, playing: bool, boundary: i64) {
         let Some(frames) = &self.frames else { return };
         let times = frames.take();
         if !playing {
             self.pace.pause();
             return;
         }
-        let took = self.pace.feed(&times);
+        let took = self.pace.playing(&times, boundary);
         if took.is_empty() || !measures(&self.config) {
             return;
         }
         let reading = self.ping.as_ref().map(Ping::read).unwrap_or_default();
         let mut state = self.shared.state();
+        if state.boundary != boundary {
+            return;
+        }
         let measured = &mut state.measured;
         took.into_iter().for_each(|ms| measured.tally.add(ms));
         if let Some(ms) = reading.ms {
@@ -535,9 +545,9 @@ impl Runner {
         let ping = self.ping.as_ref().map(Ping::read).unwrap_or_default();
         let hud = &self.config.hud;
         Reading {
-            fps: self.pace.fps(),
-            low: self.pace.low(),
-            line: self.pace.line(),
+            fps: if hud.fps || hud.frame_time { self.pace.fps() } else { None },
+            low: if hud.low { self.pace.low() } else { None },
+            line: if hud.graph { self.pace.line() } else { Vec::new() },
             ping: ping.ms,
             loss: ping.loss,
             server: game.server.clone(),

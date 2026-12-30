@@ -1,0 +1,658 @@
+import { Theme } from "theme.slint";
+import { ServerCard, DayBar, TopGame, PerformanceChoice } from "types.slint";
+import { Ui } from "ui.slint";
+import { Label, Press, Button, Link, IconButton } from "controls.slint";
+import { Icon } from "icons.slint";
+
+// What the first page shows above the settings.
+export global Home {
+    // Nothing is known yet for a moment after the window opens.
+    in property <bool> ready;
+    in property <bool> needs-install;
+    in property <bool> activity;
+    in property <image> art;
+    in property <[PerformanceChoice]> profiles;
+    in property <bool> can-restore;
+    in property <bool> custom;
+    in property <ServerCard> last;
+    in property <[ServerCard]> others;
+    // Why there is no server, and what to do about it.
+    in property <string> empty-title;
+    in property <string> empty-help;
+    in property <string> empty-button;
+    in property <string> empty-verb;
+    in property <string> trouble;
+    in property <bool> counting;
+    in property <string> total;
+    in property <string> since;
+    in property <string> week;
+    in property <[DayBar]> days;
+    in property <[TopGame]> games;
+    in property <string> ran;
+    in property <string> fps;
+    in property <string> low;
+    in property <string> ping;
+    // The room of the page, for what is drawn in Rust at its exact size.
+    in property <length> hero-height: 290px;
+}
+
+component Quiet inherits Text {
+    color: Theme.muted;
+    font-size: Theme.s(13px);
+    overflow: elide;
+    vertical-alignment: center;
+    min-width: 0px;
+    preferred-width: 0px;
+}
+
+component Name inherits Label {
+    font-weight: 700;
+    overflow: elide;
+    min-width: 0px;
+    preferred-width: 0px;
+}
+
+component Card inherits Rectangle {
+    background: Theme.card;
+    border-radius: Theme.card-round;
+}
+
+component ProfileButton inherits Press {
+    in property <PerformanceChoice> choice;
+    in property <bool> compact;
+    name: root.choice.label + ", " + root.choice.level + (root.choice.fps == "" ? "" : ", " + root.choice.fps);
+    accessible-role: radio-button;
+    accessible-checkable: true;
+    accessible-checked: root.choice.selected;
+    height: Theme.s(55px);
+    corner: Theme.box-round;
+    border-radius: root.corner;
+    background: root.choice.selected ? Theme.accent : root.hovered ? Theme.hover : Theme.box;
+    property <color> ink: root.choice.selected ? Theme.on-accent : Theme.text;
+    animate background, ink { duration: Theme.quick; easing: ease-out; }
+    clicked => { Ui.act("home-profile", root.choice.id, ""); }
+    HorizontalLayout {
+        padding-left: Theme.s(12px);
+        padding-right: Theme.s(13px);
+        spacing: Theme.s(10px);
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                name: root.choice.selected ? "check" : root.choice.id == "fast" ? "launch"
+                    : root.choice.id == "quality" ? "picture" : root.choice.id == "saving" ? "leaf" : "slide";
+                weight: root.choice.selected ? 2.3 : 1.65;
+                tint: root.choice.selected || root.hovered ? root.ink : Theme.muted;
+                size: Theme.s(21px);
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Name { text: root.choice.label; color: root.ink; font-size: Theme.s(14.5px); }
+            Quiet {
+                text: root.compact && root.choice.fps != "" ? root.choice.fps + "  ·  " + root.choice.quality : root.choice.level;
+                color: root.choice.selected ? root.ink : Theme.muted;
+            }
+        }
+        if !root.compact && root.choice.fps != "": Label { text: root.choice.fps; color: root.ink; font-weight: 650; }
+    }
+}
+
+export component Profiles inherits Card {
+    in property <bool> inline;
+    property <bool> pairs: root.inline && root.width >= Theme.s(384px);
+    accessible-role: groupbox;
+    accessible-label: @tr("Performance profile");
+    height: content.preferred-height;
+    content := VerticalLayout {
+        padding: Theme.s(14px);
+        padding-top: Theme.s(12px);
+        padding-bottom: Theme.s(10px);
+        spacing: Theme.s(6px);
+        HorizontalLayout {
+            height: Theme.s(25px);
+            Name {
+                text: @tr("Performance profile");
+                font-size: Theme.s(17px);
+                horizontal-stretch: 1;
+            }
+            IconButton {
+                icon: "gear";
+                name: @tr("Graphics");
+                size: Theme.s(26px);
+                clicked => { Ui.act("nav", "Quality", ""); }
+            }
+        }
+        Text {
+            text: @tr("Only Power saving sets an FPS limit.");
+            color: Theme.muted;
+            font-size: Theme.s(13px);
+            wrap: word-wrap;
+            min-width: 0px;
+            preferred-width: 0px;
+        }
+        Rectangle { height: Theme.s(1px); }
+        Rectangle {
+            property <length> row-height: Theme.s(55px);
+            property <length> gap: Theme.s(6px);
+            property <int> columns: root.pairs ? 2 : 1;
+            height: max(0px, ceil(Home.profiles.length / self.columns) * (self.row-height + self.gap) - self.gap);
+            for option[i] in Home.profiles: ProfileButton {
+                choice: option;
+                compact: root.pairs;
+                width: (parent.width + parent.gap) / parent.columns - parent.gap;
+                x: mod(i, parent.columns) * (self.width + parent.gap);
+                y: floor(i / parent.columns) * (parent.row-height + parent.gap);
+            }
+        }
+        HorizontalLayout {
+            height: Theme.s(26px);
+            spacing: Theme.s(6px);
+            Quiet { text: Home.custom ? @tr("Your settings") : ""; horizontal-stretch: 1; }
+            if Home.can-restore: Link {
+                text: @tr("Restore my settings");
+                tint: Theme.text;
+                clicked => { Ui.act("home-profile", "restore", ""); }
+            }
+            if !Home.can-restore: Link {
+                text: @tr("Graphics");
+                icon: "next";
+                clicked => { Ui.act("nav", "Quality", ""); }
+            }
+        }
+    }
+}
+
+// A picture that comes with its corners already round.
+component Cover inherits Rectangle {
+    in property <image> picture;
+    in property <bool> known;
+    border-radius: Theme.round(10px, 14px);
+    background: root.known ? transparent : Theme.raised;
+    if root.known: Image {
+        width: self.source.width * 1px / Ui.dpi;
+        height: self.source.height * 1px / Ui.dpi;
+        source: root.picture;
+    }
+}
+
+component Backdrop inherits Card {
+    height: Home.hero-height;
+    if Home.art.width > 0: Image {
+        width: parent.width;
+        height: parent.height;
+        source: Home.art;
+    }
+}
+
+component Hero inherits Backdrop {
+    in property <ServerCard> server;
+    accessible-role: groupbox;
+    accessible-label: server.label;
+    VerticalLayout {
+        x: Theme.s(26px);
+        width: max(Theme.s(286px), root.width * 56%);
+        padding-bottom: Theme.s(24px);
+        alignment: end;
+        spacing: Theme.s(3px);
+        HorizontalLayout {
+            spacing: Theme.s(7px);
+            alignment: start;
+            VerticalLayout {
+                alignment: center;
+                Rectangle { width: Theme.s(7px); height: self.width; border-radius: self.width / 2; background: Theme.changed; }
+            }
+            Label { text: server.label; font-size: Theme.s(14px); font-weight: 600; }
+        }
+        Text {
+            text: server.name;
+            color: Theme.text;
+            font-size: Theme.s(36px);
+            font-weight: 700;
+            overflow: elide;
+        }
+        if server.where != "": Text {
+            text: server.where;
+            color: Theme.text;
+            font-size: Theme.s(14px);
+            overflow: elide;
+        }
+        if server.when != "": Text {
+            text: server.when;
+            color: Theme.text;
+            font-size: Theme.s(14px);
+            overflow: elide;
+        }
+        HorizontalLayout {
+            padding-top: Theme.s(14px);
+            alignment: start;
+            spacing: Theme.s(8px);
+            go := Press {
+                name: server.job == "" ? @tr("Play {}", server.name) : @tr("Go back to the same server of {}", server.name);
+                width: max(Theme.s(134px), go-row.preferred-width);
+                height: Theme.s(50px);
+                corner: Theme.round(14px, self.height / 2);
+                border-radius: self.corner;
+                background: self.hovered ? Theme.accent.mix(Theme.background, 0.88) : Theme.accent;
+                animate background { duration: Theme.quick; easing: ease-out; }
+                clicked => { Ui.act("rejoin", server.place, server.job); }
+                go-row := HorizontalLayout {
+                    alignment: center;
+                    padding-left: Theme.s(22px);
+                    padding-right: Theme.s(22px);
+                    spacing: Theme.s(10px);
+                    VerticalLayout {
+                        alignment: center;
+                        Icon {
+                            name: server.job == "" ? "play" : "undo";
+                            filled: server.job == "";
+                            weight: 2;
+                            size: Theme.s(20px);
+                            tint: Theme.on-accent;
+                        }
+                    }
+                    Label {
+                        text: server.action;
+                        color: Theme.on-accent;
+                        font-size: Theme.s(16px);
+                        font-weight: 700;
+                    }
+                }
+            }
+            if server.job != "": Button {
+                height: Theme.s(50px);
+                corner: Theme.round(14px, self.height / 2);
+                text: @tr("Any server");
+                name: @tr("Any server");
+                size: Theme.s(15px);
+                clicked => { Ui.act("rejoin", server.place, ""); }
+            }
+            if server.job != "": invite := Press {
+                name: @tr("Copy a link that takes a friend to this server");
+                width: Theme.s(50px);
+                height: Theme.s(50px);
+                corner: Theme.round(14px, self.height / 2);
+                border-radius: self.corner;
+                background: self.hovered ? Theme.control : Theme.raised;
+                animate background { duration: Theme.quick; easing: ease-out; }
+                clicked => { Ui.act("home-invite", server.place, server.job); }
+                Icon {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    name: "link";
+                    size: Theme.s(20px);
+                    tint: Theme.text;
+                }
+            }
+        }
+    }
+}
+
+component Empty inherits Backdrop {
+    VerticalLayout {
+        x: 0;
+        width: min(root.width, max(Theme.s(330px), root.width * 54%));
+        padding: Theme.s(26px);
+        padding-top: Theme.s(8px);
+        alignment: end;
+        spacing: Theme.s(6px);
+        Text {
+            text: Home.empty-title;
+            color: Theme.text;
+            font-size: Home.activity && Home.empty-verb == "open:Servers" ? Theme.s(32px) : Theme.s(24px);
+            font-weight: 700;
+            wrap: word-wrap;
+        }
+        Text {
+            text: Home.empty-help;
+            color: Theme.text;
+            font-size: Theme.s(14.5px);
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            padding-top: Theme.s(12px);
+            alignment: start;
+            Button {
+                text: Home.empty-button;
+                primary: true;
+                height: Theme.s(42px);
+                size: Theme.s(15px);
+                clicked => { Ui.act("run", Home.empty-verb, ""); }
+            }
+        }
+    }
+}
+
+component Server inherits Card {
+    in property <ServerCard> server;
+    property <bool> compact: root.width < Theme.s(330px);
+    height: Theme.s(80px);
+    accessible-role: groupbox;
+    accessible-label: server.name;
+    HorizontalLayout {
+        padding: Theme.s(9px);
+        padding-right: Theme.s(14px);
+        spacing: Theme.s(13px);
+        Cover { width: Theme.s(62px); picture: server.picture; known: server.has-picture; }
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(1px);
+            horizontal-stretch: 1;
+            Name { text: server.name; font-size: Theme.s(14.5px); }
+            if server.where != "": Quiet { text: server.where; }
+            Quiet { text: server.when; }
+        }
+        VerticalLayout {
+            alignment: center;
+            if !root.compact: Button {
+                text: server.action;
+                name: server.job == "" ? @tr("Play {}", server.name) : @tr("Go back to the same server of {}", server.name);
+                clicked => { Ui.act("rejoin", server.place, server.job); }
+            }
+            if root.compact: IconButton {
+                name: server.job == "" ? @tr("Play {}", server.name) : @tr("Go back to the same server of {}", server.name);
+                icon: server.job == "" ? "play" : "undo";
+                size: Theme.s(36px);
+                tint: Theme.text;
+                clicked => { Ui.act("rejoin", server.place, server.job); }
+            }
+        }
+    }
+}
+
+component Open inherits Press {
+    in property <string> icon;
+    in property <string> text;
+    in property <string> verb: "home-open";
+    in property <string> page;
+    in property <bool> narrow;
+    name: root.text;
+    height: Theme.s(60px);
+    corner: Theme.card-round;
+    border-radius: root.corner;
+    background: root.hovered ? Theme.hover : Theme.card;
+    animate background { duration: Theme.quick; easing: ease-out; }
+    clicked => { Ui.act(root.verb, root.page, ""); }
+    VerticalLayout {
+        alignment: center;
+        spacing: Theme.s(4px);
+        padding-left: Theme.s(3px);
+        padding-right: Theme.s(3px);
+        HorizontalLayout {
+            alignment: center;
+            Icon { name: root.icon; size: Theme.s(21px); tint: Theme.text; }
+        }
+        Text {
+            text: root.text;
+            color: Theme.text;
+            font-size: Theme.s(root.narrow ? 12px : 13px);
+            font-weight: 600;
+            horizontal-alignment: center;
+            overflow: elide;
+        }
+    }
+}
+
+component Bar inherits Rectangle {
+    in property <DayBar> day;
+    in property <length> tall;
+    out property <bool> over: ta.has-hover;
+    accessible-role: list-item;
+    accessible-label: day.name + ", " + day.time;
+    ta := TouchArea { }
+    Rectangle {
+        // A day without play keeps a line to stand on.
+        height: max(3px, root.tall * day.share);
+        y: root.tall - self.height;
+        x: (parent.width - self.width) / 2;
+        width: min(parent.width, Theme.s(34px));
+        border-top-left-radius: Theme.round(4px, 6px);
+        border-top-right-radius: Theme.round(4px, 6px);
+        background: day.today || ta.has-hover ? Theme.accent : Theme.edge;
+        animate background { duration: Theme.quick; }
+    }
+    Text {
+        y: root.tall + Theme.s(7px);
+        // There is room between the bars.
+        x: -Theme.s(7px);
+        width: parent.width + Theme.s(14px);
+        height: Theme.s(16px);
+        text: day.name;
+        color: day.today || ta.has-hover ? Theme.text : Theme.muted;
+        font-size: Theme.s(12px);
+        horizontal-alignment: center;
+        overflow: elide;
+    }
+}
+
+component Time inherits Card {
+    property <string> pointed;
+    property <length> tall: Theme.s(96px);
+    min-height: time-body.preferred-height;
+    time-body := VerticalLayout {
+        padding: Theme.s(16px);
+        padding-top: Theme.s(12px);
+        alignment: start;
+        HorizontalLayout {
+            height: Theme.s(26px);
+            spacing: Theme.s(12px);
+            Label { text: @tr("Time played"); font-size: Theme.s(15.5px); font-weight: 700; }
+            Quiet {
+                text: root.pointed != "" ? root.pointed : Home.week;
+                color: root.pointed != "" ? Theme.text : Theme.muted;
+                horizontal-alignment: right;
+                horizontal-stretch: 1;
+            }
+        }
+        if Home.counting: VerticalLayout {
+            spacing: Theme.s(14px);
+            HorizontalLayout {
+                spacing: Theme.s(10px);
+                Label { text: Home.total; font-size: Theme.s(32px); font-weight: 700; }
+                VerticalLayout {
+                    alignment: end;
+                    padding-bottom: Theme.s(7px);
+                    horizontal-stretch: 1;
+                    Quiet { text: Home.since; }
+                }
+            }
+            HorizontalLayout {
+                height: root.tall + Theme.s(23px);
+                spacing: Theme.s(6px);
+                accessible-role: list;
+                accessible-label: @tr("Time played on the last seven days");
+                for day in Home.days: Bar {
+                    day: day;
+                    tall: root.tall;
+                    horizontal-stretch: 1;
+                    changed over => { root.pointed = self.over ? day.name + ", " + day.time : ""; }
+                }
+            }
+        }
+        if !Home.counting: VerticalLayout {
+            padding-top: Theme.s(6px);
+            spacing: Theme.s(12px);
+            Text {
+                text: @tr("Your play time is not being counted.");
+                color: Theme.muted;
+                font-size: Theme.s(14px);
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                alignment: start;
+                Button { text: @tr("Count your play time"); clicked => { Ui.act("run", "count-on", ""); } }
+            }
+        }
+    }
+}
+
+component Played inherits Press {
+    in property <TopGame> game;
+    name: @tr("Play {}", game.name);
+    height: Theme.s(52px);
+    corner: Theme.box-round;
+    border-radius: root.corner;
+    background: root.hovered ? Theme.hover : Theme.box;
+    animate background { duration: Theme.quick; easing: ease-out; }
+    clicked => { Ui.act("rejoin", game.place, ""); }
+    HorizontalLayout {
+        padding: Theme.s(7px);
+        padding-right: Theme.s(14px);
+        spacing: Theme.s(12px);
+        Cover { width: Theme.s(38px); picture: game.picture; known: game.has-picture; }
+        Name { text: game.name; horizontal-stretch: 1; }
+        Label { text: game.time; color: Theme.muted; font-size: Theme.s(13px); }
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                name: "play";
+                filled: true;
+                size: Theme.s(14px);
+                tint: root.hovered ? Theme.text : Theme.muted;
+            }
+        }
+    }
+}
+
+component Most inherits Card {
+    min-height: most-body.preferred-height;
+    most-body := VerticalLayout {
+        padding: Theme.s(16px);
+        padding-top: Theme.s(12px);
+        spacing: Theme.s(6px);
+        alignment: start;
+        HorizontalLayout {
+            height: Theme.s(26px);
+            spacing: Theme.s(12px);
+            Name { text: @tr("Most played"); font-size: Theme.s(15.5px); horizontal-stretch: 1; }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: @tr("All games");
+                    icon: "next";
+                    clicked => { Ui.act("nav", "Played", ""); }
+                }
+            }
+        }
+        for game in Home.games: Played { game: game; }
+        if Home.games.length == 0: Text {
+            text: @tr("Games you play show up here, with the time you spent in them.");
+            color: Theme.muted;
+            font-size: Theme.s(14px);
+            wrap: word-wrap;
+        }
+    }
+}
+
+component Figure inherits VerticalLayout {
+    in property <string> value;
+    in property <string> label;
+    alignment: center;
+    Label { text: root.value; font-size: Theme.s(21px); font-weight: 700; }
+    Text { text: root.label; color: Theme.muted; font-size: Theme.s(12.5px); }
+}
+
+component Ran inherits Card {
+    in property <bool> narrow;
+    height: Theme.s(76px);
+    HorizontalLayout {
+        padding-left: Theme.s(16px);
+        padding-right: Theme.s(14px);
+        spacing: Theme.s(root.narrow ? 16px : 28px);
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.s(1px);
+            horizontal-stretch: 1;
+            Name { text: @tr("How your last game ran"); font-size: Theme.s(15.5px); }
+            Quiet { text: Home.ran; }
+        }
+        Figure { value: Home.fps; label: @tr("FPS"); }
+        Figure { value: Home.low; label: @tr("1% low"); }
+        if Home.ping != "": Figure { value: Home.ping; label: @tr("Ping"); }
+        VerticalLayout {
+            alignment: center;
+            IconButton {
+                icon: "next";
+                name: @tr("Speed reports");
+                size: Theme.s(34px);
+                clicked => { Ui.act("nav", "Speed", ""); }
+            }
+        }
+    }
+}
+
+export component HomeView inherits VerticalLayout {
+    in property <length> room;
+    in property <bool> inline-profiles;
+    property <bool> narrow: root.room < Theme.s(560px);
+    property <length> half: root.narrow ? root.room : (root.room - Theme.gap) / 2;
+    spacing: Theme.gap;
+
+    if Home.trouble != "": Card {
+        HorizontalLayout {
+            padding: Theme.s(12px);
+            padding-left: Theme.s(16px);
+            spacing: Theme.s(12px);
+            VerticalLayout {
+                alignment: center;
+                Icon { name: "alert"; tint: Theme.warn; size: Theme.s(20px); }
+            }
+            Label {
+                text: Home.trouble;
+                wrap: word-wrap;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                preferred-width: 0px;
+            }
+            VerticalLayout {
+                alignment: center;
+                Link { text: @tr("Details"); tint: Theme.text; clicked => { Ui.act("home-status", "", ""); } }
+            }
+        }
+    }
+    if !Home.ready: Backdrop { }
+    if Home.ready && Home.last.name != "": Hero { server: Home.last; }
+    if Home.ready && Home.last.name == "": Empty { }
+    if root.inline-profiles: Profiles { inline: true; }
+    if Home.ran != "": Ran { narrow: root.narrow; }
+    if Home.others.length > 0: Rectangle {
+        property <length> each: Theme.s(80px);
+        property <bool> alone: Home.others.length == 1;
+        height: root.narrow && !self.alone ? 2 * self.each + Theme.gap : self.each;
+        for server[i] in Home.others: Server {
+            server: server;
+            width: parent.alone ? root.room : root.half;
+            x: root.narrow ? 0px : i * (root.half + Theme.gap);
+            y: root.narrow ? i * (parent.each + Theme.gap) : 0px;
+        }
+    }
+    Rectangle {
+        property <length> gap: root.narrow ? Theme.s(8px) : Theme.gap;
+        property <length> each: (root.room - 4 * self.gap) / 5;
+        height: Theme.s(60px);
+        accessible-role: groupbox;
+        accessible-label: @tr("Open in Roblox");
+        for page[i] in [
+            { icon: "avatar", text: @tr("Avatar"), page: "avatar" },
+            { icon: "friends", text: @tr("Friends"), page: "friends" },
+            { icon: "shop", text: @tr("Marketplace"), page: "catalog" },
+            { icon: "chat", text: @tr("Chat"), page: "chat" },
+            { icon: "picture", text: @tr("Screenshots"), page: "" },
+        ]: Open {
+            x: i * (parent.each + parent.gap);
+            width: parent.each;
+            narrow: root.narrow;
+            icon: page.icon;
+            text: page.text;
+            page: page.page;
+            verb: page.page == "" ? "home-screenshots" : "home-open";
+        }
+    }
+    if !root.narrow && Home.counting && Home.games.length > 0: HorizontalLayout {
+        spacing: Theme.gap;
+        Time { width: root.half; }
+        Most { width: root.half; }
+    }
+    if (Home.activity && !Home.counting) || (root.narrow && Home.games.length > 0): Time { }
+    if root.narrow && Home.counting && Home.games.length > 0: Most { }
+}

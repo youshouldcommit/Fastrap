@@ -10,6 +10,10 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const LIMIT: Duration = Duration::from_secs(10);
 const ICON_AGE: Duration = Duration::from_secs(7 * 24 * 3600);
+const ICONS: &str = "icons";
+const COVERS: &str = "covers";
+/// What status.roblox.com itself reads.
+const STATUS: &str = "https://4277980205320394.hostedstatus.com/1.0/status/59db90dbcdeb2f04dadcf16d";
 /// How many ids one request carries.
 const BATCH: usize = 50;
 
@@ -68,9 +72,42 @@ pub fn universe_of(place: u64) -> Result<u64> {
 
 /// Local PNG files with game icons, downloaded once into the cache.
 pub fn icons(paths: &Paths, universes: &[u64]) -> Vec<(u64, PathBuf)> {
-    let dir = paths.cache().join("icons");
-    let file = |id: u64| dir.join(format!("{id}.png"));
-    let mut ids = universes.to_vec();
+    let url = |ids: &str| format!("https://thumbnails.roblox.com/v1/games/icons?universeIds={ids}&size=150x150&format=Png&isCircular=false");
+    pictures(paths, ICONS, universes, url, parse_icons)
+}
+
+/// The same with the wide pictures of games.
+pub fn covers(paths: &Paths, universes: &[u64]) -> Vec<(u64, PathBuf)> {
+    let url = |ids: &str| {
+        format!("https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds={ids}&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false")
+    };
+    pictures(paths, COVERS, universes, url, parse_covers)
+}
+
+/// The last picture is usable right away, even if a refresh is due or Roblox is offline.
+pub fn cached_cover(paths: &Paths, universe: u64) -> Option<PathBuf> {
+    cached_picture(paths, COVERS, universe)
+}
+
+/// The square icon already on disk, without a network request.
+pub fn cached_icon(paths: &Paths, universe: u64) -> Option<PathBuf> {
+    cached_picture(paths, ICONS, universe)
+}
+
+fn picture_file(paths: &Paths, folder: &str, id: u64) -> PathBuf {
+    paths.cache().join(folder).join(format!("{id}.png"))
+}
+
+fn cached_picture(paths: &Paths, folder: &str, id: u64) -> Option<PathBuf> {
+    let file = picture_file(paths, folder, id);
+    (id != 0 && file.is_file()).then_some(file)
+}
+
+type Found = Vec<(u64, String)>;
+
+fn pictures(paths: &Paths, folder: &str, universes: &[u64], url: impl Fn(&str) -> String, parse: fn(&[u8]) -> Result<Found>) -> Vec<(u64, PathBuf)> {
+    let file = |id: u64| picture_file(paths, folder, id);
+    let mut ids: Vec<_> = universes.iter().copied().filter(|id| *id != 0).collect();
     ids.sort_unstable();
     ids.dedup();
     let stale: Vec<u64> = ids
@@ -82,12 +119,8 @@ pub fn icons(paths: &Paths, universes: &[u64]) -> Vec<(u64, PathBuf)> {
         })
         .collect();
     for batch in stale.chunks(BATCH) {
-        let url = format!(
-            "https://thumbnails.roblox.com/v1/games/icons?universeIds={}&size=150x150&format=Png&isCircular=false",
-            join(batch)
-        );
         // Offline or refused: the old pictures stay.
-        let Ok(found) = fetch(&url).and_then(|body| parse_icons(&body)) else { break };
+        let Ok(found) = fetch(&url(&join(batch))).and_then(|body| parse(&body)) else { break };
         for (id, url) in found.into_iter().filter(|(id, _)| batch.contains(id)) {
             if let Ok(png) = net::bytes(&url, LIMIT)
                 && png.starts_with(b"\x89PNG")
@@ -96,12 +129,18 @@ pub fn icons(paths: &Paths, universes: &[u64]) -> Vec<(u64, PathBuf)> {
             }
         }
     }
-    universes.iter().map(|&id| (id, file(id))).filter(|(_, path)| path.is_file()).collect()
+    universes.iter().filter_map(|&id| Some((id, cached_picture(paths, folder, id)?))).collect()
 }
 
 pub fn servers(place: u64) -> Result<Vec<GameServer>> {
     let url = format!("https://games.roblox.com/v1/games/{place}/servers/Public?sortOrder=Desc&excludeFullGames=true&limit=100");
     parse_servers(&fetch(&url)?)
+}
+
+/// The parts of Roblox that have a problem right now, as Roblox's own status page names them.
+/// Empty while everything works.
+pub fn problems() -> Result<Vec<String>> {
+    parse_status(&fetch(STATUS)?)
 }
 
 /// Where a game server stands.
@@ -201,13 +240,43 @@ fn parse_universe(body: &[u8]) -> Result<u64> {
     }
 }
 
-fn parse_icons(body: &[u8]) -> Result<Vec<(u64, String)>> {
+/// The address of a finished picture.
+fn finished(picture: &Value) -> Option<String> {
+    let url = string(picture, "imageUrl");
+    (string(picture, "state") == "Completed" && is_roblox_picture(&url)).then_some(url)
+}
+
+fn parse_icons(body: &[u8]) -> Result<Found> {
     let value = answer(body)?;
-    Ok(list(&value, "data")
-        .filter(|icon| string(icon, "state") == "Completed")
-        .map(|icon| (int(icon, "targetId"), string(icon, "imageUrl")))
-        .filter(|(id, url)| *id != 0 && is_roblox_picture(url))
-        .collect())
+    Ok(list(&value, "data").filter_map(|icon| Some((int(icon, "targetId"), finished(icon)?))).filter(|(id, _)| *id != 0).collect())
+}
+
+fn parse_covers(body: &[u8]) -> Result<Found> {
+    let value = answer(body)?;
+    let one = |game: &Value| Some((int(game, "universeId"), list(game, "thumbnails").find_map(finished)?));
+    Ok(list(&value, "data").filter_map(one).filter(|(id, _)| *id != 0).collect())
+}
+
+fn parse_status(body: &[u8]) -> Result<Vec<String>> {
+    const WORKS: u64 = 100;
+    let value = answer(body)?;
+    let result = value.get("result").unwrap_or(&Value::Null);
+    let code = result.get("status_overall").map_or(0, |all| int(all, "status_code"));
+    if code == 0 {
+        return Err("Roblox did not say how it is doing".into());
+    }
+    let mut out: Vec<String> = list(result, "status")
+        .flat_map(|group| list(group, "containers"))
+        .filter(|part| int(part, "status_code") > WORKS)
+        .map(|part| string(part, "name"))
+        .filter(|name| !name.is_empty())
+        .collect();
+    out.sort();
+    out.dedup();
+    if out.is_empty() && code > WORKS {
+        out.push("Roblox".into());
+    }
+    Ok(out)
 }
 
 /// Only Roblox's own picture servers, over https, with no login or port tricks in the address.
@@ -306,12 +375,52 @@ mod tests {
     }
 
     #[test]
+    fn covers_belong_to_their_game() {
+        let url = "https://tr.rbxcdn.com/a/768/432/Image/Png/noFilter";
+        let body = format!(
+            r#"{{"data":[{{"universeId":5,"error":null,"thumbnails":[{{"targetId":9,"state":"Pending","imageUrl":null}},{{"targetId":8,"state":"Completed","imageUrl":"{url}"}}]}},{{"universeId":6,"thumbnails":[]}},{{"universeId":7,"thumbnails":null}}]}}"#
+        );
+        assert_eq!(parse_covers(body.as_bytes()).unwrap(), [(5, url.to_string())]);
+    }
+
+    #[test]
+    fn the_status_names_what_does_not_work() {
+        let of = |all: u32, avatar: u32| {
+            let body = format!(
+                r#"{{"result":{{"status_overall":{{"status_code":{all}}},"status":[{{"name":"User","status_code":{all},"containers":[{{"name":"Website","status_code":100}},{{"name":"Avatar","status_code":{avatar}}}]}}]}}}}"#
+            );
+            parse_status(body.as_bytes()).unwrap()
+        };
+        assert!(of(100, 100).is_empty());
+        assert_eq!(of(300, 400), ["Avatar"]);
+        assert_eq!(of(500, 100), ["Roblox"], "something is wrong, but not where");
+        assert!(parse_status(b"{}").is_err() && parse_status(br#"{"result":{}}"#).is_err());
+    }
+
+    #[test]
     fn cached_icons_are_used_without_a_request() {
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::at(dir.path());
         let file = paths.cache().join("icons/5.png");
         write_atomic(&file, b"x").unwrap();
+        assert_eq!(cached_icon(&paths, 5).as_ref(), Some(&file));
+        assert_eq!(cached_cover(&paths, 5), None);
         assert_eq!(icons(&paths, &[5]), [(5, file)]);
+    }
+
+    #[test]
+    fn cached_covers_are_available_before_a_refresh() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::at(dir.path());
+        let file = paths.cache().join("covers/5.png");
+        write_atomic(&file, b"x").unwrap();
+        write_atomic(&paths.cache().join("covers/0.png"), b"x").unwrap();
+        assert_eq!(covers(&paths, &[0, 5]), [(5, file.clone())]);
+        let old = SystemTime::now() - ICON_AGE - Duration::from_secs(10);
+        fs::File::options().write(true).open(&file).unwrap().set_modified(old).unwrap();
+        assert_eq!(cached_cover(&paths, 5), Some(file));
+        assert_eq!(cached_cover(&paths, 0), None);
+        assert_eq!(cached_cover(&paths, 7), None);
     }
 
     #[test]
@@ -349,6 +458,8 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let icons = icons(&Paths::at(dir.path()), &[first.universe]);
         assert_eq!(icons.len(), 1);
+        assert_eq!(covers(&Paths::at(dir.path()), &[first.universe]).len(), 1);
+        println!("not working: {:?}", problems().unwrap());
         let servers = servers(found[0].place).unwrap();
         assert!(!servers.is_empty() && servers[0].max > 0);
         let location = locate("128.116.48.33").unwrap();

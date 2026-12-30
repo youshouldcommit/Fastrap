@@ -35,6 +35,17 @@ impl Link {
         Self { raw: format!("roblox://experiences/start?placeId={place}"), kind: Kind::Game, place: Some(place) }
     }
 
+    /// A page of the Roblox app, such as `avatar`.
+    pub fn page(name: &str) -> Self {
+        let name: String = name.chars().filter(char::is_ascii_alphanumeric).collect();
+        Self { raw: format!("roblox://navigation/{name}"), kind: Kind::Home, place: None }
+    }
+
+    /// Whether this only opens the app, on no page in particular.
+    pub fn is_plain(&self) -> bool {
+        self.raw.is_empty()
+    }
+
     pub fn server(place: u64, job: &str) -> Self {
         let job: String = job.chars().filter(|c| c.is_ascii_hexdigit() || *c == '-').collect();
         Self {

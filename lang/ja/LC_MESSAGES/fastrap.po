@@ -6,6 +6,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Name of a page
+msgid "Overview"
+msgstr "概要"
+
+#. Name of a page
+#. When there is no last server yet
 msgid "Find a server"
 msgstr "サーバーを探す"
 
@@ -16,6 +21,7 @@ msgstr "遊んだゲーム"
 
 #. Name of a page
 #. Heading on the page "Speed reports"
+#. In the window (home.slint)
 msgid "Speed reports"
 msgstr "動作レポート"
 
@@ -24,6 +30,14 @@ msgstr "動作レポート"
 #. Name of a setting: page "Cursor", section "Cursor"
 msgid "Cursor"
 msgstr "カーソル"
+
+#. Name of a page
+msgid "Roblox app"
+msgstr "Robloxアプリ"
+
+#. Name of a page
+msgid "Game loading"
+msgstr "ゲームの読み込み"
 
 #. Name of a page
 #. Heading on the page "Sky"
@@ -53,6 +67,7 @@ msgid "Quality"
 msgstr "画質"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 msgid "Window"
 msgstr "ウィンドウ"
 
@@ -74,6 +89,7 @@ msgid "What it shows"
 msgstr "表示する項目"
 
 #. Name of a page
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
 msgid "Style"
 msgstr "スタイル"
@@ -100,6 +116,7 @@ msgid "Activity"
 msgstr "アクティビティ"
 
 #. Name of a page
+#. How Roblox is doing
 msgid "Changed settings"
 msgstr "変更した設定"
 
@@ -108,8 +125,8 @@ msgid "Favorites"
 msgstr "お気に入り"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 #. Name of a setting: page "Look", section "Fastrap's look"
-#. In the window (welcome.slint)
 msgid "Look"
 msgstr "テーマ"
 
@@ -118,9 +135,9 @@ msgid "General"
 msgstr "全般"
 
 #. Name of a tab in the sidebar
-#. In the window (tools.slint)
-msgid "Games"
-msgstr "ゲーム"
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+msgid "Home"
+msgstr "ホーム"
 
 #. Name of a tab in the sidebar
 msgid "Look and sounds"
@@ -144,6 +161,7 @@ msgid "My changes"
 msgstr "自分の変更"
 
 #. Name of a tab in the sidebar
+#. Choice of "Logo": page "Roblox app", section "Look"
 msgid "Fastrap"
 msgstr "Fastrap"
 
@@ -220,8 +238,8 @@ msgid "Shows this cursor while shift lock is on too, unless you pick a shift loc
 msgstr "シフトロックの画像を選んでいなければ、シフトロック中もこのカーソルを表示します。"
 
 #. Heading on the page "Cursor"
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
-#. Heading on the page "Look"
 msgid "Colors"
 msgstr "色"
 
@@ -302,6 +320,591 @@ msgstr "文字カーソルの画像"
 msgid "What the mouse turns into over a text box."
 msgstr "入力欄の上でマウスが変わる形です。"
 
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Look of the Roblox app"
+msgstr "Robloxアプリの見た目"
+
+#. Explains "Look of the Roblox app": page "Roblox app", section "Look"
+msgid "Changes the icons, the logo, the title bar and the screen while a game loads, all at once. You can change each of them below."
+msgstr "アイコン、ロゴ、タイトルバー、ゲームの読み込み画面をまとめて変えます。下でひとつずつ変えることもできます。"
+
+#. Name of a setting: page "Roblox app", section "Look"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo"
+msgstr "ロゴ"
+
+#. Explains "Logo": page "Roblox app", section "Look"
+msgid "The name at the top of the app, the icon of the window, and the Roblox sign, which is also the menu button in games."
+msgstr "アプリ上部の名前、ウィンドウのアイコン、ゲーム内ではメニューボタンにもなるRobloxのマーク。"
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+#. Example in the empty box of "Window title": page "Roblox app", section "Window"
+msgid "Roblox"
+msgstr "Roblox"
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+msgid "No name"
+msgstr "名前なし"
+
+#. Heading on the page "Roblox app"
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icons"
+msgstr "アイコン"
+
+#. Explains "Icons": page "Roblox app", section "Icons"
+msgid "In the Roblox app, its menus and the top bar in games. A few that only Roblox has keep their shape."
+msgstr "Robloxアプリ、そのメニュー、ゲーム内の上部バーに使われます。Robloxにしかない一部のアイコンは元の形のままです。"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon colors"
+msgstr "アイコンの色"
+
+#. Explains "Icon colors": page "Roblox app", section "Icons"
+msgid "Every icon can have one color, or all of them many."
+msgstr "すべてのアイコンを一色にすることも、多色にすることもできます。"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+msgid "Roblox's own"
+msgstr "Roblox標準"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Monochrome"
+msgstr "モノクロ"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "One color"
+msgstr "1色"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Mix of two"
+msgstr "2色のミックス"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Rainbow"
+msgstr "レインボー"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon color"
+msgstr "アイコンの色"
+
+#. Explains "Icon color": page "Roblox app", section "Icons"
+msgid "The voice chat microphone gets it too."
+msgstr "ボイスチャットのマイクにも使われます。"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Second color"
+msgstr "2つ目の色"
+
+#. Explains "Second color": page "Roblox app", section "Icons"
+msgid "Every icon gets a color somewhere between the two."
+msgstr "各アイコンが2色の間のどこかの色になります。"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Another color for selected icons"
+msgstr "選択中のアイコンを別の色にする"
+
+#. Explains "Another color for selected icons": page "Roblox app", section "Icons"
+msgid "Such as the page that is open in the Roblox app."
+msgstr "Robloxアプリで開いているページなどです。"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Selected icons"
+msgstr "選択中のアイコン"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon style"
+msgstr "アイコンのスタイル"
+
+#. Explains "Icon style": page "Roblox app", section "Icons"
+msgid "Roblox draws its icons as outlines and fills the selected one."
+msgstr "Robloxはアイコンを線で描き、選択中のものを塗りつぶします。"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Outlined"
+msgstr "線"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Solid"
+msgstr "塗りつぶし"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Two-tone"
+msgstr "ツートン"
+
+#. Heading on the page "Roblox app"
+msgid "Color over the app"
+msgstr "アプリに重ねる色"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Lay a color over the app"
+msgstr "アプリに色を重ねる"
+
+#. Explains "Lay a color over the app": page "Roblox app", section "Color over the app"
+msgid "A soft color from top to bottom over Roblox's menus, but not over games. Roblox's own black or white stays below it."
+msgstr "Robloxのメニューの上から下までやわらかい色を重ねます。ゲームには重なりません。Roblox自体の黒や白はその下に残ります。"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Top color"
+msgstr "上の色"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Bottom color"
+msgstr "下の色"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Strength"
+msgstr "強さ"
+
+#. Explains "Strength": page "Roblox app", section "Color over the app"
+msgid "Lower keeps pictures closer to their real colors."
+msgstr "低くすると、画像が本来の色に近くなります。"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Slowly grow and fade"
+msgstr "ゆっくり濃くなったり薄くなったりする"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window title"
+msgstr "ウィンドウのタイトル"
+
+#. Explains "Window title": page "Roblox app", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr "Robloxのタイトルバーとタスクバーに表示される名前です。"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window icon"
+msgstr "ウィンドウのアイコン"
+
+#. Explains "Window icon": page "Roblox app", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr "Robloxの実行中にタスクバーに表示される画像です。"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Color the title bar"
+msgstr "タイトルバーに色を付ける"
+
+#. Explains "Color the title bar": page "Roblox app", section "Window"
+msgid "In games, while Roblox is not in fullscreen. The Roblox app draws a bar of its own. Needs Windows 11."
+msgstr "ゲーム中、Robloxが全画面でないときに使われます。Robloxアプリは独自のバーを表示します。Windows 11が必要です。"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title bar"
+msgstr "タイトルバー"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title text"
+msgstr "タイトルの文字"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window border"
+msgstr "ウィンドウの枠"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window corners"
+msgstr "ウィンドウの角"
+
+#. Explains "Window corners": page "Roblox app", section "Window"
+msgid "Needs Windows 11."
+msgstr "Windows 11が必要です。"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Auto"
+msgstr "自動"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+msgid "Square"
+msgstr "四角"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Small"
+msgstr "小"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Round"
+msgstr "丸い"
+
+#. Heading on the page "Roblox app"
+msgid "Menus"
+msgstr "メニュー"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox opens on"
+msgstr "Robloxで最初に開くページ"
+
+#. Explains "Roblox opens on": page "Roblox app", section "Menus"
+msgid "The page you see after Start Roblox."
+msgstr "Robloxを起動したあとに表示されるページです。"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Avatar"
+msgstr "アバター"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Friends"
+msgstr "友達"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Marketplace"
+msgstr "ショップ"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Chat"
+msgstr "チャット"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox app theme"
+msgstr "Robloxアプリのテーマ"
+
+#. Explains "Roblox app theme": page "Roblox app", section "Menus"
+msgid "The colors of Roblox's own menus."
+msgstr "Robloxのメニューの色です。"
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Dark"
+msgstr "ダーク"
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Light"
+msgstr "ライト"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Menu background"
+msgstr "メニューの背景"
+
+#. Explains "Menu background": page "Roblox app", section "Menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Robloxのメニューの背景の濃さです。"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "People in the menu"
+msgstr "メニューのプレイヤー"
+
+#. Explains "People in the menu": page "Roblox app", section "Menus"
+msgid "How the menu you open with Esc shows the players."
+msgstr "Escで開くメニューでのプレイヤーの表示方法です。"
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Tiles"
+msgstr "タイル"
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "List"
+msgstr "リスト"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Reduce motion"
+msgstr "動きを減らす"
+
+#. Explains "Reduce motion": page "Roblox app", section "Menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "Robloxのメニューの動くエフェクトを減らします。"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Keyboard menu navigation"
+msgstr "キーボードでメニュー操作"
+
+#. Explains "Keyboard menu navigation": page "Roblox app", section "Menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "\\キーで画面上のボタンを選べるようにするかどうかです。"
+
+#. Heading on the page "Roblox app"
+msgid "On the screen in a game"
+msgstr "ゲーム中の画面"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show chat"
+msgstr "チャットを表示"
+
+#. Explains "Show chat": page "Roblox app", section "On the screen in a game"
+msgid "Whether the chat starts open."
+msgstr "開始時にチャットを開いておくかどうかです。"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show the player list"
+msgstr "プレイヤーリストを表示"
+
+#. Explains "Show the player list": page "Roblox app", section "On the screen in a game"
+msgid "Whether the leaderboard starts open."
+msgstr "開始時にリーダーボードを開いておくかどうかです。"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show player names"
+msgstr "プレイヤー名を表示"
+
+#. Explains "Show player names": page "Roblox app", section "On the screen in a game"
+msgid "The names above characters."
+msgstr "キャラクターの上に出る名前です。"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show performance stats"
+msgstr "パフォーマンス情報を表示"
+
+#. Explains "Show performance stats": page "Roblox app", section "On the screen in a game"
+msgid "The bar with memory, processor and ping."
+msgstr "メモリ、CPU、Pingを示すバーです。"
+
+#. Name of a setting: page "Game loading", section "Style"
+msgid "Game loading screen"
+msgstr "ゲームの読み込み画面"
+
+#. Explains "Game loading screen": page "Game loading", section "Style"
+msgid "What covers Roblox while it joins a game. It needs Activity to be on."
+msgstr "ゲームに参加するまでRobloxを覆う画面です。アクティビティをオンにする必要があります。"
+
+#. Name of a setting: page "Game loading", section "Style"
+#. Name of a setting: page "Launch screen", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "試す"
+
+#. Explains "Try it": page "Game loading", section "Style"
+msgid "Shows it for a few seconds, without starting Roblox."
+msgstr "Robloxを起動せずに、数秒間表示します。"
+
+#. Heading on the page "Game loading"
+#. Name of a setting: page "Game loading", section "Colors"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Background"
+msgstr "背景"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Picture"
+msgstr "画像"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Paper planes"
+msgstr "紙の面"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass panes"
+msgstr "ガラスの板"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass waves"
+msgstr "ガラスの波"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel city"
+msgstr "ドット絵の街"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel mountains"
+msgstr "ドット絵の山"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "The game's own"
+msgstr "ゲームの画像"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr "カスタム"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "None"
+msgstr "なし"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Your own picture"
+msgstr "自分の画像"
+
+#. Explains "Your own picture": page "Game loading", section "Background"
+msgid "Fills the screen, cut where it does not fit."
+msgstr "画面いっぱいに表示し、はみ出す部分は切り取ります。"
+
+#. Name of a setting: page "Game loading", section "Background"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Darken the picture"
+msgstr "画像を暗くする"
+
+#. Explains "Darken the picture": page "Game loading", section "Background"
+msgid "Towards the background color, so that the words are easier to read."
+msgstr "背景の色に近づけて、文字を読みやすくします。"
+
+#. Heading on the page "Game loading"
+msgid "Layout"
+msgstr "配置"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+msgid "Place"
+msgstr "位置"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom left"
+msgstr "左下"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Center"
+msgstr "中央"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Progress bar"
+msgstr "進行状況バー"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Line"
+msgstr "線"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Blocks"
+msgstr "ブロック"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Heading on the page "Fonts"
+#. Name of a setting: page "Fonts", section "Font"
+msgid "Font"
+msgstr "フォント"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+msgid "Pixels"
+msgstr "ドット"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Your own font"
+msgstr "自分のフォント"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Animation"
+msgstr "アニメーション"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Smooth"
+msgstr "なめらか"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Only fades"
+msgstr "フェードのみ"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Stay after joining"
+msgstr "参加後も表示する時間"
+
+#. Explains "Stay after joining": page "Game loading", section "Layout"
+msgid "Roblox does not say when a game has finished loading, so it goes this long after the server has answered."
+msgstr "Robloxはゲームの読み込みが終わったことを知らせないため、サーバーが応答してからこの時間がたつと消えます。"
+
+#. Heading on the page "Game loading"
+msgid "Shown"
+msgstr "表示するもの"
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Names of looks of the Roblox app and the loading screen
+msgid "Game picture"
+msgstr "ゲームの画像"
+
+#. Explains "Game picture": page "Game loading", section "Shown"
+msgid "The thumbnail of the game you join."
+msgstr "参加するゲームのサムネイルです。"
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Black and white picture"
+msgstr "白黒の画像"
+
+#. Explains "Black and white picture": page "Game loading", section "Shown"
+msgid "Takes the colors out of the picture of the game."
+msgstr "ゲームの画像から色をなくします。"
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "What it shows", section "Location"
+#. A Windows notification
+msgid "Server location"
+msgstr "サーバーの場所"
+
+#. Explains "Server location": page "Game loading", section "Shown"
+msgid "The city the server is in."
+msgstr "サーバーがある都市。"
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Your time in the game"
+msgstr "このゲームのプレイ時間"
+
+#. Explains "Your time in the game": page "Game loading", section "Shown"
+msgid "Counted by Fastrap since it was installed."
+msgstr "Fastrapをインストールしてから数えた時間です。"
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What is happening"
+msgstr "進み具合の説明"
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Fastrap's sign"
+msgstr "Fastrapのマーク"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. In the window (lists.slint)
+msgid "Name"
+msgstr "名前"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "Other text"
+msgstr "その他の文字"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "バー"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "End of the bar"
+msgstr "バーの終わり"
+
+#. Explains "End of the bar": page "Game loading", section "Colors"
+msgid "The bar goes from one color to the other."
+msgstr "バーは一方の色からもう一方の色へ変わります。"
+
 #. Explains "Sky": page "Sky", section "Sky"
 msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
 msgstr "Robloxの標準の空を置き換えます。独自の空があるゲームでは変わりません。"
@@ -371,12 +974,6 @@ msgstr "月の画像"
 msgid "Shown in games that use Roblox's default moon."
 msgstr "Robloxの標準の月を使うゲームで表示されます。"
 
-#. Heading on the page "Fonts"
-#. Name of a setting: page "Fonts", section "Font"
-#. Name of a setting: page "Style", section "Shape and font"
-msgid "Font"
-msgstr "フォント"
-
 #. Explains "Font": page "Fonts", section "Font"
 msgid "Used for chat, menus and names. Games that bring their own font keep it."
 msgstr "チャット、メニュー、名前に使われます。独自のフォントがあるゲームでは変わりません。"
@@ -394,20 +991,9 @@ msgid "Roblox's emoji, or those of another font."
 msgstr "Robloxの絵文字か、別のフォントの絵文字を使います。"
 
 #. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. The value of a setting
-msgid "Roblox's own"
-msgstr "Roblox標準"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
 #. Choice of "Language": page "General", section "Language and updates"
 msgid "Windows"
 msgstr "Windows"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. Choice of "Font": page "Style", section "Shape and font"
-#. A sound, cursor, sky or font to choose
-msgid "Your own font"
-msgstr "自分のフォント"
 
 #. Name of a setting: page "Fonts", section "Text and emoji"
 msgid "Text size"
@@ -416,12 +1002,6 @@ msgstr "文字サイズ"
 #. Explains "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger text in Roblox's menus and in games that support it."
 msgstr "Robloxのメニューと、対応しているゲームの文字を大きくします。"
-
-#. Choice of "Text size": page "Fonts", section "Text and emoji"
-#. Choice of "Graphics level": page "Quality", section "FPS and quality"
-#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
-msgid "Auto"
-msgstr "自動"
 
 #. Choice of "Text size": page "Fonts", section "Text and emoji"
 #. Choice of "Texture quality": page "Quality", section "FPS and quality"
@@ -504,6 +1084,22 @@ msgstr "爆発"
 #. Explains "Explosion": page "Sounds", section "Sounds"
 msgid "Played by Roblox's built-in explosion."
 msgstr "Robloxに元からある爆発で鳴ります。"
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Getting up"
+msgstr "起き上がる"
+
+#. Explains "Getting up": page "Sounds", section "Sounds"
+msgid "Played when a character gets back on its feet."
+msgstr "キャラクターが起き上がるときに鳴ります。"
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Volume slider"
+msgstr "音量スライダー"
+
+#. Explains "Volume slider": page "Sounds", section "Sounds"
+msgid "Played when you move the volume in Roblox's menu."
+msgstr "Robloxのメニューで音量を動かすと鳴ります。"
 
 #. Heading on the page "Sounds"
 #. Name of a setting: page "Sounds", section "Volume"
@@ -824,30 +1420,6 @@ msgid "Screen 6"
 msgstr "画面6"
 
 #. Heading on the page "Window"
-msgid "Name and picture"
-msgstr "名前と画像"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window title"
-msgstr "ウィンドウのタイトル"
-
-#. Explains "Window title": page "Window", section "Name and picture"
-msgid "The name in Roblox's title bar and on the taskbar."
-msgstr "Robloxのタイトルバーとタスクバーに表示される名前です。"
-
-#. Example in the empty box of "Window title": page "Window", section "Name and picture"
-msgid "Roblox"
-msgstr "Roblox"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window icon"
-msgstr "ウィンドウのアイコン"
-
-#. Explains "Window icon": page "Window", section "Name and picture"
-msgid "The picture on the taskbar while Roblox runs."
-msgstr "Robloxの実行中にタスクバーに表示される画像です。"
-
-#. Heading on the page "Window"
 msgid "Display"
 msgstr "表示"
 
@@ -1000,86 +1572,6 @@ msgid "Darkens the edges while moving in VR."
 msgstr "VRでの移動中に画面の端を暗くします。"
 
 #. Heading on the page "Controls"
-msgid "Roblox's menus"
-msgstr "Robloxのメニュー"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Roblox app theme"
-msgstr "Robloxアプリのテーマ"
-
-#. Explains "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "The colors of Roblox's own menus."
-msgstr "Robloxのメニューの色です。"
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Dark"
-msgstr "ダーク"
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Light"
-msgstr "ライト"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Menu background"
-msgstr "メニューの背景"
-
-#. Explains "Menu background": page "Controls", section "Roblox's menus"
-msgid "How solid the background of Roblox's menus is."
-msgstr "Robloxのメニューの背景の濃さです。"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Reduce motion"
-msgstr "動きを減らす"
-
-#. Explains "Reduce motion": page "Controls", section "Roblox's menus"
-msgid "Fewer moving effects in Roblox's menus."
-msgstr "Robloxのメニューの動くエフェクトを減らします。"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Keyboard menu navigation"
-msgstr "キーボードでメニュー操作"
-
-#. Explains "Keyboard menu navigation": page "Controls", section "Roblox's menus"
-msgid "Whether the \\ key moves the selection to on-screen buttons."
-msgstr "\\キーで画面上のボタンを選べるようにするかどうかです。"
-
-#. Heading on the page "Controls"
-msgid "On the screen in a game"
-msgstr "ゲーム中の画面"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show chat"
-msgstr "チャットを表示"
-
-#. Explains "Show chat": page "Controls", section "On the screen in a game"
-msgid "Whether the chat starts open."
-msgstr "開始時にチャットを開いておくかどうかです。"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show the player list"
-msgstr "プレイヤーリストを表示"
-
-#. Explains "Show the player list": page "Controls", section "On the screen in a game"
-msgid "Whether the leaderboard starts open."
-msgstr "開始時にリーダーボードを開いておくかどうかです。"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show player names"
-msgstr "プレイヤー名を表示"
-
-#. Explains "Show player names": page "Controls", section "On the screen in a game"
-msgid "The names above characters."
-msgstr "キャラクターの上に出る名前です。"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show performance stats"
-msgstr "パフォーマンス情報を表示"
-
-#. Explains "Show performance stats": page "Controls", section "On the screen in a game"
-msgid "The bar with memory, processor and ping."
-msgstr "メモリ、CPU、Pingを示すバーです。"
-
-#. Heading on the page "Controls"
 msgid "Roblox's settings file"
 msgstr "Robloxの設定ファイル"
 
@@ -1226,11 +1718,6 @@ msgstr "Robloxと同時に起動するプログラムです。Robloxと一緒に
 msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
 msgstr "Robloxの起動中に表示される画面です。スタイルを選んでから、下で細かく変更できます。"
 
-#. Name of a setting: page "Launch screen", section "Launch screen"
-#. A button beside a setting
-msgid "Try it"
-msgstr "試す"
-
 #. Explains "Try it": page "Launch screen", section "Launch screen"
 msgid "Shows the launch screen for a few seconds without starting Roblox."
 msgstr "Robloxを起動せずに、起動画面を数秒間表示します。"
@@ -1271,20 +1758,9 @@ msgstr "ポスター"
 msgid "Whole screen"
 msgstr "画面全体"
 
-#. Name of a setting: page "Launch screen", section "Size and place"
-#. Heading on the page "Style"
-#. Name of a setting: page "Style", section "Place"
-msgid "Place"
-msgstr "位置"
-
 #. Explains "Place": page "Launch screen", section "Size and place"
 msgid "Where it appears."
 msgstr "表示する場所です。"
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Center"
-msgstr "中央"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1295,11 +1771,6 @@ msgstr "上"
 #. Choice of "Place": page "Style", section "Place"
 msgid "Bottom"
 msgstr "下"
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Bottom left"
-msgstr "左下"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1336,12 +1807,6 @@ msgid "Colors and picture"
 msgstr "色と画像"
 
 #. Name of a setting: page "Launch screen", section "Colors and picture"
-#. Name of a setting: page "Style", section "Colors"
-#. Name of a setting: page "Look", section "Colors"
-msgid "Background"
-msgstr "背景"
-
-#. Name of a setting: page "Launch screen", section "Colors and picture"
 msgid "Text color"
 msgstr "文字の色"
 
@@ -1369,10 +1834,6 @@ msgstr "背景画像"
 msgid "Fills the launch screen behind the text."
 msgstr "起動画面の文字の後ろ全体に表示されます。"
 
-#. Name of a setting: page "Launch screen", section "Colors and picture"
-msgid "Darken the picture"
-msgstr "画像を暗くする"
-
 #. Explains "Darken the picture": page "Launch screen", section "Colors and picture"
 msgid "Keeps the text readable on a busy picture."
 msgstr "にぎやかな画像でも文字が読みやすくなります。"
@@ -1398,10 +1859,6 @@ msgstr "ほかのウィンドウの手前に表示"
 msgid "Text"
 msgstr "文字"
 
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "What is happening"
-msgstr "進み具合の説明"
-
 #. Explains "What is happening": page "Launch screen", section "What it shows"
 msgid "The line under the text, such as \"Downloading\"."
 msgstr "文字の下に出る「ダウンロード中」などの行です。"
@@ -1417,10 +1874,6 @@ msgstr "ダウンロード中だけ表示されます。"
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Cancel button"
 msgstr "キャンセルボタン"
-
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "Logo"
-msgstr "ロゴ"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "What the text says"
@@ -1447,11 +1900,6 @@ msgid "How progress is drawn."
 msgstr "進行状況の表示方法です。"
 
 #. Choice of "Progress": page "Launch screen", section "What it shows"
-#. The name of an overlay style
-msgid "Bar"
-msgstr "バー"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Edge"
 msgstr "ふち"
 
@@ -1463,12 +1911,6 @@ msgstr "リング"
 #. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Dots"
 msgstr "ドット"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
-#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
-#. The value of a setting
-msgid "None"
-msgstr "なし"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Launch screen font"
@@ -1648,8 +2090,8 @@ msgid "On the overlay"
 msgstr "オーバーレイに表示"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
 msgid "FPS"
 msgstr "FPS"
 
@@ -1666,8 +2108,8 @@ msgid "A line of how long the slowest frames took. Peaks are the stutters you fe
 msgstr "最も遅いフレームにかかった時間の折れ線です。とがった部分が、体で感じるカクつきです。"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "1% low"
 msgstr "1% Low"
 
@@ -1685,8 +2127,8 @@ msgid "How many milliseconds one frame takes."
 msgstr "1フレームにかかる時間（ミリ秒）です。"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "Ping"
 msgstr "Ping"
 
@@ -1704,6 +2146,7 @@ msgid "The share of pings that did not come back in the last minute. Anything ab
 msgstr "直近の1分間に返ってこなかったPingの割合です。0より大きいと、元の位置に引き戻されるようなラグを感じることがあります。"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 msgid "Time played"
 msgstr "プレイ時間"
 
@@ -1759,11 +2202,6 @@ msgstr "ドラッグで順番を変えられます。"
 msgid "Location"
 msgstr "場所"
 
-#. Name of a setting: page "What it shows", section "Location"
-#. A Windows notification
-msgid "Server location"
-msgstr "サーバーの場所"
-
 #. Explains "Server location": page "What it shows", section "Location"
 msgid "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io."
 msgstr "都市と国、国だけ、または表示なし。サーバーのアドレスはipinfo.ioで調べます。"
@@ -1799,14 +2237,6 @@ msgstr "地図のドット"
 #. Explains "Map dots": page "What it shows", section "Location"
 msgid "Small dots show more of the coast. Solid fills the land instead."
 msgstr "小さいドットは海岸線がよくわかります。塗りつぶしは陸地全体を塗ります。"
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Small"
-msgstr "小"
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Solid"
-msgstr "塗りつぶし"
 
 #. Heading on the page "What it shows"
 msgid "While playing"
@@ -1956,30 +2386,6 @@ msgstr "1行"
 msgid "Text only"
 msgstr "文字のみ"
 
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Segoe UI"
-msgstr "Segoe UI"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Bahnschrift"
-msgstr "Bahnschrift"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Consolas"
-msgstr "Consolas"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Comic Sans"
-msgstr "Comic Sans"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Impact"
-msgstr "Impact"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Georgia"
-msgstr "Georgia"
-
 #. Name of a setting: page "Style", section "Colors"
 #. The name of an overlay style
 msgid "Numbers"
@@ -2009,6 +2415,34 @@ msgstr "背景の濃さ"
 msgid "0% leaves only the text."
 msgstr "0%にすると文字だけになります。"
 
+#. Heading on the page "Played games"
+msgid "On the overview"
+msgstr "概要ページ"
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Remember the last servers"
+msgstr "最近のサーバーを記憶する"
+
+#. Explains "Remember the last servers": page "Played games", section "On the overview"
+msgid "Keeps the last three you were on, so one press takes you back. On this PC only."
+msgstr "最後にいた3つを記憶し、ワンクリックで戻れます。このPCだけに保存されます。"
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Count your play time"
+msgstr "プレイ時間を計る"
+
+#. Explains "Count your play time": page "Played games", section "On the overview"
+msgid "Adds up the time you spend in games. On this PC only."
+msgstr "ゲームで過ごした時間を合計します。このPCだけに保存されます。"
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Forget servers and play time"
+msgstr "サーバーとプレイ時間を消去"
+
+#. Explains "Forget servers and play time": page "Played games", section "On the overview"
+msgid "Empties both and starts counting again."
+msgstr "両方を消去して、計測をやり直します。"
+
 #. Name of a setting: page "Played games", section "Played games"
 msgid "Remember games you played"
 msgstr "遊んだゲームを記録"
@@ -2030,8 +2464,8 @@ msgid "Measure how games run"
 msgstr "ゲームの動作を計測"
 
 #. Explains "Measure how games run": page "Speed reports", section "Speed reports"
-msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
-msgstr "遊んだゲームごとに、平均FPS、最も遅かった場面、Pingを記録します。記録はこのPCだけに残ります。"
+msgid "Keeps the average FPS, the slowest moments and the ping of your games, on this PC only."
+msgstr "ゲームの平均FPS、最も遅かった瞬間、Pingを、このPCだけに保存します。"
 
 #. Name of a setting: page "Speed reports", section "Speed reports"
 msgid "Sum it up after each game"
@@ -2301,6 +2735,14 @@ msgid "Open Fastrap's folder"
 msgstr "Fastrapのフォルダーを開く"
 
 #. Name of a setting: page "General", section "Files"
+msgid "Open your Roblox screenshots"
+msgstr "Robloxのスクリーンショットを開く"
+
+#. Explains "Open your Roblox screenshots": page "General", section "Files"
+msgid "The folder where Roblox saves the pictures you take in games."
+msgstr "ゲーム中に撮った画像をRobloxが保存するフォルダーです。"
+
+#. Name of a setting: page "General", section "Files"
 msgid "Open the log"
 msgstr "ログを開く"
 
@@ -2315,6 +2757,63 @@ msgstr "{}、数値を入力"
 #. In the window (controls.slint)
 msgid "Hue"
 msgstr "色相"
+
+#. In the window (home.slint)
+#. In the window (rows.slint)
+#. In the window (tools.slint)
+msgid "Play {}"
+msgstr "{}をプレイ"
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+msgid "Go back to the same server of {}"
+msgstr "{}の同じサーバーに戻る"
+
+#. In the window (home.slint)
+msgid "Copy a link that takes a friend to this server"
+msgstr "友達をこのサーバーに呼べるリンクをコピー"
+
+#. In the window (home.slint)
+msgid "Time played on the last seven days"
+msgstr "過去7日間のプレイ時間"
+
+#. In the window (home.slint)
+msgid "Your play time is not being counted."
+msgstr "プレイ時間は計測されていません。"
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+#. On a page that has nothing to show yet, with a button
+msgid "Switch it on"
+msgstr "オンにする"
+
+#. In the window (home.slint)
+msgid "Most played"
+msgstr "よく遊ぶゲーム"
+
+#. In the window (home.slint)
+msgid "All games"
+msgstr "すべてのゲーム"
+
+#. In the window (home.slint)
+msgid "Games you play show up here, with the time you spent in them."
+msgstr "遊んだゲームが、プレイ時間と一緒にここに表示されます。"
+
+#. In the window (home.slint)
+msgid "How your last game ran"
+msgstr "前回のゲームの動作"
+
+#. In the window (home.slint)
+msgid "Details"
+msgstr "詳細"
+
+#. In the window (home.slint)
+msgid "Open in Roblox"
+msgstr "Robloxで開く"
+
+#. In the window (home.slint)
+msgid "Screenshots"
+msgstr "スクショ"
 
 #. In the window (lists.slint)
 msgid "Start {} with Roblox"
@@ -2350,10 +2849,6 @@ msgstr "{}を編集"
 #. In the window (rows.slint)
 msgid "Remove"
 msgstr "削除"
-
-#. In the window (lists.slint)
-msgid "Name"
-msgstr "名前"
 
 #. In the window (lists.slint)
 msgid "Program name"
@@ -2549,11 +3044,6 @@ msgid "Back to default, {}"
 msgstr "デフォルトに戻す、{}"
 
 #. In the window (rows.slint)
-#. In the window (tools.slint)
-msgid "Play {}"
-msgstr "{}をプレイ"
-
-#. In the window (rows.slint)
 msgid "Pick {}, now {}"
 msgstr "{}を選択、現在は{}"
 
@@ -2716,11 +3206,6 @@ msgid "Measuring is off, so nothing new is added here."
 msgstr "計測がオフなので、ここに新しい記録は追加されません。"
 
 #. In the window (tools.slint)
-#. On a page that has nothing to show yet, with a button
-msgid "Switch it on"
-msgstr "オンにする"
-
-#. In the window (tools.slint)
 msgid "No reports yet"
 msgstr "まだレポートがありません"
 
@@ -2733,12 +3218,12 @@ msgid "What your changes did"
 msgstr "変更の効果"
 
 #. In the window (tools.slint)
-msgid "Rejoin server"
-msgstr "サーバーに戻る"
+msgid "Games"
+msgstr "ゲーム"
 
 #. In the window (tools.slint)
-msgid "Go back to the same server of {}"
-msgstr "{}の同じサーバーに戻る"
+msgid "Rejoin server"
+msgstr "サーバーに戻る"
 
 #. In the window (tools.slint)
 msgid "Play"
@@ -2799,6 +3284,10 @@ msgstr "最初の状態から変えた設定と、変える前の値です。ク
 #. What a page is about, in the panel on the right
 msgid "The settings you gave a star, together on one page."
 msgstr "星を付けた設定を1ページにまとめています。"
+
+#. What a page is about, in the panel on the right
+msgid "The servers you were on last, the time you played, and the settings you gave a star."
+msgstr "最近いたサーバー、プレイ時間、星を付けた設定です。"
 
 #. A message on a page: a title, then a sentence, then maybe a button
 msgid "No setting matches that"
@@ -2940,10 +3429,6 @@ msgstr "自分のファイル"
 #. A sound, cursor, sky or font to choose
 msgid "Image"
 msgstr "画像"
-
-#. A sound, cursor, sky or font to choose
-msgid "Your own"
-msgstr "カスタム"
 
 #. A sound, cursor, sky or font to choose
 msgid "Arrow"
@@ -3415,6 +3900,10 @@ msgstr "プレース {n}"
 #. A dialog: its title, what it says, and its buttons
 msgid "Last played {t}, {t}"
 msgstr "前回のプレイ: {t}、{t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}"
+msgstr "最後のプレイ：{t}"
 
 #. A dialog: its title, what it says, and its buttons
 msgid "played once"
@@ -4581,8 +5070,8 @@ msgid "Could not give the Roblox links back"
 msgstr "Robloxのリンクを元に戻せませんでした"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "Windows did not say where the desktop or Start menu is"
-msgstr "デスクトップまたはスタートメニューの場所をWindowsから取得できませんでした"
+msgid "Windows did not say where that folder is"
+msgstr "Windowsからそのフォルダーの場所を取得できませんでした"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "Could not install Fastrap. Close it everywhere and try again"
@@ -4775,3 +5264,232 @@ msgstr "自分で決めた順番"
 #. Button: opens a list to drag into another order
 msgid "Change order"
 msgstr "順番を変える"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Playing now"
+msgstr "プレイ中"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last server"
+msgstr "前回のサーバー"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last game"
+msgstr "前回のゲーム"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Private server"
+msgstr "プライベートサーバー"
+
+#. How long the player has been in the game, such as "For 12 minutes"
+msgid "For {t}"
+msgstr "{t}経過"
+
+#. Buttons: back to the same server, or into the game
+msgid "Rejoin"
+msgstr "再参加"
+
+#. Under a game's name: how long its speed was measured
+msgid "{}, {t} measured"
+msgstr "{}、{t}計測"
+
+#. When there is no last server yet
+msgid "The last servers are not remembered"
+msgstr "最近のサーバーは記憶されていません"
+
+#. Next to the time played, with a date
+msgid "since {}"
+msgstr "{}から"
+
+#. Time played, such as "12 h in the last 7 days"
+msgid "{t} in the last 7 days"
+msgstr "過去7日間で{t}"
+
+#. Below the last bar of the play time
+msgid "Today"
+msgstr "今日"
+
+#. How Roblox is doing
+msgid "Roblox's servers are working."
+msgstr "Robloxのサーバーは正常です。"
+
+#. How Roblox is doing
+msgid "Roblox is having problems. Affected: {}"
+msgstr "Robloxで問題が起きています。影響：{}"
+
+#. How Roblox is doing
+msgid "Not installed yet"
+msgstr "未インストール"
+
+#. How Roblox is doing
+msgid "Up to date"
+msgstr "最新"
+
+#. How Roblox is doing
+msgid "Updates on the next start"
+msgstr "次回の起動時に更新"
+
+#. How Roblox is doing
+msgid "Version"
+msgstr "バージョン"
+
+#. How Roblox is doing
+msgid "Play on roblox.com opens"
+msgstr "roblox.comのプレイで開くもの"
+
+#. How Roblox is doing
+msgid "Another program"
+msgstr "別のプログラム"
+
+#. How Roblox is doing
+msgid "Copied a link to this server"
+msgstr "このサーバーへのリンクをコピーしました"
+
+#. How Roblox is doing
+msgid "Roblox has not saved any screenshots yet"
+msgstr "Robloxのスクリーンショットはまだありません"
+
+#. Asked before forgetting
+msgid "Forget servers and play time?"
+msgstr "サーバーとプレイ時間を消去しますか？"
+
+#. Asked before forgetting
+msgid "The last servers and your play time are emptied, and counting starts again. This cannot be undone."
+msgstr "最近のサーバーとプレイ時間が消去され、計測がやり直されます。元に戻せません。"
+
+#. Asked before forgetting
+msgid "Forget them"
+msgstr "消去する"
+
+#. Asked before forgetting
+msgid "Forgotten. Counting starts again now."
+msgstr "消去しました。今から計測をやり直します。"
+
+#. Asked before forgetting
+msgid "Play time"
+msgstr "プレイ時間"
+
+#. Asked before forgetting
+msgid "Quick settings"
+msgstr "クイック設定"
+
+#. In the menu next to the clock: back to the last server, with the game's name
+msgid "Rejoin {}"
+msgstr "{}に再参加"
+
+#. On the screen shown while a game loads: the time spent in it, such as "2 h 10 min played"
+msgid "{} played"
+msgstr "プレイ時間 {}"
+
+#. On the same screen, with a city
+msgid "Server in {}"
+msgstr "サーバー: {}"
+
+#. On the same screen: what is happening
+msgid "Finding a server"
+msgstr "サーバーを探しています"
+
+#. On the same screen: what is happening
+msgid "Joining the server"
+msgstr "サーバーに参加しています"
+
+#. On the same screen: what is happening
+msgid "Loading the game"
+msgstr "ゲームを読み込んでいます"
+
+#. In place of a picture of the loading screen, while it is off
+msgid "Roblox shows its own"
+msgstr "Roblox自体の画面が出ます"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Fold"
+msgstr "折り目"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Night glass"
+msgstr "夜のガラス"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Pixel night"
+msgstr "ドット絵の夜"
+
+#. Names of icon sets
+msgid "Soft"
+msgstr "ソフト"
+
+#. Names of icon sets
+msgid "Pixel"
+msgstr "ドット"
+
+#. Names of icon sets
+msgid "Stickers"
+msgstr "ステッカー"
+
+#. On the page of the loading screen
+msgid "Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."
+msgstr "ゲームに参加するあいだ、FastrapがRobloxのウィンドウの上に表示します。Robloxはその下で読み込みを続けます。"
+
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Keep my loading screen"
+msgstr "ロード画面を維持"
+
+#. Explains "Keep my loading screen": page "Roblox app", section "Look"
+msgid "Keep your game loading screen when switching app looks."
+msgstr "アプリのテーマを変えてもゲームのロード画面を維持します。"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Game scene"
+msgstr "ゲームの風景"
+
+#. In the window (home.slint)
+msgid "Performance profile"
+msgstr "パフォーマンス設定"
+
+#. In the window (home.slint)
+msgid "Only Power saving sets an FPS limit."
+msgstr "FPSの上限を設定するのは省電力のみです。"
+
+#. In the window (home.slint)
+msgid "Your settings"
+msgstr "現在の設定"
+
+#. In the window (home.slint)
+msgid "Restore my settings"
+msgstr "元の設定に戻す"
+
+#. In the window (home.slint)
+msgid "Any server"
+msgstr "おまかせ"
+
+#. When there is no last server yet
+msgid "Ready to play?"
+msgstr "遊ぶ準備はできた？"
+
+#. When there is no last server yet
+msgid "Choose a profile, then start Roblox. Your last three servers will appear here."
+msgstr "プロファイルを選んでRobloxを起動しましょう。最近遊んだサーバーが3件までここに表示されます。"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Alpine"
+msgstr "アルプス"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Gallery"
+msgstr "ギャラリー"
+
+#. Home performance profiles
+msgid "Balanced"
+msgstr "バランス"
+
+#. Home performance profiles
+msgid "High FPS"
+msgstr "高FPS"
+
+
+#. On Home
+msgid "Enable activity"
+msgstr "アクティビティを有効にする"
+
+#. On Home
+msgid "Install and start Roblox"
+msgstr "Robloxをインストールして起動"

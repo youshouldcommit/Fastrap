@@ -6,7 +6,7 @@ use crate::ui;
 use fastrap_core::lang::tr;
 use fastrap_core::settings::Page;
 use fastrap_core::speed::{self, Finding, GameSpeed};
-use fastrap_core::{gbs, history};
+use fastrap_core::history;
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::rc::Rc;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -19,7 +19,7 @@ pub struct Speeds {
 }
 
 /// "45 seconds", "12 minutes", "3 h 20 min".
-fn lasted(seconds: u64) -> String {
+pub fn lasted(seconds: u64) -> String {
     match seconds / 60 {
         0 => format::count(seconds as usize, "second", "seconds"),
         m @ 1..60 => format::count(m as usize, "minute", "minutes"),
@@ -98,22 +98,13 @@ impl App {
             .collect();
         ui.set_findings(ModelRc::from(Rc::new(VecModel::from(findings))));
         let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
-        let cap = self
-            .config
-            .setup
-            .roblox
-            .get("FramerateCap")
-            .cloned()
-            .or_else(|| gbs::read(&self.xml, "FramerateCap"))
-            .and_then(|c| c.parse::<f32>().ok())
-            .filter(|c| *c > 0.0);
         let games: Vec<_> = self
             .speeds
             .games
             .iter()
             .map(|g| {
                 let mut detail = format!("{} measured, last played {}", lasted(g.seconds), format::ago(now.saturating_sub(g.last)));
-                if cap.is_some_and(|cap| (g.fps - cap).abs() / cap < 0.03) {
+                if g.at_limit {
                     detail += ". Held at your FPS limit";
                 }
                 ui::SpeedRow {

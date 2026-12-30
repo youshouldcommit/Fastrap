@@ -661,6 +661,17 @@ export component Segments inherits Rectangle {
     property <length> inset: Theme.s(3px);
     property <length> each: root.cell > 0px ? root.cell : (root.width - 2 * root.inset) / max(1, root.choices.length);
 
+    property <length> room: root.width - 2 * root.inset;
+    // Names of different lengths get the same room around them, however little there is.
+    property <Choice> last: root.choices[root.choices.length - 1];
+    property <length> around: (root.room - Theme.s((root.last.start + root.last.long) * 1px)) / max(1, root.choices.length);
+    pure function start(i: int) -> length {
+        root.inset + (root.last.long > 0 ? Theme.s(root.choices[i].start * 1px) + i * root.around : i * root.each)
+    }
+    pure function wide(i: int) -> length {
+        root.last.long > 0 ? Theme.s(root.choices[i].long * 1px) + root.around : root.each
+    }
+
     height: Theme.s(32px);
     horizontal-stretch: root.cell > 0px ? 0 : 1;
     preferred-width: root.cell * root.choices.length + 2 * root.inset;
@@ -695,19 +706,19 @@ export component Segments inherits Rectangle {
         }
     }
     if root.at >= 0: Rectangle {
-        x: root.inset + root.at * root.each;
+        x: root.start(root.at);
         y: root.inset;
-        width: root.each;
+        width: root.wide(root.at);
         height: parent.height - 2 * root.inset;
         border-radius: Theme.round(7px, self.height / 2);
         background: root.calm ? Theme.control : Theme.accent;
-        animate x { duration: Theme.glide; easing: ease-out-quart; }
+        animate x, width { duration: Theme.glide; easing: ease-out-quart; }
         animate background { duration: Theme.quick; }
     }
     for choice[i] in root.choices: Rectangle {
-        x: root.inset + i * root.each;
+        x: root.start(i);
         y: root.inset;
-        width: root.each;
+        width: root.wide(i);
         height: parent.height - 2 * root.inset;
         border-radius: Theme.round(7px, self.height / 2);
         border-width: fs.has-focus && root.cursor == i ? 2px : 0px;
@@ -725,7 +736,7 @@ export component Segments inherits Rectangle {
             }
         }
         Label {
-            x: Theme.s(4px);
+            x: Theme.s(root.last.long > 0 ? 1px : 4px);
             width: parent.width - 2 * self.x;
             text: choice.label;
             color: choice.selected && !root.calm ? Theme.on-accent : choice.selected || ta.has-hover ? Theme.text : Theme.muted;

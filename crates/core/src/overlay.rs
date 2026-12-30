@@ -308,15 +308,23 @@ pub(crate) fn replaced(originals: &Path) -> std::collections::BTreeSet<String> {
 
 /// The untouched copy of a file, whether or not it is currently replaced.
 pub fn original(version_dir: &Path, originals: &Path, rel: &str) -> PathBuf {
-    let keep = backup(originals, rel);
-    if keep.is_file() {
-        return keep;
-    }
-    // A file Fastrap added has no original, so point at the backup that does not exist.
-    let manifest: Manifest = load_json(&manifest_file(originals)).unwrap_or_default();
-    match manifest.files.get(&rel.replace('\\', "/").to_lowercase()) {
-        Some(entry) if !entry.existed => keep,
-        _ => version_dir.join(rel),
+    original_paths(version_dir, originals)(rel)
+}
+
+/// Resolve a batch against the same manifest. The files are applied only after the batch finishes.
+pub(crate) fn original_paths<'a>(version_dir: &'a Path, originals: &'a Path) -> impl Fn(&str) -> PathBuf + 'a {
+    let manifest = std::sync::OnceLock::new();
+    move |rel| {
+        let keep = backup(originals, rel);
+        if keep.is_file() {
+            return keep;
+        }
+        // A file Fastrap added has no original, so point at the backup that does not exist.
+        let manifest: &Manifest = manifest.get_or_init(|| load_json(&manifest_file(originals)).unwrap_or_default());
+        match manifest.files.get(&rel.replace('\\', "/").to_lowercase()) {
+            Some(entry) if !entry.existed => keep,
+            _ => version_dir.join(rel),
+        }
     }
 }
 

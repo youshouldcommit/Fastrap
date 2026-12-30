@@ -4,6 +4,7 @@
 //!
 //! `fastrap --capture out.png [--size 1360x800] [--page Graphics] [--search fps] [--scale 1.5]
 //! [--look Paper] [--config file.json] [--select id] [--welcome] [--do "step;step"]`
+//! Add `--frames 120` to time complete software redraws after the images arrive.
 
 use super::app::{Options, with_app};
 use super::model::page_of;
@@ -99,6 +100,7 @@ pub fn headless() -> Result<()> {
 
 pub struct Capture {
     to: PathBuf,
+    frames: usize,
     size: (f32, f32),
     page: Option<String>,
     search: String,
@@ -115,12 +117,17 @@ impl Capture {
     pub fn from_args(args: Vec<String>) -> Result<Option<Capture>> {
         let value = |name: &str| args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned();
         let Some(to) = value("--capture") else { return Ok(None) };
+        let frames = match value("--frames") {
+            Some(n) => n.parse::<usize>().ok().filter(|n| (1..=1000).contains(n)).ok_or("Choose between 1 and 1000 frames")?,
+            None => 0,
+        };
         let size = value("--size")
             .and_then(|s| s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))))
             // The welcome page finds its own size.
             .unwrap_or(if args.iter().any(|a| a == "--welcome") { (0.0, 0.0) } else { super::platform::MAIN });
         Ok(Some(Capture {
             to: to.into(),
+            frames,
             size,
             page: value("--page"),
             search: value("--search").unwrap_or_default(),
@@ -185,7 +192,7 @@ impl Capture {
             if quiet < 7 {
                 return;
             }
-            if let Err(e) = snapshot(&to) {
+            if let Err(e) = snapshot(&to, self.frames) {
                 eprintln!("{e}");
             }
             let _ = slint::quit_event_loop();
@@ -195,7 +202,7 @@ impl Capture {
 }
 
 /// `click:x,y` `drag:x,y,x2,y2` `move:x,y` `wheel:x,y,dy` `text:abc` `key:ctrl+z|tab|enter|...`
-/// `act:verb|id|value` `updated:1.2.0`
+/// `act:verb|id|value` `updated:1.2.0` `trouble:Avatar`
 fn play(window: &ui::SettingsWindow, step: &str) {
     let send = |e: WindowEvent| window.window().dispatch_event(e);
     let button = PointerEventButton::Left;
@@ -241,6 +248,7 @@ fn play(window: &ui::SettingsWindow, step: &str) {
             }
         }
         "updated" => with_app(|app| app.toast(format!("Fastrap {rest} is installed"), "Restart")),
+        "trouble" => with_app(|app| app.trouble(rest)),
         "act" => {
             let mut parts = rest.split('|');
             let (verb, id, value) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""), parts.next().unwrap_or(""));
@@ -250,11 +258,27 @@ fn play(window: &ui::SettingsWindow, step: &str) {
     }
 }
 
-fn snapshot(to: &Path) -> Result<()> {
+fn snapshot(to: &Path, frames: usize) -> Result<()> {
     use image::codecs::png::{CompressionType, FilterType, PngEncoder};
     use image::{ExtendedColorType, ImageEncoder};
     let window = WINDOW.with(|w| w.borrow().clone()).ok_or("There is no window to capture")?;
-    let (pixels, size) = draw(&window);
+    let (mut pixels, size) = draw(&window);
+    if frames > 0 {
+        // Reuse the target. File encoding and desktop presentation aren't rendering work.
+        let mut times = Vec::with_capacity(frames);
+        for _ in 0..frames {
+            window.request_redraw();
+            let start = Instant::now();
+            if !window.draw_if_needed(|renderer| { renderer.render(&mut pixels, size.width as usize); }) {
+                return Err("The window did not redraw".into());
+            }
+            times.push(start.elapsed().as_secs_f64() * 1000.0);
+        }
+        times.sort_unstable_by(f64::total_cmp);
+        let mean = times.iter().sum::<f64>() / frames as f64;
+        let p95 = times[(frames * 95).div_ceil(100) - 1];
+        println!("redraw size={}x{} frames={frames} mean_ms={mean:.3} p95_ms={p95:.3}", size.width, size.height);
+    }
     let bytes: Vec<u8> = pixels.iter().flat_map(|p| [p.r, p.g, p.b]).collect();
     let file = std::fs::File::create(to).context("Could not save the capture")?;
     PngEncoder::new_with_quality(std::io::BufWriter::new(file), CompressionType::Best, FilterType::Adaptive)

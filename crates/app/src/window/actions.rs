@@ -16,13 +16,13 @@ use fastrap_core::screen::Screen;
 use fastrap_core::settings::{self, Action, ITEMS, Item, Kind, Page};
 use fastrap_core::share::{self, Shared};
 use fastrap_core::system::{self, Folder};
-use fastrap_core::{cleaner, deploy, history, mods, update, web};
+use fastrap_core::{cleaner, deploy, history, mods, recent, update, web};
 use slint::{CloseRequestResponse, ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const ANSWER_WITHIN: Duration = Duration::from_secs(8);
 pub const WELCOME_WIDTH: f32 = 540.0;
@@ -34,6 +34,7 @@ pub enum Pending {
     Apply(Box<Shared>),
     RemoveMod(String),
     ClearHistory,
+    ForgetServers,
     Reinstall,
     ResetAll,
     CleanNow,
@@ -112,6 +113,7 @@ pub fn applied(current: &Config, shared: &Shared) -> Config {
         setup.mods = current.setup.mods.clone();
         setup.avatar_place = current.setup.avatar_place.clone();
         new.setup = setup;
+        new.before_profile = None;
     }
     if let Some(look) = &shared.look {
         new.look = look.clone();
@@ -284,6 +286,7 @@ impl App {
             "dialog" => self.answer(id, arg),
             "welcome" => self.welcome(id, arg),
             "rejoin" => self.rejoin(id, arg),
+            _ if verb.starts_with("home-") => self.home_verb(verb, id, arg),
             "measure-on" => {
                 self.edit("measure_speed", "Measuring", false, |c| (c.follow_games, c.keep_history, c.measure_speed) = (true, true, true));
             }
@@ -317,6 +320,7 @@ impl App {
     /// Looks up what a page shows besides settings.
     pub fn open_view(&mut self) {
         match self.view {
+            Page::Home => self.open_home(),
             Page::Mods => self.scan_mods(),
             Page::Servers => self.open_servers(),
             Page::Played => self.open_played(),
@@ -439,6 +443,11 @@ impl App {
         match id {
             "clear-search" => return self.nav_to(&model::id_of(self.view)),
             "follow-on" => return self.set("follow_games", "true", false),
+            "remember-on" => return self.set("remember_servers", "true", false),
+            "count-on" => {
+                self.edit("count_time", "Play time", false, |c| (c.follow_games, c.count_time) = (true, true));
+                return;
+            }
             "hud-on" => return self.set("hud_on", "true", false),
             "reset" => return self.action("reset", Action::ResetEverything),
             _ => {}
@@ -502,6 +511,15 @@ impl App {
                 let body = "The list of games you played is emptied. This cannot be undone.";
                 self.ask(Pending::ClearHistory, question("Forget played games?", body, "Forget games"), Vec::new());
             }
+            Action::ForgetServers => {
+                let body = "The last servers and your play time are emptied, and counting starts again. This cannot be undone.";
+                self.ask(Pending::ForgetServers, question("Forget servers and play time?", body, "Forget them"), Vec::new());
+            }
+            Action::OpenScreenshots => match system::screenshots() {
+                Ok(folder) if !self.read_only => system::open(&folder.to_string_lossy()),
+                Ok(_) => {}
+                Err(e) => self.note(id, e.0, false),
+            },
             Action::SaveScreen => {
                 let taken = |n: &str| Screen::preset(n).is_some() || self.config.saved_screens.iter().any(|s| s.name == n);
                 let name = free_name(&tr("My style"), taken);
@@ -513,12 +531,12 @@ impl App {
                     self.note(id, format!("Saved as \"{name}\". It is with the styles at the top."), false);
                 }
             }
-            Action::TestScreen => {
-                if self.read_only {
+            Action::TestScreen | Action::TestLoading => {
+                if !self.ready_to_launch() {
                     return;
                 }
-                self.save_now();
-                if let Err(e) = start_self(&["--try-screen"]) {
+                let preview = if matches!(action, Action::TestScreen) { "--try-screen" } else { "--try-loading" };
+                if let Err(e) = start_self(&[preview]) {
                     self.note(id, e, true);
                 }
             }
@@ -727,12 +745,15 @@ impl App {
 
     fn rejoin(&mut self, place: &str, job: &str) {
         let Ok(place) = place.parse() else { return };
-        if self.read_only {
+        self.open_link(&if job.is_empty() { Link::game(place) } else { Link::server(place, job) });
+    }
+
+    /// Opens a game, a server or a page of Roblox.
+    pub fn open_link(&mut self, link: &Link) {
+        if !self.ready_to_launch() {
             return;
         }
-        self.save_now();
-        let link = if job.is_empty() { Link::game(place) } else { Link::server(place, job) };
-        let sign_in = crate::launch::sign_in_page(&self.paths, &self.config, &link).is_some();
+        let sign_in = crate::launch::sign_in_page(&self.paths, &self.config, link).is_some();
         match start_self(&["--game", link.argument()]) {
             Ok(()) => {
                 self.close_dialog();
@@ -747,10 +768,9 @@ impl App {
     // ---- Starting Roblox
 
     fn start(&mut self) {
-        if self.read_only {
+        if !self.ready_to_launch() {
             return;
         }
-        self.save_now();
         if let Err(e) = start_self(&["--play"]) {
             return self.tell("Roblox did not start", &e);
         }
@@ -957,6 +977,18 @@ impl App {
                     Ok(()) => self.note("history.clear", "The list is empty.", false),
                     Err(e) => self.note("history.clear", e.0, true),
                 }
+            }
+            Some(Pending::ForgetServers) => {
+                self.close_dialog();
+                let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
+                let paths = self.paths.clone();
+                later(move || recent::clear(&paths, now), |app, result| {
+                    app.invalidate_recent();
+                    match result {
+                        Ok(()) => app.note("recent.clear", "Forgotten. Counting starts again now.", false),
+                        Err(e) => app.note("recent.clear", e.0, true),
+                    }
+                });
             }
             Some(Pending::Reinstall) => self.reinstall(),
             Some(Pending::ResetAll) => {
@@ -1343,7 +1375,7 @@ mod tests {
         let new = applied(&ours, &Shared { setup: Some(theirs), ..Default::default() });
         assert_eq!(new.setup.apps, ours.setup.apps);
         let lines = differences(&ours, &new);
-        assert_eq!(lines, ["Borderless window: from Off to On", "Window title: from Roblox to Theirs"]);
+        assert_eq!(lines, ["Window title: from Roblox to Theirs", "Borderless window: from Off to On"]);
         assert!(differences(&ours, &ours).is_empty());
     }
 

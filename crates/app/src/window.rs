@@ -7,6 +7,7 @@ mod color;
 mod debug;
 mod format;
 mod history;
+mod home;
 mod model;
 mod platform;
 mod played;
@@ -16,13 +17,14 @@ mod servers;
 mod speeds;
 mod tables;
 
+use crate::cover::paint::Facts;
 use crate::ui;
 use app::{App, Options, Shared, later, post, with_app};
-use fastrap_core::config::Config;
+use fastrap_core::config::{Config, load_json};
 use fastrap_core::flags::Allowlist;
 use fastrap_core::paths::Paths;
 use fastrap_core::lang::tr;
-use fastrap_core::{Context as _, Result, import, settings, system, update};
+use fastrap_core::{Context as _, Result, import, recent::Recent, settings, system, update, web};
 use slint::{ComponentHandle, Image, Rgba8Pixel, SharedPixelBuffer};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,6 +36,9 @@ enum Purpose {
     Settings(Option<String>),
     Uninstall,
 }
+
+pub use app::find_fonts;
+pub use home::played_for;
 
 pub fn run(paths: Paths, at: Option<String>) -> Result<()> {
     open(paths, Purpose::Settings(at))
@@ -50,6 +55,71 @@ pub fn say(title: &str, text: &str) {
     let wide = |t: &str| t.encode_utf16().chain([0]).collect::<Vec<u16>>();
     // SAFETY: both texts end in a zero and outlive the call.
     unsafe { MessageBoxW(std::ptr::null_mut(), wide(&tr(text)).as_ptr(), wide(&tr(title)).as_ptr(), MB_OK | MB_SETFOREGROUND) };
+}
+
+/// What the loading screen and its preview can show before asking Roblox anything.
+pub(crate) fn game_facts(paths: &Paths, config: &Config, recent: &Recent, place: u64, universe: u64) -> (u64, Facts) {
+    let (id, mut facts) = remembered_game(config, recent, place, universe);
+    if config.setup.loading.needs_cover() {
+        facts.cover = web::cached_cover(paths, id);
+    }
+    (id, facts)
+}
+
+fn remembered_game(config: &Config, recent: &Recent, place: u64, universe: u64) -> (u64, Facts) {
+    let seen = if config.remember_servers {
+        recent.servers.iter().find(|v| v.server.place == place && (universe == 0 || v.server.universe == 0 || v.server.universe == universe))
+    } else {
+        None
+    };
+    let universe = if universe != 0 { universe } else { seen.map_or(0, |v| v.server.universe) };
+    let game = if config.count_time {
+        recent.games.iter().find(|g| if universe != 0 && g.universe != 0 { g.universe == universe } else { g.place == place })
+    } else {
+        None
+    };
+    let universe = if universe != 0 { universe } else { game.map_or(0, |g| g.universe) };
+    let facts = Facts {
+        name: game.map(|g| g.name.clone()).filter(|n| !n.is_empty()).or_else(|| seen.map(|v| v.name.clone())).unwrap_or_default(),
+        time: game.filter(|g| g.ms >= 60_000).map(|g| played_for(g.ms)).unwrap_or_default(),
+        ..Default::default()
+    };
+    (universe, facts)
+}
+
+fn last_game(paths: &Paths, config: &Config) -> Option<Facts> {
+    if !config.follow_games || !config.remember_servers {
+        return None;
+    }
+    let last: Recent = load_json(&paths.recent()).map_err(fastrap_core::log::line).ok()?;
+    let visit = last.servers.first()?;
+    let (_, mut facts) = game_facts(paths, config, &last, visit.server.place, visit.server.universe);
+    facts.server = visit.location.split(',').next().unwrap_or_default().into();
+    (!facts.name.is_empty() || facts.cover.is_some()).then_some(facts)
+}
+
+/// Use the local artwork for this exact place. Only the settings preview may fall
+/// back to the last visit. Starting the app itself has no game to advertise.
+pub(crate) fn poster_game(paths: &Paths, config: &Config, place: Option<u64>) -> Option<Facts> {
+    let screen = &config.setup.screen;
+    if !config.follow_games || !(config.remember_servers || config.count_time)
+        || screen.shape != fastrap_core::screen::Shape::Poster || screen.picture.is_some()
+    {
+        return None;
+    }
+    let recent: Recent = load_json(&paths.recent()).map_err(fastrap_core::log::line).ok()?;
+    let place = place.or_else(|| recent.servers.first().filter(|_| config.remember_servers).map(|v| v.server.place))?;
+    let (universe, mut facts) = remembered_game(config, &recent, place, 0);
+    facts.cover = web::cached_cover(paths, universe);
+    (facts.cover.is_some() || !facts.name.is_empty()).then_some(facts)
+}
+
+/// Shows the loading screen as it is set up, with the last game.
+pub fn try_loading(paths: &Paths) -> Result<()> {
+    let config = Config::load(&paths.config())?;
+    let facts = last_game(paths, &config);
+    crate::cover::try_loading(&config.setup, find_fonts(paths), facts.unwrap_or_else(Facts::example));
+    Ok(())
 }
 
 fn logo() -> Image {
@@ -220,4 +290,44 @@ fn open(paths: Paths, purpose: Purpose) -> Result<()> {
         actions::start_self(&[]).map_err(fastrap_core::Error)?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fastrap_core::{activity::Server, config::save_json, loading::Loading, paths::write_atomic, recent::Visit};
+
+    #[test]
+    fn the_loading_preview_only_uses_enabled_activity() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::at(dir.path());
+        let mut config = Config::default();
+        config.setup.loading = Loading::preset("Fold").unwrap();
+        let mut recent = Recent::default();
+        let server = Server { place: 22, universe: 5, joined: 10, ..Default::default() };
+        recent.count(&server, "Doors", 150_000);
+        recent.enter(Visit { server: Server { place: 44, ..server }, location: "Paris, FR".into(), ..Default::default() });
+        save_json(&paths.recent(), &recent).unwrap();
+        let file = paths.cache().join("covers/5.png");
+        write_atomic(&file, b"x").unwrap();
+        assert!(poster_game(&paths, &config, Some(44)).is_none());
+        config.setup.screen = fastrap_core::screen::Screen::preset("Poster").unwrap();
+        assert_eq!(poster_game(&paths, &config, Some(44)).unwrap().cover.as_ref(), Some(&file));
+        assert!(poster_game(&paths, &config, Some(25)).is_none());
+        config.setup.screen.picture = Some("my-picture.png".into());
+        assert!(poster_game(&paths, &config, Some(44)).is_none());
+        config.setup.screen.picture = None;
+        let facts = last_game(&paths, &config).unwrap();
+        assert_eq!((facts.name.as_str(), facts.server.as_str(), facts.cover.as_ref()), ("Doors", "Paris", Some(&file)));
+        assert!(!facts.time.is_empty() && !facts.sample);
+        config.count_time = false;
+        let facts = last_game(&paths, &config).unwrap();
+        assert!(facts.time.is_empty() && facts.name.is_empty() && facts.cover.is_some());
+        config.remember_servers = false;
+        assert!(last_game(&paths, &config).is_none());
+        config.remember_servers = true;
+        config.follow_games = false;
+        assert!(last_game(&paths, &config).is_none());
+        assert!(poster_game(&paths, &config, Some(44)).is_none());
+    }
 }

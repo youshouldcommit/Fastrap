@@ -5,6 +5,7 @@ use std::ffi::c_void;
 use std::ptr::null;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::thread::JoinHandle;
+use std::time::{SystemTime, UNIX_EPOCH};
 use windows_sys::Win32::Foundation::{ERROR_ACCESS_DENIED, ERROR_SUCCESS};
 use windows_sys::Win32::System::Diagnostics::Etw::*;
 use windows_sys::core::GUID;
@@ -157,7 +158,12 @@ impl Frames {
 
     /// The times of the frames since the last call, in 100 nanoseconds.
     pub fn take(&self) -> Vec<i64> {
-        std::mem::take(&mut *self.seen.times.lock().unwrap_or_else(PoisonError::into_inner))
+        let mut times = std::mem::take(&mut *self.seen.times.lock().unwrap_or_else(PoisonError::into_inner));
+        // ETW can deliver events from different threads slightly out of order.
+        if !times.is_sorted() {
+            times.sort_unstable();
+        }
+        times
     }
 }
 
@@ -174,7 +180,9 @@ impl Drop for Frames {
 }
 
 /// What the overlay and the reports need to know about the frames.
+#[derive(Default)]
 pub struct Pace {
+    foreground: Option<i64>,
     last: Option<i64>,
     /// Frame times of the last seconds, newest last: when, and how many milliseconds.
     recent: std::collections::VecDeque<(i64, f32)>,
@@ -188,26 +196,41 @@ const SECOND: i64 = 10_000_000;
 const WINDOW: i64 = 15 * SECOND;
 const STRETCH: i64 = SECOND / 8;
 pub const POINTS: usize = 90;
-/// Roblox was not drawing: loading, minimized or stopped in between.
-const PAUSE: f32 = 1000.0;
 
-impl Default for Pace {
-    fn default() -> Self {
-        Self { last: None, recent: Default::default(), line: Default::default(), stretch: (0, 0.0) }
-    }
+/// ProcessTrace converts the counter to Windows system time, in 100 ns ticks since 1601.
+pub fn timestamp() -> i64 {
+    const EPOCH: i64 = 11_644_473_600 * SECOND;
+    let elapsed = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default();
+    EPOCH + (elapsed.as_nanos() / 100) as i64
 }
 
 impl Pace {
+    /// ETW batches its events. After switching back or changing server, ignore frames
+    /// drawn before this stretch of play, even if they arrive several polls later.
+    pub fn playing(&mut self, times: &[i64], boundary: i64) -> Vec<f32> {
+        if self.foreground.is_some_and(|since| since < boundary) {
+            self.pause();
+        }
+        let since = *self.foreground.get_or_insert_with(|| timestamp().max(boundary));
+        self.feed(&times[times.partition_point(|at| *at < since)..])
+    }
+
     /// Takes new frames and returns how long each took.
     pub fn feed(&mut self, times: &[i64]) -> Vec<f32> {
         let mut took = Vec::with_capacity(times.len());
         for &time in times {
-            let Some(last) = self.last.replace(time) else { continue };
-            let ms = (time - last) as f32 / 10_000.0;
-            // Two threads can hand in events slightly out of order.
-            if ms <= 0.0 || ms > PAUSE {
+            // A late event must not move the clock back and lengthen the next frame.
+            if self.last.is_some_and(|last| time <= last) {
                 continue;
             }
+            let Some(last) = self.last.replace(time) else { continue };
+            let ticks = time.saturating_sub(last);
+            if ticks > SECOND {
+                // The game stopped presenting, for instance while minimized.
+                self.clear_history();
+                continue;
+            }
+            let ms = ticks as f32 / 10_000.0;
             took.push(ms);
             self.recent.push_back((time, ms));
             if time - self.stretch.0 >= STRETCH {
@@ -232,14 +255,21 @@ impl Pace {
 
     /// Forgets a stretch that was not play, such as another window in front.
     pub fn pause(&mut self) {
+        self.foreground = None;
         self.last = None;
+        self.clear_history();
+    }
+
+    fn clear_history(&mut self) {
+        self.recent.clear();
+        self.line.clear();
+        self.stretch = (0, 0.0);
     }
 
     pub fn fps(&self) -> Option<f32> {
         let end = self.last?;
         let (mut frames, mut time) = (0, 0.0);
-        for (at, ms) in self.recent.iter().rev().take_while(|(at, _)| end - at < SECOND) {
-            let _ = at;
+        for (_, ms) in self.recent.iter().rev().take_while(|(at, _)| end - at < SECOND) {
             frames += 1;
             time += ms;
         }
@@ -287,30 +317,101 @@ mod tests {
         assert!(pace.line().contains(&60.0) && pace.line().len() > 25);
     }
 
+    /// Nearest-rank frame times. Use every complete interval in the benchmark, even a freeze
+    /// too long to distinguish from a pause in the overlay.
+    fn sample(mut times: Vec<i64>, start: i64, seconds: u32) -> Result<String, String> {
+        let end = start + i64::from(seconds) * SECOND;
+        times.retain(|at| (start..end).contains(at));
+        times.sort_unstable();
+        times.dedup();
+        let mut ticks: Vec<_> = times.windows(2).map(|pair| pair[1] - pair[0]).collect();
+        ticks.sort_unstable();
+        let n = ticks.len();
+        if n == 0 {
+            return Err("No complete DXGI frame intervals. Check the PID and keep a Direct3D window drawing during the test.".into());
+        }
+        let measured = ticks.iter().sum::<i64>() as f64 / SECOND as f64;
+        let fps = n as f64 / measured;
+        let slow = n.div_ceil(100);
+        let low = slow as f64 * SECOND as f64 / ticks[n - slow..].iter().sum::<i64>() as f64;
+        let ms = |percent: usize| ticks[(n * percent).div_ceil(100) - 1] as f64 / 10_000.0;
+        Ok(format!(
+            "DXGI requested_s={seconds} measured_s={measured:.3} intervals={n} fps={fps:.2} low_1pct={low:.2} p50_ms={:.3} p95_ms={:.3} p99_ms={:.3} worst_ms={:.3}",
+            ms(50), ms(95), ms(99), ms(100)
+        ))
+    }
+
+    #[test]
+    fn benchmark_uses_complete_intervals_and_keeps_stalls() {
+        let mut times: Vec<_> = (0..100).map(|n| SECOND + n * 100_000).collect();
+        times.extend([SECOND, 0, SECOND * 4, SECOND * 3 + 4_900_000]);
+        times.reverse();
+        assert_eq!(sample(times, SECOND, 3).unwrap(),
+            "DXGI requested_s=3 measured_s=2.490 intervals=100 fps=40.16 low_1pct=0.67 p50_ms=10.000 p95_ms=10.000 p99_ms=10.000 worst_ms=1500.000");
+        assert!(sample(vec![0, SECOND, SECOND], SECOND, 2).is_err());
+    }
+
+    #[test]
+    fn background_and_previous_server_events_do_not_cross_a_boundary() {
+        let mut pace = Pace::default();
+        let first = timestamp() + 10 * SECOND;
+        let next = first + SECOND;
+        assert_eq!(pace.playing(&[first, first + 100_000], first), [10.0]);
+        assert!(pace.playing(&[first + 200_000, first + 300_000], next).is_empty());
+        assert!(pace.playing(&[next - 100_000, next], next).is_empty());
+        assert_eq!(pace.playing(&[next + 200_000], next), [20.0]);
+        assert_eq!(pace.fps(), Some(50.0));
+        pace.pause();
+        assert!(pace.playing(&[0, SECOND], 0).is_empty());
+    }
+
     /// Counts the frames of a running program: FASTRAP_PID, for FASTRAP_SECONDS.
     #[test]
     #[ignore = "needs a running program that draws"]
-    fn live_count() {
-        let of = |name: &str| std::env::var(name).unwrap().parse::<u32>().unwrap();
-        let frames = Frames::start("Fastrap frames live test", of("FASTRAP_PID")).map_err(|_| "not allowed").unwrap();
-        std::thread::sleep(std::time::Duration::from_secs(of("FASTRAP_SECONDS").into()));
-        let mut pace = Pace::default();
-        let mut tally = fastrap_core::speed::Tally::default();
-        pace.feed(&frames.take()).into_iter().for_each(|ms| tally.add(ms));
-        println!("{:?} FPS, {:?} low, {} s", tally.fps(), tally.low(), tally.seconds());
+    fn live_count() -> Result<(), String> {
+        use std::time::{Duration, Instant};
+
+        let of = |name: &str| {
+            std::env::var(name).ok().and_then(|s| s.parse::<u32>().ok()).filter(|n| *n > 0)
+                .ok_or_else(|| format!("Set {name} to a positive integer."))
+        };
+        let (pid, seconds) = (of("FASTRAP_PID")?, of("FASTRAP_SECONDS")?);
+        let frames = Frames::start(&format!("Fastrap live test {pid}"), pid).map_err(|problem| match problem {
+            Problem::NotAllowed => "Windows denied frame counting. Check the permission on the Overlay page.".to_owned(),
+            Problem::Windows(code) => format!("Could not start Windows frame tracing (error {code})."),
+        })?;
+        let mut times = Vec::new();
+        let start = timestamp();
+        let deadline = Instant::now() + Duration::from_secs(seconds.into());
+        // Drain during long runs to stay below KEPT. Stop and join the ETW reader before
+        // taking the last buffered events, then cut the sample at the requested time.
+        while let Some(left) = deadline.checked_duration_since(Instant::now()) {
+            std::thread::sleep(left.min(Duration::from_secs(1)));
+            times.extend(frames.take());
+        }
+        let seen = Arc::clone(&frames.seen);
+        drop(frames);
+        times.append(&mut seen.times.lock().unwrap_or_else(PoisonError::into_inner));
+        println!("{}", sample(times, start, seconds)?);
+        Ok(())
     }
 
     #[test]
     fn pauses_and_disorder_are_not_frames() {
         let mut pace = Pace::default();
         assert!(pace.feed(&[SECOND, SECOND * 9]).is_empty(), "eight seconds is not a frame");
-        assert!(pace.feed(&[SECOND * 9 - 5]).is_empty());
+        assert!(pace.feed(&[SECOND * 9 - 50_000]).is_empty());
+        assert_eq!(pace.feed(&[SECOND * 9 + 100_000]), [10.0]);
         pace.pause();
+        assert_eq!((pace.fps(), pace.low(), pace.line()), (None, None, Vec::new()));
         assert!(pace.feed(&[SECOND * 9 + 100_000]).is_empty());
+        assert_eq!(pace.fps(), None, "old frames do not count after switching back");
         assert_eq!(pace.feed(&[SECOND * 9 + 200_000]), [10.0]);
         for n in 0..5000 {
             pace.feed(&[SECOND * 10 + n * 100_000]);
         }
         assert!(pace.line().len() <= POINTS && pace.recent.len() <= 1502);
+        pace.pause();
+        assert_eq!((pace.fps(), pace.low(), pace.line()), (None, None, Vec::new()));
     }
 }

@@ -11,6 +11,7 @@ The public servers of a game with room for you. The ping is the average of the p
 Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters.
 Every setting that differs from how it came, and what it was before. Click one to go to it.
 The settings you gave a star, together on one page.
+The servers you were on last, the time you played, and the settings you gave a star.
 # A message on a page: a title, then a sentence, then maybe a button
 No setting matches that
 Try another word for it, such as fps, font, sky, oof or Discord.
@@ -220,6 +221,7 @@ Asking Roblox for the current version.
 Downloading: {t} of {t}
 Place {n}
 Last played {t}, {t}
+Last played {t}
 played once
 played {n} time|played {n} times
 Roblox did not start
@@ -545,7 +547,7 @@ Could not change whether Roblox starts with Windows
 Could not remember what has the Roblox links now
 Could not point Roblox links at Fastrap
 Could not give the Roblox links back
-Windows did not say where the desktop or Start menu is
+Windows did not say where that folder is
 Could not install Fastrap. Close it everywhere and try again
 Could not add Fastrap to the Start menu
 Could not add Fastrap to the list of installed apps
@@ -599,3 +601,73 @@ Usual order
 Your own order
 # Button: opens a list to drag into another order
 Change order
+# On the first page: the server the player was on last, or the game when it was a private server
+Playing now
+Last server
+Last game
+Private server
+# How long the player has been in the game, such as "For 12 minutes"
+For {t}
+# Buttons: back to the same server, or into the game
+Rejoin
+# Under a game's name: how long its speed was measured
+{}, {t} measured
+# When there is no last server yet
+The last servers are not remembered
+Enable activity
+Ready to play?
+Choose a profile, then start Roblox. Your last three servers will appear here.
+Find a server
+# Next to the time played, with a date
+since {}
+# Time played, such as "12 h in the last 7 days"
+{t} in the last 7 days
+# Below the last bar of the play time
+Today
+# How Roblox is doing
+Roblox's servers are working.
+Roblox is having problems. Affected: {}
+Not installed yet
+Up to date
+Updates on the next start
+Version
+Play on roblox.com opens
+Another program
+Changed settings
+Copied a link to this server
+Roblox has not saved any screenshots yet
+# Asked before forgetting
+Forget servers and play time?
+The last servers and your play time are emptied, and counting starts again. This cannot be undone.
+Forget them
+Forgotten. Counting starts again now.
+Play time
+Quick settings
+# In the menu next to the clock: back to the last server, with the game's name
+Rejoin {}
+# On the screen shown while a game loads: the time spent in it, such as "2 h 10 min played"
+{} played
+# On the same screen, with a city
+Server in {}
+# On the same screen: what is happening
+Finding a server
+Joining the server
+Loading the game
+# In place of a picture of the loading screen, while it is off
+Roblox shows its own
+# Names of looks of the Roblox app and the loading screen
+Fold
+Night glass
+Pixel night
+Game picture
+Alpine
+Gallery
+# Home performance profiles
+Balanced
+High FPS
+# Names of icon sets
+Soft
+Pixel
+Stickers
+# On the page of the loading screen
+Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it.

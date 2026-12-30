@@ -6,6 +6,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Name of a page
+msgid "Overview"
+msgstr "개요"
+
+#. Name of a page
+#. When there is no last server yet
 msgid "Find a server"
 msgstr "서버 찾기"
 
@@ -16,6 +21,7 @@ msgstr "플레이한 게임"
 
 #. Name of a page
 #. Heading on the page "Speed reports"
+#. In the window (home.slint)
 msgid "Speed reports"
 msgstr "성능 기록"
 
@@ -24,6 +30,14 @@ msgstr "성능 기록"
 #. Name of a setting: page "Cursor", section "Cursor"
 msgid "Cursor"
 msgstr "커서"
+
+#. Name of a page
+msgid "Roblox app"
+msgstr "Roblox 앱"
+
+#. Name of a page
+msgid "Game loading"
+msgstr "게임 로딩"
 
 #. Name of a page
 #. Heading on the page "Sky"
@@ -53,6 +67,7 @@ msgid "Quality"
 msgstr "화질"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 msgid "Window"
 msgstr "창"
 
@@ -74,6 +89,7 @@ msgid "What it shows"
 msgstr "표시할 항목"
 
 #. Name of a page
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
 msgid "Style"
 msgstr "스타일"
@@ -100,6 +116,7 @@ msgid "Activity"
 msgstr "활동"
 
 #. Name of a page
+#. How Roblox is doing
 msgid "Changed settings"
 msgstr "변경한 설정"
 
@@ -108,8 +125,8 @@ msgid "Favorites"
 msgstr "즐겨찾기"
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 #. Name of a setting: page "Look", section "Fastrap's look"
-#. In the window (welcome.slint)
 msgid "Look"
 msgstr "테마"
 
@@ -118,9 +135,9 @@ msgid "General"
 msgstr "일반"
 
 #. Name of a tab in the sidebar
-#. In the window (tools.slint)
-msgid "Games"
-msgstr "게임"
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+msgid "Home"
+msgstr "홈"
 
 #. Name of a tab in the sidebar
 msgid "Look and sounds"
@@ -144,6 +161,7 @@ msgid "My changes"
 msgstr "내 변경 사항"
 
 #. Name of a tab in the sidebar
+#. Choice of "Logo": page "Roblox app", section "Look"
 msgid "Fastrap"
 msgstr "Fastrap"
 
@@ -220,8 +238,8 @@ msgid "Shows this cursor while shift lock is on too, unless you pick a shift loc
 msgstr "Shift 잠금 이미지를 고르지 않았다면 Shift 잠금 중에도 이 커서를 보여줘요."
 
 #. Heading on the page "Cursor"
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
-#. Heading on the page "Look"
 msgid "Colors"
 msgstr "색상"
 
@@ -302,6 +320,591 @@ msgstr "텍스트 커서 이미지"
 msgid "What the mouse turns into over a text box."
 msgstr "마우스를 입력란 위에 올렸을 때 바뀌는 모양이에요."
 
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Look of the Roblox app"
+msgstr "Roblox 앱 모양"
+
+#. Explains "Look of the Roblox app": page "Roblox app", section "Look"
+msgid "Changes the icons, the logo, the title bar and the screen while a game loads, all at once. You can change each of them below."
+msgstr "아이콘, 로고, 제목 표시줄, 게임 로딩 화면을 한 번에 바꿉니다. 아래에서 하나씩 바꿀 수도 있습니다."
+
+#. Name of a setting: page "Roblox app", section "Look"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo"
+msgstr "로고"
+
+#. Explains "Logo": page "Roblox app", section "Look"
+msgid "The name at the top of the app, the icon of the window, and the Roblox sign, which is also the menu button in games."
+msgstr "앱 위쪽의 이름, 창 아이콘, 그리고 게임에서 메뉴 버튼이기도 한 Roblox 표시입니다."
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+#. Example in the empty box of "Window title": page "Roblox app", section "Window"
+msgid "Roblox"
+msgstr "Roblox"
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+msgid "No name"
+msgstr "이름 없음"
+
+#. Heading on the page "Roblox app"
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icons"
+msgstr "아이콘"
+
+#. Explains "Icons": page "Roblox app", section "Icons"
+msgid "In the Roblox app, its menus and the top bar in games. A few that only Roblox has keep their shape."
+msgstr "Roblox 앱과 메뉴, 게임 위쪽 막대에 쓰입니다. Roblox에만 있는 몇 개는 모양이 그대로입니다."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon colors"
+msgstr "아이콘 색상"
+
+#. Explains "Icon colors": page "Roblox app", section "Icons"
+msgid "Every icon can have one color, or all of them many."
+msgstr "모든 아이콘을 한 색으로 하거나 여러 색으로 할 수 있습니다."
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+msgid "Roblox's own"
+msgstr "Roblox 기본"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Monochrome"
+msgstr "흑백"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "One color"
+msgstr "한 가지 색"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Mix of two"
+msgstr "두 색 섞기"
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Rainbow"
+msgstr "무지개"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon color"
+msgstr "아이콘 색"
+
+#. Explains "Icon color": page "Roblox app", section "Icons"
+msgid "The voice chat microphone gets it too."
+msgstr "음성 채팅 마이크에도 적용돼요."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Second color"
+msgstr "두 번째 색"
+
+#. Explains "Second color": page "Roblox app", section "Icons"
+msgid "Every icon gets a color somewhere between the two."
+msgstr "아이콘마다 두 색 사이의 색을 받아요."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Another color for selected icons"
+msgstr "선택한 아이콘은 다른 색으로"
+
+#. Explains "Another color for selected icons": page "Roblox app", section "Icons"
+msgid "Such as the page that is open in the Roblox app."
+msgstr "Roblox 앱에서 열려 있는 페이지 같은 거예요."
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Selected icons"
+msgstr "선택한 아이콘"
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon style"
+msgstr "아이콘 스타일"
+
+#. Explains "Icon style": page "Roblox app", section "Icons"
+msgid "Roblox draws its icons as outlines and fills the selected one."
+msgstr "Roblox은 아이콘을 선으로 그리고, 선택한 아이콘은 채워요."
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Outlined"
+msgstr "선"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Solid"
+msgstr "채우기"
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Two-tone"
+msgstr "투톤"
+
+#. Heading on the page "Roblox app"
+msgid "Color over the app"
+msgstr "앱 위에 색 입히기"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Lay a color over the app"
+msgstr "앱 위에 색 깔기"
+
+#. Explains "Lay a color over the app": page "Roblox app", section "Color over the app"
+msgid "A soft color from top to bottom over Roblox's menus, but not over games. Roblox's own black or white stays below it."
+msgstr "Roblox 메뉴 위에 위에서 아래까지 부드러운 색을 입힙니다. 게임에는 입히지 않습니다. Roblox의 검은색이나 흰색은 그 아래에 남습니다."
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Top color"
+msgstr "위쪽 색"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Bottom color"
+msgstr "아래쪽 색"
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Strength"
+msgstr "세기"
+
+#. Explains "Strength": page "Roblox app", section "Color over the app"
+msgid "Lower keeps pictures closer to their real colors."
+msgstr "낮을수록 그림이 원래 색에 가깝습니다."
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Slowly grow and fade"
+msgstr "천천히 진해졌다 옅어지기"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window title"
+msgstr "창 제목"
+
+#. Explains "Window title": page "Roblox app", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr "Roblox의 제목 표시줄과 작업 표시줄에 나오는 이름이에요."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window icon"
+msgstr "창 아이콘"
+
+#. Explains "Window icon": page "Roblox app", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr "Roblox가 실행되는 동안 작업 표시줄에 보이는 이미지예요."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Color the title bar"
+msgstr "제목 표시줄 색 바꾸기"
+
+#. Explains "Color the title bar": page "Roblox app", section "Window"
+msgid "In games, while Roblox is not in fullscreen. The Roblox app draws a bar of its own. Needs Windows 11."
+msgstr "게임에서 Roblox이 전체 화면이 아닐 때 적용돼요. Roblox 앱은 자체 표시줄을 그려요. Windows 11이 필요해요."
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title bar"
+msgstr "제목 표시줄"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title text"
+msgstr "제목 글자"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window border"
+msgstr "창 테두리"
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window corners"
+msgstr "창 모서리"
+
+#. Explains "Window corners": page "Roblox app", section "Window"
+msgid "Needs Windows 11."
+msgstr "Windows 11이 필요해요."
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Auto"
+msgstr "자동"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+msgid "Square"
+msgstr "각지게"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Small"
+msgstr "작게"
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Round"
+msgstr "둥글게"
+
+#. Heading on the page "Roblox app"
+msgid "Menus"
+msgstr "메뉴"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox opens on"
+msgstr "Roblox 첫 페이지"
+
+#. Explains "Roblox opens on": page "Roblox app", section "Menus"
+msgid "The page you see after Start Roblox."
+msgstr "Roblox을 시작하면 보이는 페이지예요."
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Avatar"
+msgstr "아바타"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Friends"
+msgstr "친구"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Marketplace"
+msgstr "마켓플레이스"
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Chat"
+msgstr "채팅"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox app theme"
+msgstr "Roblox 앱 테마"
+
+#. Explains "Roblox app theme": page "Roblox app", section "Menus"
+msgid "The colors of Roblox's own menus."
+msgstr "Roblox 메뉴의 색이에요."
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Dark"
+msgstr "어둡게"
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Light"
+msgstr "밝게"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Menu background"
+msgstr "메뉴 배경"
+
+#. Explains "Menu background": page "Roblox app", section "Menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr "Roblox 메뉴 배경이 얼마나 불투명한지 정해요."
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "People in the menu"
+msgstr "메뉴의 플레이어"
+
+#. Explains "People in the menu": page "Roblox app", section "Menus"
+msgid "How the menu you open with Esc shows the players."
+msgstr "Esc로 여는 메뉴에서 플레이어를 보여 주는 방식이에요."
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Tiles"
+msgstr "타일"
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "List"
+msgstr "목록"
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Reduce motion"
+msgstr "움직임 줄이기"
+
+#. Explains "Reduce motion": page "Roblox app", section "Menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr "Roblox 메뉴의 움직이는 효과가 줄어들어요."
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Keyboard menu navigation"
+msgstr "키보드로 메뉴 탐색"
+
+#. Explains "Keyboard menu navigation": page "Roblox app", section "Menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr "\\ 키를 누르면 화면의 버튼을 선택할 수 있게 할지 정해요."
+
+#. Heading on the page "Roblox app"
+msgid "On the screen in a game"
+msgstr "게임 중 화면"
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show chat"
+msgstr "채팅 표시"
+
+#. Explains "Show chat": page "Roblox app", section "On the screen in a game"
+msgid "Whether the chat starts open."
+msgstr "채팅 창이 열린 채로 시작할지 정해요."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show the player list"
+msgstr "플레이어 목록 표시"
+
+#. Explains "Show the player list": page "Roblox app", section "On the screen in a game"
+msgid "Whether the leaderboard starts open."
+msgstr "순위표가 열린 채로 시작할지 정해요."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show player names"
+msgstr "플레이어 이름 표시"
+
+#. Explains "Show player names": page "Roblox app", section "On the screen in a game"
+msgid "The names above characters."
+msgstr "캐릭터 위에 보이는 이름이에요."
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show performance stats"
+msgstr "성능 통계 표시"
+
+#. Explains "Show performance stats": page "Roblox app", section "On the screen in a game"
+msgid "The bar with memory, processor and ping."
+msgstr "메모리, CPU, 핑이 나오는 막대예요."
+
+#. Name of a setting: page "Game loading", section "Style"
+msgid "Game loading screen"
+msgstr "게임 로딩 화면"
+
+#. Explains "Game loading screen": page "Game loading", section "Style"
+msgid "What covers Roblox while it joins a game. It needs Activity to be on."
+msgstr "게임에 참가하는 동안 Roblox를 덮는 화면입니다. 활동이 켜져 있어야 합니다."
+
+#. Name of a setting: page "Game loading", section "Style"
+#. Name of a setting: page "Launch screen", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr "시험해 보기"
+
+#. Explains "Try it": page "Game loading", section "Style"
+msgid "Shows it for a few seconds, without starting Roblox."
+msgstr "Roblox를 시작하지 않고 몇 초 동안 보여 줍니다."
+
+#. Heading on the page "Game loading"
+#. Name of a setting: page "Game loading", section "Colors"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Background"
+msgstr "배경"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Picture"
+msgstr "그림"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Paper planes"
+msgstr "종이 면"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass panes"
+msgstr "유리판"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass waves"
+msgstr "유리 물결"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel city"
+msgstr "픽셀 도시"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel mountains"
+msgstr "픽셀 산"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "The game's own"
+msgstr "게임의 그림"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr "직접 설정"
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "None"
+msgstr "없음"
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Your own picture"
+msgstr "내 그림"
+
+#. Explains "Your own picture": page "Game loading", section "Background"
+msgid "Fills the screen, cut where it does not fit."
+msgstr "화면을 채우고, 맞지 않는 부분은 잘립니다."
+
+#. Name of a setting: page "Game loading", section "Background"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Darken the picture"
+msgstr "이미지 어둡게"
+
+#. Explains "Darken the picture": page "Game loading", section "Background"
+msgid "Towards the background color, so that the words are easier to read."
+msgstr "배경색에 가깝게 하여 글자를 읽기 쉽게 합니다."
+
+#. Heading on the page "Game loading"
+msgid "Layout"
+msgstr "배치"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+msgid "Place"
+msgstr "위치"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom left"
+msgstr "왼쪽 아래"
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Center"
+msgstr "가운데"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Progress bar"
+msgstr "진행 막대"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Line"
+msgstr "선"
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Blocks"
+msgstr "블록"
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Heading on the page "Fonts"
+#. Name of a setting: page "Fonts", section "Font"
+msgid "Font"
+msgstr "글꼴"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Segoe UI"
+msgstr "Segoe UI"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Bahnschrift"
+msgstr "Bahnschrift"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+msgid "Pixels"
+msgstr "픽셀"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Consolas"
+msgstr "Consolas"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Comic Sans"
+msgstr "Comic Sans"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Impact"
+msgstr "Impact"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Georgia"
+msgstr "Georgia"
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Your own font"
+msgstr "내 글꼴"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Animation"
+msgstr "애니메이션"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Smooth"
+msgstr "부드럽게"
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Only fades"
+msgstr "페이드만"
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Stay after joining"
+msgstr "참가 후 유지 시간"
+
+#. Explains "Stay after joining": page "Game loading", section "Layout"
+msgid "Roblox does not say when a game has finished loading, so it goes this long after the server has answered."
+msgstr "Roblox는 게임 로딩이 끝난 때를 알려 주지 않으므로, 서버가 응답한 뒤 이 시간이 지나면 사라집니다."
+
+#. Heading on the page "Game loading"
+msgid "Shown"
+msgstr "표시 항목"
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Names of looks of the Roblox app and the loading screen
+msgid "Game picture"
+msgstr "게임 그림"
+
+#. Explains "Game picture": page "Game loading", section "Shown"
+msgid "The thumbnail of the game you join."
+msgstr "참가하는 게임의 썸네일이에요."
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Black and white picture"
+msgstr "흑백 이미지"
+
+#. Explains "Black and white picture": page "Game loading", section "Shown"
+msgid "Takes the colors out of the picture of the game."
+msgstr "게임 이미지에서 색을 없애요."
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "What it shows", section "Location"
+#. A Windows notification
+msgid "Server location"
+msgstr "서버 위치"
+
+#. Explains "Server location": page "Game loading", section "Shown"
+msgid "The city the server is in."
+msgstr "서버가 있는 도시입니다."
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Your time in the game"
+msgstr "이 게임을 한 시간"
+
+#. Explains "Your time in the game": page "Game loading", section "Shown"
+msgid "Counted by Fastrap since it was installed."
+msgstr "Fastrap이 설치된 뒤로 센 시간입니다."
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What is happening"
+msgstr "진행 상황"
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Fastrap's sign"
+msgstr "Fastrap 표시"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. In the window (lists.slint)
+msgid "Name"
+msgstr "이름"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "Other text"
+msgstr "나머지 글자"
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. The name of an overlay style
+msgid "Bar"
+msgstr "막대"
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "End of the bar"
+msgstr "막대 끝"
+
+#. Explains "End of the bar": page "Game loading", section "Colors"
+msgid "The bar goes from one color to the other."
+msgstr "막대가 한 색에서 다른 색으로 이어집니다."
+
 #. Explains "Sky": page "Sky", section "Sky"
 msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
 msgstr "Roblox의 기본 하늘을 바꿔요. 자체 하늘이 있는 게임은 그대로 유지돼요."
@@ -371,12 +974,6 @@ msgstr "달 이미지"
 msgid "Shown in games that use Roblox's default moon."
 msgstr "Roblox 기본 달을 쓰는 게임에서 보여요."
 
-#. Heading on the page "Fonts"
-#. Name of a setting: page "Fonts", section "Font"
-#. Name of a setting: page "Style", section "Shape and font"
-msgid "Font"
-msgstr "글꼴"
-
 #. Explains "Font": page "Fonts", section "Font"
 msgid "Used for chat, menus and names. Games that bring their own font keep it."
 msgstr "채팅, 메뉴, 이름에 쓰여요. 자체 글꼴이 있는 게임은 그대로 유지돼요."
@@ -394,20 +991,9 @@ msgid "Roblox's emoji, or those of another font."
 msgstr "Roblox 이모지를 그대로 쓰거나 다른 글꼴의 이모지를 써요."
 
 #. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. The value of a setting
-msgid "Roblox's own"
-msgstr "Roblox 기본"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
 #. Choice of "Language": page "General", section "Language and updates"
 msgid "Windows"
 msgstr "Windows"
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. Choice of "Font": page "Style", section "Shape and font"
-#. A sound, cursor, sky or font to choose
-msgid "Your own font"
-msgstr "내 글꼴"
 
 #. Name of a setting: page "Fonts", section "Text and emoji"
 msgid "Text size"
@@ -416,12 +1002,6 @@ msgstr "글자 크기"
 #. Explains "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger text in Roblox's menus and in games that support it."
 msgstr "Roblox 메뉴와 이 기능을 지원하는 게임에서 글자가 커져요."
-
-#. Choice of "Text size": page "Fonts", section "Text and emoji"
-#. Choice of "Graphics level": page "Quality", section "FPS and quality"
-#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
-msgid "Auto"
-msgstr "자동"
 
 #. Choice of "Text size": page "Fonts", section "Text and emoji"
 #. Choice of "Texture quality": page "Quality", section "FPS and quality"
@@ -504,6 +1084,22 @@ msgstr "폭발"
 #. Explains "Explosion": page "Sounds", section "Sounds"
 msgid "Played by Roblox's built-in explosion."
 msgstr "Roblox에 내장된 폭발 효과에서 나는 소리예요."
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Getting up"
+msgstr "일어나기"
+
+#. Explains "Getting up": page "Sounds", section "Sounds"
+msgid "Played when a character gets back on its feet."
+msgstr "캐릭터가 다시 일어날 때 나요."
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Volume slider"
+msgstr "음량 슬라이더"
+
+#. Explains "Volume slider": page "Sounds", section "Sounds"
+msgid "Played when you move the volume in Roblox's menu."
+msgstr "Roblox 메뉴에서 음량을 움직일 때 나요."
 
 #. Heading on the page "Sounds"
 #. Name of a setting: page "Sounds", section "Volume"
@@ -824,30 +1420,6 @@ msgid "Screen 6"
 msgstr "화면 6"
 
 #. Heading on the page "Window"
-msgid "Name and picture"
-msgstr "이름과 이미지"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window title"
-msgstr "창 제목"
-
-#. Explains "Window title": page "Window", section "Name and picture"
-msgid "The name in Roblox's title bar and on the taskbar."
-msgstr "Roblox의 제목 표시줄과 작업 표시줄에 나오는 이름이에요."
-
-#. Example in the empty box of "Window title": page "Window", section "Name and picture"
-msgid "Roblox"
-msgstr "Roblox"
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window icon"
-msgstr "창 아이콘"
-
-#. Explains "Window icon": page "Window", section "Name and picture"
-msgid "The picture on the taskbar while Roblox runs."
-msgstr "Roblox가 실행되는 동안 작업 표시줄에 보이는 이미지예요."
-
-#. Heading on the page "Window"
 msgid "Display"
 msgstr "표시"
 
@@ -1000,86 +1572,6 @@ msgid "Darkens the edges while moving in VR."
 msgstr "VR에서 움직일 때 가장자리를 어둡게 해요."
 
 #. Heading on the page "Controls"
-msgid "Roblox's menus"
-msgstr "Roblox 메뉴"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Roblox app theme"
-msgstr "Roblox 앱 테마"
-
-#. Explains "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "The colors of Roblox's own menus."
-msgstr "Roblox 메뉴의 색이에요."
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Dark"
-msgstr "어둡게"
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Light"
-msgstr "밝게"
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Menu background"
-msgstr "메뉴 배경"
-
-#. Explains "Menu background": page "Controls", section "Roblox's menus"
-msgid "How solid the background of Roblox's menus is."
-msgstr "Roblox 메뉴 배경이 얼마나 불투명한지 정해요."
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Reduce motion"
-msgstr "움직임 줄이기"
-
-#. Explains "Reduce motion": page "Controls", section "Roblox's menus"
-msgid "Fewer moving effects in Roblox's menus."
-msgstr "Roblox 메뉴의 움직이는 효과가 줄어들어요."
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Keyboard menu navigation"
-msgstr "키보드로 메뉴 탐색"
-
-#. Explains "Keyboard menu navigation": page "Controls", section "Roblox's menus"
-msgid "Whether the \\ key moves the selection to on-screen buttons."
-msgstr "\\ 키를 누르면 화면의 버튼을 선택할 수 있게 할지 정해요."
-
-#. Heading on the page "Controls"
-msgid "On the screen in a game"
-msgstr "게임 중 화면"
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show chat"
-msgstr "채팅 표시"
-
-#. Explains "Show chat": page "Controls", section "On the screen in a game"
-msgid "Whether the chat starts open."
-msgstr "채팅 창이 열린 채로 시작할지 정해요."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show the player list"
-msgstr "플레이어 목록 표시"
-
-#. Explains "Show the player list": page "Controls", section "On the screen in a game"
-msgid "Whether the leaderboard starts open."
-msgstr "순위표가 열린 채로 시작할지 정해요."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show player names"
-msgstr "플레이어 이름 표시"
-
-#. Explains "Show player names": page "Controls", section "On the screen in a game"
-msgid "The names above characters."
-msgstr "캐릭터 위에 보이는 이름이에요."
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show performance stats"
-msgstr "성능 통계 표시"
-
-#. Explains "Show performance stats": page "Controls", section "On the screen in a game"
-msgid "The bar with memory, processor and ping."
-msgstr "메모리, CPU, 핑이 나오는 막대예요."
-
-#. Heading on the page "Controls"
 msgid "Roblox's settings file"
 msgstr "Roblox 설정 파일"
 
@@ -1226,11 +1718,6 @@ msgstr "Roblox와 함께 시작되는 프로그램이에요. 함께 닫히게 �
 msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
 msgstr "Roblox가 실행되는 동안 보이는 화면이에요. 스타일을 고른 다음 아래에서 원하는 부분을 바꾸세요."
 
-#. Name of a setting: page "Launch screen", section "Launch screen"
-#. A button beside a setting
-msgid "Try it"
-msgstr "시험해 보기"
-
 #. Explains "Try it": page "Launch screen", section "Launch screen"
 msgid "Shows the launch screen for a few seconds without starting Roblox."
 msgstr "Roblox를 실행하지 않고 시작 화면만 몇 초 동안 보여 줘요."
@@ -1271,20 +1758,9 @@ msgstr "포스터"
 msgid "Whole screen"
 msgstr "화면 전체"
 
-#. Name of a setting: page "Launch screen", section "Size and place"
-#. Heading on the page "Style"
-#. Name of a setting: page "Style", section "Place"
-msgid "Place"
-msgstr "위치"
-
 #. Explains "Place": page "Launch screen", section "Size and place"
 msgid "Where it appears."
 msgstr "나타나는 위치예요."
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Center"
-msgstr "가운데"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1295,11 +1771,6 @@ msgstr "위"
 #. Choice of "Place": page "Style", section "Place"
 msgid "Bottom"
 msgstr "아래"
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Bottom left"
-msgstr "왼쪽 아래"
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
@@ -1336,12 +1807,6 @@ msgid "Colors and picture"
 msgstr "색상과 이미지"
 
 #. Name of a setting: page "Launch screen", section "Colors and picture"
-#. Name of a setting: page "Style", section "Colors"
-#. Name of a setting: page "Look", section "Colors"
-msgid "Background"
-msgstr "배경"
-
-#. Name of a setting: page "Launch screen", section "Colors and picture"
 msgid "Text color"
 msgstr "글자 색상"
 
@@ -1369,10 +1834,6 @@ msgstr "배경 이미지"
 msgid "Fills the launch screen behind the text."
 msgstr "시작 화면의 텍스트 뒤를 채워요."
 
-#. Name of a setting: page "Launch screen", section "Colors and picture"
-msgid "Darken the picture"
-msgstr "이미지 어둡게"
-
 #. Explains "Darken the picture": page "Launch screen", section "Colors and picture"
 msgid "Keeps the text readable on a busy picture."
 msgstr "복잡한 이미지 위에서도 글자가 잘 읽혀요."
@@ -1398,10 +1859,6 @@ msgstr "다른 창보다 위에 표시"
 msgid "Text"
 msgstr "텍스트"
 
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "What is happening"
-msgstr "진행 상황"
-
 #. Explains "What is happening": page "Launch screen", section "What it shows"
 msgid "The line under the text, such as \"Downloading\"."
 msgstr "텍스트 아래에 나오는 \"다운로드 중\" 같은 문구예요."
@@ -1417,10 +1874,6 @@ msgstr "다운로드하는 동안에만 나타나요."
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Cancel button"
 msgstr "취소 버튼"
-
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "Logo"
-msgstr "로고"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "What the text says"
@@ -1447,11 +1900,6 @@ msgid "How progress is drawn."
 msgstr "진행률을 그리는 방식이에요."
 
 #. Choice of "Progress": page "Launch screen", section "What it shows"
-#. The name of an overlay style
-msgid "Bar"
-msgstr "막대"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Edge"
 msgstr "가장자리"
 
@@ -1463,12 +1911,6 @@ msgstr "고리"
 #. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Dots"
 msgstr "점"
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
-#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
-#. The value of a setting
-msgid "None"
-msgstr "없음"
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Launch screen font"
@@ -1648,8 +2090,8 @@ msgid "On the overlay"
 msgstr "오버레이에 표시"
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
 msgid "FPS"
 msgstr "FPS"
 
@@ -1666,8 +2108,8 @@ msgid "A line of how long the slowest frames took. Peaks are the stutters you fe
 msgstr "가장 느린 프레임에 걸린 시간을 선으로 보여 줘요. 솟은 부분이 끊김을 느끼는 순간이에요."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "1% low"
 msgstr "하위 1%"
 
@@ -1685,8 +2127,8 @@ msgid "How many milliseconds one frame takes."
 msgstr "프레임 하나를 그리는 데 몇 밀리초가 걸리는지 보여 줘요."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "Ping"
 msgstr "핑"
 
@@ -1704,6 +2146,7 @@ msgid "The share of pings that did not come back in the last minute. Anything ab
 msgstr "지난 1분 동안 돌아오지 않은 핑의 비율이에요. 0보다 크면 캐릭터가 뒤로 끌려가는 듯한 렉이 느껴질 수 있어요."
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 msgid "Time played"
 msgstr "플레이 시간"
 
@@ -1759,11 +2202,6 @@ msgstr "끌어서 순서를 바꿔요."
 msgid "Location"
 msgstr "위치"
 
-#. Name of a setting: page "What it shows", section "Location"
-#. A Windows notification
-msgid "Server location"
-msgstr "서버 위치"
-
 #. Explains "Server location": page "What it shows", section "Location"
 msgid "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io."
 msgstr "도시와 국가, 국가만, 또는 표시 안 함. Fastrap이 ipinfo.io에서 서버 주소를 조회해요."
@@ -1799,14 +2237,6 @@ msgstr "지도 점"
 #. Explains "Map dots": page "What it shows", section "Location"
 msgid "Small dots show more of the coast. Solid fills the land instead."
 msgstr "작은 점은 해안선이 더 잘 보여요. 채우기는 육지를 통째로 칠해요."
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Small"
-msgstr "작게"
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Solid"
-msgstr "채우기"
 
 #. Heading on the page "What it shows"
 msgid "While playing"
@@ -1956,30 +2386,6 @@ msgstr "한 줄"
 msgid "Text only"
 msgstr "글자만"
 
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Segoe UI"
-msgstr "Segoe UI"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Bahnschrift"
-msgstr "Bahnschrift"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Consolas"
-msgstr "Consolas"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Comic Sans"
-msgstr "Comic Sans"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Impact"
-msgstr "Impact"
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Georgia"
-msgstr "Georgia"
-
 #. Name of a setting: page "Style", section "Colors"
 #. The name of an overlay style
 msgid "Numbers"
@@ -2009,6 +2415,34 @@ msgstr "배경 불투명도"
 msgid "0% leaves only the text."
 msgstr "0%면 글자만 남아요."
 
+#. Heading on the page "Played games"
+msgid "On the overview"
+msgstr "개요 페이지"
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Remember the last servers"
+msgstr "최근 서버 기억하기"
+
+#. Explains "Remember the last servers": page "Played games", section "On the overview"
+msgid "Keeps the last three you were on, so one press takes you back. On this PC only."
+msgstr "마지막 세 곳을 기억해서 한 번만 누르면 돌아가요. 이 PC에만 저장돼요."
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Count your play time"
+msgstr "플레이 시간 세기"
+
+#. Explains "Count your play time": page "Played games", section "On the overview"
+msgid "Adds up the time you spend in games. On this PC only."
+msgstr "게임에서 보낸 시간을 더해요. 이 PC에만 저장돼요."
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Forget servers and play time"
+msgstr "서버와 플레이 시간 지우기"
+
+#. Explains "Forget servers and play time": page "Played games", section "On the overview"
+msgid "Empties both and starts counting again."
+msgstr "둘 다 비우고 처음부터 다시 세요."
+
 #. Name of a setting: page "Played games", section "Played games"
 msgid "Remember games you played"
 msgstr "플레이한 게임 기억"
@@ -2030,8 +2464,8 @@ msgid "Measure how games run"
 msgstr "게임 성능 측정"
 
 #. Explains "Measure how games run": page "Speed reports", section "Speed reports"
-msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
-msgstr "플레이한 게임마다 평균 FPS, 가장 느린 순간, 핑을 함께 기록해요. 이 PC에만 저장돼요."
+msgid "Keeps the average FPS, the slowest moments and the ping of your games, on this PC only."
+msgstr "게임의 평균 FPS, 가장 느린 순간, 핑을 이 PC에만 저장해요."
 
 #. Name of a setting: page "Speed reports", section "Speed reports"
 msgid "Sum it up after each game"
@@ -2301,6 +2735,14 @@ msgid "Open Fastrap's folder"
 msgstr "Fastrap 폴더 열기"
 
 #. Name of a setting: page "General", section "Files"
+msgid "Open your Roblox screenshots"
+msgstr "Roblox 스크린샷 열기"
+
+#. Explains "Open your Roblox screenshots": page "General", section "Files"
+msgid "The folder where Roblox saves the pictures you take in games."
+msgstr "게임에서 찍은 사진을 Roblox이 저장하는 폴더예요."
+
+#. Name of a setting: page "General", section "Files"
 msgid "Open the log"
 msgstr "로그 열기"
 
@@ -2315,6 +2757,63 @@ msgstr "{}, 숫자 입력"
 #. In the window (controls.slint)
 msgid "Hue"
 msgstr "색조"
+
+#. In the window (home.slint)
+#. In the window (rows.slint)
+#. In the window (tools.slint)
+msgid "Play {}"
+msgstr "{} 플레이"
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+msgid "Go back to the same server of {}"
+msgstr "{}: 같은 서버로 돌아가기"
+
+#. In the window (home.slint)
+msgid "Copy a link that takes a friend to this server"
+msgstr "친구를 이 서버로 부르는 링크 복사"
+
+#. In the window (home.slint)
+msgid "Time played on the last seven days"
+msgstr "최근 7일 플레이 시간"
+
+#. In the window (home.slint)
+msgid "Your play time is not being counted."
+msgstr "플레이 시간을 세지 않고 있어요."
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+#. On a page that has nothing to show yet, with a button
+msgid "Switch it on"
+msgstr "켜기"
+
+#. In the window (home.slint)
+msgid "Most played"
+msgstr "가장 많이 한 게임"
+
+#. In the window (home.slint)
+msgid "All games"
+msgstr "모든 게임"
+
+#. In the window (home.slint)
+msgid "Games you play show up here, with the time you spent in them."
+msgstr "플레이한 게임이 보낸 시간과 함께 여기에 나와요."
+
+#. In the window (home.slint)
+msgid "How your last game ran"
+msgstr "지난 게임 성능"
+
+#. In the window (home.slint)
+msgid "Details"
+msgstr "자세히"
+
+#. In the window (home.slint)
+msgid "Open in Roblox"
+msgstr "Roblox에서 열기"
+
+#. In the window (home.slint)
+msgid "Screenshots"
+msgstr "스크린샷"
 
 #. In the window (lists.slint)
 msgid "Start {} with Roblox"
@@ -2350,10 +2849,6 @@ msgstr "{} 편집"
 #. In the window (rows.slint)
 msgid "Remove"
 msgstr "제거"
-
-#. In the window (lists.slint)
-msgid "Name"
-msgstr "이름"
 
 #. In the window (lists.slint)
 msgid "Program name"
@@ -2549,11 +3044,6 @@ msgid "Back to default, {}"
 msgstr "기본값으로, {}"
 
 #. In the window (rows.slint)
-#. In the window (tools.slint)
-msgid "Play {}"
-msgstr "{} 플레이"
-
-#. In the window (rows.slint)
 msgid "Pick {}, now {}"
 msgstr "{} 선택, 현재 {}"
 
@@ -2716,11 +3206,6 @@ msgid "Measuring is off, so nothing new is added here."
 msgstr "측정이 꺼져 있어서 새 기록이 추가되지 않아요."
 
 #. In the window (tools.slint)
-#. On a page that has nothing to show yet, with a button
-msgid "Switch it on"
-msgstr "켜기"
-
-#. In the window (tools.slint)
 msgid "No reports yet"
 msgstr "아직 기록이 없어요"
 
@@ -2733,12 +3218,12 @@ msgid "What your changes did"
 msgstr "설정을 바꾼 효과"
 
 #. In the window (tools.slint)
-msgid "Rejoin server"
-msgstr "서버 재접속"
+msgid "Games"
+msgstr "게임"
 
 #. In the window (tools.slint)
-msgid "Go back to the same server of {}"
-msgstr "{}: 같은 서버로 돌아가기"
+msgid "Rejoin server"
+msgstr "서버 재접속"
 
 #. In the window (tools.slint)
 msgid "Play"
@@ -2799,6 +3284,10 @@ msgstr "처음과 달라진 모든 설정과 이전 값이에요. 클릭하면 �
 #. What a page is about, in the panel on the right
 msgid "The settings you gave a star, together on one page."
 msgstr "별표한 설정을 한 페이지에 모았어요."
+
+#. What a page is about, in the panel on the right
+msgid "The servers you were on last, the time you played, and the settings you gave a star."
+msgstr "최근에 있던 서버, 플레이 시간, 별표한 설정이에요."
 
 #. A message on a page: a title, then a sentence, then maybe a button
 msgid "No setting matches that"
@@ -2940,10 +3429,6 @@ msgstr "내 파일"
 #. A sound, cursor, sky or font to choose
 msgid "Image"
 msgstr "이미지"
-
-#. A sound, cursor, sky or font to choose
-msgid "Your own"
-msgstr "직접 설정"
 
 #. A sound, cursor, sky or font to choose
 msgid "Arrow"
@@ -3415,6 +3900,10 @@ msgstr "플레이스 {n}"
 #. A dialog: its title, what it says, and its buttons
 msgid "Last played {t}, {t}"
 msgstr "마지막 플레이: {t}, {t}"
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}"
+msgstr "마지막 플레이: {t}"
 
 #. A dialog: its title, what it says, and its buttons
 msgid "played once"
@@ -4581,8 +5070,8 @@ msgid "Could not give the Roblox links back"
 msgstr "Roblox 링크를 원래대로 돌려놓지 못했어요"
 
 #. Something went wrong. A colon and the reason may follow
-msgid "Windows did not say where the desktop or Start menu is"
-msgstr "Windows에서 바탕 화면이나 시작 메뉴의 위치를 알 수 없었어요"
+msgid "Windows did not say where that folder is"
+msgstr "Windows에서 그 폴더의 위치를 알려 주지 않았어요"
 
 #. Something went wrong. A colon and the reason may follow
 msgid "Could not install Fastrap. Close it everywhere and try again"
@@ -4775,3 +5264,232 @@ msgstr "직접 정한 순서"
 #. Button: opens a list to drag into another order
 msgid "Change order"
 msgstr "순서 바꾸기"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Playing now"
+msgstr "지금 플레이 중"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last server"
+msgstr "마지막 서버"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last game"
+msgstr "마지막 게임"
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Private server"
+msgstr "비공개 서버"
+
+#. How long the player has been in the game, such as "For 12 minutes"
+msgid "For {t}"
+msgstr "{t} 동안"
+
+#. Buttons: back to the same server, or into the game
+msgid "Rejoin"
+msgstr "다시 참가"
+
+#. Under a game's name: how long its speed was measured
+msgid "{}, {t} measured"
+msgstr "{}, {t} 측정"
+
+#. When there is no last server yet
+msgid "The last servers are not remembered"
+msgstr "최근 서버를 기억하지 않고 있어요"
+
+#. Next to the time played, with a date
+msgid "since {}"
+msgstr "{}부터"
+
+#. Time played, such as "12 h in the last 7 days"
+msgid "{t} in the last 7 days"
+msgstr "최근 7일 동안 {t}"
+
+#. Below the last bar of the play time
+msgid "Today"
+msgstr "오늘"
+
+#. How Roblox is doing
+msgid "Roblox's servers are working."
+msgstr "Roblox 서버가 정상이에요."
+
+#. How Roblox is doing
+msgid "Roblox is having problems. Affected: {}"
+msgstr "Roblox에 문제가 있어요. 영향: {}"
+
+#. How Roblox is doing
+msgid "Not installed yet"
+msgstr "아직 설치되지 않음"
+
+#. How Roblox is doing
+msgid "Up to date"
+msgstr "최신"
+
+#. How Roblox is doing
+msgid "Updates on the next start"
+msgstr "다음 시작 때 업데이트"
+
+#. How Roblox is doing
+msgid "Version"
+msgstr "버전"
+
+#. How Roblox is doing
+msgid "Play on roblox.com opens"
+msgstr "roblox.com의 플레이 버튼"
+
+#. How Roblox is doing
+msgid "Another program"
+msgstr "다른 프로그램"
+
+#. How Roblox is doing
+msgid "Copied a link to this server"
+msgstr "이 서버 링크를 복사했어요"
+
+#. How Roblox is doing
+msgid "Roblox has not saved any screenshots yet"
+msgstr "아직 Roblox이 저장한 스크린샷이 없어요"
+
+#. Asked before forgetting
+msgid "Forget servers and play time?"
+msgstr "서버와 플레이 시간을 지울까요?"
+
+#. Asked before forgetting
+msgid "The last servers and your play time are emptied, and counting starts again. This cannot be undone."
+msgstr "최근 서버와 플레이 시간을 비우고 처음부터 다시 세요. 되돌릴 수 없어요."
+
+#. Asked before forgetting
+msgid "Forget them"
+msgstr "지우기"
+
+#. Asked before forgetting
+msgid "Forgotten. Counting starts again now."
+msgstr "지웠어요. 지금부터 다시 세요."
+
+#. Asked before forgetting
+msgid "Play time"
+msgstr "플레이 시간"
+
+#. Asked before forgetting
+msgid "Quick settings"
+msgstr "빠른 설정"
+
+#. In the menu next to the clock: back to the last server, with the game's name
+msgid "Rejoin {}"
+msgstr "{} 다시 참가"
+
+#. On the screen shown while a game loads: the time spent in it, such as "2 h 10 min played"
+msgid "{} played"
+msgstr "{} 플레이"
+
+#. On the same screen, with a city
+msgid "Server in {}"
+msgstr "서버: {}"
+
+#. On the same screen: what is happening
+msgid "Finding a server"
+msgstr "서버 찾는 중"
+
+#. On the same screen: what is happening
+msgid "Joining the server"
+msgstr "서버에 참가하는 중"
+
+#. On the same screen: what is happening
+msgid "Loading the game"
+msgstr "게임 불러오는 중"
+
+#. In place of a picture of the loading screen, while it is off
+msgid "Roblox shows its own"
+msgstr "Roblox 화면이 나옵니다"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Fold"
+msgstr "접힘"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Night glass"
+msgstr "밤 유리"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Pixel night"
+msgstr "픽셀 밤"
+
+#. Names of icon sets
+msgid "Soft"
+msgstr "부드러움"
+
+#. Names of icon sets
+msgid "Pixel"
+msgstr "픽셀"
+
+#. Names of icon sets
+msgid "Stickers"
+msgstr "스티커"
+
+#. On the page of the loading screen
+msgid "Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."
+msgstr "Roblox가 게임에 참가하는 동안 Fastrap이 창 위에 띄웁니다. Roblox는 그 아래에서 계속 불러옵니다."
+
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Keep my loading screen"
+msgstr "로딩 화면 유지"
+
+#. Explains "Keep my loading screen": page "Roblox app", section "Look"
+msgid "Keep your game loading screen when switching app looks."
+msgstr "앱 테마를 변경해도 게임 로딩 화면을 유지합니다."
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Game scene"
+msgstr "게임 장면"
+
+#. In the window (home.slint)
+msgid "Performance profile"
+msgstr "성능 프로필"
+
+#. In the window (home.slint)
+msgid "Only Power saving sets an FPS limit."
+msgstr "절전 모드에서만 FPS를 제한합니다."
+
+#. In the window (home.slint)
+msgid "Your settings"
+msgstr "내 설정"
+
+#. In the window (home.slint)
+msgid "Restore my settings"
+msgstr "내 설정 복원"
+
+#. In the window (home.slint)
+msgid "Any server"
+msgstr "아무 서버나"
+
+#. When there is no last server yet
+msgid "Ready to play?"
+msgstr "플레이할 준비가 됐나요?"
+
+#. When there is no last server yet
+msgid "Choose a profile, then start Roblox. Your last three servers will appear here."
+msgstr "프로필을 선택하고 Roblox를 시작하세요. 최근 이용한 서버 3개가 여기에 표시됩니다."
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Alpine"
+msgstr "알프스"
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Gallery"
+msgstr "갤러리"
+
+#. Home performance profiles
+msgid "Balanced"
+msgstr "균형"
+
+#. Home performance profiles
+msgid "High FPS"
+msgstr "높은 FPS"
+
+
+#. On Home
+msgid "Enable activity"
+msgstr "활동 추적 켜기"
+
+#. On Home
+msgid "Install and start Roblox"
+msgstr "Roblox 설치 및 실행"

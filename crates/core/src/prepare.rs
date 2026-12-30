@@ -3,10 +3,13 @@
 use crate::config::{Setup, load_json};
 use crate::cursor::{self, Shape};
 use crate::fonts::{self, Emoji, Font};
+use crate::icons::{self, Icons, Paint, Set, Style};
+use crate::logo::{self, Finder};
 use crate::overlay::{self, Files, Report, Source, hex, slashed, stamp};
 use crate::paths::{Paths, safe_relative, walk, write_atomic};
 use crate::sky::{self, Sky};
 use crate::sounds::{self, Sound};
+use crate::theme::Logo;
 use crate::{Context, Error, Result, deploy, flags, gbs, mods, settings};
 use md5::{Digest, Md5};
 use std::collections::BTreeMap;
@@ -41,14 +44,14 @@ fn file_name(name: &str) -> bool {
 struct Build<'a> {
     paths: &'a Paths,
     version_dir: &'a Path,
-    originals: PathBuf,
+    resolve: &'a (dyn Fn(&str) -> PathBuf + Sync),
     files: Files,
     problems: Vec<String>,
 }
 
 impl Build<'_> {
     fn original(&self, rel: &str) -> PathBuf {
-        overlay::original(self.version_dir, &self.originals, rel)
+        (self.resolve)(rel)
     }
 
     fn font(&mut self, font: &Font) -> Result<()> {
@@ -174,6 +177,99 @@ impl Build<'_> {
         Ok(())
     }
 
+    fn icons(&mut self, icons: &Icons, sign: bool, light: bool) -> Result<()> {
+        let read = |rel: &str| fs::read(self.original(rel)).map_err(|_| Error::from("Roblox's icons were not found, so they stay as they are"));
+        if !sign && icons.set == Set::Roblox && icons.paint == Paint::Roblox && icons.style == Style::Roblox && !icons.selects {
+            return Ok(());
+        }
+        let [outlined, solid] = icons::FONTS;
+        let (outlined, solid) = (read(outlined)?, read(solid)?);
+        for (rel, font) in icons::FONTS.into_iter().zip(icons.fonts_for([&outlined, &solid], sign, light)?) {
+            if let Some(font) = font {
+                put(&mut self.files, rel, Source::Bytes(font));
+            }
+        }
+        Ok(())
+    }
+
+    fn brand(&self, logo: Logo, set: Set) -> Result<(Finder, Vec<u8>)> {
+        let stays = || Error::from("Roblox's logo was not found, so it stays as it is");
+        let read = |rel: &str| fs::read(self.original(rel)).map_err(|_| stays());
+        let finder = Finder::new(&read(logo::NAME)?, &read(logo::SIGN)?).ok_or_else(stays)?;
+        let font = if logo == Logo::Fastrap { read(logo::font(set)).or_else(|_| read(logo::font(Set::Roblox)))? } else { Vec::new() };
+        Ok((finder, font))
+    }
+
+    fn icon_pictures(&mut self, icons: &Icons, logo: Logo) -> Result<()> {
+        let mono = icons.paint == Paint::Monochrome;
+        if logo == Logo::Roblox && icons.paint == Paint::Roblox {
+            return Ok(());
+        }
+        // A missing logo or font must not prevent the other icons from changing.
+        let brand = (logo != Logo::Roblox).then(|| self.brand(logo, icons.set));
+        let artwork = brand.as_ref().and_then(|b| b.as_ref().ok()).map(|(finder, font)| (finder, logo, font.as_slice()));
+        let mut names = Vec::new();
+        if mono || artwork.is_some() {
+            for folder in logo::SHEETS {
+                names.extend(walk(&self.version_dir.join(folder)).iter().map(|path| format!("{folder}/{}", slashed(path))));
+            }
+        }
+        let sheets = names.len();
+        if mono {
+            names.extend(icons::bitmaps(self.version_dir));
+        } else if icons.paint != Paint::Roblox {
+            names.extend(walk(&self.version_dir.join(icons::VOICE)).iter().map(|path| format!("{}/{}", icons::VOICE, slashed(path))));
+        }
+
+        let original = self.resolve;
+        let draw = |(index, rel): (usize, &String)| {
+            // An image introduced by a mod pack has no original.
+            let png = match fs::read(original(rel)) {
+                Ok(png) => png,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => return None,
+                Err(_) => return Some(Err(format!("Could not read {rel}, so it was not changed"))),
+            };
+            let (bytes, branded) = if index < sheets || mono {
+                let brand = if index < sheets { artwork } else { None };
+                logo::sheet(&png, brand, mono)?
+            } else {
+                (icons.voice(&png)?, false)
+            };
+            Some(Ok((rel.clone(), bytes, branded)))
+        };
+        // Spread large sheets across the workers instead of queuing them all on one.
+        let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8)).min(names.len());
+        let mut found = false;
+        std::thread::scope(|scope| -> Result<()> {
+            let running: Vec<_> = (0..workers).map(|start| {
+                let batch = names.iter().enumerate().skip(start).step_by(workers);
+                scope.spawn(move || batch.filter_map(draw).collect::<Vec<_>>())
+            }).collect();
+            for thread in running {
+                for result in thread.join().map_err(|_| Error::from("Roblox's icons have changed, so they stay as they are"))? {
+                    match result {
+                        Ok((rel, png, branded)) => {
+                            found |= branded;
+                            put(&mut self.files, rel, Source::Bytes(png));
+                        }
+                        Err(problem) => self.problems.push(problem),
+                    }
+                }
+            }
+            Ok(())
+        })?;
+        if let Some(result) = brand {
+            result?;
+            if !found {
+                return Err(Error::from("Roblox's logo was not found, so it stays as it is"));
+            }
+            if let Some(png) = logo::window().filter(|_| logo == Logo::Fastrap) {
+                put(&mut self.files, logo::WINDOW, Source::Bytes(png));
+            }
+        }
+        Ok(())
+    }
+
     fn place(&mut self, from: Option<&PathBuf>) -> Result<()> {
         let Some(from) = from else { return Ok(()) };
         if !from.is_file() {
@@ -210,13 +306,18 @@ impl Build<'_> {
 /// deleted sound) become sentences, never a failed launch.
 pub fn build(paths: &Paths, version_dir: &Path, setup: &Setup) -> (Files, Vec<String>) {
     let originals = paths.originals().join(version_dir.file_name().unwrap_or_default());
-    let mut build = Build { paths, version_dir, originals, files: mods::files(paths, &setup.mods), problems: Vec::new() };
+    let resolve = overlay::original_paths(version_dir, &originals);
+    let mut build = Build { paths, version_dir, resolve: &resolve, files: mods::files(paths, &setup.mods), problems: Vec::new() };
     for pack in setup.mods.iter().filter(|p| p.on) {
         if !paths.mods().join(&pack.name).is_dir() {
             build.problems.push(format!("The mod pack {} is missing", pack.name));
         }
     }
-    let mut done = vec![build.font(&setup.font), build.emoji(&setup.emoji), build.sky(&setup.sky), build.place(setup.avatar_place.as_ref())];
+    let mut done = vec![
+        build.font(&setup.font), build.emoji(&setup.emoji), build.sky(&setup.sky),
+        build.icons(&setup.icons, setup.logo == Logo::Fastrap, setup.app_theme == "light"),
+        build.icon_pictures(&setup.icons, setup.logo), build.place(setup.avatar_place.as_ref()),
+    ];
     done.extend(PICTURES.map(|(from, rel)| build.picture(from(setup), rel)));
     build.problems.extend(done.into_iter().filter_map(|d| d.err()).map(|e| e.0));
     match setup.cursor.png() {
@@ -237,7 +338,7 @@ pub fn build(paths: &Paths, version_dir: &Path, setup: &Setup) -> (Files, Vec<St
     (build.files, build.problems)
 }
 
-/// Changes whenever the setup, the version or any file the setup reads changes.
+/// Changes whenever a Roblox launch setting, the version or a referenced file changes.
 pub fn fingerprint(paths: &Paths, guid: &str, setup: &Setup) -> Result<String> {
     let mut referenced: Vec<PathBuf> = Vec::new();
     for dir in mods::enabled_folders(paths, &setup.mods) {
@@ -262,9 +363,12 @@ pub fn fingerprint(paths: &Paths, guid: &str, setup: &Setup) -> Result<String> {
         _ => None,
     }));
 
+    // Fastrap draws these in its own windows. Changing them must not restart a running
+    // Roblox or rebuild its files. Keep the default setup's existing fingerprint.
+    let launch = Setup { screen: Default::default(), loading: Default::default(), wash: Default::default(), ..setup.clone() };
     let mut hash = Md5::new();
     hash.update(env!("CARGO_PKG_VERSION"));
-    hash.update(serde_json::to_vec(setup)?);
+    hash.update(serde_json::to_vec(&launch)?);
     hash.update(guid);
     for path in referenced {
         hash.update(format!("\n{}|{:?}", slashed(&path), stamp(&path)));
@@ -448,6 +552,98 @@ mod tests {
     }
 
     #[test]
+    fn icons_are_colored_and_put_back() {
+        let (_dir, paths, version) = setup();
+        let mut s = Setup { icons: Icons { paint: Paint::One, ..Default::default() }, ..Default::default() };
+        let (files, problems) = build(&paths, &version, &s);
+        assert!(files.is_empty() && problems.len() == 1, "{problems:?}");
+        let font = icons::tests::small_font();
+        for rel in icons::FONTS {
+            put_file(&version.join(rel), &font);
+        }
+        let voice = version.join(icons::VOICE).join("MicLight/Muted.png");
+        fs::create_dir_all(voice.parent().unwrap()).unwrap();
+        image::RgbaImage::from_pixel(4, 4, image::Rgba([255; 4])).save(&voice).unwrap();
+        assert!(run(&paths, GUID, &s).unwrap().problems.is_empty());
+        let first = fs::read(version.join(icons::FONTS[0])).unwrap();
+        assert!(first != font && image::open(&voice).unwrap().into_rgba8().get_pixel(0, 0).0 == [127, 178, 255, 255]);
+        // Another color starts from Roblox's own again.
+        s.icons.color = "#FF0000".into();
+        assert!(run(&paths, GUID, &s).unwrap().problems.is_empty());
+        assert_eq!(image::open(&voice).unwrap().into_rgba8().get_pixel(0, 0).0, [255, 0, 0, 255]);
+        assert!(run(&paths, GUID, &Setup::default()).unwrap().problems.is_empty());
+        assert_eq!(fs::read(version.join(icons::FONTS[0])).unwrap(), font);
+        assert_eq!(image::open(&voice).unwrap().into_rgba8().get_pixel(0, 0).0, [255; 4]);
+    }
+
+    #[test]
+    fn monochrome_includes_bitmap_states_and_leaves_unrelated_art_alone() {
+        let (_dir, paths, version) = setup();
+        let mut s = Setup::default();
+        crate::theme::apply(&mut s, "Fold");
+        s.logo = Logo::Roblox;
+        for rel in icons::FONTS {
+            put_file(&version.join(rel), &icons::tests::small_font());
+        }
+        let icons = [
+            "content/textures/ui/VoiceChat/MicLight/Muted.png",
+            "content/textures/ui/TopBar/coloredlogo.png",
+            "ExtraContent/textures/ui/LuaApp/icons/ic-favorite.png",
+            "ExtraContent/textures/ui/LuaChat/graphic/gr-indicator-online.png",
+            "ExtraContent/textures/ui/ImageSet/LuaApp/img_set_1x_1.png",
+        ];
+        let artwork = "ExtraContent/textures/ui/LuaApp/graphic/album_art_fallback_blue.png";
+        let original = logo::encode(&image::RgbaImage::from_pixel(2, 2, image::Rgba([10, 166, 240, 191]))).unwrap();
+        for rel in icons.into_iter().chain([artwork]) {
+            put_file(&version.join(rel), &original);
+        }
+        let changed = run(&paths, GUID, &s).unwrap();
+        assert!(changed.problems.is_empty(), "{changed:?}");
+        for rel in icons {
+            let picture = image::open(version.join(rel)).unwrap().into_rgba8();
+            assert!(picture.pixels().all(|p| p[0] == p[1] && p[1] == p[2] && p[3] == 191), "{rel}");
+        }
+        assert_eq!(fs::read(version.join(artwork)).unwrap(), original);
+        assert_eq!(run(&paths, GUID, &s).unwrap().unchanged, changed.written);
+        assert_eq!(run(&paths, GUID, &Setup::default()).unwrap().restored, changed.written);
+        for rel in icons {
+            assert_eq!(fs::read(version.join(rel)).unwrap(), original);
+        }
+    }
+
+    #[test]
+    #[ignore = "needs an installed Roblox"]
+    fn real_fold_icons() {
+        let source = PathBuf::from(std::env::var_os("FASTRAP_TEST_ROBLOX").unwrap());
+        let (_dir, paths, version) = setup();
+        let mut files = icons::bitmaps(&source);
+        for folder in logo::SHEETS {
+            files.extend(walk(&source.join(folder)).iter().map(|path| format!("{folder}/{}", slashed(path))));
+        }
+        assert!(!files.is_empty());
+        for rel in files.iter().map(String::as_str).chain(icons::FONTS).chain([logo::NAME, logo::SIGN, logo::font(Set::Solar)]) {
+            put_file(&version.join(rel), &fs::read(source.join(rel)).unwrap());
+        }
+        let mut fold = Setup::default();
+        crate::theme::apply(&mut fold, "Fold");
+        let start = Instant::now();
+        let applied = run(&paths, GUID, &fold).unwrap();
+        assert!(applied.problems.is_empty(), "{applied:?}");
+        println!("Fold applied in {:?}, {} changed files", start.elapsed(), applied.written);
+        let start = Instant::now();
+        assert_eq!(run(&paths, GUID, &fold).unwrap().unchanged, applied.written);
+        println!("Repeat took {:?}, checking {} PNGs", start.elapsed(), files.len());
+        for rel in &files {
+            let png = image::open(version.join(rel)).unwrap().into_rgba8();
+            assert!(png.pixels().all(|p| p[3] == 0 || (p[0] == p[1] && p[1] == p[2])), "{rel}");
+        }
+        assert_eq!(run(&paths, GUID, &Setup::default()).unwrap().restored, applied.written);
+        for rel in files.iter().map(String::as_str).chain(icons::FONTS) {
+            assert!(fs::read(source.join(rel)).unwrap() == fs::read(version.join(rel)).unwrap(), "{rel}");
+        }
+    }
+
+    #[test]
     fn the_cursor_stands_in_for_shift_lock_only_when_asked() {
         let (dir, paths, version) = setup();
         let mut s = Setup { cursor: Cursor { shape: Shape::Cross, ..Default::default() }, ..Default::default() };
@@ -478,6 +674,27 @@ mod tests {
         let (files, problems) = build(&paths, &version, &s);
         assert_eq!((files.len(), problems.len()), (5, 1), "{problems:?}");
         assert!(problems[0].contains("not supported"));
+    }
+
+    #[test]
+    fn only_fastraps_own_screens_can_change_without_restarting_roblox() {
+        let (_dir, paths, _) = setup();
+        let print = |s: &Setup| fingerprint(&paths, GUID, s).unwrap();
+        let mut s = Setup::default();
+        let before = print(&s);
+        s.screen.show_percent = true;
+        s.loading = crate::loading::Loading::preset("Fold").unwrap();
+        s.wash.on = true;
+        assert_eq!(print(&s), before);
+        assert_ne!(fingerprint(&paths, "version-5678", &s).unwrap(), before);
+        s.roblox.insert("FramerateCap".into(), "144".into());
+        assert_ne!(print(&s), before);
+        s.roblox.clear();
+        s.icons.set = Set::Solar;
+        assert_ne!(print(&s), before);
+        s.icons = Icons::default();
+        s.priority = "above".into();
+        assert_ne!(print(&s), before);
     }
 
     #[test]

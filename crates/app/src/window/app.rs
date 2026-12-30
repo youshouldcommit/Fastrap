@@ -3,9 +3,11 @@
 use super::actions::Pending;
 use super::color::{Rgb, color, hsv, readable, rgb};
 use super::history::History;
+use super::home::Home;
 use super::model::{self, Card, Entry};
 use super::preview::{self, Job, Pictures};
 use super::played::Played;
+use crate::miniature::{Files, Parts};
 use super::servers::Servers;
 use super::speeds::Speeds;
 use super::{format, platform, rows, tables};
@@ -106,6 +108,9 @@ struct Models {
     mods: Rc<VecModel<ui::ModRow>>,
     menu: Rc<VecModel<ui::Choice>>,
     played: Rc<VecModel<ui::HistoryRow>>,
+    days: Rc<VecModel<ui::DayBar>>,
+    top_games: Rc<VecModel<ui::TopGame>>,
+    profiles: Rc<VecModel<ui::PerformanceChoice>>,
 }
 
 /// What a start of the window is asked for.
@@ -147,6 +152,7 @@ pub struct App {
     pub installed_fonts: Vec<String>,
     roblox_fonts: Vec<String>,
     fonts_dir: Option<PathBuf>,
+    roblox_files: Files,
     pub pending: Option<Pending>,
     /// Opened only to ask about uninstalling.
     pub quit_after_dialog: bool,
@@ -162,6 +168,7 @@ pub struct App {
     pub servers: Servers,
     pub speeds: Speeds,
     pub played: Played,
+    pub home: Home,
     /// Whether this Windows account may count frames, once that is known.
     pub can_count: Option<bool>,
     models: Models,
@@ -171,6 +178,8 @@ pub struct App {
     /// The welcome page has its size and place.
     pub placed: bool,
     scene: Option<Image>,
+    /// A picture that takes the whole preview.
+    full: Option<Image>,
     small_scene: Option<Image>,
     chat: Option<Image>,
     pointer: Option<Image>,
@@ -178,11 +187,11 @@ pub struct App {
     view_key: String,
     /// Cards side by side, and the room inside one that goes across.
     columns: usize,
-    room: f32,
+    pub room: f32,
 }
 
 /// The fonts folder of the newest Roblox that has one: Fastrap's copies or Roblox's own.
-fn find_fonts(paths: &Paths) -> Option<PathBuf> {
+pub fn find_fonts(paths: &Paths) -> Option<PathBuf> {
     let installed = deploy::installed(paths).map(|i| deploy::version_dir(paths, &i.guid).join("content/fonts")).filter(|p| p.is_dir());
     installed.or_else(|| {
         std::fs::read_dir(paths.roblox.join("Versions"))
@@ -241,12 +250,13 @@ impl App {
             window: window.as_weak(),
             allow: Allowlist::load(&paths),
             roblox_fonts: fonts_dir.as_deref().map(|d| fonts::built_in(d.parent().and_then(|p| p.parent()).unwrap_or(d))).unwrap_or_default(),
+            roblox_files: Files::of(&paths, fonts_dir.as_deref()),
             fonts_dir,
             paths,
             config: options.config,
             read_only: options.read_only,
             history: History::default(),
-            view: options.view.unwrap_or(Page::Cursor),
+            view: options.view.unwrap_or(Page::Home),
             query: options.query,
             selected: options.selected,
             picker: String::new(),
@@ -274,12 +284,14 @@ impl App {
             servers: Servers::default(),
             speeds: Speeds::default(),
             played: Played::default(),
+            home: Home::default(),
             can_count: None,
             models: Models::default(),
             look: None,
             language: None,
             placed: false,
             scene: None,
+            full: None,
             small_scene: None,
             chat: None,
             pointer: None,
@@ -348,6 +360,15 @@ impl App {
         self.save_timer.start(slint::TimerMode::SingleShot, SAVE_AFTER, || with_app(App::save_now));
     }
 
+    /// The next process reads the file, so a failed save must stop the launch and keep its error visible.
+    pub(super) fn ready_to_launch(&mut self) -> bool {
+        if self.read_only {
+            return false;
+        }
+        self.save_now();
+        !self.dirty
+    }
+
     pub fn save_now(&mut self) {
         if !self.dirty || self.read_only {
             return;
@@ -396,7 +417,7 @@ impl App {
         self.config.look.scale.clamp(0.8, 1.6)
     }
 
-    fn dpi(&self) -> f32 {
+    pub fn dpi(&self) -> f32 {
         self.window.upgrade().map_or(1.0, |w| w.window().scale_factor())
     }
 
@@ -503,10 +524,11 @@ impl App {
         }
         self.nav(&window);
         self.bands(&cards);
-        self.lists();
+        self.lists(&cards);
         self.fill_servers(&window);
         self.fill_speeds(&window);
         self.fill_played();
+        self.fill_home(&window, self.view == Page::Home && self.query.trim().is_empty());
         self.fill_picker(&window);
         self.about(&window, &cards, inner, preview_h);
         if window.get_welcome() {
@@ -549,7 +571,9 @@ impl App {
         if let Some(item) = item {
             let value = (item.get)(&self.config);
             let (h, s, v) = hsv(rgb(&value));
-            (ui.set_hue(h), ui.set_sat(s), ui.set_val(v));
+            ui.set_hue(h);
+            ui.set_sat(s);
+            ui.set_val(v);
             ui.set_color_title(format::full_title(item).into());
             ui.set_swatches(ModelRc::from(Rc::new(VecModel::from(super::rows::swatches(&value)))));
             ui.set_color_value(value.into());
@@ -561,6 +585,33 @@ impl App {
         if self.view == Page::Played {
             sync_by(&self.models.played, self.played_rows(), |g| g.place.clone());
         }
+    }
+
+    pub(super) fn profiles(&self, home: &ui::Home) {
+        use fastrap_core::performance::{PROFILES, selected};
+        let active = selected(&self.config);
+        let choices = PROFILES.into_iter().map(|p| ui::PerformanceChoice {
+            id: p.id.into(),
+            label: tr(p.name).into(),
+            fps: p.fps.map(|limit| tr(&format!("{limit} FPS"))).unwrap_or_default().into(),
+            level: format!("{} {}/10", tr("Graphics level"), p.quality).into(),
+            quality: format!("{}/10", p.quality).into(),
+            selected: active.is_some_and(|a| a.id == p.id),
+        }).collect();
+        sync(&self.models.profiles, choices);
+        home.set_profiles(ModelRc::from(self.models.profiles.clone()));
+        home.set_can_restore(self.config.before_profile.is_some());
+        home.set_custom(active.is_none());
+    }
+
+    pub fn days(&self, home: &ui::Home, days: Vec<ui::DayBar>) {
+        sync(&self.models.days, days);
+        home.set_days(ModelRc::from(self.models.days.clone()));
+    }
+
+    pub fn games(&self, home: &ui::Home, games: Vec<ui::TopGame>) {
+        sync_by(&self.models.top_games, games, |g| g.place.clone());
+        home.set_games(ModelRc::from(self.models.top_games.clone()));
     }
 
     fn fill_welcome(&mut self, window: &ui::SettingsWindow) {
@@ -595,7 +646,7 @@ impl App {
         let mut all = Vec::new();
         for tab in Tab::ALL {
             let (icon, number) = match tab {
-                Tab::Games => ("games", 0),
+                Tab::Home => ("home", 0),
                 Tab::Looks => ("look", 0),
                 Tab::Graphics => ("graphics", 0),
                 Tab::Flags => ("flag", self.config.setup.flags.len()),
@@ -647,11 +698,13 @@ impl App {
             xml: &self.xml,
             fonts: &self.roblox_fonts,
             fonts_dir: self.fonts_dir.as_deref(),
+            files: &self.roblox_files,
             all_fonts: self.all_fonts,
             notes: &self.notes,
             pictures: &mut self.pictures,
             dpi,
-            full: searching || self.view == Page::Favorites,
+            full: searching || matches!(self.view, Page::Favorites | Page::Home),
+            named: self.view == Page::Home && !searching,
             ordering: self.ordering,
             room: 0.0,
         };
@@ -697,19 +750,35 @@ impl App {
         sync_by(&self.models.bands, bands, |b| b.id.clone());
     }
 
-    fn lists(&mut self) {
+    fn lists(&mut self, cards: &[Card]) {
+        // Some of these check every helper on disk or compare every pair of mod packs.
+        // A refresh of Home should not pay for editors that are off screen.
+        let shown = |id: &str| cards.iter().flat_map(|c| &c.entries).flat_map(Entry::items).any(|i| i.id == id);
+        if shown("flags") {
+            self.list_flags();
+        }
+        if shown("apps") {
+            self.list_apps();
+        }
+        if shown("mods") {
+            self.list_mods();
+        }
+    }
+
+    fn list_flags(&self) {
         let Some(window) = self.window.upgrade() else { return };
         let ui = window.global::<ui::Ui>();
         let flags = tables::flag_rows(&self.config, &self.allow, &self.flag_filter)
             .into_iter()
             .map(|(name, value, works, named)| ui::FlagRow { name: name.into(), value: value.into(), works, named })
             .collect();
-        if self.view == Page::Flags {
-            sync_by(&self.models.flags, flags, |f| f.name.clone());
-        }
+        sync_by(&self.models.flags, flags, |f| f.name.clone());
         ui.set_flag_total(self.config.setup.flags.len() as i32);
         ui.set_ignored(tables::ignored(&self.config, &self.allow) as i32);
         ui.set_flag_problem(tr(&self.flag_problem).into());
+    }
+
+    fn list_apps(&self) {
         let apps = self
             .config
             .setup
@@ -737,6 +806,9 @@ impl App {
             })
             .collect();
         sync(&self.models.apps, apps);
+    }
+
+    fn list_mods(&self) {
         let order = tables::packs(&self.config.setup.mods, &self.disk_packs);
         let clashes = tables::clashes(&order, &self.pack_files);
         let last = order.len().saturating_sub(1);
@@ -802,6 +874,14 @@ impl App {
                     facts.push(fact(whose, default));
                 }
             }
+            None if self.view == Page::Home => {
+                let (text, now) = self.roblox_now();
+                window.set_about_title("Roblox".into());
+                window.set_about_short(text.as_str().into());
+                window.set_about_body(text.into());
+                window.set_about_id(SharedString::default());
+                facts.extend(now.into_iter().map(|(label, value)| fact(label, value)));
+            }
             None => {
                 let help = tr(model::about(self.view).unwrap_or_default());
                 window.set_about_title(tr(self.view.title()).into());
@@ -811,7 +891,9 @@ impl App {
             }
         }
         sync(&self.models.facts, facts);
-        self.preview(window, item, inner, preview_h);
+        if !window.get_home() {
+            self.preview(window, item, inner, preview_h);
+        }
     }
 
     fn preview(&mut self, window: &ui::SettingsWindow, item: Option<&Item>, inner: f32, height: f32) {
@@ -832,11 +914,38 @@ impl App {
         if aims {
             view.note = tr("Twice the real size").into();
         }
-        if launch {
-            let screen = &setup.screen;
+        let page = item.map_or(self.view, |i| i.page);
+        // The title bar and the rest of the page are about games.
+        let menus = page == Page::App && item.is_none_or(|i| matches!(i.section, "Look" | "Icons" | "Color over the app") || i.id == "app_theme");
+        let covers = page == Page::Loading && setup.loading.on();
+        if !launch && !covers && setup.title_bar && !setup.borderless {
+            let title = if setup.window_title.is_empty() { "Roblox" } else { &setup.window_title };
+            (view.title_bar, view.title) = (true, title.into());
+            (view.title_color, view.title_text) = (color(rgb(&setup.title_color)), color(rgb(&setup.title_text)));
+        }
+        if menus || covers {
+            let facts = Box::new(self.preview_game());
+            let radius = px((self.config.look.radius.clamp(0.0, 20.0) * 18.0 / 8.0).min(28.0));
+            let job = if menus {
+                // As tall as the title bar in `panel.slint`.
+                let top = if view.title_bar { px(28.0 * self.config.look.scale) } else { 0 };
+                Job::App { parts: Box::new(Parts::of(setup)), files: self.roblox_files.clone(), facts, w: px(inner), h: px(height), top, radius }
+            } else {
+                Job::Loading { look: Box::new(setup.loading.clone()), fonts: self.fonts_dir.clone(), w: px(inner), h: px(height), radius, game: Some(facts) }
+            };
+            self.full = self.pictures.get(job).or_else(|| self.full.take());
+            view.full = self.full.clone().unwrap_or_default();
+            (view.has_full, view.note) = (true, SharedString::default());
+        } else if launch {
+            let game = self.preview_game();
+            let mut poster = setup.screen.clone();
+            if poster.shape == fastrap_core::screen::Shape::Poster && poster.picture.is_none() {
+                poster.picture = game.cover;
+            }
+            let screen = &poster;
             let (x, y, w, h, scale) = preview::face_spot(screen.dimensions(), &screen.place, (inner, height));
             (view.face_x, view.face_y, view.face_w, view.face_h) = (x, y, w, h);
-            let mut face = crate::face::data(screen, Some("Jailbreak"), "Downloading Roblox", scale);
+            let mut face = crate::face::data(screen, Some(&game.name), "Downloading Roblox", scale);
             crate::face::sharpen(&mut face, screen, (w, h), dpi);
             window.set_face(face);
         } else {
@@ -894,6 +1003,9 @@ impl App {
                 view.note = tr("Your own sky pictures are not drawn here").into();
             } else if matches!(&setup.font, Font::File(p) if !p.is_file()) {
                 view.note = tr("The font file is gone").into();
+            }
+            if page == Page::Loading {
+                view.note = tr("Roblox shows its own").into();
             }
         }
         window.set_preview(view);

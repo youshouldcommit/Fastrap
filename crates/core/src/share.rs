@@ -162,10 +162,10 @@ fn private(setup: &mut Setup) {
     setup.avatar_place = None;
 }
 
-fn pictures(setup: &mut Setup) -> [&mut Option<PathBuf>; 8] {
+fn pictures(setup: &mut Setup) -> [&mut Option<PathBuf>; 9] {
     [
         &mut setup.cursor.image, &mut setup.lock_cursor, &mut setup.text_cursor, &mut setup.sun, &mut setup.moon, &mut setup.window_icon,
-        &mut setup.screen.logo, &mut setup.screen.picture,
+        &mut setup.screen.logo, &mut setup.screen.picture, &mut setup.loading.picture,
     ]
 }
 
@@ -284,6 +284,7 @@ pub fn import(paths: &Paths, from: &Path) -> Result<Shared> {
     let mut shared: Shared = serde_json::from_slice(&json).context(DAMAGED)?;
     if let Some(setup) = &mut shared.setup {
         unpacker.setup(setup)?;
+        crate::theme::renew(setup);
     }
     Ok(shared)
 }

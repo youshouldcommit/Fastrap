@@ -3,6 +3,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #. Name of a page
+msgid "Overview"
+msgstr ""
+
+#. Name of a page
+#. When there is no last server yet
 msgid "Find a server"
 msgstr ""
 
@@ -13,6 +18,7 @@ msgstr ""
 
 #. Name of a page
 #. Heading on the page "Speed reports"
+#. In the window (home.slint)
 msgid "Speed reports"
 msgstr ""
 
@@ -20,6 +26,16 @@ msgstr ""
 #. Heading on the page "Cursor"
 #. Name of a setting: page "Cursor", section "Cursor"
 msgid "Cursor"
+msgstr ""
+
+#. Name of a page
+#. In the window (panel.slint)
+msgid "Roblox app"
+msgstr ""
+
+#. Name of a page
+#. In the window (panel.slint)
+msgid "Game loading"
 msgstr ""
 
 #. Name of a page
@@ -50,6 +66,7 @@ msgid "Quality"
 msgstr ""
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 msgid "Window"
 msgstr ""
 
@@ -71,6 +88,7 @@ msgid "What it shows"
 msgstr ""
 
 #. Name of a page
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
 msgid "Style"
 msgstr ""
@@ -97,6 +115,7 @@ msgid "Activity"
 msgstr ""
 
 #. Name of a page
+#. How Roblox is doing
 msgid "Changed settings"
 msgstr ""
 
@@ -105,8 +124,8 @@ msgid "Favorites"
 msgstr ""
 
 #. Name of a page
+#. Heading on the page "Roblox app"
 #. Name of a setting: page "Look", section "Fastrap's look"
-#. In the window (welcome.slint)
 msgid "Look"
 msgstr ""
 
@@ -115,8 +134,8 @@ msgid "General"
 msgstr ""
 
 #. Name of a tab in the sidebar
-#. In the window (tools.slint)
-msgid "Games"
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+msgid "Home"
 msgstr ""
 
 #. Name of a tab in the sidebar
@@ -124,6 +143,7 @@ msgid "Look and sounds"
 msgstr ""
 
 #. Name of a tab in the sidebar
+#. In the window (home.slint)
 msgid "Graphics"
 msgstr ""
 
@@ -141,6 +161,7 @@ msgid "My changes"
 msgstr ""
 
 #. Name of a tab in the sidebar
+#. Choice of "Logo": page "Roblox app", section "Look"
 msgid "Fastrap"
 msgstr ""
 
@@ -217,8 +238,8 @@ msgid "Shows this cursor while shift lock is on too, unless you pick a shift loc
 msgstr ""
 
 #. Heading on the page "Cursor"
+#. Heading on the page "Game loading"
 #. Heading on the page "Style"
-#. Heading on the page "Look"
 msgid "Colors"
 msgstr ""
 
@@ -299,6 +320,603 @@ msgstr ""
 msgid "What the mouse turns into over a text box."
 msgstr ""
 
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Look of the Roblox app"
+msgstr ""
+
+#. Explains "Look of the Roblox app": page "Roblox app", section "Look"
+msgid "Changes the icons, the logo, the title bar and the screen while a game loads, all at once. You can change each of them below."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Look"
+msgid "Keep my loading screen"
+msgstr ""
+
+#. Explains "Keep my loading screen": page "Roblox app", section "Look"
+msgid "Keep your game loading screen when switching app looks."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Look"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "Logo"
+msgstr ""
+
+#. Explains "Logo": page "Roblox app", section "Look"
+msgid "The name at the top of the app, the icon of the window, and the Roblox sign, which is also the menu button in games."
+msgstr ""
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+#. Example in the empty box of "Window title": page "Roblox app", section "Window"
+msgid "Roblox"
+msgstr ""
+
+#. Choice of "Logo": page "Roblox app", section "Look"
+msgid "No name"
+msgstr ""
+
+#. Heading on the page "Roblox app"
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icons"
+msgstr ""
+
+#. Explains "Icons": page "Roblox app", section "Icons"
+msgid "In the Roblox app, its menus and the top bar in games. A few that only Roblox has keep their shape."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon colors"
+msgstr ""
+
+#. Explains "Icon colors": page "Roblox app", section "Icons"
+msgid "Every icon can have one color, or all of them many."
+msgstr ""
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+msgid "Roblox's own"
+msgstr ""
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Monochrome"
+msgstr ""
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "One color"
+msgstr ""
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Mix of two"
+msgstr ""
+
+#. Choice of "Icon colors": page "Roblox app", section "Icons"
+msgid "Rainbow"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon color"
+msgstr ""
+
+#. Explains "Icon color": page "Roblox app", section "Icons"
+msgid "The voice chat microphone gets it too."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Second color"
+msgstr ""
+
+#. Explains "Second color": page "Roblox app", section "Icons"
+msgid "Every icon gets a color somewhere between the two."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Another color for selected icons"
+msgstr ""
+
+#. Explains "Another color for selected icons": page "Roblox app", section "Icons"
+msgid "Such as the page that is open in the Roblox app."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Selected icons"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Icons"
+msgid "Icon style"
+msgstr ""
+
+#. Explains "Icon style": page "Roblox app", section "Icons"
+msgid "Roblox draws its icons as outlines and fills the selected one."
+msgstr ""
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Outlined"
+msgstr ""
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Solid"
+msgstr ""
+
+#. Choice of "Icon style": page "Roblox app", section "Icons"
+msgid "Two-tone"
+msgstr ""
+
+#. Heading on the page "Roblox app"
+msgid "Color over the app"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Lay a color over the app"
+msgstr ""
+
+#. Explains "Lay a color over the app": page "Roblox app", section "Color over the app"
+msgid "A soft color from top to bottom over Roblox's menus, but not over games. Roblox's own black or white stays below it."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Top color"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Bottom color"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Strength"
+msgstr ""
+
+#. Explains "Strength": page "Roblox app", section "Color over the app"
+msgid "Lower keeps pictures closer to their real colors."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Color over the app"
+msgid "Slowly grow and fade"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window title"
+msgstr ""
+
+#. Explains "Window title": page "Roblox app", section "Window"
+msgid "The name in Roblox's title bar and on the taskbar."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window icon"
+msgstr ""
+
+#. Explains "Window icon": page "Roblox app", section "Window"
+msgid "The picture on the taskbar while Roblox runs."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Color the title bar"
+msgstr ""
+
+#. Explains "Color the title bar": page "Roblox app", section "Window"
+msgid "In games, while Roblox is not in fullscreen. The Roblox app draws a bar of its own. Needs Windows 11."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title bar"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Title text"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window border"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Window"
+msgid "Window corners"
+msgstr ""
+
+#. Explains "Window corners": page "Roblox app", section "Window"
+msgid "Needs Windows 11."
+msgstr ""
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Auto"
+msgstr ""
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+msgid "Square"
+msgstr ""
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Map dots": page "What it shows", section "Location"
+msgid "Small"
+msgstr ""
+
+#. Choice of "Window corners": page "Roblox app", section "Window"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Round"
+msgstr ""
+
+#. Heading on the page "Roblox app"
+msgid "Menus"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox opens on"
+msgstr ""
+
+#. Explains "Roblox opens on": page "Roblox app", section "Menus"
+msgid "The page you see after Start Roblox."
+msgstr ""
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Avatar"
+msgstr ""
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Friends"
+msgstr ""
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Marketplace"
+msgstr ""
+
+#. Choice of "Roblox opens on": page "Roblox app", section "Menus"
+#. In the window (home.slint)
+msgid "Chat"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Roblox app theme"
+msgstr ""
+
+#. Explains "Roblox app theme": page "Roblox app", section "Menus"
+msgid "The colors of Roblox's own menus."
+msgstr ""
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Dark"
+msgstr ""
+
+#. Choice of "Roblox app theme": page "Roblox app", section "Menus"
+msgid "Light"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Menu background"
+msgstr ""
+
+#. Explains "Menu background": page "Roblox app", section "Menus"
+msgid "How solid the background of Roblox's menus is."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "People in the menu"
+msgstr ""
+
+#. Explains "People in the menu": page "Roblox app", section "Menus"
+msgid "How the menu you open with Esc shows the players."
+msgstr ""
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "Tiles"
+msgstr ""
+
+#. Choice of "People in the menu": page "Roblox app", section "Menus"
+msgid "List"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Reduce motion"
+msgstr ""
+
+#. Explains "Reduce motion": page "Roblox app", section "Menus"
+msgid "Fewer moving effects in Roblox's menus."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "Menus"
+msgid "Keyboard menu navigation"
+msgstr ""
+
+#. Explains "Keyboard menu navigation": page "Roblox app", section "Menus"
+msgid "Whether the \\ key moves the selection to on-screen buttons."
+msgstr ""
+
+#. Heading on the page "Roblox app"
+msgid "On the screen in a game"
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show chat"
+msgstr ""
+
+#. Explains "Show chat": page "Roblox app", section "On the screen in a game"
+msgid "Whether the chat starts open."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show the player list"
+msgstr ""
+
+#. Explains "Show the player list": page "Roblox app", section "On the screen in a game"
+msgid "Whether the leaderboard starts open."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show player names"
+msgstr ""
+
+#. Explains "Show player names": page "Roblox app", section "On the screen in a game"
+msgid "The names above characters."
+msgstr ""
+
+#. Name of a setting: page "Roblox app", section "On the screen in a game"
+msgid "Show performance stats"
+msgstr ""
+
+#. Explains "Show performance stats": page "Roblox app", section "On the screen in a game"
+msgid "The bar with memory, processor and ping."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Style"
+msgid "Game loading screen"
+msgstr ""
+
+#. Explains "Game loading screen": page "Game loading", section "Style"
+msgid "What covers Roblox while it joins a game. It needs Activity to be on."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Style"
+#. Name of a setting: page "Launch screen", section "Launch screen"
+#. A button beside a setting
+msgid "Try it"
+msgstr ""
+
+#. Explains "Try it": page "Game loading", section "Style"
+msgid "Shows it for a few seconds, without starting Roblox."
+msgstr ""
+
+#. Heading on the page "Game loading"
+#. Name of a setting: page "Game loading", section "Colors"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Background"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Picture"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Game scene"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Paper planes"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass panes"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Glass waves"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel city"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "Pixel mountains"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+msgid "The game's own"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. A sound, cursor, sky or font to choose
+msgid "Your own"
+msgstr ""
+
+#. Choice of "Picture": page "Game loading", section "Background"
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "None"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Background"
+msgid "Your own picture"
+msgstr ""
+
+#. Explains "Your own picture": page "Game loading", section "Background"
+msgid "Fills the screen, cut where it does not fit."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Background"
+#. Name of a setting: page "Launch screen", section "Colors and picture"
+msgid "Darken the picture"
+msgstr ""
+
+#. Explains "Darken the picture": page "Game loading", section "Background"
+msgid "Towards the background color, so that the words are easier to read."
+msgstr ""
+
+#. Heading on the page "Game loading"
+msgid "Layout"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Name of a setting: page "Launch screen", section "Size and place"
+#. Heading on the page "Style"
+msgid "Place"
+msgstr ""
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Bottom left"
+msgstr ""
+
+#. Choice of "Place": page "Game loading", section "Layout"
+#. Choice of "Place": page "Launch screen", section "Size and place"
+#. Choice of "Place": page "Style", section "Place"
+msgid "Center"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Progress bar"
+msgstr ""
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Line"
+msgstr ""
+
+#. Choice of "Progress bar": page "Game loading", section "Layout"
+msgid "Blocks"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Layout"
+#. Heading on the page "Fonts"
+#. Name of a setting: page "Fonts", section "Font"
+msgid "Font"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Segoe UI"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Bahnschrift"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+msgid "Pixels"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Consolas"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Comic Sans"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Impact"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Georgia"
+msgstr ""
+
+#. Choice of "Font": page "Game loading", section "Layout"
+#. Choice of "Emoji": page "Fonts", section "Text and emoji"
+#. Choice of "Font": page "Style", section "Shape and font"
+msgid "Your own font"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Animation"
+msgstr ""
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Smooth"
+msgstr ""
+
+#. Choice of "Animation": page "Game loading", section "Layout"
+msgid "Only fades"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Layout"
+msgid "Stay after joining"
+msgstr ""
+
+#. Explains "Stay after joining": page "Game loading", section "Layout"
+msgid "Roblox does not say when a game has finished loading, so it goes this long after the server has answered."
+msgstr ""
+
+#. Heading on the page "Game loading"
+msgid "Shown"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Names of looks of the Roblox app and the loading screen
+msgid "Game picture"
+msgstr ""
+
+#. Explains "Game picture": page "Game loading", section "Shown"
+msgid "The thumbnail of the game you join."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Black and white picture"
+msgstr ""
+
+#. Explains "Black and white picture": page "Game loading", section "Shown"
+msgid "Takes the colors out of the picture of the game."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "What it shows", section "Location"
+#. A Windows notification
+msgid "Server location"
+msgstr ""
+
+#. Explains "Server location": page "Game loading", section "Shown"
+msgid "The city the server is in."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Your time in the game"
+msgstr ""
+
+#. Explains "Your time in the game": page "Game loading", section "Shown"
+msgid "Counted by Fastrap since it was installed."
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+#. Name of a setting: page "Launch screen", section "What it shows"
+msgid "What is happening"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Shown"
+msgid "Fastrap's sign"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. In the window (lists.slint)
+msgid "Name"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "Other text"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Colors"
+#. Choice of "Progress": page "Launch screen", section "What it shows"
+#. The name of an overlay style
+msgid "Bar"
+msgstr ""
+
+#. Name of a setting: page "Game loading", section "Colors"
+msgid "End of the bar"
+msgstr ""
+
+#. Explains "End of the bar": page "Game loading", section "Colors"
+msgid "The bar goes from one color to the other."
+msgstr ""
+
 #. Explains "Sky": page "Sky", section "Sky"
 msgid "Replaces Roblox's default sky. Games that bring their own sky keep it."
 msgstr ""
@@ -368,12 +986,6 @@ msgstr ""
 msgid "Shown in games that use Roblox's default moon."
 msgstr ""
 
-#. Heading on the page "Fonts"
-#. Name of a setting: page "Fonts", section "Font"
-#. Name of a setting: page "Style", section "Shape and font"
-msgid "Font"
-msgstr ""
-
 #. Explains "Font": page "Fonts", section "Font"
 msgid "Used for chat, menus and names. Games that bring their own font keep it."
 msgstr ""
@@ -391,19 +1003,8 @@ msgid "Roblox's emoji, or those of another font."
 msgstr ""
 
 #. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. The value of a setting
-msgid "Roblox's own"
-msgstr ""
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
 #. Choice of "Language": page "General", section "Language and updates"
 msgid "Windows"
-msgstr ""
-
-#. Choice of "Emoji": page "Fonts", section "Text and emoji"
-#. Choice of "Font": page "Style", section "Shape and font"
-#. A sound, cursor, sky or font to choose
-msgid "Your own font"
 msgstr ""
 
 #. Name of a setting: page "Fonts", section "Text and emoji"
@@ -412,12 +1013,6 @@ msgstr ""
 
 #. Explains "Text size": page "Fonts", section "Text and emoji"
 msgid "Larger text in Roblox's menus and in games that support it."
-msgstr ""
-
-#. Choice of "Text size": page "Fonts", section "Text and emoji"
-#. Choice of "Graphics level": page "Quality", section "FPS and quality"
-#. Choice of "When your PC is slow, keep": page "Quality", section "FPS and quality"
-msgid "Auto"
 msgstr ""
 
 #. Choice of "Text size": page "Fonts", section "Text and emoji"
@@ -500,6 +1095,22 @@ msgstr ""
 
 #. Explains "Explosion": page "Sounds", section "Sounds"
 msgid "Played by Roblox's built-in explosion."
+msgstr ""
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Getting up"
+msgstr ""
+
+#. Explains "Getting up": page "Sounds", section "Sounds"
+msgid "Played when a character gets back on its feet."
+msgstr ""
+
+#. Name of a setting: page "Sounds", section "Sounds"
+msgid "Volume slider"
+msgstr ""
+
+#. Explains "Volume slider": page "Sounds", section "Sounds"
+msgid "Played when you move the volume in Roblox's menu."
 msgstr ""
 
 #. Heading on the page "Sounds"
@@ -821,30 +1432,6 @@ msgid "Screen 6"
 msgstr ""
 
 #. Heading on the page "Window"
-msgid "Name and picture"
-msgstr ""
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window title"
-msgstr ""
-
-#. Explains "Window title": page "Window", section "Name and picture"
-msgid "The name in Roblox's title bar and on the taskbar."
-msgstr ""
-
-#. Example in the empty box of "Window title": page "Window", section "Name and picture"
-msgid "Roblox"
-msgstr ""
-
-#. Name of a setting: page "Window", section "Name and picture"
-msgid "Window icon"
-msgstr ""
-
-#. Explains "Window icon": page "Window", section "Name and picture"
-msgid "The picture on the taskbar while Roblox runs."
-msgstr ""
-
-#. Heading on the page "Window"
 msgid "Display"
 msgstr ""
 
@@ -997,86 +1584,6 @@ msgid "Darkens the edges while moving in VR."
 msgstr ""
 
 #. Heading on the page "Controls"
-msgid "Roblox's menus"
-msgstr ""
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Roblox app theme"
-msgstr ""
-
-#. Explains "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "The colors of Roblox's own menus."
-msgstr ""
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Dark"
-msgstr ""
-
-#. Choice of "Roblox app theme": page "Controls", section "Roblox's menus"
-msgid "Light"
-msgstr ""
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Menu background"
-msgstr ""
-
-#. Explains "Menu background": page "Controls", section "Roblox's menus"
-msgid "How solid the background of Roblox's menus is."
-msgstr ""
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Reduce motion"
-msgstr ""
-
-#. Explains "Reduce motion": page "Controls", section "Roblox's menus"
-msgid "Fewer moving effects in Roblox's menus."
-msgstr ""
-
-#. Name of a setting: page "Controls", section "Roblox's menus"
-msgid "Keyboard menu navigation"
-msgstr ""
-
-#. Explains "Keyboard menu navigation": page "Controls", section "Roblox's menus"
-msgid "Whether the \\ key moves the selection to on-screen buttons."
-msgstr ""
-
-#. Heading on the page "Controls"
-msgid "On the screen in a game"
-msgstr ""
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show chat"
-msgstr ""
-
-#. Explains "Show chat": page "Controls", section "On the screen in a game"
-msgid "Whether the chat starts open."
-msgstr ""
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show the player list"
-msgstr ""
-
-#. Explains "Show the player list": page "Controls", section "On the screen in a game"
-msgid "Whether the leaderboard starts open."
-msgstr ""
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show player names"
-msgstr ""
-
-#. Explains "Show player names": page "Controls", section "On the screen in a game"
-msgid "The names above characters."
-msgstr ""
-
-#. Name of a setting: page "Controls", section "On the screen in a game"
-msgid "Show performance stats"
-msgstr ""
-
-#. Explains "Show performance stats": page "Controls", section "On the screen in a game"
-msgid "The bar with memory, processor and ping."
-msgstr ""
-
-#. Heading on the page "Controls"
 msgid "Roblox's settings file"
 msgstr ""
 
@@ -1223,11 +1730,6 @@ msgstr ""
 msgid "What you see while Roblox starts. Pick a style, then change any part of it below."
 msgstr ""
 
-#. Name of a setting: page "Launch screen", section "Launch screen"
-#. A button beside a setting
-msgid "Try it"
-msgstr ""
-
 #. Explains "Try it": page "Launch screen", section "Launch screen"
 msgid "Shows the launch screen for a few seconds without starting Roblox."
 msgstr ""
@@ -1268,19 +1770,8 @@ msgstr ""
 msgid "Whole screen"
 msgstr ""
 
-#. Name of a setting: page "Launch screen", section "Size and place"
-#. Heading on the page "Style"
-#. Name of a setting: page "Style", section "Place"
-msgid "Place"
-msgstr ""
-
 #. Explains "Place": page "Launch screen", section "Size and place"
 msgid "Where it appears."
-msgstr ""
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Center"
 msgstr ""
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
@@ -1291,11 +1782,6 @@ msgstr ""
 #. Choice of "Place": page "Launch screen", section "Size and place"
 #. Choice of "Place": page "Style", section "Place"
 msgid "Bottom"
-msgstr ""
-
-#. Choice of "Place": page "Launch screen", section "Size and place"
-#. Choice of "Place": page "Style", section "Place"
-msgid "Bottom left"
 msgstr ""
 
 #. Choice of "Place": page "Launch screen", section "Size and place"
@@ -1333,12 +1819,6 @@ msgid "Colors and picture"
 msgstr ""
 
 #. Name of a setting: page "Launch screen", section "Colors and picture"
-#. Name of a setting: page "Style", section "Colors"
-#. Name of a setting: page "Look", section "Colors"
-msgid "Background"
-msgstr ""
-
-#. Name of a setting: page "Launch screen", section "Colors and picture"
 msgid "Text color"
 msgstr ""
 
@@ -1366,10 +1846,6 @@ msgstr ""
 msgid "Fills the launch screen behind the text."
 msgstr ""
 
-#. Name of a setting: page "Launch screen", section "Colors and picture"
-msgid "Darken the picture"
-msgstr ""
-
 #. Explains "Darken the picture": page "Launch screen", section "Colors and picture"
 msgid "Keeps the text readable on a busy picture."
 msgstr ""
@@ -1395,10 +1871,6 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "What is happening"
-msgstr ""
-
 #. Explains "What is happening": page "Launch screen", section "What it shows"
 msgid "The line under the text, such as \"Downloading\"."
 msgstr ""
@@ -1413,10 +1885,6 @@ msgstr ""
 
 #. Name of a setting: page "Launch screen", section "What it shows"
 msgid "Cancel button"
-msgstr ""
-
-#. Name of a setting: page "Launch screen", section "What it shows"
-msgid "Logo"
 msgstr ""
 
 #. Name of a setting: page "Launch screen", section "What it shows"
@@ -1444,11 +1912,6 @@ msgid "How progress is drawn."
 msgstr ""
 
 #. Choice of "Progress": page "Launch screen", section "What it shows"
-#. The name of an overlay style
-msgid "Bar"
-msgstr ""
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Edge"
 msgstr ""
 
@@ -1459,12 +1922,6 @@ msgstr ""
 
 #. Choice of "Progress": page "Launch screen", section "What it shows"
 msgid "Dots"
-msgstr ""
-
-#. Choice of "Progress": page "Launch screen", section "What it shows"
-#. Choice of "Key to show and hide it": page "What it shows", section "While playing"
-#. The value of a setting
-msgid "None"
 msgstr ""
 
 #. Name of a setting: page "Launch screen", section "What it shows"
@@ -1645,8 +2102,8 @@ msgid "On the overlay"
 msgstr ""
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A word right after a number in the overlay, as short as can be: "173 low" is the 1% low, "0% lost" the lost pings, "2 h 5 min old" the age of the server
 msgid "FPS"
 msgstr ""
 
@@ -1663,8 +2120,8 @@ msgid "A line of how long the slowest frames took. Peaks are the stutters you fe
 msgstr ""
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "1% low"
 msgstr ""
 
@@ -1682,8 +2139,8 @@ msgid "How many milliseconds one frame takes."
 msgstr ""
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 #. In the window (tools.slint)
-#. A label in the overlay in the game. It has to be short
 msgid "Ping"
 msgstr ""
 
@@ -1701,6 +2158,7 @@ msgid "The share of pings that did not come back in the last minute. Anything ab
 msgstr ""
 
 #. Name of a setting: page "What it shows", section "On the overlay"
+#. In the window (home.slint)
 msgid "Time played"
 msgstr ""
 
@@ -1756,11 +2214,6 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#. Name of a setting: page "What it shows", section "Location"
-#. A Windows notification
-msgid "Server location"
-msgstr ""
-
 #. Explains "Server location": page "What it shows", section "Location"
 msgid "City and country, only the country, or nothing. Fastrap looks the server's address up at ipinfo.io."
 msgstr ""
@@ -1795,14 +2248,6 @@ msgstr ""
 
 #. Explains "Map dots": page "What it shows", section "Location"
 msgid "Small dots show more of the coast. Solid fills the land instead."
-msgstr ""
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Small"
-msgstr ""
-
-#. Choice of "Map dots": page "What it shows", section "Location"
-msgid "Solid"
 msgstr ""
 
 #. Heading on the page "What it shows"
@@ -1953,30 +2398,6 @@ msgstr ""
 msgid "Text only"
 msgstr ""
 
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Segoe UI"
-msgstr ""
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Bahnschrift"
-msgstr ""
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Consolas"
-msgstr ""
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Comic Sans"
-msgstr ""
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Impact"
-msgstr ""
-
-#. Choice of "Font": page "Style", section "Shape and font"
-msgid "Georgia"
-msgstr ""
-
 #. Name of a setting: page "Style", section "Colors"
 #. The name of an overlay style
 msgid "Numbers"
@@ -2006,6 +2427,35 @@ msgstr ""
 msgid "0% leaves only the text."
 msgstr ""
 
+#. Heading on the page "Played games"
+msgid "On the overview"
+msgstr ""
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Remember the last servers"
+msgstr ""
+
+#. Explains "Remember the last servers": page "Played games", section "On the overview"
+msgid "Keeps the last three you were on, so one press takes you back. On this PC only."
+msgstr ""
+
+#. Name of a setting: page "Played games", section "On the overview"
+#. In the window (home.slint)
+msgid "Count your play time"
+msgstr ""
+
+#. Explains "Count your play time": page "Played games", section "On the overview"
+msgid "Adds up the time you spend in games. On this PC only."
+msgstr ""
+
+#. Name of a setting: page "Played games", section "On the overview"
+msgid "Forget servers and play time"
+msgstr ""
+
+#. Explains "Forget servers and play time": page "Played games", section "On the overview"
+msgid "Empties both and starts counting again."
+msgstr ""
+
 #. Name of a setting: page "Played games", section "Played games"
 msgid "Remember games you played"
 msgstr ""
@@ -2027,7 +2477,7 @@ msgid "Measure how games run"
 msgstr ""
 
 #. Explains "Measure how games run": page "Speed reports", section "Speed reports"
-msgid "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only."
+msgid "Keeps the average FPS, the slowest moments and the ping of your games, on this PC only."
 msgstr ""
 
 #. Name of a setting: page "Speed reports", section "Speed reports"
@@ -2298,6 +2748,14 @@ msgid "Open Fastrap's folder"
 msgstr ""
 
 #. Name of a setting: page "General", section "Files"
+msgid "Open your Roblox screenshots"
+msgstr ""
+
+#. Explains "Open your Roblox screenshots": page "General", section "Files"
+msgid "The folder where Roblox saves the pictures you take in games."
+msgstr ""
+
+#. Name of a setting: page "General", section "Files"
 msgid "Open the log"
 msgstr ""
 
@@ -2311,6 +2769,77 @@ msgstr ""
 
 #. In the window (controls.slint)
 msgid "Hue"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Performance profile"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Only Power saving sets an FPS limit."
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Your settings"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Restore my settings"
+msgstr ""
+
+#. In the window (home.slint)
+#. In the window (rows.slint)
+#. In the window (tools.slint)
+msgid "Play {}"
+msgstr ""
+
+#. In the window (home.slint)
+#. In the window (tools.slint)
+msgid "Go back to the same server of {}"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Any server"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Copy a link that takes a friend to this server"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Time played on the last seven days"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Your play time is not being counted."
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Most played"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "All games"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Games you play show up here, with the time you spent in them."
+msgstr ""
+
+#. In the window (home.slint)
+msgid "How your last game ran"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Details"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Open in Roblox"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Screenshots"
 msgstr ""
 
 #. In the window (lists.slint)
@@ -2346,10 +2875,6 @@ msgstr ""
 #. In the window (lists.slint)
 #. In the window (rows.slint)
 msgid "Remove"
-msgstr ""
-
-#. In the window (lists.slint)
-msgid "Name"
 msgstr ""
 
 #. In the window (lists.slint)
@@ -2535,6 +3060,10 @@ msgid "Back to default"
 msgstr ""
 
 #. In the window (panel.slint)
+msgid "Install and start Roblox"
+msgstr ""
+
+#. In the window (panel.slint)
 #. In the window (settings.slint)
 msgid "Start Roblox"
 msgstr ""
@@ -2545,11 +3074,6 @@ msgstr ""
 
 #. In the window (rows.slint)
 msgid "Back to default, {}"
-msgstr ""
-
-#. In the window (rows.slint)
-#. In the window (tools.slint)
-msgid "Play {}"
 msgstr ""
 
 #. In the window (rows.slint)
@@ -2732,11 +3256,11 @@ msgid "What your changes did"
 msgstr ""
 
 #. In the window (tools.slint)
-msgid "Rejoin server"
+msgid "Games"
 msgstr ""
 
 #. In the window (tools.slint)
-msgid "Go back to the same server of {}"
+msgid "Rejoin server"
 msgstr ""
 
 #. In the window (tools.slint)
@@ -2797,6 +3321,10 @@ msgstr ""
 
 #. What a page is about, in the panel on the right
 msgid "The settings you gave a star, together on one page."
+msgstr ""
+
+#. What a page is about, in the panel on the right
+msgid "The servers you were on last, the time you played, and the settings you gave a star."
 msgstr ""
 
 #. A message on a page: a title, then a sentence, then maybe a button
@@ -2939,10 +3467,6 @@ msgstr ""
 
 #. A sound, cursor, sky or font to choose
 msgid "Image"
-msgstr ""
-
-#. A sound, cursor, sky or font to choose
-msgid "Your own"
 msgstr ""
 
 #. A sound, cursor, sky or font to choose
@@ -3417,6 +3941,10 @@ msgstr ""
 
 #. A dialog: its title, what it says, and its buttons
 msgid "Last played {t}, {t}"
+msgstr ""
+
+#. A dialog: its title, what it says, and its buttons
+msgid "Last played {t}"
 msgstr ""
 
 #. A dialog: its title, what it says, and its buttons
@@ -4596,7 +5124,7 @@ msgid "Could not give the Roblox links back"
 msgstr ""
 
 #. Something went wrong. A colon and the reason may follow
-msgid "Windows did not say where the desktop or Start menu is"
+msgid "Windows did not say where that folder is"
 msgstr ""
 
 #. Something went wrong. A colon and the reason may follow
@@ -4789,4 +5317,196 @@ msgstr ""
 
 #. Button: opens a list to drag into another order
 msgid "Change order"
+msgstr ""
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Playing now"
+msgstr ""
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last server"
+msgstr ""
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Last game"
+msgstr ""
+
+#. On the first page: the server the player was on last, or the game when it was a private server
+msgid "Private server"
+msgstr ""
+
+#. How long the player has been in the game, such as "For 12 minutes"
+msgid "For {t}"
+msgstr ""
+
+#. Buttons: back to the same server, or into the game
+msgid "Rejoin"
+msgstr ""
+
+#. Under a game's name: how long its speed was measured
+msgid "{}, {t} measured"
+msgstr ""
+
+#. When there is no last server yet
+msgid "The last servers are not remembered"
+msgstr ""
+
+#. When there is no last server yet
+msgid "Enable activity"
+msgstr ""
+
+#. When there is no last server yet
+msgid "Ready to play?"
+msgstr ""
+
+#. When there is no last server yet
+msgid "Choose a profile, then start Roblox. Your last three servers will appear here."
+msgstr ""
+
+#. Next to the time played, with a date
+msgid "since {}"
+msgstr ""
+
+#. Time played, such as "12 h in the last 7 days"
+msgid "{t} in the last 7 days"
+msgstr ""
+
+#. Below the last bar of the play time
+msgid "Today"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Roblox's servers are working."
+msgstr ""
+
+#. How Roblox is doing
+msgid "Roblox is having problems. Affected: {}"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Not installed yet"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Up to date"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Updates on the next start"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Version"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Play on roblox.com opens"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Another program"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Copied a link to this server"
+msgstr ""
+
+#. How Roblox is doing
+msgid "Roblox has not saved any screenshots yet"
+msgstr ""
+
+#. Asked before forgetting
+msgid "Forget servers and play time?"
+msgstr ""
+
+#. Asked before forgetting
+msgid "The last servers and your play time are emptied, and counting starts again. This cannot be undone."
+msgstr ""
+
+#. Asked before forgetting
+msgid "Forget them"
+msgstr ""
+
+#. Asked before forgetting
+msgid "Forgotten. Counting starts again now."
+msgstr ""
+
+#. Asked before forgetting
+msgid "Play time"
+msgstr ""
+
+#. Asked before forgetting
+msgid "Quick settings"
+msgstr ""
+
+#. In the menu next to the clock: back to the last server, with the game's name
+msgid "Rejoin {}"
+msgstr ""
+
+#. On the screen shown while a game loads: the time spent in it, such as "2 h 10 min played"
+msgid "{} played"
+msgstr ""
+
+#. On the same screen, with a city
+msgid "Server in {}"
+msgstr ""
+
+#. On the same screen: what is happening
+msgid "Finding a server"
+msgstr ""
+
+#. On the same screen: what is happening
+msgid "Joining the server"
+msgstr ""
+
+#. On the same screen: what is happening
+msgid "Loading the game"
+msgstr ""
+
+#. In place of a picture of the loading screen, while it is off
+msgid "Roblox shows its own"
+msgstr ""
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Fold"
+msgstr ""
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Night glass"
+msgstr ""
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Pixel night"
+msgstr ""
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Alpine"
+msgstr ""
+
+#. Names of looks of the Roblox app and the loading screen
+msgid "Gallery"
+msgstr ""
+
+#. Home performance profiles
+msgid "Balanced"
+msgstr ""
+
+#. Home performance profiles
+msgid "High FPS"
+msgstr ""
+
+#. Names of icon sets
+msgid "Soft"
+msgstr ""
+
+#. Names of icon sets
+msgid "Pixel"
+msgstr ""
+
+#. Names of icon sets
+msgid "Stickers"
+msgstr ""
+
+#. On the page of the loading screen
+msgid "Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."
 msgstr ""

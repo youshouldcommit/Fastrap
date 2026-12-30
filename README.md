@@ -10,6 +10,9 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 
 ![Choosing a sky, with a live preview](assets/readme/settings.webp)
 
+- **Pick a performance profile on Home.** Balanced, High FPS and Quality leave the frame rate to Roblox. Only Power saving sets a limit of 60 FPS. **Restore my settings** brings back the values you had before your first switch.
+- **Go back in one press.** Rejoin your last server, choose any available server in the same game, or copy a link for a friend. Server history and play time are optional.
+- **Dress up Roblox.** Fold pairs black-and-white game artwork with monochrome icons, including the selected page, chat and voice controls. Pick **Monochrome** under **Icon colors** to use the same treatment with other looks.
 - **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
 - **Run it your way.** FPS limit, graphics and FastFlags. Each flag says whether Roblox still listens to it.
 - **See what's going on.** An overlay with FPS, ping and your server's city, plus a speed report for each game.
@@ -18,7 +21,7 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 
 ## Safe with your account
 
-Fastrap never reads your login or cookies. It puts nothing into Roblox and never reads its memory: Windows counts the frames, and the overlay is a window on top.
+Fastrap never reads your login or cookies. It puts nothing into Roblox and never reads its memory: Windows counts the frames, and the overlay and the loading screen are windows on top.
 
 ## Get it
 
@@ -27,6 +30,15 @@ Fastrap never reads your login or cookies. It puts nothing into Roblox and never
 On the first start it can bring your settings over from Fishstrap or Bloxstrap. After that it keeps itself up to date.
 
 To build it yourself, install [Rust](https://rustup.rs) and run `powershell -File tools\release.ps1`.
+
+<details>
+<summary>How to compare profiles</summary>
+
+Choose a profile before starting Roblox. Each profile sets the graphics level and optimization preference and clears any forced rendering level so Roblox can use the slider. Switching away from Power saving removes Fastrap's FPS override. Roblox and your graphics driver can still limit the frame rate. For a custom limit, set **FPS limit** after choosing a profile.
+
+Turn on **Measure how games run** in **Speed reports**. Compare the same game at the same window size, camera angle and server when possible. Play for at least a minute with Roblox in front. Check both average FPS and the 1% low for slow frames.
+
+</details>
 
 <details>
 <summary>Good to know about the overlay</summary>

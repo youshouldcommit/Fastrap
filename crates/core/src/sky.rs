@@ -96,7 +96,7 @@ impl Sky {
                 let (x, y) = (hash(i, seed, 1) as usize % SIZE, hash(i, seed, 2) as usize % SIZE);
                 if !flat && y > SIZE / 2 { continue }
                 let bright = 0.35 + (hash(i, seed, 3) % 100) as f32 / 160.0;
-                let big = hash(i, seed, 4) % 9 == 0;
+                let big = hash(i, seed, 4).is_multiple_of(9);
                 for (dx, dy, k) in [(0, 0, 1.0), (1, 0, 0.5), (0, 1, 0.5), (1, 1, 0.3)] {
                     if k < 1.0 && !big { continue }
                     let p = &mut px[(y + dy).min(SIZE - 1) * SIZE + (x + dx).min(SIZE - 1)];

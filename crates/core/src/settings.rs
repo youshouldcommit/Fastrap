@@ -8,11 +8,14 @@ use crate::config::{Config, HelperApp, Look, ModChoice, Setup};
 use crate::cursor::{Shape as CursorShape, parse_color};
 use crate::flags;
 use crate::fonts::{Emoji, Font};
+use crate::icons::{Paint, Set, Style};
 use crate::hud::{self, Dots, Map, Shape as HudShape, Where};
 use crate::lang;
+use crate::loading::{self, Art, Bar, Layout, Loading, Motion};
 use crate::screen::{PLACES, Progress, Screen, Shape};
 use crate::sky::Sky;
 use crate::sounds::Sound;
+use crate::theme::{self, Logo};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::LazyLock;
@@ -20,7 +23,7 @@ use std::sync::LazyLock;
 /// What the sidebar lists.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
-    Games,
+    Home,
     Looks,
     Graphics,
     Flags,
@@ -35,10 +38,13 @@ pub enum Tab {
 /// The pages of a tab stand side by side above its settings.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Page {
+    Home,
     Servers,
     Played,
     Speed,
     Cursor,
+    App,
+    Loading,
     Sky,
     Fonts,
     Sounds,
@@ -61,12 +67,12 @@ pub enum Page {
 
 impl Tab {
     pub const ALL: [Tab; 10] = [
-        Tab::Games, Tab::Looks, Tab::Graphics, Tab::Flags, Tab::Controls, Tab::Overlay, Tab::Launch, Tab::Activity, Tab::Mine, Tab::Fastrap,
+        Tab::Home, Tab::Looks, Tab::Graphics, Tab::Flags, Tab::Controls, Tab::Overlay, Tab::Launch, Tab::Activity, Tab::Mine, Tab::Fastrap,
     ];
 
     pub fn title(self) -> &'static str {
         match self {
-            Tab::Games => "Games",
+            Tab::Home => "Home",
             Tab::Looks => "Look and sounds",
             Tab::Graphics => "Graphics",
             Tab::Flags => "FastFlags",
@@ -82,8 +88,8 @@ impl Tab {
     /// In order. The first one opens with the tab.
     pub fn pages(self) -> &'static [Page] {
         match self {
-            Tab::Games => &[Page::Servers, Page::Played, Page::Speed],
-            Tab::Looks => &[Page::Cursor, Page::Sky, Page::Fonts, Page::Sounds, Page::Mods],
+            Tab::Home => &[Page::Home, Page::Servers, Page::Played, Page::Speed],
+            Tab::Looks => &[Page::Cursor, Page::App, Page::Loading, Page::Sky, Page::Fonts, Page::Sounds, Page::Mods],
             Tab::Graphics => &[Page::Quality, Page::Window],
             Tab::Flags => &[Page::Flags],
             Tab::Controls => &[Page::Controls],
@@ -112,15 +118,18 @@ impl Page {
     }
 
     pub fn tab(self) -> Tab {
-        Tab::ALL.into_iter().find(|t| t.pages().contains(&self)).unwrap_or(Tab::Games)
+        Tab::ALL.into_iter().find(|t| t.pages().contains(&self)).unwrap_or(Tab::Home)
     }
 
     pub fn title(self) -> &'static str {
         match self {
+            Page::Home => "Overview",
             Page::Servers => "Find a server",
             Page::Played => "Played games",
             Page::Speed => "Speed reports",
             Page::Cursor => "Cursor",
+            Page::App => "Roblox app",
+            Page::Loading => "Game loading",
             Page::Sky => "Sky",
             Page::Fonts => "Fonts",
             Page::Sounds => "Sounds",
@@ -175,8 +184,11 @@ pub enum Action {
     CleanNow,
     AllowFrames,
     ClearHistory,
+    ForgetServers,
+    OpenScreenshots,
     SaveScreen,
     TestScreen,
+    TestLoading,
     SaveLook,
     ShortcutDesktop,
     ShortcutStartMenu,
@@ -211,6 +223,10 @@ pub enum Kind {
     FontTiles,
     ScreenTiles,
     LookTiles,
+    /// Looks of the Roblox app, and icons to choose from.
+    AppTiles,
+    IconTiles,
+    LoadingTiles,
     HudTiles,
     /// A font family installed in Windows.
     WindowsFont,
@@ -372,6 +388,14 @@ names!(HudShape: Card Bar Numbers);
 names!(Where: Off Country City);
 names!(Map: Off Region World);
 names!(Dots: Large Small Solid);
+names!(Paint: Roblox Monochrome One Mix Rainbow);
+names!(Style: Roblox Outlined Solid TwoTone);
+names!(Set: Roblox Solar Pixel Sticker);
+names!(Logo: Roblox Fastrap Hidden);
+names!(Art: Fold Planes Panes Waves City Mountains Game Own None);
+names!(Layout: Corner Center);
+names!(Bar: Line Round Blocks None);
+names!(Motion: Smooth Quiet None);
 
 fn number(text: &str) -> Option<f32> {
     text.trim().parse::<f32>().ok().filter(|v| v.is_finite())
@@ -487,7 +511,7 @@ const fn range(min: f32, max: f32, step: f32, unit: Unit) -> Kind {
 pub static ITEMS: LazyLock<Vec<Item>> = LazyLock::new(build);
 
 fn build() -> Vec<Item> {
-    let mut all = Vec::with_capacity(210);
+    let mut all = Vec::with_capacity(230);
     let mut page = Page::Cursor;
     let mut section = "Cursor";
 
@@ -610,6 +634,119 @@ fn build() -> Vec<Item> {
     field!("lock_cursor", "Shift lock picture", "What appears in the middle of the screen while shift lock is on.", "shiftlock mouse locked crosshair", Kind::File(PICTURES), setup.lock_cursor);
     field!("text_cursor", "Text cursor picture", "What the mouse turns into over a text box.", "ibeam typing", Kind::File(PICTURES), setup.text_cursor);
 
+    page = Page::App;
+    section = "Look";
+    add!("app_look", "Look of the Roblox app", "Changes the icons, the logo, the title bar and the screen while a game loads, all at once. You can change each of them below.", "theme style custom ui skin roblox app", Kind::AppTiles,
+        |c| c.setup.app_look.clone(), |c, v| {
+            let saved = c.keep_loading.then(|| std::mem::take(&mut c.setup.loading));
+            theme::apply(&mut c.setup, v);
+            if let Some(loading) = saved {
+                c.setup.loading = loading;
+            }
+        });
+    field!("keep_loading", "Keep my loading screen", "Keep your game loading screen when switching app looks.", "lock loading theme style", Kind::Switch, keep_loading);
+    field!("logo", "Logo", "The name at the top of the app, the icon of the window, and the Roblox sign, which is also the menu button in games.", "brand name wordmark tilt", Kind::Choice(&[("Roblox", "Roblox"), ("Fastrap", "Fastrap"), ("Hidden", "No name")]), setup.logo);
+    section = "Icons";
+    field!("icon_set", "Icons", "In the Roblox app, its menus and the top bar in games. A few that only Roblox has keep their shape.", "icon pack custom pixel sticker solar", Kind::IconTiles, setup.icons.set);
+    field!("icons", "Icon colors", "Every icon can have one color, or all of them many.", "recolor tint theme rainbow gradient logo grayscale", Kind::Choice(&[("Roblox", "Roblox's own"), ("Monochrome", "Monochrome"), ("One", "One color"), ("Mix", "Mix of two"), ("Rainbow", "Rainbow")]), setup.icons.paint);
+    color!("icons.color", "Icon color", "The voice chat microphone gets it too.", setup.icons.color);
+    part_of!("icons"); shown!(|c| matches!(c.setup.icons.paint, Paint::One | Paint::Mix));
+    color!("icons.second", "Second color", "Every icon gets a color somewhere between the two.", setup.icons.second);
+    part_of!("icons"); shown!(|c| c.setup.icons.paint == Paint::Mix);
+    field!("icons.selects", "Another color for selected icons", "Such as the page that is open in the Roblox app.", "active highlight", Kind::Switch, setup.icons.selects);
+    part_of!("icons"); shown!(|c| c.setup.icons.paint != Paint::Monochrome);
+    color!("icons.selected", "Selected icons", "", setup.icons.selected);
+    part_of!("icons"); shown!(|c| c.setup.icons.paint != Paint::Monochrome && c.setup.icons.selects);
+    field!("icons.style", "Icon style", "Roblox draws its icons as outlines and fills the selected one.", "filled outline bold", Kind::Choice(&[("Roblox", "Roblox's own"), ("Outlined", "Outlined"), ("Solid", "Solid"), ("TwoTone", "Two-tone")]), setup.icons.style);
+    part_of!("icon_set"); shown!(|c| c.setup.icons.set != Set::Sticker);
+    section = "Color over the app";
+    field!("wash", "Lay a color over the app", "A soft color from top to bottom over Roblox's menus, but not over games. Roblox's own black or white stays below it.", "tint gradient background glow theme", Kind::Switch, setup.wash.on);
+    color!("wash.top", "Top color", "", setup.wash.top);
+    part_of!("wash"); shown!(|c| c.setup.wash.on);
+    color!("wash.bottom", "Bottom color", "", setup.wash.bottom);
+    part_of!("wash"); shown!(|c| c.setup.wash.on);
+    field!("wash.strength", "Strength", "Lower keeps pictures closer to their real colors.", "opacity", range(0.04, 0.4, 0.02, Unit::Percent), setup.wash.strength);
+    part_of!("wash"); shown!(|c| c.setup.wash.on);
+    field!("wash.breathes", "Slowly grow and fade", "", "animation animate breathing", Kind::Switch, setup.wash.breathes);
+    part_of!("wash"); shown!(|c| c.setup.wash.on);
+    section = "Window";
+    field!("window_title", "Window title", "The name in Roblox's title bar and on the taskbar.", "rename", Kind::Text { hint: "Roblox" }, setup.window_title);
+    field!("window_icon", "Window icon", "The picture on the taskbar while Roblox runs.", "logo", Kind::File(&["png", "jpg", "jpeg", "ico", "exe"]), setup.window_icon);
+    field!("title_bar", "Color the title bar", "In games, while Roblox is not in fullscreen. The Roblox app draws a bar of its own. Needs Windows 11.", "caption titlebar window theme", Kind::Switch, setup.title_bar);
+    shown!(|c| !c.setup.borderless);
+    macro_rules! bar {
+        ($id:expr, $title:expr, $part:ident) => {
+            color!($id, $title, "", setup.$part);
+            part_of!("title_bar"); shown!(|c| c.setup.title_bar && !c.setup.borderless);
+        };
+    }
+    bar!("title_bar.color", "Title bar", title_color);
+    bar!("title_bar.text", "Title text", title_text);
+    bar!("title_bar.border", "Window border", title_border);
+    field!("corners", "Window corners", "Needs Windows 11.", "round square rounded", Kind::Choice(&[("", "Auto"), ("square", "Square"), ("small", "Small"), ("round", "Round")]), setup.corners);
+    shown!(|c| !c.setup.borderless);
+    section = "Menus";
+    field!("start_page", "Roblox opens on", "The page you see after Start Roblox.", "home avatar friends marketplace chat first page", Kind::Choice(&[("", "Home"), ("avatar", "Avatar"), ("friends", "Friends"), ("catalog", "Marketplace"), ("chat", "Chat")]), setup.start_page);
+    field!("app_theme", "Roblox app theme", "The colors of Roblox's own menus.", "dark light mode", Kind::Choice(&[("", "Auto"), ("dark", "Dark"), ("light", "Light")]), setup.app_theme);
+    roblox!("PreferredTransparency", "Menu background", "How solid the background of Roblox's menus is.", "transparency opacity", leave(0.0, 1.0, 0.05, Unit::Percent));
+    roblox!("PeoplePageLayout", "People in the menu", "How the menu you open with Esc shows the players.", "players list tiles grid escape", Kind::Choice(&[("", "Auto"), ("0", "Tiles"), ("1", "List")]));
+    roblox!("ReducedMotion", "Reduce motion", "Fewer moving effects in Roblox's menus.", "accessibility animation", Kind::Maybe);
+    roblox!("UiNavigationKeyBindEnabled", "Keyboard menu navigation", "Whether the \\ key moves the selection to on-screen buttons.", "ui navigation backslash", Kind::Maybe);
+    section = "On the screen in a game";
+    roblox!("ChatVisible", "Show chat", "Whether the chat starts open.", "", Kind::Maybe);
+    roblox!("PlayerListVisible", "Show the player list", "Whether the leaderboard starts open.", "leaderboard", Kind::Maybe);
+    roblox!("PlayerNamesEnabled", "Show player names", "The names above characters.", "nametags", Kind::Maybe);
+    roblox!("PerformanceStatsVisible", "Show performance stats", "The bar with memory, processor and ping.", "fps counter", Kind::Maybe);
+
+    page = Page::Loading;
+    section = "Style";
+    add!("loading", "Game loading screen", "What covers Roblox while it joins a game. It needs Activity to be on.", "custom loading ui joining game animation", Kind::LoadingTiles,
+        |c| c.setup.loading.name.clone(), |c, v| if let Some(loading) = Loading::preset(v) { c.setup.loading = loading });
+    button!("loading.test", "Try it", "Shows it for a few seconds, without starting Roblox.", "preview test", TestLoading);
+    shown!(|c| c.setup.loading.on());
+    macro_rules! loading {
+        ($id:expr, $title:expr, $help:expr, $words:expr, $kind:expr, $part:ident) => {
+            field!($id, $title, $help, $words, $kind, setup.loading.$part);
+            part_of!("loading"); shown!(|c| c.setup.loading.on());
+        };
+        (color $id:expr, $title:expr, $help:expr, $part:ident) => {
+            color!($id, $title, $help, setup.loading.$part);
+            part_of!("loading"); shown!(|c| c.setup.loading.on());
+        };
+    }
+    section = "Background";
+    loading!("loading.art", "Picture", "", "background wallpaper art", Kind::Choice(&[("Fold", "Game scene"), ("Planes", "Paper planes"), ("Panes", "Glass panes"), ("Waves", "Glass waves"), ("City", "Pixel city"), ("Mountains", "Pixel mountains"), ("Game", "The game's own"), ("Own", "Your own"), ("None", "None")]), art);
+    loading!("loading.picture", "Your own picture", "Fills the screen, cut where it does not fit.", "background wallpaper image", Kind::File(PICTURES), picture);
+    shown!(|c| c.setup.loading.on() && c.setup.loading.art == Art::Own);
+    loading!("loading.dim", "Darken the picture", "Towards the background color, so that the words are easier to read.", "shade opacity", range(0.0, 0.9, 0.05, Unit::Percent), dim);
+    shown!(|c| c.setup.loading.on() && c.setup.loading.art != Art::None);
+    section = "Layout";
+    loading!("loading.layout", "Place", "", "position corner center card", Kind::Choice(&[("Corner", "Bottom left"), ("Center", "Center")]), layout);
+    loading!("loading.bar", "Progress bar", "", "loading bar blocks", Kind::Choice(&[("Line", "Line"), ("Round", "Round"), ("Blocks", "Blocks"), ("None", "None")]), bar);
+    loading!("loading.font", "Font", "", "typeface text", Kind::Choice(&loading::FONTS), font);
+    loading!("loading.motion", "Animation", "", "animation animate reduce motion", Kind::Choice(&[("Smooth", "Smooth"), ("Quiet", "Only fades"), ("None", "None")]), motion);
+    loading!("loading.stay", "Stay after joining", "Roblox does not say when a game has finished loading, so it goes this long after the server has answered.", "duration time seconds longer", range(0.0, 15.0, 0.5, Unit::Seconds), stay);
+    section = "Shown";
+    macro_rules! part {
+        ($id:expr, $title:expr, $help:expr, $part:ident) => {
+            loading!($id, $title, $help, "show hide", Kind::Switch, $part);
+            chip!();
+        };
+    }
+    part!("loading.thumbnail", "Game picture", "The thumbnail of the game you join.", show_picture);
+    part!("loading.gray", "Black and white picture", "Takes the colors out of the picture of the game.", gray);
+    shown!(|c| c.setup.loading.needs_cover());
+    part!("loading.server", "Server location", "The city the server is in.", show_server);
+    part!("loading.time", "Your time in the game", "Counted by Fastrap since it was installed.", show_time);
+    part!("loading.status", "What is happening", "", show_status);
+    part!("loading.logo", "Fastrap's sign", "", show_logo);
+    section = "Colors";
+    loading!(color "loading.text", "Name", "", text);
+    loading!(color "loading.muted", "Other text", "", muted);
+    loading!(color "loading.accent", "Bar", "", accent);
+    loading!(color "loading.second", "End of the bar", "The bar goes from one color to the other.", second);
+    loading!(color "loading.background", "Background", "", background);
+
     page = Page::Sky;
     section = "Sky";
     add!("sky", "Sky", "Replaces Roblox's default sky. Games that bring their own sky keep it.", "skybox background", Kind::SkyTiles,
@@ -670,6 +807,8 @@ fn build() -> Vec<Item> {
     sound!("sound.swim", "Swimming", "Played while swimming.", "water sound");
     sound!("sound.splash", "Splash", "Played when falling into water.", "water sound");
     sound!("sound.explosion", "Explosion", "Played by Roblox's built-in explosion.", "boom sound");
+    sound!("sound.get_up", "Getting up", "Played when a character gets back on its feet.", "stand sound");
+    sound!("sound.slider", "Volume slider", "Played when you move the volume in Roblox's menu.", "click menu sound");
 
     section = "Volume";
     roblox!("MasterVolume", "Volume", "The volume in Roblox's own menu.", "loud quiet sound", leave(0.0, 1.0, 0.05, Unit::Percent));
@@ -735,10 +874,6 @@ fn build() -> Vec<Item> {
     field!("window_size", "Window size", "The size Roblox opens at, such as 1600x900. Leave it empty to keep Roblox's own.", "resolution", Kind::Text { hint: "1600x900" }, setup.window_size);
     shown!(|c| !c.setup.borderless);
     field!("monitor", "Open on screen", "Which screen Roblox opens on.", "monitor display second", Kind::Choice(&[("0", "Windows decides"), ("1", "Screen 1"), ("2", "Screen 2"), ("3", "Screen 3"), ("4", "Screen 4"), ("5", "Screen 5"), ("6", "Screen 6")]), setup.monitor);
-    section = "Name and picture";
-    field!("window_title", "Window title", "The name in Roblox's title bar and on the taskbar.", "rename", Kind::Text { hint: "Roblox" }, setup.window_title);
-    field!("window_icon", "Window icon", "The picture on the taskbar while Roblox runs.", "logo", Kind::File(&["png", "jpg", "jpeg", "ico", "exe"]), setup.window_icon);
-
     section = "Display";
     field!("no_fullscreen_optimizations", "Turn off fullscreen optimizations", "A Windows feature that can add input delay on some PCs.", "latency input lag fso", Kind::Switch, setup.no_fullscreen_optimizations);
     on_off!("dpi", DPI, "Ignore display scaling", "Draws at your screen's full resolution when Windows is set to 125% or more. Sharper, but slower.", "dpi blurry resolution");
@@ -763,16 +898,6 @@ fn build() -> Vec<Item> {
     roblox!("VREnabled", "VR", "Whether Roblox uses a headset when one is connected.", "headset virtual reality", Kind::Maybe);
     roblox!("VignetteEnabled", "VR vignette", "Darkens the edges while moving in VR.", "comfort", Kind::Maybe);
 
-    section = "Roblox's menus";
-    field!("app_theme", "Roblox app theme", "The colors of Roblox's own menus.", "dark light mode", Kind::Choice(&[("", "Auto"), ("dark", "Dark"), ("light", "Light")]), setup.app_theme);
-    roblox!("PreferredTransparency", "Menu background", "How solid the background of Roblox's menus is.", "transparency opacity", leave(0.0, 1.0, 0.05, Unit::Percent));
-    roblox!("ReducedMotion", "Reduce motion", "Fewer moving effects in Roblox's menus.", "accessibility animation", Kind::Maybe);
-    roblox!("UiNavigationKeyBindEnabled", "Keyboard menu navigation", "Whether the \\ key moves the selection to on-screen buttons.", "ui navigation backslash", Kind::Maybe);
-    section = "On the screen in a game";
-    roblox!("ChatVisible", "Show chat", "Whether the chat starts open.", "", Kind::Maybe);
-    roblox!("PlayerListVisible", "Show the player list", "Whether the leaderboard starts open.", "leaderboard", Kind::Maybe);
-    roblox!("PlayerNamesEnabled", "Show player names", "The names above characters.", "nametags", Kind::Maybe);
-    roblox!("PerformanceStatsVisible", "Show performance stats", "The bar with memory, processor and ping.", "fps counter", Kind::Maybe);
     section = "Roblox's settings file";
     field!("lock_roblox", "Stop Roblox changing these back", "Makes Roblox's settings file read-only. Changes you make in Roblox's own menu are then forgotten when it closes.", "read only lock global basic settings", Kind::Switch, setup.lock_roblox);
 
@@ -969,8 +1094,14 @@ fn build() -> Vec<Item> {
     hud!("hud.shade", "How solid the background is", "0% leaves only the text.", "opacity transparency", range(0.0, 1.0, 0.02, Unit::Percent), shade);
     shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
 
-    // ---- Games
+    // ---- Home
     page = Page::Played;
+    section = "On the overview";
+    field!("remember_servers", "Remember the last servers", "Keeps the last three you were on, so one press takes you back. On this PC only.", "rejoin recent server home", Kind::Switch, remember_servers);
+    shown!(ON_WHEN_FOLLOWING);
+    field!("count_time", "Count your play time", "Adds up the time you spend in games. On this PC only.", "playtime total hours home", Kind::Switch, count_time);
+    shown!(ON_WHEN_FOLLOWING);
+    button!("recent.clear", "Forget servers and play time", "Empties both and starts counting again.", "delete reset rejoin", ForgetServers);
     section = "Played games";
     field!("keep_history", "Remember games you played", "Keeps a list on this PC only.", "history recent rejoin", Kind::Switch, keep_history);
     shown!(ON_WHEN_FOLLOWING);
@@ -978,10 +1109,10 @@ fn build() -> Vec<Item> {
 
     page = Page::Speed;
     section = "Speed reports";
-    field!("measure_speed", "Measure how games run", "Keeps the average FPS, the slowest moments and the ping of every game with your played games, on this PC only.", "benchmark performance fps report", Kind::Switch, measure_speed);
-    shown!(|c| c.follow_games && c.keep_history);
+    field!("measure_speed", "Measure how games run", "Keeps the average FPS, the slowest moments and the ping of your games, on this PC only.", "benchmark performance fps report", Kind::Switch, measure_speed);
+    shown!(|c| c.follow_games && (c.keep_history || c.remember_servers));
     field!("speed_note", "Sum it up after each game", "A notification with the FPS and ping when you leave a game.", "notification report", Kind::Switch, speed_note);
-    shown!(|c| c.follow_games && c.keep_history && c.measure_speed);
+    shown!(|c| c.follow_games && (c.keep_history || c.remember_servers) && c.measure_speed);
 
     // ---- Activity
     page = Page::Activity;
@@ -1060,6 +1191,7 @@ fn build() -> Vec<Item> {
     button!("uninstall", "Uninstall Fastrap", "Gives website links back and removes its files.", "remove delete", Uninstall);
     section = "Files";
     button!("folder", "Open Fastrap's folder", "", "location", OpenFastrapFolder);
+    button!("screenshots", "Open your Roblox screenshots", "The folder where Roblox saves the pictures you take in games.", "pictures photos", OpenScreenshots);
     button!("logs", "Open the log", "Useful when something goes wrong.", "debug", OpenLogs);
 
     all
@@ -1082,6 +1214,13 @@ impl Item {
     /// chosen style ships with.
     pub fn default(&self, config: &Config) -> String {
         let mut base = Config::default();
+        if self.id != "app_look" {
+            // A whole look decides what its parts start from.
+            theme::apply(&mut base.setup, &config.setup.app_look);
+            if config.keep_loading {
+                base.setup.loading = Loading::default();
+            }
+        }
         if let Some(parent) = find(self.parent) {
             base.saved_looks.clone_from(&config.saved_looks);
             base.saved_screens.clone_from(&config.saved_screens);
@@ -1128,6 +1267,7 @@ impl Item {
                 Kind::Text { hint } => hint.into(),
                 _ => match (self.kind, self.id) {
                     (_, "screen.logo") => "Fastrap's",
+                    (_, "loading.picture") => "None",
                     (Kind::File(_), id) if !matches!(id, "screen.picture" | "cursor.image") => "Roblox's own",
                     _ => "None",
                 }
@@ -1157,7 +1297,8 @@ impl Item {
                 font.read(value);
                 font.label()
             }
-            Kind::SkyTiles if value == Sky::default().name => "Roblox's own".into(),
+            Kind::SkyTiles | Kind::AppTiles | Kind::IconTiles | Kind::LoadingTiles if value == Sky::default().name => "Roblox's own".into(),
+            Kind::IconTiles => icon_set(value).into(),
             Kind::Sound => match value.strip_prefix("builtin:") {
                 Some(name) => Sound::BuiltIn(name.into()).label(),
                 None if value == "silent" => "Silent".into(),
@@ -1174,6 +1315,15 @@ impl Item {
             Kind::Flags => format!("{} added by you", entries(value)),
             _ => value.into(),
         }
+    }
+}
+
+/// What a set of icons is called.
+pub fn icon_set(value: &str) -> &str {
+    match value {
+        "Solar" => "Soft",
+        "Sticker" => "Stickers",
+        other => other,
     }
 }
 
@@ -1208,6 +1358,7 @@ pub fn changes(config: &Config) -> Vec<&'static Item> {
 
 /// Puts every listed setting back. Favorites, saved styles and link ownership stay.
 pub fn reset_all(config: &mut Config) {
+    config.before_profile = None;
     for item in changes(config) {
         // Giving links back is a change to Windows, so it only happens through its own switch.
         if item.id != "handle_links" {
@@ -1304,6 +1455,9 @@ mod tests {
             Kind::FontTiles => "Oswald.ttf".into(),
             Kind::ScreenTiles => "Poster".into(),
             Kind::LookTiles => "Paper".into(),
+            Kind::AppTiles => "Fold".into(),
+            Kind::IconTiles => "Pixel".into(),
+            Kind::LoadingTiles => "Night glass".into(),
             Kind::HudTiles => "Bar".into(),
             Kind::Sound => "silent".into(),
             Kind::Apps => list(&[HelperApp { name: "A".into(), ..Default::default() }]),
@@ -1348,7 +1502,7 @@ mod tests {
         }
         for page in pages {
             assert!(page.tab().pages().contains(&page));
-            let own_view = matches!(page, Page::Servers | Page::Changes | Page::Favorites);
+            let own_view = matches!(page, Page::Home | Page::Servers | Page::Changes | Page::Favorites);
             assert_eq!(ITEMS.iter().any(|i| i.page == page), !own_view, "{page:?}");
         }
     }
@@ -1422,6 +1576,24 @@ mod tests {
             assert!(found.iter().take(3).any(|i| i.id == id), "{typed}: {:?}", &found[..found.len().min(5)]);
         }
         assert!(search("  ").is_empty() && search("qqqqzz").is_empty());
+    }
+
+    #[test]
+    fn switching_app_looks_can_leave_a_custom_loading_screen_alone() {
+        let mut c = Config::default();
+        set(&mut c, "loading", "Gallery");
+        set(&mut c, "loading.stay", "7");
+        let custom = c.setup.loading.clone();
+        set(&mut c, "keep_loading", "true");
+        for name in theme::PRESETS {
+            set(&mut c, "app_look", name);
+            assert_eq!(c.setup.loading, custom);
+            assert_eq!(c.setup.app_look, name);
+        }
+        reset_all(&mut c);
+        assert_eq!(c, Config::default());
+        set(&mut c, "app_look", "Alpine");
+        assert_eq!(c.setup.loading, Loading::preset("Alpine").unwrap());
     }
 
     #[test]

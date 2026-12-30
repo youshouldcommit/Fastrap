@@ -5,16 +5,19 @@ use super::color::{color, rgb};
 use super::format::{self, file_name};
 use super::model::{self, Card, Entry};
 use super::preview::{Job, Pictures};
+use crate::miniature::{Files, Parts};
 use crate::ui;
-use fastrap_core::config::{Config, Look};
+use fastrap_core::config::{Config, Look, Setup};
 use fastrap_core::cursor::{Cursor, Shape as CursorShape};
 use fastrap_core::fonts::{self, Font};
 use fastrap_core::hud::{self, Hud, Line, Map};
+use fastrap_core::icons::{Icons, Set};
 use fastrap_core::lang::{self, tr};
+use fastrap_core::loading::Loading;
 use fastrap_core::screen::{self, Progress, Screen};
-use fastrap_core::settings::{Item, Kind, Page, find};
+use fastrap_core::settings::{self, Item, Kind, Page, find};
 use fastrap_core::sky::{self, Sky};
-use fastrap_core::{gbs, sounds};
+use fastrap_core::{gbs, sounds, theme};
 use slint::Color;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -35,6 +38,7 @@ pub struct Context<'a> {
     pub xml: &'a str,
     pub fonts: &'a [String],
     pub fonts_dir: Option<&'a Path>,
+    pub files: &'a Files,
     pub all_fonts: bool,
     pub notes: &'a HashMap<String, (String, bool)>,
     pub pictures: &'a mut Pictures,
@@ -42,6 +46,8 @@ pub struct Context<'a> {
     pub dpi: f32,
     /// Search results and favorites name a setting in full, away from its page.
     pub full: bool,
+    /// Settings from all over stand together, so each has its whole name.
+    pub named: bool,
     /// The editor for the order of the overlay's lines is open.
     pub ordering: bool,
     /// Room inside the card that is being filled, at a scale of 1.
@@ -352,6 +358,62 @@ pub fn tile_width(room: f32, least: f32, count: usize, dpi: f32) -> f32 {
     ((room - (columns - 1.0) * TILE_GAP) / columns * dpi).floor() / dpi
 }
 
+/// Tiles whose pictures fill them: the least width and the height of one, at a scale of 1.
+const WIDE_TILE: (f32, f32) = (132.0, 98.0);
+
+/// The size of a picture in them, and how round its corners are.
+fn wide_tile(ctx: &Context, count: usize) -> (u32, u32, u32) {
+    let scale = ctx.config.look.scale;
+    let wide = tile_width(ctx.room * scale, WIDE_TILE.0 * scale, count, ctx.dpi);
+    let px = |v: f32| (v * ctx.dpi).round().max(1.0) as u32;
+    (px(wide), px((WIDE_TILE.1 - UNDER) * scale), px((ctx.config.look.radius * 1.25).clamp(0.0, 20.0)))
+}
+
+fn app_tiles(ctx: &mut Context) -> Vec<ui::Choice> {
+    let (w, h, radius) = wide_tile(ctx, theme::PRESETS.len());
+    let looks = theme::PRESETS.into_iter().map(|name| {
+        let mut setup = Setup::default();
+        theme::apply(&mut setup, name);
+        let mut c = ui::Choice { style: 7, ..choice(name, if name == theme::ROBLOX { "Roblox's own" } else { name }, ctx.config.setup.app_look == name) };
+        let job = Job::AppTile { parts: Box::new(Parts::of(&setup)), look: Box::new(setup.loading), files: ctx.files.clone(), w, h, radius };
+        let image = ctx.pictures.get(job);
+        picture(&mut c, image);
+        c
+    });
+    looks.collect()
+}
+
+/// The sets in the player's colors.
+fn icon_tiles(ctx: &mut Context) -> Vec<ui::Choice> {
+    let mine = &ctx.config.setup.icons;
+    let (w, h, _) = wide_tile(ctx, 4);
+    let sets = [Set::Roblox, Set::Solar, Set::Pixel, Set::Sticker].into_iter().map(|set| {
+        let id = format!("{set:?}");
+        let mut c = ui::Choice { style: 7, ..choice(&id, if set == Set::Roblox { "Roblox's own" } else { settings::icon_set(&id) }, mine.set == set) };
+        let job = Job::IconTile { icons: Icons { set, ..mine.clone() }, files: ctx.files.clone(), w, h };
+        let image = ctx.pictures.get(job);
+        picture(&mut c, image);
+        c
+    });
+    sets.collect()
+}
+
+fn loading_tiles(ctx: &mut Context) -> Vec<ui::Choice> {
+    let mine = &ctx.config.setup.loading;
+    let (w, h, radius) = wide_tile(ctx, Loading::PRESETS.len());
+    let looks = Loading::PRESETS.iter().filter_map(|name| Loading::preset(name)).map(|look| {
+        let chosen = mine.name == look.name;
+        if !look.on() {
+            return ui::Choice { icon: "play".into(), ..choice(&look.name, "Roblox's own", chosen) };
+        }
+        let mut c = ui::Choice { style: 7, ..choice(&look.name, &look.name, chosen) };
+        let image = ctx.pictures.get(Job::Loading { look: Box::new(look), fonts: ctx.fonts_dir.map(Into::into), w, h, radius, game: None });
+        picture(&mut c, image);
+        c
+    });
+    looks.collect()
+}
+
 /// The overlay's tiles: the least width and the height of one, at a scale of 1.
 const HUD_TILE: (f32, f32) = (104.0, 104.0);
 
@@ -383,7 +445,7 @@ fn setting(ctx: &mut Context, item: &'static Item, share: i32) -> (ui::Row, Vec<
     row.id = item.id.into();
     row.share = share;
     // The card already says which page it is from.
-    let title = tr(item.title);
+    let title = if ctx.named { format::full_title(item) } else { tr(item.title) };
     // What the name leaves for the control, with the room for the way back.
     let cell = (ctx.room - (share - 1) as f32 * GAP) / share as f32;
     let left = cell - width(&title) - 64.0;
@@ -467,6 +529,9 @@ fn setting(ctx: &mut Context, item: &'static Item, share: i32) -> (ui::Row, Vec<
         }
         Kind::ScreenTiles => (row.kind, row.wide, row.tall, list) = (8, 112.0, 94.0, screen_tiles(config)),
         Kind::LookTiles => (row.kind, row.wide, row.tall, list) = (8, 104.0, 88.0, look_tiles(config)),
+        Kind::AppTiles => (row.kind, row.wide, row.tall, list) = (8, WIDE_TILE.0, WIDE_TILE.1, app_tiles(ctx)),
+        Kind::IconTiles => (row.kind, row.wide, row.tall, list) = (8, WIDE_TILE.0, WIDE_TILE.1, icon_tiles(ctx)),
+        Kind::LoadingTiles => (row.kind, row.wide, row.tall, list) = (8, WIDE_TILE.0, WIDE_TILE.1, loading_tiles(ctx)),
         Kind::HudTiles => {
             let scale = config.look.scale;
             let (w, h) = hud_tile(ctx.room * scale, scale, ctx.dpi);
@@ -662,11 +727,16 @@ pub fn card(ctx: &mut Context, card: &Card, packs: &str, wide: bool) -> (ui::Car
     (out, rows)
 }
 
-/// The names of a tab's pages, and how wide the widest gets.
+/// The names of a tab's pages with how long each one is, and how wide one is on average.
 pub fn pages(all: &[Page], open: Option<Page>) -> (Vec<ui::Choice>, f32) {
-    let list: Vec<_> = all.iter().map(|p| choice(&model::id_of(*p), p.title(), Some(*p) == open)).collect();
-    let each = list.iter().map(|c| width(&c.label) * 1.05).fold(48.0, f32::max) + 28.0;
-    (list, each)
+    let mut list: Vec<_> = all.iter().map(|p| choice(&model::id_of(*p), p.title(), Some(*p) == open)).collect();
+    let mut start = 0.0;
+    for c in &mut list {
+        (c.start, c.long) = (start, (width(&c.label) * 1.05).max(20.0));
+        start += c.long;
+    }
+    let count = list.len().max(1) as f32;
+    (list, start / count + 28.0)
 }
 
 pub fn swatches(value: &str) -> Vec<ui::Choice> {
@@ -677,6 +747,9 @@ pub fn swatches(value: &str) -> Vec<ui::Choice> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::LazyLock;
+
+    static NO_FILES: LazyLock<Files> = LazyLock::new(Files::default);
 
     fn context<'a>(config: &'a Config, notes: &'a HashMap<String, (String, bool)>, pictures: &'a mut Pictures) -> Context<'a> {
         Context {
@@ -684,11 +757,13 @@ mod tests {
             xml: "",
             fonts: &[],
             fonts_dir: None,
+            files: &NO_FILES,
             all_fonts: false,
             notes,
             pictures,
             dpi: 1.0,
             full: false,
+            named: false,
             ordering: false,
             room: 336.0,
         }

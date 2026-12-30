@@ -171,6 +171,8 @@ impl Drop for Tray {
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Choice {
+    /// Back to the last server.
+    Rejoin,
     Location,
     Copy,
     Page,
@@ -183,6 +185,8 @@ pub enum Choice {
 /// What the menu says right now.
 #[derive(Debug, Default)]
 pub struct Items {
+    /// The name of the last game, when the player can go back to it.
+    pub rejoin: Option<String>,
     /// The server's location, once known.
     pub location: Option<String>,
     pub in_game: bool,
@@ -197,6 +201,7 @@ const COPY: usize = 2;
 const PAGE: usize = 3;
 const SETTINGS: usize = 4;
 const STOP: usize = 5;
+const REJOIN: usize = 6;
 const PLAY: usize = 100;
 
 pub fn choice(id: usize) -> Option<Choice> {
@@ -206,6 +211,7 @@ pub fn choice(id: usize) -> Option<Choice> {
         PAGE => Choice::Page,
         SETTINGS => Choice::Settings,
         STOP => Choice::Stop,
+        REJOIN => Choice::Rejoin,
         n => Choice::Play(n.checked_sub(PLAY)?),
     })
 }
@@ -238,6 +244,10 @@ impl Menu {
 
     pub fn new(items: &Items) -> Menu {
         let menu = Menu::empty();
+        if let Some(name) = &items.rejoin {
+            menu.item(REJOIN, &format!("&Rejoin {}", name.replace('&', "&&")), true);
+            menu.line();
+        }
         let location = match &items.location {
             Some(place) => format!("Server: {}", place.replace('&', "&&")),
             None => "Look up the server's location".into(),
@@ -339,13 +349,16 @@ mod tests {
         assert_eq!(read(unsafe { GetSubMenu(nothing.0, 3) }), [("Nothing played yet".to_string(), false)]);
         assert_eq!(items.last().unwrap(), &("&Stop following".to_string(), true));
 
-        let playing = Items { location: Some("Paris, FR".into()), in_game: true, public: true, played: vec!["Tom & Jerry".into()] };
+        let playing = Items { location: Some("Paris, FR".into()), in_game: true, public: true, played: vec!["Tom & Jerry".into()], ..Default::default() };
         let menu = Menu::new(&playing);
         let items = read(menu.0);
         assert_eq!(items[0], ("Server: Paris, FR".into(), true));
         assert!(items[1].1 && items[2].1);
         // SAFETY: as above.
         assert_eq!(read(unsafe { GetSubMenu(menu.0, 3) }), [("Tom && Jerry".to_string(), true)]);
+        let left = Menu::new(&Items { rejoin: Some("Tom & Jerry".into()), ..Default::default() });
+        assert_eq!(read(left.0)[0], ("&Rejoin Tom && Jerry".into(), true));
+        assert_eq!(choice(REJOIN), Some(Choice::Rejoin));
         assert_eq!(choice(PLAY), Some(Choice::Play(0)));
         assert_eq!(choice(STOP), Some(Choice::Stop));
         assert_eq!(choice(50), None);

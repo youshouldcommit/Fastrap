@@ -175,6 +175,19 @@ fn plain(paths: &Paths, fake: &Arc<Fake>) -> Run {
     go(paths, &Config::default(), Link::home(), fake, Heard::default(), &AtomicBool::new(false))
 }
 
+#[test]
+fn a_plain_start_opens_the_chosen_page_and_a_game_does_not() {
+    let (_dir, paths) = temp();
+    let fake = Arc::new(Fake::new("version-a1"));
+    let mut config = Config::default();
+    config.setup.start_page = "avatar".into();
+    for link in [Link::home(), Link::game(7)] {
+        go(&paths, &config, link, &fake, Heard::default(), &AtomicBool::new(false)).outcome.unwrap();
+    }
+    let started: Vec<String> = fake.started.lock().unwrap().iter().map(|(link, _)| link.clone()).collect();
+    assert_eq!(started, ["roblox://navigation/avatar", "roblox://experiences/start?placeId=7"]);
+}
+
 fn temp() -> (tempfile::TempDir, Paths) {
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::at(dir.path());

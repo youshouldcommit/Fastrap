@@ -3,10 +3,13 @@
 use crate::cursor::Cursor;
 use crate::fonts::{Emoji, Font};
 use crate::hud::Hud;
+use crate::icons::Icons;
+use crate::loading::Loading;
 use crate::paths::write_atomic;
 use crate::screen::Screen;
 use crate::sky::Sky;
 use crate::sounds::Sound;
+use crate::theme::{self, Logo, Wash};
 use crate::Context;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::collections::BTreeMap;
@@ -29,6 +32,11 @@ pub struct Setup {
     pub emoji: Emoji,
     /// Slot label from `sounds::SLOTS` to what it plays.
     pub sounds: BTreeMap<String, Sound>,
+    /// The ready-made look of the Roblox app it started from, one of `theme::PRESETS`.
+    pub app_look: String,
+    pub icons: Icons,
+    pub logo: Logo,
+    pub wash: Wash,
     /// Replaces the room behind the avatar editor (`ExtraContent/places/Mobile.rbxl`).
     pub avatar_place: Option<PathBuf>,
 
@@ -55,13 +63,24 @@ pub struct Setup {
 
     pub window_title: String,
     pub window_icon: Option<PathBuf>,
+    /// Whether the title bar has the three colors below.
+    pub title_bar: bool,
+    pub title_color: String,
+    pub title_text: String,
+    pub title_border: String,
+    /// Empty, `square`, `small` or `round`.
+    pub corners: String,
     pub borderless: bool,
     /// Empty, or `1600x900`.
     pub window_size: String,
     /// 0 leaves it to Windows; 1 is the first screen.
     pub monitor: u32,
+    /// What Roblox opens on: empty for home, or a page's name in a Roblox link.
+    pub start_page: String,
     pub apps: Vec<HelperApp>,
     pub screen: Screen,
+    /// Shown over Roblox while it joins a game.
+    pub loading: Loading,
 }
 
 impl Default for Setup {
@@ -76,6 +95,10 @@ impl Default for Setup {
             font: Font::default(),
             emoji: Emoji::default(),
             sounds: BTreeMap::new(),
+            app_look: theme::ROBLOX.into(),
+            icons: Icons::default(),
+            logo: Logo::default(),
+            wash: Wash::default(),
             avatar_place: None,
             roblox: BTreeMap::new(),
             lock_roblox: false,
@@ -90,11 +113,18 @@ impl Default for Setup {
             force_language: false,
             window_title: String::new(),
             window_icon: None,
+            title_bar: false,
+            title_color: "#1E2A44".into(),
+            title_text: "#FFFFFF".into(),
+            title_border: "#1E2A44".into(),
+            corners: String::new(),
             borderless: false,
             window_size: String::new(),
             monitor: 0,
+            start_page: String::new(),
             apps: Vec::new(),
             screen: Screen::default(),
+            loading: Loading::default(),
         }
     }
 }
@@ -239,6 +269,11 @@ pub struct Config {
     /// One of `lang::LANGUAGES`; empty follows Windows.
     pub language: String,
     pub setup: Setup,
+    /// Local restore point for the graphics settings controlled by Home. Never shared.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub before_profile: Option<crate::performance::Restore>,
+    /// Keep a custom loading screen while trying app looks on this PC.
+    pub keep_loading: bool,
     pub look: Look,
     pub hud: Hud,
     /// Whether the overlay is shown in games.
@@ -247,6 +282,10 @@ pub struct Config {
     pub hud_key: String,
     /// Leaves the overlay out of screenshots and recordings.
     pub hud_private: bool,
+    /// Keeps the last few servers for the home page.
+    pub remember_servers: bool,
+    /// Adds up the time in games.
+    pub count_time: bool,
     /// Keeps how fast each game ran with the played games.
     pub measure_speed: bool,
     /// Sums a game up in a notification when it is left.
@@ -301,11 +340,15 @@ impl Default for Config {
         Self {
             language: String::new(),
             setup: Setup::default(),
+            before_profile: None,
+            keep_loading: false,
             look: Look::default(),
             hud: Hud::default(),
             hud_on: true,
             hud_key: "F8".into(),
             hud_private: false,
+            remember_servers: true,
+            count_time: true,
             measure_speed: true,
             speed_note: false,
             favorites: Vec::new(),
@@ -354,6 +397,8 @@ impl Config {
         let mut config: Config = load_json(path)?;
         config.look.renew();
         config.hud.renew();
+        theme::renew(&mut config.setup);
+        crate::performance::renew(&mut config);
         // Not in use, so all it could do is give the next shape the thick outline of 1.1.0.
         if config.setup.cursor == (Cursor { outline_width: 2.5, on_lock: config.setup.cursor.on_lock, ..Default::default() }) {
             config.setup.cursor = Cursor::default();

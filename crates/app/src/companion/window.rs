@@ -3,11 +3,18 @@
 
 use super::{Signal, signal};
 use fastrap_core::config::Setup;
+use fastrap_core::cursor::parse_color;
 use fastrap_core::system::{self, Icons};
 use fastrap_core::log;
+use fastrap_core::theme::Logo;
+use std::path::PathBuf;
 use std::ptr::null_mut;
 use std::time::{Duration, Instant};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, RECT};
+use windows_sys::Win32::Graphics::Dwm::{
+    DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND, DWMWCP_ROUND, DWMWCP_ROUNDSMALL,
+    DwmSetWindowAttribute,
+};
 use windows_sys::Win32::Graphics::Gdi::{
     EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow,
 };
@@ -22,13 +29,40 @@ const LOADING: Duration = Duration::from_secs(10);
 const SETTLING: Duration = Duration::from_secs(30);
 
 pub fn wanted(setup: &Setup) -> bool {
-    stays(setup) || size(&setup.window_size).is_some() || setup.monitor > 0
+    stays(setup) || !frame(setup).is_empty() || size(&setup.window_size).is_some() || setup.monitor > 0
 }
 
 /// Whether the changes only last while someone watches over them. An icon belongs to the
 /// program that loaded it, and Roblox puts its title and title bar back.
 pub fn stays(setup: &Setup) -> bool {
-    !setup.window_title.is_empty() || setup.window_icon.is_some() || setup.borderless
+    !setup.window_title.is_empty() || icon(setup).is_some() || setup.borderless
+}
+
+/// The file with the picture of the window. Fastrap's own sign comes with its logo.
+fn icon(setup: &Setup) -> Option<PathBuf> {
+    let own = || std::env::current_exe().ok().filter(|_| setup.logo == Logo::Fastrap);
+    setup.window_icon.clone().or_else(own)
+}
+
+/// What Windows is asked to draw around Roblox: an attribute of the window and its value.
+fn frame(setup: &Setup) -> Vec<(i32, u32)> {
+    let mut all = Vec::new();
+    if setup.borderless {
+        return all;
+    }
+    if setup.title_bar {
+        for (what, color) in [(DWMWA_CAPTION_COLOR, &setup.title_color), (DWMWA_TEXT_COLOR, &setup.title_text), (DWMWA_BORDER_COLOR, &setup.title_border)] {
+            all.extend(parse_color(color).map(|[r, g, b, _]| (what, u32::from_le_bytes([r, g, b, 0]))));
+        }
+    }
+    let corners = match setup.corners.as_str() {
+        "square" => Some(DWMWCP_DONOTROUND),
+        "small" => Some(DWMWCP_ROUNDSMALL),
+        "round" => Some(DWMWCP_ROUND),
+        _ => None,
+    };
+    all.extend(corners.map(|c| (DWMWA_WINDOW_CORNER_PREFERENCE, c as u32)));
+    all
 }
 
 /// `1600x900`, within what a screen could hold.
@@ -147,7 +181,7 @@ pub struct Keeper {
 
 impl Keeper {
     pub fn new(setup: Setup, pid: u32) -> Self {
-        let icons = setup.window_icon.as_deref().and_then(|path| Icons::load(path).map_err(log::line).ok());
+        let icons = icon(&setup).and_then(|path| Icons::load(&path).map_err(log::line).ok());
         let now = Instant::now();
         let nowhere = Area { left: 0, top: 0, width: 0, height: 0 };
         Self { setup, icons, pid, window: None, changed: false, attached: now, checked: now, placed: None, bare: nowhere, hook: None }
@@ -199,6 +233,7 @@ impl Keeper {
         if let Some(icons) = &self.icons {
             icons.put_on(window);
         }
+        self.dress(handle);
         self.place(handle);
         if self.setup.borderless {
             self.strip(handle);
@@ -209,6 +244,14 @@ impl Keeper {
                 SetWinEventHook(EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_NAMECHANGE, null_mut(), Some(renamed), self.pid, 0, WINEVENT_OUTOFCONTEXT)
             };
             self.hook = (!hook.is_null()).then(|| Hook(hook));
+        }
+    }
+
+    /// Windows 10 does not know these and says no, which changes nothing.
+    fn dress(&self, window: HWND) {
+        for (what, value) in frame(&self.setup) {
+            // SAFETY: the value is four bytes, as every one of these attributes wants.
+            unsafe { DwmSetWindowAttribute(window, what as u32, (&raw const value).cast(), size_of::<u32>() as u32) };
         }
     }
 
@@ -305,6 +348,9 @@ impl Keeper {
             return;
         }
         let age = now.duration_since(self.attached);
+        if age < SETTLING {
+            self.dress(handle);
+        }
         // Exactly where it was before is Roblox restoring it, not the player moving it.
         if let Some((before, after)) = self.placed.filter(|_| age < LOADING)
             && area(handle) == before
@@ -381,6 +427,10 @@ pub mod tests {
         let size_only = Setup { window_size: "800x600".into(), monitor: 2, ..Default::default() };
         assert!(wanted(&title) && stays(&title) && stays(&icon) && stays(&Setup { borderless: true, ..Default::default() }));
         assert!(wanted(&size_only) && !stays(&size_only));
+        let colored = Setup { title_bar: true, title_color: "#102030".into(), corners: "square".into(), ..Default::default() };
+        assert_eq!(frame(&colored)[0], (DWMWA_CAPTION_COLOR, 0x0030_2010));
+        assert!(wanted(&colored) && !stays(&colored) && frame(&colored).len() == 4);
+        assert!(frame(&Setup { borderless: true, ..colored }).is_empty(), "nothing to color without a title bar");
         assert!(!wanted(&Setup::default()) && !wanted(&Setup { window_size: "big".into(), ..Default::default() }));
         assert_eq!(size(" 1600 X 900 "), Some((1600, 900)));
         for bad in ["", "1600", "0x900", "-5x900", "99999x900", "axb"] {

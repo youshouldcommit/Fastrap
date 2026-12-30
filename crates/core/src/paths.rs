@@ -29,6 +29,7 @@ impl Paths {
     pub fn lock(&self) -> PathBuf { self.root.join("state.lock") }
     pub fn session(&self) -> PathBuf { self.root.join("session.json") }
     pub fn history(&self) -> PathBuf { self.root.join("history.jsonl") }
+    pub fn recent(&self) -> PathBuf { self.root.join("recent.json") }
     pub fn log(&self) -> PathBuf { self.root.join("fastrap.log") }
     pub fn exe(&self) -> PathBuf { self.root.join("Fastrap.exe") }
     pub fn versions(&self) -> PathBuf { self.root.join("versions") }

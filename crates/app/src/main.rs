@@ -1,9 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod companion;
+mod cover;
 mod face;
 mod hud;
 mod launch;
+mod miniature;
 mod pictures;
 mod speech;
 mod window;
@@ -27,6 +29,8 @@ enum Mode {
     Game(Link),
     /// Shows the launch screen for a few seconds without starting anything.
     TryScreen,
+    /// The same with the screen while a game loads.
+    TryLoading,
     /// Runs beside Roblox. Started by a launch.
     Companion,
     /// Lets this account count frames. Runs as administrator.
@@ -41,6 +45,7 @@ fn mode(args: &[String]) -> Mode {
         Some("--play") => Mode::Launch(Link::home()),
         Some("--game") => args.get(1).and_then(|link| Link::parse(link)).map_or(Mode::Settings(None), Mode::Game),
         Some("--try-screen") => Mode::TryScreen,
+        Some("--try-loading") => Mode::TryLoading,
         Some("--companion") => Mode::Companion,
         Some("--allow-frames") => Mode::AllowFrames(args.get(1).cloned()),
         Some("--uninstall") => Mode::Uninstall,
@@ -55,6 +60,7 @@ fn run(paths: Paths, mode: Mode) -> Result<()> {
         Mode::Launch(link) => launch::run(paths, link),
         Mode::Game(link) => launch::game(paths, link),
         Mode::TryScreen => launch::try_screen(paths),
+        Mode::TryLoading => window::try_loading(&paths),
         Mode::Companion => companion::run(paths),
         Mode::AllowFrames(account) => hud::allow(account.as_deref()),
         Mode::Uninstall => window::uninstall(paths),

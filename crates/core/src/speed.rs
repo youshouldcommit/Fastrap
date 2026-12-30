@@ -4,12 +4,12 @@ use crate::config::Config;
 use crate::history::Session;
 use crate::settings::{ITEMS, Kind, Page, find};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Shorter than this says more about loading than about playing.
 pub const ENOUGH: u32 = 60;
-/// Tenths of a millisecond; slower frames share the last place.
-const PLACES: usize = 2000;
+/// Tenths of a millisecond through 100 ms, then whole milliseconds through one second.
+const PLACES: usize = 1901;
 /// A difference below this share is as likely another server or another corner of the map.
 pub const CLEAR: f32 = 0.10;
 /// The slowest moments vary more from one visit to the next.
@@ -34,14 +34,15 @@ pub struct Speed {
 /// Counts frames by how long they took, so an hour takes no more room than a minute.
 #[derive(Clone)]
 pub struct Tally {
-    counts: Vec<u32>,
+    /// Keep actual times as well as counts. A long stall must not get rounded down to the last bucket.
+    buckets: Vec<(u64, f64)>,
     frames: u64,
     time: f64,
 }
 
 impl Default for Tally {
     fn default() -> Self {
-        Self { counts: vec![0; PLACES], frames: 0, time: 0.0 }
+        Self { buckets: vec![(0, 0.0); PLACES], frames: 0, time: 0.0 }
     }
 }
 
@@ -51,9 +52,10 @@ impl Tally {
         if !ms.is_finite() || ms <= 0.0 {
             return;
         }
-        let place = ((ms * 10.0) as usize).min(PLACES - 1);
-        if let Some(count) = self.counts.get_mut(place) {
+        let place = if ms < 100.0 { ms * 10.0 } else { 1000.0 + (ms - 100.0) };
+        if let Some((count, time)) = self.buckets.get_mut((place as usize).min(PLACES - 1)) {
             *count += 1;
+            *time += f64::from(ms);
         }
         self.frames += 1;
         self.time += f64::from(ms);
@@ -70,10 +72,13 @@ impl Tally {
     pub fn low(&self) -> Option<f32> {
         let wanted = self.frames.div_ceil(100);
         let (mut taken, mut time) = (0, 0.0);
-        for (place, count) in self.counts.iter().enumerate().rev() {
-            let some = u64::from(*count).min(wanted - taken);
+        for &(count, total) in self.buckets.iter().rev() {
+            if count == 0 {
+                continue;
+            }
+            let some = count.min(wanted - taken);
             taken += some;
-            time += some as f64 * (place as f64 + 0.5) / 10.0;
+            time += total * some as f64 / count as f64;
             if taken == wanted {
                 break;
             }
@@ -84,9 +89,18 @@ impl Tally {
 
 /// The settings that can change how fast Roblox runs, where they differ from the default.
 pub fn setup(config: &Config) -> BTreeMap<String, String> {
+    // Disabled flags are still saved for later, but cannot explain a change in FPS.
+    let mut active;
+    let config = if config.setup.flags_on || config.setup.flags.is_empty() {
+        config
+    } else {
+        active = config.clone();
+        active.setup.flags.clear();
+        &active
+    };
     ITEMS
         .iter()
-        .filter(|i| matches!(i.page, Page::Quality | Page::Window) && !i.id.starts_with("window_") && !matches!(i.kind, Kind::Button(_)))
+        .filter(|i| matches!(i.page, Page::Quality | Page::Window) && (i.shown)(config) && !matches!(i.kind, Kind::Button(_)))
         .chain(find("flags"))
         .filter_map(|i| {
             let value = (i.get)(config);
@@ -109,8 +123,22 @@ pub struct Finding {
     pub clear: bool,
 }
 
-fn same_game(a: &Session, b: &Session) -> bool {
-    if a.server.universe != 0 { a.server.universe == b.server.universe } else { a.server.place == b.server.place }
+/// Keep newest first, grouping by the same key as play history. An unknown universe cannot
+/// be attributed to a known game just because it was seen on the same place.
+fn by_game(sessions: &[Session], minimum: u32) -> Vec<Vec<(&Session, &Speed)>> {
+    let mut games = Vec::<Vec<_>>::new();
+    let mut index = HashMap::new();
+    for session in sessions {
+        let Some(speed) = session.speed.as_ref().filter(|v| v.seconds >= minimum) else { continue };
+        let server = &session.server;
+        let key = (server.universe, if server.universe == 0 { server.place } else { 0 });
+        let at = *index.entry(key).or_insert_with(|| {
+            games.push(Vec::new());
+            games.len() - 1
+        });
+        games[at].push((session, speed));
+    }
+    games
 }
 
 /// Weighted by how long each one was measured.
@@ -128,21 +156,17 @@ pub struct GameSpeed {
     pub low: f32,
     pub ping: Option<u32>,
     pub seconds: u64,
+    /// Each measured visit held the same recorded FPS limit.
+    pub at_limit: bool,
     /// Milliseconds since 1970.
     pub last: u64,
 }
 
 /// One entry per game, the one played last first. `sessions` is newest first.
 pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
-    let measured: Vec<(&Session, &Speed)> = sessions.iter().filter_map(|s| Some((s, s.speed.as_ref().filter(|v| v.seconds > 0)?))).collect();
-    let mut done: Vec<&Session> = Vec::new();
     let mut out = Vec::new();
-    for (session, _) in &measured {
-        if done.iter().any(|d| same_game(d, session)) {
-            continue;
-        }
-        done.push(session);
-        let of_game: Vec<&(&Session, &Speed)> = measured.iter().filter(|(s, _)| same_game(s, session)).collect();
+    for of_game in by_game(sessions, 1) {
+        let Some(&(session, newest)) = of_game.first() else { continue };
         let all: Vec<&Speed> = of_game.iter().map(|(_, v)| *v).collect();
         let seconds = all.iter().map(|s| u64::from(s.seconds)).sum();
         // A few seconds are mostly loading, and say nothing about the game.
@@ -150,6 +174,10 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             continue;
         }
         let pinged: Vec<&Speed> = all.iter().copied().filter(|s| s.ping.is_some()).collect();
+        let limit = |s: &Speed| s.setup.get("roblox.FramerateCap")?.parse::<u32>().ok().filter(|v| *v > 0);
+        let at_limit = limit(newest).is_some_and(|cap| {
+            all.iter().all(|s| limit(s) == Some(cap) && (s.fps - cap as f32).abs() < cap as f32 * 0.03)
+        });
         out.push(GameSpeed {
             name: of_game.iter().map(|(s, _)| &s.name).find(|n| !n.is_empty()).cloned().unwrap_or_default(),
             place: session.server.place,
@@ -157,6 +185,7 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             low: average(&all, |s| s.low),
             ping: (!pinged.is_empty()).then(|| average(&pinged, |s| s.ping.unwrap_or_default() as f32).round() as u32),
             seconds,
+            at_limit,
             last: session.left,
         });
     }
@@ -180,26 +209,20 @@ fn described(from: &BTreeMap<String, String>, to: &BTreeMap<String, String>) -> 
 /// For each game, the newest setup against the one played just before it. `sessions` is
 /// newest first.
 pub fn findings(sessions: &[Session]) -> Vec<Finding> {
-    let measured: Vec<(&Session, &Speed)> =
-        sessions.iter().filter_map(|s| s.speed.as_ref().filter(|v| v.seconds >= ENOUGH).map(|v| (s, v))).collect();
-    let mut done: Vec<&Session> = Vec::new();
     let mut out = Vec::new();
-    for (session, speed) in &measured {
-        if done.iter().any(|d| same_game(d, session)) {
-            continue;
-        }
-        done.push(session);
-        let mut game = measured.iter().filter(|(s, _)| same_game(s, session)).map(|(_, v)| *v).peekable();
+    for of_game in by_game(sessions, ENOUGH) {
+        let Some(&(session, speed)) = of_game.first() else { continue };
+        let mut game = of_game.into_iter().map(|(_, v)| v).peekable();
         let mut after = Vec::new();
         while let Some(v) = game.next_if(|v| v.setup == speed.setup) {
             after.push(v);
         }
-        let Some(old) = game.peek().map(|v| v.setup.clone()) else { continue };
+        let Some(&old) = game.peek() else { continue };
         let mut before = Vec::new();
-        while let Some(v) = game.next_if(|v| v.setup == old) {
+        while let Some(v) = game.next_if(|v| v.setup == old.setup) {
             before.push(v);
         }
-        let changes = described(&old, &speed.setup);
+        let changes = described(&old.setup, &speed.setup);
         if changes.is_empty() {
             continue;
         }
@@ -240,6 +263,16 @@ mod tests {
         assert!(tally.low().unwrap() > 0.0, "one long stop fits in");
     }
 
+    #[test]
+    fn long_stalls_and_fast_frames_keep_their_real_times() {
+        let mut tally = Tally::default();
+        (0..198).for_each(|_| tally.add(2.5));
+        assert_eq!(tally.low(), Some(400.0));
+        tally.add(300.0);
+        tally.add(700.0);
+        assert_eq!(tally.low(), Some(2.0), "two frames in one second");
+    }
+
     fn played(universe: u64, fps: f32, seconds: u32, setup: &[(&str, &str)]) -> Session {
         let setup = setup.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
         Session {
@@ -276,6 +309,31 @@ mod tests {
     }
 
     #[test]
+    fn a_limit_needs_matching_evidence_from_every_visit() {
+        let at = |fps: f32, cap: &str| played(1, fps, 60, &[("roblox.FramerateCap", cap)]);
+        let first = at(119.0, "120");
+        assert!(games(&[first.clone(), at(120.0, "120")])[0].at_limit);
+        for other in [at(95.0, "120"), at(60.0, "60"), at(120.0, "0"), at(120.0, "bad"), played(1, 120.0, 60, &[])] {
+            assert!(!games(&[first.clone(), other])[0].at_limit);
+        }
+        assert!(!games(&[at(100.0, "120"), at(140.0, "120")])[0].at_limit, "an average can be misleading");
+    }
+
+    #[test]
+    fn unknown_universes_are_neither_lost_nor_counted_twice() {
+        let mut known = played(1, 120.0, 60, &[("msaa", "1")]);
+        let mut unknown = played(0, 60.0, 60, &[]);
+        known.server.place = 10;
+        unknown.server.place = 10;
+        for visits in [[known.clone(), unknown.clone()], [unknown, known]] {
+            let all = games(&visits);
+            assert_eq!(all.len(), 2);
+            assert_eq!(all.iter().map(|g| g.seconds).sum::<u64>(), 120);
+            assert!(findings(&visits).is_empty());
+        }
+    }
+
+    #[test]
     fn a_tiny_difference_is_not_called_one() {
         let found = findings(&[played(1, 109.0, 300, &[]), played(1, 100.0, 300, &[("msaa", "4")])]);
         assert!(!found[0].clear);
@@ -290,5 +348,11 @@ mod tests {
             (find(id).unwrap().set)(&mut c, value);
         }
         assert_eq!(setup(&c).into_keys().collect::<Vec<_>>(), ["msaa", "roblox.FramerateCap"]);
+        c.setup.flags_on = false;
+        c.setup.window_size = "1600x900".into();
+        assert_eq!(setup(&c).into_keys().collect::<Vec<_>>(), ["roblox.FramerateCap", "window_size"]);
+        c.setup.borderless = true;
+        assert_eq!(setup(&c).into_keys().collect::<Vec<_>>(), ["borderless", "roblox.FramerateCap"]);
+        assert!(!c.setup.flags.is_empty(), "the player's flags remain saved");
     }
 }

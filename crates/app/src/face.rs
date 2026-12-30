@@ -29,7 +29,7 @@ pub fn data(screen: &Screen, game: Option<&str>, status: &str, scale: f32) -> Fa
     };
     // Words of the player's own stay as they typed them.
     let title = if screen.title == Screen::default().title { tr(&screen.title) } else { screen.title.clone() };
-    let title = title.replace("{game}", game.filter(|g| !g.trim().is_empty()).unwrap_or(SOME_GAME));
+    let title = title.replace("{game}", game.map(fastrap_core::loading::bare).filter(|g| !g.is_empty()).unwrap_or(SOME_GAME));
     let size = if screen.size.is_finite() { screen.size.clamp(0.6, 2.0) } else { 1.0 };
     let full = screen.shape == Shape::Full;
     let logo = screen.show_logo && logo_source(screen).is_some();
@@ -207,9 +207,9 @@ fn source(path: &Path) -> Option<Rc<DynamicImage>> {
 /// `from` at `width` by `height`: cut to fill it when `fill`, otherwise fitted inside.
 /// Colors are weighted by how solid they are, so see-through edges get no dark fringe.
 fn sized(key: &Path, from: &DynamicImage, width: u32, height: u32, fill: bool) -> Option<Image> {
-    type Key = (PathBuf, Option<SystemTime>, u32, u32);
+    type Key = (PathBuf, Option<SystemTime>, u32, u32, bool);
     thread_local!(static SIZED: Kept<Key, Image> = const { RefCell::new(Vec::new()) });
-    kept(&SIZED, (key.to_path_buf(), changed(key), width, height), || {
+    kept(&SIZED, (key.to_path_buf(), changed(key), width, height, fill), || {
         let mut weighted = from.to_rgba8();
         for pixel in weighted.pixels_mut() {
             let [r, g, b, a] = pixel.0;
@@ -218,7 +218,7 @@ fn sized(key: &Path, from: &DynamicImage, width: u32, height: u32, fill: bool) -
         }
         let weighted = DynamicImage::ImageRgba8(weighted);
         let filter = FilterType::CatmullRom;
-        let made = if fill { weighted.resize_to_fill(width, height, filter) } else { weighted.resize(width, height, filter) }.into_rgba8();
+        let made = if fill { crate::pictures::fill_image(weighted, width, height, filter) } else { weighted.resize(width, height, filter).into_rgba8() };
         let buffer = SharedPixelBuffer::<Rgba8Pixel>::clone_from_slice(made.as_raw(), made.width(), made.height());
         Some(Image::from_rgba8_premultiplied(buffer))
     })

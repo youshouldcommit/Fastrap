@@ -14,14 +14,16 @@ mod window;
 use fastrap_core::activity::{Event, Server};
 use fastrap_core::config::{Config, load_json, save_json};
 use fastrap_core::lang::{self, tr};
+use fastrap_core::loading::Stage;
 use fastrap_core::paths::Paths;
+use fastrap_core::recent::{self, Recent, Visit};
 use fastrap_core::session::{self, Session};
 use fastrap_core::system::{self, Only};
 use fastrap_core::speed::{self, Speed};
-use fastrap_core::{Result, cleaner, history, link::Link, log, update};
+use fastrap_core::{Result, cleaner, deploy, history, link::Link, log, update};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
@@ -35,10 +37,12 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WM_CLOSE,
 };
 
+use crate::cover::{self, Cover, paint::Facts};
 use crate::hud::{self, Live};
 use discord::{Discord, Timing};
 use follow::Follow;
 use helpers::{Helpers, Running};
+pub use presence::server_link;
 use presence::{Custom, Pictures, Playing};
 use tray::{Choice, Host, Items, Menu, Tray};
 use web::{Answer, Ask, Lookups};
@@ -58,8 +62,12 @@ const UPDATE_WAIT: Duration = Duration::from_secs(60);
 /// This long after leaving a game the player is in Roblox's menus and not on the way to
 /// another server.
 const MENU_WAIT: Duration = Duration::from_secs(10);
+/// How often the log is read while a game may be joined, in milliseconds.
+const AWAITS: u32 = 200;
 const FLASH: Duration = Duration::from_secs(10);
 const PLAYED_SHOWN: usize = 8;
+/// A companion that replaces another can find a Roblox that has been open for long.
+const JUST_STARTED: u64 = 15_000;
 
 fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain([0]).collect()
@@ -104,7 +112,7 @@ fn pump() {
 
 /// Whether the log has to be followed.
 fn follows(config: &Config) -> bool {
-    config.follow_games && (config.keep_history || config.hud_on || config.show_server_location || config.tray_icon || config.discord)
+    config.follow_games && (config.keep_history || config.remember_servers || config.count_time || config.hud_on || config.show_server_location || config.tray_icon || config.discord || cover::wanted(&config.setup))
 }
 
 fn cleans(config: &Config) -> bool {
@@ -190,6 +198,8 @@ struct Companion {
     lookups: Lookups,
     /// Names and pictures already looked up, by place.
     known: HashMap<u64, web::Game>,
+    /// The loading screen and the joined game share one lookup.
+    pending: HashSet<u64>,
     playing: Option<Playing>,
     custom: Custom,
     pictures: Pictures,
@@ -210,6 +220,13 @@ struct Companion {
     started: Instant,
     /// The overlay, and measuring how the game runs.
     live: Option<Live>,
+    /// The screen while a game loads, and the color over the menus.
+    cover: Option<Cover>,
+    /// The place that is being joined.
+    joining: u64,
+    /// The universe whose artwork belongs to this loading screen.
+    loading_universe: u64,
+    loading: Facts,
     /// When the settings were last saved, so that the overlay can follow them.
     saved: Option<SystemTime>,
     /// When to hand unused memory back to Windows.
@@ -230,10 +247,12 @@ impl Companion {
         let follow = follows(&config).then(|| Follow::new(session.started));
         let discord = (follow.is_some() && config.discord).then(|| Discord::new(config.discord_app(), pipe, timing));
         let live = (follow.is_some() && hud::wanted(&config)).then(|| Live::start(&config, &home(&paths)));
+        let fonts = deploy::version_dir(&paths, &session.guid).join("content/fonts");
+        let cover = (follow.is_some() && cover::wanted(&config.setup)).then(|| Cover::start(&config.setup, Some(fonts)));
         let tray = (follow.is_some() && config.tray_icon).then(|| Tray::new(window, "Fastrap"));
-        Self {
+        let mut new = Self {
             keeper: Keeper::new(config.setup.clone(), session.pid),
-            lookups: Lookups::new(source),
+            lookups: Lookups::new(source, cover.is_some()),
             saved: saved(&paths),
             paths,
             config,
@@ -242,6 +261,7 @@ impl Companion {
             helpers,
             follow,
             known: HashMap::new(),
+            pending: HashSet::new(),
             playing: None,
             custom: Custom::default(),
             pictures: Pictures::default(),
@@ -259,7 +279,18 @@ impl Companion {
             trim: Some(Instant::now() + SETTLE),
             updates: (Some(Instant::now() + UPDATE_WAIT), None),
             fetching: None,
+            cover,
+            joining: 0,
+            loading_universe: 0,
+            loading: Facts::default(),
+        };
+        // Started for a game: the way into it begins before Roblox has a window.
+        let fresh = now_ms().saturating_sub(session.started) < JUST_STARTED;
+        if let Some(place) = session.place.filter(|_| fresh) {
+            new.show_cover();
+            new.join(place, 0, Stage::Finding);
         }
+        new
     }
 
     fn pid(&self) -> u32 {
@@ -289,6 +320,7 @@ impl Companion {
         }
         self.follow_settings();
         self.show_live();
+        self.show_cover();
         self.publish(now);
         self.update(now);
         if self.flash.as_ref().is_some_and(|(_, until)| now >= *until) {
@@ -338,6 +370,7 @@ impl Companion {
             self.answer(answer);
         }
         self.leave();
+        self.stay_out();
         self.stop_fetching();
         self.publish(Instant::now());
         let gone = self.games.pop().map_or(0, |g| g.pid);
@@ -375,7 +408,8 @@ impl Companion {
         if before.as_ref() == Some(&server.job) {
             return;
         }
-        if self.config.show_server_location || shows_place(&self.config) {
+        let loading = self.config.setup.loading.show_server && self.cover.as_ref().is_some_and(Cover::showing);
+        if self.config.show_server_location || shows_place(&self.config) || loading {
             self.lookups.ask(Ask::Location(server.ip));
         }
         self.show_name();
@@ -383,7 +417,13 @@ impl Companion {
 
     fn event(&mut self, event: Event, now: Instant) {
         match event {
+            Event::Launching => self.join(0, 0, Stage::Finding),
+            Event::Joining(server) => self.join(server.place, server.universe, Stage::Joining),
             Event::Joined(server) => {
+                // The log usually reports the universe only after Joining.
+                if self.cover.as_ref().is_some_and(Cover::showing) {
+                    self.join(server.place, server.universe, Stage::Loading);
+                }
                 self.stop_fetching();
                 // The way between two servers says nothing about either.
                 self.speed();
@@ -393,16 +433,23 @@ impl Companion {
                 }
                 let mut playing = Playing { since: self.entered.1, server, ..Default::default() };
                 self.custom = Custom::default();
-                match self.known.get(&playing.server.place) {
+                let (universe, place) = (playing.server.universe, playing.server.place);
+                match self.known.get(&place).filter(|g| universe == 0 || g.universe == universe) {
                     Some(known) => {
                         playing.name.clone_from(&known.name);
                         playing.icon.clone_from(&known.icon);
                     }
                     None => {
-                        let (universe, place) = (playing.server.universe, playing.server.place);
+                        if self.joining == place {
+                            playing.name.clone_from(&self.loading.name);
+                        }
                         self.hold = Some(now + NAME_WAIT);
-                        self.lookups.ask(Ask::Game { universe, place, icon: self.discord.is_some() && self.config.discord_show_game });
+                        self.ask_game(place, universe);
                     }
+                }
+                if self.config.remember_servers {
+                    let visit = Visit { server: playing.server.clone(), name: playing.name.clone(), ..Default::default() };
+                    self.remember(|r| r.enter(visit));
                 }
                 self.playing = Some(playing);
             }
@@ -412,6 +459,7 @@ impl Companion {
                 }
             }
             Event::Left(server) => {
+                self.stay_out();
                 let speed = self.speed();
                 self.record(server, speed);
                 self.left = Some(now);
@@ -444,6 +492,65 @@ impl Companion {
         self.live.as_ref()?.take()
     }
 
+    fn ask_game(&mut self, place: u64, universe: u64) {
+        if self.pending.insert(place) {
+            self.lookups.ask(Ask::Game { universe, place, icon: self.discord.is_some() && self.config.discord_show_game });
+        }
+    }
+
+    /// A game is on its way. `place` is 0 while that is all that is known.
+    fn join(&mut self, place: u64, universe: u64, stage: Stage) {
+        let Some(cover) = self.cover.as_ref().filter(|_| self.config.setup.loading.on()) else { return };
+        if !cover.showing() {
+            (self.loading, self.joining, self.loading_universe) = (Facts::default(), 0, 0);
+        }
+        if place != 0 && (place != self.joining || (universe != 0 && universe != self.loading_universe)) {
+            self.joining = place;
+            // Never scan old logs or create a history file just to draw the first frame.
+            let recent = if self.config.count_time || self.config.remember_servers {
+                load_json(&self.paths.recent()).map_err(log::line).unwrap_or_default()
+            } else {
+                Recent::default()
+            };
+            let known = self.known.get(&place).filter(|g| universe == 0 || g.universe == universe);
+            let universe = known.map_or(universe, |g| g.universe);
+            (self.loading_universe, self.loading) = crate::window::game_facts(&self.paths, &self.config, &recent, place, universe);
+            if self.loading_universe != 0 && self.config.setup.loading.needs_cover() {
+                self.lookups.cover(self.loading_universe);
+            }
+            if let Some(game) = known {
+                self.loading.name.clone_from(&game.name);
+            } else {
+                self.ask_game(place, self.loading_universe);
+            }
+        }
+        if let Some(cover) = &self.cover {
+            cover.show(self.loading.clone(), stage);
+        }
+    }
+
+    /// More is known about the game that is being joined.
+    fn tell(&mut self, tell: impl Fn(&mut Facts)) {
+        tell(&mut self.loading);
+        if let Some(cover) = &self.cover {
+            cover.tell(tell);
+        }
+    }
+
+    /// The player did not get into the game, or left it again.
+    fn stay_out(&mut self) {
+        (self.joining, self.loading_universe) = (0, 0);
+        if let Some(cover) = &self.cover {
+            cover.end();
+        }
+    }
+
+    fn show_cover(&self) {
+        if let Some(cover) = &self.cover {
+            cover.follow(self.pid(), self.playing.is_none());
+        }
+    }
+
     /// Tells the overlay which game to draw over and what to say about it.
     fn show_live(&self) {
         let Some(live) = &self.live else { return };
@@ -458,10 +565,12 @@ impl Companion {
         live.show(self.pid(), game);
     }
 
-    /// The overlay changes while playing as soon as it is changed in the settings. Everything
-    /// else waits for the next launch.
+    /// What Fastrap itself draws over Roblox changes as soon as it is changed in the settings.
+    /// Everything else waits for the next launch.
     fn follow_settings(&mut self) {
-        let Some(live) = &self.live else { return };
+        if self.live.is_none() && self.cover.is_none() {
+            return;
+        }
         let saved = saved(&self.paths);
         if saved == self.saved {
             return;
@@ -472,24 +581,30 @@ impl Companion {
         (self.config.hud, self.config.hud_on) = (new.hud, new.hud_on);
         (self.config.hud_key, self.config.hud_private) = (new.hud_key, new.hud_private);
         (self.config.measure_speed, self.config.speed_note) = (new.measure_speed, new.speed_note);
-        live.change(&self.config);
+        if (&self.config.setup.loading, &self.config.setup.wash) != (&new.setup.loading, &new.setup.wash) {
+            (self.config.setup.loading, self.config.setup.wash) = (new.setup.loading, new.setup.wash);
+            if let Some(cover) = &self.cover {
+                cover.setup(&self.config.setup);
+            }
+        }
+        if let Some(live) = &self.live {
+            live.change(&self.config);
+        }
         if shows_place(&self.config) && let Some(playing) = self.playing.as_ref().filter(|p| p.location.is_empty()) {
             self.lookups.ask(Ask::Location(playing.server.ip.clone()));
         }
     }
 
-    fn record(&mut self, mut server: Server, speed: Option<Speed>) {
-        if !self.config.keep_history {
-            return;
+    fn remember(&self, change: impl FnOnce(&mut Recent)) {
+        if let Err(e) = recent::change(&self.paths, change) {
+            log::line(e);
         }
+    }
+
+    fn record(&mut self, mut server: Server, speed: Option<Speed>) {
         // A newer Roblox's games are for its own companion to record, when they end.
         let newest = session::load(&self.paths);
         if newest.pid != 0 && !self.games.iter().any(|g| g.pid == newest.pid) && server.joined >= newest.started && system::is_running_since(newest.pid, newest.started) {
-            return;
-        }
-        // The same log is read again after a companion is replaced.
-        let seen = history::sessions(&self.paths, 20);
-        if seen.iter().any(|s| s.server.job == server.job && s.server.joined == server.joined) {
             return;
         }
         let playing = self.playing.as_ref().filter(|p| p.server.job == server.job);
@@ -502,7 +617,23 @@ impl Companion {
         }
         let location = playing.map(|p| p.location.clone()).unwrap_or_default();
         let session = history::Session { server, name, location, left: now_ms(), speed };
-        if let Err(e) = history::add(&self.paths, &session) {
+        let (visits, counts) = (self.config.remember_servers, self.config.count_time);
+        if visits || counts {
+            self.remember(|r| {
+                if visits {
+                    r.describe(&session.server, &session.name, &session.location);
+                    r.leave(&session.server, session.left, session.speed.clone());
+                }
+                if counts {
+                    r.count(&session.server, &session.name, session.left);
+                }
+            });
+        }
+        // The same log is read again after a companion is replaced.
+        let seen = |s: &history::Session| s.server.job == session.server.job && s.server.joined == session.server.joined;
+        if self.config.keep_history && !history::sessions(&self.paths, 20).iter().any(seen)
+            && let Err(e) = history::add(&self.paths, &session)
+        {
             log::line(e);
         }
         if let Some(speed) = session.speed.filter(|s| self.config.speed_note && s.seconds >= speed::ENOUGH) {
@@ -533,10 +664,24 @@ impl Companion {
     fn answer(&mut self, answer: Answer) {
         match answer {
             Answer::Game { place, game } => {
+                self.pending.remove(&place);
+                if place == self.joining && game.universe == self.loading_universe && !game.name.is_empty() {
+                    self.tell(|f| f.name.clone_from(&game.name));
+                }
                 if let Some(playing) = self.playing.as_mut().filter(|p| p.server.place == place) {
-                    playing.name.clone_from(&game.name);
+                    if playing.server.universe != 0 && playing.server.universe != game.universe {
+                        // Roblox supplied the id while an earlier lookup by place was still in flight.
+                        let universe = playing.server.universe;
+                        self.ask_game(place, universe);
+                        return;
+                    }
+                    if !game.name.is_empty() {
+                        playing.name.clone_from(&game.name);
+                    }
                     playing.icon.clone_from(&game.icon);
+                    let server = playing.server.clone();
                     self.hold = None;
+                    self.describe(&server, &game.name, "");
                 }
                 // A failed lookup is tried again next time.
                 if !game.name.is_empty() {
@@ -548,11 +693,17 @@ impl Companion {
                 let Some(playing) = self.playing.as_mut().filter(|p| p.server.ip == ip) else { return };
                 let asked = std::mem::take(&mut self.asked);
                 if let Some(spot) = spot {
+                    let city = spot.name.split(',').next().unwrap_or_default().to_string();
                     playing.location.clone_from(&spot.name);
                     playing.at = spot.at;
                     playing.country = spot.country;
+                    let server = playing.server.clone();
+                    self.describe(&server, "", &spot.name);
                     if asked || self.config.show_server_location {
                         self.notify(&tr("Server location"), &spot.name);
+                    }
+                    if server.place == self.joining {
+                        self.tell(|f| f.server.clone_from(&city));
                     }
                 } else if asked {
                     self.notify(&tr("Server location"), &tr("The location could not be found"));
@@ -562,6 +713,28 @@ impl Companion {
                 self.pictures.found(&mut self.custom, asset, url);
                 self.ask_picture();
             }
+            Answer::Universe { place, universe } => {
+                if place == self.joining && self.loading_universe == 0 {
+                    self.loading_universe = universe;
+                    if self.config.setup.loading.needs_cover() {
+                        let file = fastrap_core::web::cached_cover(&self.paths, universe);
+                        self.tell(|f| f.cover.clone_from(&file));
+                        self.lookups.cover(universe);
+                    }
+                }
+            }
+            Answer::Cover { universe, file } => {
+                if self.loading_universe == universe {
+                    self.tell(|f| f.cover = Some(file.clone()));
+                }
+            }
+        }
+    }
+
+    /// What was looked up is worth keeping before the game ends too, in case that is a crash.
+    fn describe(&self, server: &Server, name: &str, location: &str) {
+        if self.config.remember_servers && !(name.is_empty() && location.is_empty()) {
+            self.remember(|r| r.describe(server, name, location));
         }
     }
 
@@ -585,7 +758,10 @@ impl Companion {
 
     fn menu(&mut self, x: i32, y: i32) {
         let played: Vec<history::Played> = history::games(&self.paths).into_iter().take(PLAYED_SHOWN).collect();
+        let wants = self.playing.is_none() && self.config.remember_servers;
+        let last = wants.then(|| recent::load(&self.paths).ok()?.servers.into_iter().next()).flatten();
         let items = Items {
+            rejoin: last.as_ref().map(|v| if v.name.is_empty() { format!("Place {}", v.server.place) } else { v.name.clone() }),
             location: self.playing.as_ref().filter(|p| !p.location.is_empty()).map(|p| p.location.clone()),
             in_game: self.playing.is_some(),
             public: self.playing.as_ref().is_some_and(|p| presence::server_link(&p.server).is_some()),
@@ -620,6 +796,11 @@ impl Companion {
                     start_self(&["--game", Link::game(game.place).argument()]);
                 }
             }
+            Some(Choice::Rejoin) => {
+                if let Some(visit) = last {
+                    start_self(&["--game", visit.link().argument()]);
+                }
+            }
             Some(Choice::Settings) => start_self(&[]),
             Some(Choice::Stop) => self.stop_following(),
             None => {}
@@ -629,7 +810,8 @@ impl Companion {
     /// Drops everything that comes from the log. Window changes and helpers stay looked after.
     fn stop_following(&mut self) {
         self.leave();
-        self.live = None;
+        self.stay_out();
+        (self.live, self.cover) = (None, None);
         (self.follow, self.discord, self.tray, self.flash, self.sent) = (None, None, None, None, None);
     }
 
@@ -669,7 +851,7 @@ impl Companion {
 
     /// Roblox has ended. The last notification stays readable for a moment.
     fn see_off(mut self) {
-        self.live = None;
+        (self.live, self.cover) = (None, None);
         while let Some(left) = self.noted.and_then(|at| FLASH.checked_sub(at.elapsed())) {
             // SAFETY: waits on the message queue only.
             unsafe { MsgWaitForMultipleObjects(0, std::ptr::null(), 0, left.as_millis() as u32 + 1, QS_ALLINPUT) };
@@ -692,7 +874,15 @@ impl Companion {
             }
             // Quicker while the window is awaited, so it changes as soon as it appears.
             let early = self.started.elapsed() < WINDOW_WAIT;
-            let wait = if early && self.keeper.window().is_none() && window::wanted(&self.config.setup) { 250 } else { 1000 };
+            // A loading screen that comes a second late is not worth much.
+            let awaits = self.cover.is_some() && self.config.setup.loading.on() && (self.playing.is_none() || self.cover.as_ref().is_some_and(Cover::showing));
+            let wait = if awaits {
+                AWAITS
+            } else if early && self.keeper.window().is_none() && window::wanted(&self.config.setup) {
+                250
+            } else {
+                1000
+            };
             // SAFETY: waits on the message queue only, for at most `wait` milliseconds.
             unsafe { MsgWaitForMultipleObjects(0, std::ptr::null(), 0, wait, QS_ALLINPUT) };
         }
@@ -738,7 +928,8 @@ fn serve(paths: Paths) -> Result<()> {
     let host = Host::new(&class(&paths))?;
     // Tests and measurements name another pipe, so that nothing reaches the real Discord.
     let pipe = std::env::var("FASTRAP_DISCORD_PIPE").unwrap_or_else(|_| discord::PIPE.into());
-    Companion::new(paths, config, &session, handover, host.0, Box::new(web::Online), &pipe, Timing::default()).run();
+    let lookups = paths.clone();
+    Companion::new(paths, config, &session, handover, host.0, Box::new(web::Online(lookups)), &pipe, Timing::default()).run();
     drop(host);
     drop(only);
     Ok(())

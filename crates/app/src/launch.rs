@@ -444,9 +444,17 @@ fn show(screen: Screen, work: Work) -> Result<()> {
 
 pub fn run(paths: Paths, link: Link) -> Result<()> {
     log::line(format!("Launching: {}", link.describe()));
-    let screen = Config::load(&paths.config()).unwrap_or_default().setup.screen;
+    let config = Config::load(&paths.config()).unwrap_or_default();
+    let poster = link.place.and_then(|place| crate::window::poster_game(&paths, &config, Some(place)));
+    let mut screen = config.setup.screen;
+    if let Some(game) = &poster {
+        screen.picture.clone_from(&game.cover);
+    }
     let world: Arc<dyn World> = Arc::new(RealWorld);
     show(screen, Arc::new(move |shared| {
+        if let Some(game) = &poster {
+            shared.game(game.name.clone());
+        }
         // Read again on "Try again", so a setting changed meanwhile counts.
         let report: Arc<dyn Report> = shared.clone();
         let done = Config::load(&paths.config()).and_then(|config| {
@@ -493,14 +501,21 @@ pub fn fetch_ahead(paths: &Paths, channel: &str, cancel: &AtomicBool) {
 }
 
 pub fn try_screen(paths: Paths) -> Result<()> {
-    let mut screen = Config::load(&paths.config()).unwrap_or_default().setup.screen;
+    let config = Config::load(&paths.config()).unwrap_or_default();
+    let poster = crate::window::poster_game(&paths, &config, None);
+    let mut screen = config.setup.screen;
+    if let Some(game) = &poster {
+        screen.picture.clone_from(&game.cover);
+    }
     screen.only_downloads = false;
-    show(screen, Arc::new(pretend))
+    show(screen, Arc::new(move |shared| {
+        shared.game(poster.as_ref().map_or_else(|| "Your game".into(), |game| game.name.clone()));
+        pretend(shared);
+    }))
 }
 
 /// About six seconds of what a launch with an update looks like.
 fn pretend(shared: &Arc<Shared>) {
-    shared.game("Your game".into());
     let pause = |milliseconds: u64| {
         let end = Instant::now() + Duration::from_millis(milliseconds);
         while Instant::now() < end && !shared.cancel.load(Relaxed) {

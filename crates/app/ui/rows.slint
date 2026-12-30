@@ -414,6 +414,13 @@ component Tile inherits Rectangle {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
         }
+        // Drawn at just the size of the tile.
+        if choice.style == 7: Image {
+            width: parent.width;
+            height: parent.height;
+            source: choice.picture;
+            opacity: root.lit && !choice.selected ? 0.85 : 1;
+        }
         if choice.style == 1 || choice.style == 6: Image {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;

@@ -507,7 +507,7 @@ mod tests {
             let map = cursor.render().unwrap().unwrap();
             let mut lit = (0..64).filter(|&y| (0..64).any(|x| alpha(&map, x, y) > 60));
             let first = lit.next().unwrap();
-            let rows = (lit.last().unwrap() - first + 1) as f32;
+            let rows = (lit.next_back().unwrap() - first + 1) as f32;
             assert!((rows - cursor.size()).abs() <= 1.0, "{:?}: {rows} instead of {}", cursor.shape, cursor.size());
             rows
         };

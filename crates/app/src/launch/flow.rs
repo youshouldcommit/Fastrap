@@ -231,7 +231,11 @@ fn steps(launch: &Launch, world: &Arc<dyn World>, report: &Arc<dyn Report>, canc
     }
 
     report.status("Starting Roblox");
-    let link = if setup.force_language { website_language(link.clone()) } else { link.clone() };
+    let link = match link {
+        link if link.is_plain() && !setup.start_page.is_empty() => Link::page(&setup.start_page),
+        link if setup.force_language => website_language(link.clone()),
+        link => link.clone(),
+    };
     let new = world.start_roblox(&version_dir, &link, &setup.priority).inspect_err(|_| close(&apps))?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
     // A running Roblox takes the link from the new one, which then ends by itself.

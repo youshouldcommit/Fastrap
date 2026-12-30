@@ -4,6 +4,7 @@ import { Ui } from "ui.slint";
 import { Label, Press, Button, IconButton } from "controls.slint";
 import { Icon } from "icons.slint";
 import { Face, FaceData } from "face.slint";
+import { Home, Profiles } from "home.slint";
 
 export struct Preview {
     // Picture of the sky and village, at exactly the size it is shown.
@@ -24,6 +25,14 @@ export struct Preview {
     // Its distance from the edges.
     overlay-gap: length,
     note: string,
+    // A picture that takes the place of everything else.
+    full: image,
+    has-full: bool,
+    // A title bar in the chosen colors.
+    title-bar: bool,
+    title-color: color,
+    title-text: color,
+    title: string,
     launch: bool,
     face-x: length,
     face-y: length,
@@ -40,14 +49,62 @@ component Scene inherits Rectangle {
     background: Theme.card;
     accessible-role: image;
     accessible-label: root.preview.launch ? @tr("Preview of the launch screen") : @tr("Preview of Roblox with your choices");
-    if !root.preview.launch: Image {
+    property <bool> game: !root.preview.launch && !root.preview.has-full;
+    if root.preview.has-full: Image {
+        width: parent.width;
+        height: parent.height;
+        source: root.preview.full;
+    }
+    if root.game: Image {
         width: parent.width;
         height: parent.height;
         source: root.preview.scene;
     }
-    if !root.preview.launch && root.preview.chat-w > 0: Rectangle {
+    property <length> bar-h: !root.preview.launch && root.preview.title-bar ? Theme.s(28px) : 0px;
+    if root.bar-h > 0px: Rectangle {
+        y: 0px;
+        height: root.bar-h;
+        clip: true;
+        background: root.preview.title-color;
+        border-top-left-radius: root.border-radius;
+        border-top-right-radius: root.border-radius;
+        HorizontalLayout {
+            padding-left: max(Theme.s(12px), root.border-radius * 0.8);
+            padding-right: max(Theme.s(12px), root.border-radius * 0.8);
+            spacing: Theme.s(14px);
+            Text {
+                text: root.preview.title;
+                color: root.preview.title-text;
+                font-size: Theme.s(12px);
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+            }
+            for shape in ["M4 12H20", "M5 5H19V19H5Z", "M5 5L19 19M19 5L5 19"]: VerticalLayout {
+                alignment: center;
+                Path {
+                    width: Theme.s(10px);
+                    height: self.width;
+                    viewbox-width: 24;
+                    viewbox-height: 24;
+                    stroke: root.preview.title-text;
+                    stroke-width: 1px;
+                    commands: shape;
+                }
+            }
+        }
+        // The thin edge of the picture below goes on around the bar.
+        if root.preview.has-full: Rectangle {
+            y: 0px;
+            height: root.height;
+            border-radius: root.border-radius;
+            border-width: 1px;
+            border-color: #ffffff1c;
+        }
+    }
+    if root.game && root.preview.chat-w > 0: Rectangle {
         x: 12px;
-        y: 12px;
+        y: root.bar-h + 12px;
         width: root.preview.chat-w + 22px;
         height: root.preview.chat-h + 14px;
         background: #00000099;
@@ -60,7 +117,7 @@ component Scene inherits Rectangle {
             source: root.preview.chat;
         }
     }
-    if !root.preview.launch: Image {
+    if root.game: Image {
         // On whole pixels, or a line of the picture would be doubled.
         x: round((parent.width * 62% - self.width / 2) / 1px * Ui.dpi) / Ui.dpi * 1px;
         y: round((parent.height * 36% - self.height / 2) / 1px * Ui.dpi) / Ui.dpi * 1px;
@@ -151,6 +208,7 @@ export component Star inherits Press {
 
 // What the setting under the pointer does, and what it is set to.
 component About inherits Rectangle {
+    in property <bool> home;
     in property <string> title;
     in property <string> body;
     in property <[Fact]> facts;
@@ -192,7 +250,14 @@ component About inherits Rectangle {
                 padding-top: Theme.s(4px);
                 padding-bottom: Theme.s(4px);
                 spacing: Theme.s(12px);
-                Label { text: fact.label; color: Theme.muted; vertical-alignment: top; }
+                Label {
+                    text: fact.label;
+                    color: Theme.muted;
+                    vertical-alignment: top;
+                    min-width: 0px;
+                    max-width: scroll.width * 0.55;
+                    wrap: word-wrap;
+                }
                 Label {
                     text: fact.value;
                     // What it is now comes first.
@@ -203,6 +268,35 @@ component About inherits Rectangle {
                     min-width: 0px;
                     preferred-width: 0px;
                     wrap: word-wrap;
+                }
+            }
+            if root.home && root.id == "": VerticalLayout {
+                padding-top: Theme.s(12px);
+                spacing: Theme.s(6px);
+                for item in [
+                    { text: @tr("Roblox app"), icon: "look", page: "App" },
+                    { text: @tr("Game loading"), icon: "picture", page: "Loading" },
+                ]: Press {
+                    name: item.text;
+                    height: Theme.s(36px);
+                    corner: Theme.box-round;
+                    border-radius: self.corner;
+                    background: self.hovered ? Theme.hover : Theme.box;
+                    clicked => { Ui.act("nav", item.page, ""); }
+                    HorizontalLayout {
+                        padding-left: Theme.s(11px);
+                        padding-right: Theme.s(10px);
+                        spacing: Theme.s(9px);
+                        VerticalLayout {
+                            alignment: center;
+                            Icon { name: item.icon; size: Theme.s(17px); tint: Theme.text; }
+                        }
+                        Label { text: item.text; horizontal-stretch: 1; font-weight: 600; }
+                        VerticalLayout {
+                            alignment: center;
+                            Icon { name: "next"; size: Theme.s(14px); tint: Theme.muted; }
+                        }
+                    }
                 }
             }
         }
@@ -224,7 +318,7 @@ component About inherits Rectangle {
 }
 
 export component StartButton inherits Press {
-    name: @tr("Start Roblox");
+    name: Home.needs-install ? @tr("Install and start Roblox") : @tr("Start Roblox");
     height: Theme.s(58px);
     corner: Theme.card-round;
     border-radius: root.corner;
@@ -253,6 +347,8 @@ export component StartButton inherits Press {
 }
 
 export component Panel inherits VerticalLayout {
+    in property <bool> home;
+    in property <bool> side-profiles;
     in property <Preview> preview;
     in property <FaceData> face;
     in property <length> preview-height;
@@ -264,12 +360,14 @@ export component Panel inherits VerticalLayout {
     in property <bool> can-reset;
     spacing: Theme.gap;
 
-    Scene {
+    if root.home && root.side-profiles: Profiles { }
+    if !root.home: Scene {
         height: root.preview-height;
         preview: root.preview;
         face: root.face;
     }
     About {
+        home: root.home;
         vertical-stretch: 1;
         min-height: 0px;
         preferred-height: 0px;

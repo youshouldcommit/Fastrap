@@ -33,6 +33,9 @@ pub fn solid(color: Color) -> Paint<'static> {
 }
 
 pub fn rounded(w: f32, h: f32, radius: f32) -> Option<tiny_skia::Path> {
+    if !(w > 0.0 && h > 0.0) {
+        return None;
+    }
     let r = radius.clamp(0.0, w.min(h) / 2.0);
     // Distance of a cubic's handles that best matches a quarter circle.
     let k = r * 0.447_715;
@@ -59,7 +62,7 @@ fn gradient(map: &mut Pixmap, colors: [&str; 3]) {
     }
 }
 
-fn round_corners(map: &mut Pixmap, radius: f32) {
+pub fn round_corners(map: &mut Pixmap, radius: f32) {
     let (w, h) = (map.width(), map.height());
     let (Some(mut mask), Some(path)) = (Mask::new(w, h), rounded(w as f32, h as f32, radius)) else { return };
     mask.fill_path(&path, FillRule::Winding, true, Transform::identity());
@@ -155,7 +158,7 @@ fn scene(w: u32, h: u32) -> Option<Pixmap> {
         let (Some(src), Some(dst)) = (scaled.as_raw().get(from..from + row), data.get_mut(to..to + row)) else { continue };
         dst.copy_from_slice(src);
         // The filter can ring a color above its alpha, which is not a valid premultiplied pixel.
-        for p in dst.chunks_exact_mut(4) {
+        for p in dst.as_chunks_mut::<4>().0 {
             let a = p[3];
             p[0] = p[0].min(a);
             p[1] = p[1].min(a);
@@ -163,6 +166,106 @@ fn scene(w: u32, h: u32) -> Option<Pixmap> {
         }
     }
     Some(out)
+}
+
+pub fn cover(file: &Path, w: u32, h: u32, radius: f32) -> Option<Pixmap> {
+    let mut map = fit(image::open(file).ok()?, w, h)?;
+    round_corners(&mut map, radius);
+    Some(map)
+}
+
+/// Crop before scaling. On a portrait monitor a 16:9 image would otherwise be
+/// enlarged to over three times the number of pixels that are actually shown.
+pub fn fill_image(source: image::DynamicImage, w: u32, h: u32, filter: image::imageops::FilterType) -> image::RgbaImage {
+    let (sw, sh) = (source.width(), source.height());
+    if sw == 0 || sh == 0 || w == 0 || h == 0 {
+        return image::RgbaImage::new(w, h);
+    }
+    let width = (u64::from(sh) * u64::from(w) / u64::from(h)).clamp(1, u64::from(sw)) as u32;
+    let height = (u64::from(sw) * u64::from(h) / u64::from(w)).clamp(1, u64::from(sh)) as u32;
+    let cropped = if (width, height) == (sw, sh) { source } else {
+        source.crop_imm((sw - width) / 2, (sh - height) / 2, width, height)
+    };
+    cropped.resize_exact(w, h, filter).into_rgba8()
+}
+
+fn fit(source: image::DynamicImage, w: u32, h: u32) -> Option<Pixmap> {
+    let filled = fill_image(source, w, h, image::imageops::FilterType::CatmullRom);
+    let mut map = Pixmap::new(w, h)?;
+    for (to, from) in map.data_mut().as_chunks_mut::<4>().0.iter_mut().zip(filled.pixels()) {
+        let a = u16::from(from[3]);
+        for c in 0..3 {
+            to[c] = (u16::from(from[c]) * a / 255) as u8;
+        }
+        to[3] = from[3];
+    }
+    Some(map)
+}
+
+pub use fastrap_core::icons::gray;
+
+/// Leave the game visible on the right, with a quiet surface behind the buttons.
+pub fn hero(file: Option<&Path>, w: u32, h: u32, radius: f32, [r, g, b]: [u8; 3], monochrome: bool) -> Option<Pixmap> {
+    let mut map = match file.and_then(|path| image::open(path).ok()) {
+        Some(source) => fit(without_bars(source), w, h)?,
+        None => Stage::default().render(w, h, 0.0, 1.0, &Sky::default())?,
+    };
+    if monochrome {
+        gray(map.data_mut());
+    }
+    let stops = [(0.0, 1.0), (0.23, 0.92), (0.4, 0.76), (0.56, 0.56), (0.76, 0.04), (1.0, 0.0)];
+    let stops = stops.map(|(at, a)| GradientStop::new(at, Color::from_rgba(f32::from(r) / 255.0, f32::from(g) / 255.0, f32::from(b) / 255.0, a).unwrap_or(Color::BLACK)));
+    let shader = LinearGradient::new(Point::from_xy(0.0, 0.0), Point::from_xy(w as f32, 0.0), stops.to_vec(), SpreadMode::Pad, Transform::identity());
+    if let (Some(shader), Some(all)) = (shader, Rect::from_xywh(0.0, 0.0, w as f32, h as f32)) {
+        map.fill_rect(all, &Paint { shader, ..Default::default() }, Transform::identity(), None);
+    }
+    round_corners(&mut map, radius);
+    Some(map)
+}
+
+/// Some thumbnails have a bright frame printed all the way around the scene. Look
+/// for matching, straight edges on all four sides to avoid cropping ordinary artwork.
+fn frame_inset(gray: &image::GrayImage) -> Option<(u32, u32)> {
+    let (w, h) = gray.dimensions();
+    if w.min(h) < 96 {
+        return None;
+    }
+    let edge = |width: u32, height: u32, pixel: &dyn Fn(u32, u32) -> u8| {
+        // Sample the middle of the line, away from frame corners and logos.
+        let line = |x: u32| (0..24).filter(|i| {
+            let y = (12 + i) * height / 48;
+            pixel(x - 1, y).abs_diff(pixel(x + 1, y)) > 22
+        }).count() >= 21;
+        let depths = (width / 32..=width / 8).rev();
+        let left = depths.clone().find(|&d| line(d))?;
+        let right = depths.into_iter().find(|&d| line(width - 1 - d))?;
+        (left.abs_diff(right) <= width / 36).then_some(left.max(right) + 2)
+    };
+    let x = edge(w, h, &|x, y| gray.get_pixel(x, y)[0])?;
+    let y = edge(h, w, &|y, x| gray.get_pixel(x, y)[0])?;
+    Some((x, y))
+}
+
+/// A full-bleed background omits bars or a printed frame. A separate thumbnail
+/// always keeps the original composition.
+pub fn without_bars(picture: image::DynamicImage) -> image::DynamicImage {
+    let small = picture.to_luma8();
+    let (w, h) = small.dimensions();
+    if let Some((x, y)) = frame_inset(&small) {
+        return picture.crop_imm(x, y, w - 2 * x, h - 2 * y);
+    }
+    let dark = |mut line: Box<dyn Iterator<Item = u8> + '_>| line.all(|l| l < 24);
+    let row = |y: u32| dark(Box::new((0..w).map(|x| small.get_pixel(x, y).0[0])));
+    let column = |x: u32| dark(Box::new((0..h).map(|y| small.get_pixel(x, y).0[0])));
+    // More than this is a dark picture, not a bar.
+    let (most_x, most_y) = (w / 6, h / 6);
+    let count = |most: u32, bar: &dyn Fn(u32) -> bool| (0..most).take_while(|&i| bar(i)).count() as u32;
+    let bars = [count(most_x, &column), count(most_x, &|i| column(w - 1 - i)), count(most_y, &row), count(most_y, &|i| row(h - 1 - i))];
+    let [left, right, top, bottom] = bars.map(|b| if b == 0 { 0 } else { b + 1 });
+    if bars == [0; 4] || bars[0] == most_x || bars[1] == most_x || bars[2] == most_y || bars[3] == most_y {
+        return picture;
+    }
+    picture.crop_imm(left, top, w - left - right, h - top - bottom)
 }
 
 /// Font files, loaded once per weight.
@@ -176,13 +279,24 @@ pub fn windows_font(file: &str) -> PathBuf {
     Path::new(&windows).join("Fonts").join(file)
 }
 
+/// Added to a weight for the cut of Windows' font that is meant for large words.
+pub const DISPLAY: u16 = 10_000;
+
 impl Fonts {
+    /// Whether there is a letter for this, in the font or in one that stands in for it.
+    pub fn has(&mut self, path: &Path, weight: u16, c: char) -> bool {
+        self.holding(path, weight, c).is_some_and(|f| f.glyph_id(c).0 != 0)
+    }
+
     pub fn load(&mut self, path: &Path, weight: u16) -> Option<Rc<FontVec>> {
         self.loaded
             .entry((path.to_path_buf(), weight))
             .or_insert_with(|| {
                 let mut font = FontVec::try_from_vec(std::fs::read(path).ok()?).ok()?;
-                font.set_variation(b"wght", weight as f32);
+                font.set_variation(b"wght", (weight % DISPLAY) as f32);
+                if weight >= DISPLAY {
+                    font.set_variation(b"opsz", 36.0);
+                }
                 Some(Rc::new(font))
             })
             .clone()
@@ -219,11 +333,14 @@ impl Fonts {
         Some(other.unwrap_or(font))
     }
 
-    /// Every letter with its font and how far it reaches. Digits all take the same room, so
-    /// counting numbers do not make the text beside them jump.
+    /// Every letter with its font and how far it reaches. Digits of small text all take the same
+    /// room, so counting numbers do not make the text beside them jump.
     fn letters(&mut self, path: &Path, weight: u16, size: f32, text: &str) -> Vec<(Rc<FontVec>, ab_glyph::GlyphId, f32)> {
         let Some(main) = self.load(path, weight) else { return Vec::new() };
         let scaled = main.as_scaled(em(&main, size));
+        let large = weight >= DISPLAY;
+        // Large names stand closer together.
+        let closer = if weight >= DISPLAY + 700 { size * 0.028 } else { 0.0 };
         let digit = ('0'..='9').map(|c| scaled.h_advance(scaled.glyph_id(c))).fold(0.0, f32::max);
         let mut last: Option<char> = None;
         let mut out: Vec<(Rc<FontVec>, ab_glyph::GlyphId, f32)> = Vec::with_capacity(text.len());
@@ -236,7 +353,7 @@ impl Fonts {
             {
                 before.2 += scaled.kern(scaled.glyph_id(l), id);
             }
-            let reach = if c.is_ascii_digit() { digit } else { scaled.h_advance(id) };
+            let reach = if c.is_ascii_digit() && !large { digit } else { scaled.h_advance(id) - closer };
             out.push((font, id, reach));
             last = Some(c);
         }
@@ -417,4 +534,32 @@ impl<'a> ttf_parser::colr::Painter<'a> for Emoji<'_, '_> {
 
 fn em(font: &FontVec, size: f32) -> ab_glyph::PxScale {
     ab_glyph::PxScale::from(size * font.height_unscaled() / font.units_per_em().unwrap_or(1000.0))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn wide_and_tall_crops_keep_the_center_and_fill_the_requested_size() {
+        let picture = image::RgbaImage::from_fn(15, 9, |x, y| image::Rgba([x as u8, y as u8, 1, 255]));
+        for (w, h) in [(3, 9), (15, 3), (15, 9), (1, 91), (91, 1)] {
+            let result = fill_image(picture.clone().into(), w, h, image::imageops::FilterType::Nearest);
+            assert_eq!(result.dimensions(), (w, h));
+            assert_eq!(result.get_pixel(w / 2, h / 2), picture.get_pixel(7, 4));
+        }
+    }
+
+    #[test]
+    fn only_a_complete_frame_is_cropped() {
+        let picture = |sides: bool| image::GrayImage::from_fn(320, 180, |x, y| {
+            let edge = !(15..165).contains(&y) || (sides && !(25..295).contains(&x));
+            image::Luma([if edge { 220 } else { 64 }])
+        });
+        assert_eq!(frame_inset(&picture(false)), None);
+        assert_eq!(frame_inset(&picture(true)), Some((27, 17)));
+        let cropped = without_bars(image::DynamicImage::ImageLuma8(picture(true)));
+        assert_eq!((cropped.width(), cropped.height()), (266, 146));
+        assert!(cropped.to_luma8().pixels().all(|p| p[0] == 64));
+    }
 }

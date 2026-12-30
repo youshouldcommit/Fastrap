@@ -8,7 +8,11 @@ The interface is made with [Slint](https://slint.dev), used under the Slint Roya
 ## Icons
 
 The icons are from the [Solar icon set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, used under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fastrap turned them into Slint paths and gives them its own colors and sizes.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fastrap turned them into Slint paths and gives them its own colors and sizes. The same
+set is one of those the Roblox app can wear, there as letters of a font.
+
+The other two sets for the Roblox app are [Pixelarticons](https://github.com/halfmage/pixelarticons) (MIT, Copyright (c) Gerrit Halfmann) and
+the stickers of [withicons](https://github.com/withevergrow/withicons) (MIT, Copyright (c) Evergrow).
 
 ## Libraries
 
