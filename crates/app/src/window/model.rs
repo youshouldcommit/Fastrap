@@ -18,17 +18,20 @@ pub fn page_of(id: &str) -> Option<Page> {
     Page::all().find(|p| id_of(*p).eq_ignore_ascii_case(id))
 }
 
-/// What the panel says on a page while no setting is chosen, for pages with more than settings.
-pub fn about(page: Page) -> Option<&'static str> {
+/// The tools in Activity open from links, without a second row of tabs.
+pub fn header(page: Page) -> (&'static str, &'static [Page]) {
+    match page.tab() {
+        Tab::Activity => (page.title(), &[]),
+        tab if tab.pages().len() == 1 => (tab.title(), &[]),
+        tab => (tab.title(), tab.pages()),
+    }
+}
+
+/// Browsing servers and reading past reports do not require turning on tracking.
+pub fn main_switch(page: Page) -> Option<&'static Item> {
     match page {
-        Page::Home => Some("The servers you were on last, the time you played, and the settings you gave a star."),
-        Page::Servers => Some("The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."),
-        Page::Played => Some("The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."),
-        Page::Speed => Some("Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."),
-        Page::Changes => Some("Every setting that differs from how it came, and what it was before. Click one to go to it."),
-        Page::Loading => Some("Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."),
-        Page::Favorites => Some("The settings you gave a star, together on one page."),
-        _ => None,
+        Page::Servers | Page::Played | Page::Speed => None,
+        _ => page.tab().main().and_then(find),
     }
 }
 
@@ -118,7 +121,7 @@ fn page(config: &Config, page: Page) -> Vec<Card> {
         Page::Servers => out.push(Card::untitled(Entry::Servers)),
         Page::Played => out.push(Card::untitled(Entry::Played)),
         Page::Speed => out.push(Card::untitled(Entry::Speed)),
-        _ if !out.is_empty() => {}
+        _ if !out.is_empty() && (page != Page::Activity || config.follow_games) => {}
         _ if !config.follow_games => out.push(Card::untitled(Entry::Message {
             title: "Fastrap is not following your games",
             help: "This needs to know which game is running. Fastrap reads that from the log Roblox writes on this PC.",
@@ -344,6 +347,25 @@ mod tests {
         assert_eq!(arrange(&[half(200.0), half(200.0), half(150.0)], 2), [(vec![0], vec![1]), (vec![2], vec![])], "nothing stands beside a hole");
         assert_eq!(arrange(&[half(1.0), half(2.0)], 1).len(), 2);
         assert!(arrange(&[], 2).is_empty());
+    }
+
+    #[test]
+    fn home_has_no_subtabs_and_its_tools_stay_reachable_without_tracking() {
+        assert_eq!(Tab::Home.pages(), &[Page::Home]);
+        assert_eq!(header(Page::Home), ("Home", &[][..]));
+        assert_eq!(header(Page::Activity), ("Activity", &[][..]));
+        let c = Config { follow_games: false, ..Default::default() };
+        let activity = cards(&c, Page::Activity, "");
+        for page in [Page::Servers, Page::Played, Page::Speed] {
+            assert_eq!(page.tab(), Tab::Activity);
+            assert!(main_switch(page).is_none());
+            assert_eq!(header(page), (page.title(), &[][..]));
+            assert_eq!(page_of(&id_of(page)), Some(page));
+            let item = ITEMS.iter().find(|item| item.kind == Kind::Button(fastrap_core::settings::Action::OpenPage(page))).unwrap();
+            assert!(ids(&activity).contains(&item.id));
+            assert!(ids(&cards(&c, Page::Home, page.title())).contains(&item.id));
+        }
+        assert_eq!(header(Page::Quality).1, Tab::Graphics.pages());
     }
 
     #[test]

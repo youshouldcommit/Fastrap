@@ -462,6 +462,7 @@ impl App {
 
     fn action(&mut self, id: &'static str, action: Action) {
         match action {
+            Action::OpenPage(page) => self.nav_to(&model::id_of(page)),
             Action::ImportFishstrap => self.offer_import(id),
             Action::ExportSetup => self.pick(Pick::SaveSetup),
             Action::ImportSetup => self.pick(Pick::LoadSetup),

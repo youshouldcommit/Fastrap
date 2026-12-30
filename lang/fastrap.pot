@@ -7,22 +7,6 @@ msgid "Overview"
 msgstr ""
 
 #. Name of a page
-#. When there is no last server yet
-msgid "Find a server"
-msgstr ""
-
-#. Name of a page
-#. Heading on the page "Played games"
-msgid "Played games"
-msgstr ""
-
-#. Name of a page
-#. Heading on the page "Speed reports"
-#. In the window (home.slint)
-msgid "Speed reports"
-msgstr ""
-
-#. Name of a page
 #. Heading on the page "Cursor"
 #. Name of a setting: page "Cursor", section "Cursor"
 msgid "Cursor"
@@ -111,7 +95,26 @@ msgstr ""
 
 #. Name of a page
 #. Name of a tab in the sidebar
+#. Heading on the page "Activity"
 msgid "Activity"
+msgstr ""
+
+#. Name of a page
+#. Name of a setting: page "Activity", section "Activity"
+#. When there is no last server yet
+msgid "Find a server"
+msgstr ""
+
+#. Name of a page
+#. Heading on the page "Played games"
+#. Name of a setting: page "Activity", section "Activity"
+msgid "Played games"
+msgstr ""
+
+#. Name of a page
+#. Heading on the page "Speed reports"
+#. Name of a setting: page "Activity", section "Activity"
+msgid "Speed reports"
 msgstr ""
 
 #. Name of a page
@@ -2488,6 +2491,21 @@ msgstr ""
 msgid "A notification with the FPS and ping when you leave a game."
 msgstr ""
 
+#. Explains "Find a server": page "Activity", section "Activity"
+#. What a page is about, in the panel on the right
+msgid "The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."
+msgstr ""
+
+#. Explains "Played games": page "Activity", section "Activity"
+#. About the page "Played games", in the panel on the right
+msgid "The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."
+msgstr ""
+
+#. Explains "Speed reports": page "Activity", section "Activity"
+#. What a page is about, in the panel on the right
+msgid "Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."
+msgstr ""
+
 #. Heading on the page "Activity"
 msgid "Follow the game"
 msgstr ""
@@ -3313,14 +3331,6 @@ msgstr ""
 
 #. Above the results of a search
 msgid "Search results"
-msgstr ""
-
-#. What a page is about, in the panel on the right
-msgid "The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."
-msgstr ""
-
-#. What a page is about, in the panel on the right
-msgid "Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."
 msgstr ""
 
 #. What a page is about, in the panel on the right
@@ -5265,10 +5275,6 @@ msgstr ""
 
 #. Something went wrong. A colon and the reason may follow
 msgid "It did not work. The log in Fastrap's folder says why"
-msgstr ""
-
-#. About the page "Played games", in the panel on the right
-msgid "The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."
 msgstr ""
 
 #. On a page that has nothing to show yet, with a button

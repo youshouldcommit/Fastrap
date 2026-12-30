@@ -668,13 +668,13 @@ impl App {
         window.set_nav_split(Tab::ALL.iter().position(|t| *t == Tab::Mine).unwrap_or(all.len()) as i32);
         sync_by(&self.models.nav, all, |n| n.id.clone());
 
-        let tab = self.view.tab();
-        let (pages, each) = rows::pages(if searching { &[] } else { tab.pages() }, Some(self.view));
+        let (heading, sections) = if searching { ("Search results", &[][..]) } else { model::header(self.view) };
+        let (pages, each) = rows::pages(sections, Some(self.view));
         window.set_page_at(pages.iter().position(|p| p.selected).map_or(-1, |i| i as i32));
         window.set_page_cell(each * self.scale());
         sync_by(&self.models.pages, pages, |p| p.id.clone());
-        window.set_heading(tr(if searching { "Search results" } else { tab.title() }).into());
-        let main = tab.main().filter(|_| !searching).and_then(find);
+        window.set_heading(tr(heading).into());
+        let main = model::main_switch(self.view).filter(|_| !searching);
         window.set_main_id(main.map_or("", |i| i.id).into());
         window.set_main_name(main.map(|i| tr(i.title)).unwrap_or_default().into());
         window.set_main_on(main.is_some_and(|i| (i.get)(&self.config) == "true"));
@@ -835,8 +835,8 @@ impl App {
         let shown = || cards.iter().flat_map(|c| &c.entries).flat_map(|e| e.items()).copied();
         let first = || shown().find(|i| !matches!(i.kind, Kind::Button(_))).or_else(|| shown().next());
         let searching = !self.query.trim().is_empty();
-        let page = if searching { None } else { model::about(self.view) };
-        let main = self.view.tab().main().filter(|_| !searching).and_then(find);
+        let page = if searching { None } else { self.view.about() };
+        let main = model::main_switch(self.view).filter(|_| !searching);
         shown().chain(main).find(|i| i.id == self.selected).or_else(|| if page.is_some() { None } else { first() }).or(main.filter(|_| page.is_none()))
     }
 
@@ -880,7 +880,7 @@ impl App {
                 facts.extend(now.into_iter().map(|(label, value)| fact(label, value)));
             }
             None => {
-                let help = tr(model::about(self.view).unwrap_or_default());
+                let help = tr(self.view.about().unwrap_or_default());
                 window.set_about_title(tr(self.view.title()).into());
                 window.set_about_short(format::first_sentence(&help).into());
                 window.set_about_body(help.into());

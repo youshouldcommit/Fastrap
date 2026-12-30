@@ -88,14 +88,14 @@ impl Tab {
     /// In order. The first one opens with the tab.
     pub fn pages(self) -> &'static [Page] {
         match self {
-            Tab::Home => &[Page::Home, Page::Servers, Page::Played, Page::Speed],
+            Tab::Home => &[Page::Home],
             Tab::Looks => &[Page::Cursor, Page::App, Page::Loading, Page::Sky, Page::Fonts, Page::Sounds, Page::Mods],
             Tab::Graphics => &[Page::Quality, Page::Window],
             Tab::Flags => &[Page::Flags],
             Tab::Controls => &[Page::Controls],
             Tab::Overlay => &[Page::Shows, Page::Style],
             Tab::Launch => &[Page::Starting, Page::Screen, Page::Version],
-            Tab::Activity => &[Page::Activity],
+            Tab::Activity => &[Page::Activity, Page::Servers, Page::Played, Page::Speed],
             Tab::Mine => &[Page::Changes, Page::Favorites],
             Tab::Fastrap => &[Page::Look, Page::General],
         }
@@ -113,6 +113,20 @@ impl Tab {
 }
 
 impl Page {
+    /// What the panel says on a page while no setting is chosen, for pages with more than settings.
+    pub fn about(self) -> Option<&'static str> {
+        match self {
+            Page::Home => Some("The servers you were on last, the time you played, and the settings you gave a star."),
+            Page::Servers => Some("The public servers of a game with room for you. The ping is the average of the people playing there, so a low one means they are close to it. Where a server stands is only known once you have been on it. No login is used."),
+            Page::Played => Some("The games you played, newest first. For a while after you leave, you can go back to the very same server. The list stays on this PC."),
+            Page::Speed => Some("Fastrap counts the frames Windows shows for Roblox while you play and keeps the result on this PC. The 1% low is the speed during the slowest hundredth of the frames. When it is far below the average, you feel stutters."),
+            Page::Changes => Some("Every setting that differs from how it came, and what it was before. Click one to go to it."),
+            Page::Loading => Some("Fastrap lays this over Roblox's window while it joins a game. Roblox goes on loading below it."),
+            Page::Favorites => Some("The settings you gave a star, together on one page."),
+            _ => None,
+        }
+    }
+
     pub fn all() -> impl Iterator<Item = Page> {
         Tab::ALL.into_iter().flat_map(|t| t.pages().iter().copied())
     }
@@ -169,6 +183,7 @@ pub enum Unit {
 /// Things a button does. The window carries them out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
+    OpenPage(Page),
     ImportFishstrap,
     ExportSetup,
     ImportSetup,
@@ -1094,7 +1109,7 @@ fn build() -> Vec<Item> {
     hud!("hud.shade", "How solid the background is", "0% leaves only the text.", "opacity transparency", range(0.0, 1.0, 0.02, Unit::Percent), shade);
     shown!(|c| WITH_HUD(c) && c.hud.shape != HudShape::Numbers);
 
-    // ---- Home
+    // ---- History and performance
     page = Page::Played;
     section = "On the overview";
     field!("remember_servers", "Remember the last servers", "Keeps the last three you were on, so one press takes you back. On this PC only.", "rejoin recent server home", Kind::Switch, remember_servers);
@@ -1116,6 +1131,14 @@ fn build() -> Vec<Item> {
 
     // ---- Activity
     page = Page::Activity;
+    section = "Activity";
+    for (id, tool, words) in [
+        ("activity.servers", Page::Servers, "find server public join"),
+        ("activity.played", Page::Played, "history recent games rejoin"),
+        ("activity.speed", Page::Speed, "fps benchmark performance reports"),
+    ] {
+        add!(id, tool.title(), tool.about().unwrap_or_default(), words, Kind::Button(Action::OpenPage(tool)), |_| String::new(), |_, _| {});
+    }
     section = "Follow the game";
     field!("follow_games", "Know which game is running", "Reads the log Roblox writes on this PC. The server's location, played games and Discord need it.", "activity tracking", Kind::Switch, follow_games);
     field!("tray_icon", "Icon next to the clock", "Shows the current server and lets you copy its link or stop following.", "tray notification", Kind::Switch, tray_icon);

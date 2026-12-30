@@ -626,7 +626,7 @@ fn change(config: &Config, item: &'static Item, part_of: Option<&'static Item>, 
 /// "Overlay: Style", or only the tab where that says it all.
 fn where_is(page: Page) -> String {
     let tab = tr(page.tab().title());
-    if page.tab().pages().len() == 1 { tab } else { format!("{tab}{}{}", lang::colon(), tr(page.title())) }
+    if page.tab().pages().len() == 1 || page.tab().title() == page.title() { tab } else { format!("{tab}{}{}", lang::colon(), tr(page.title())) }
 }
 
 /// How many entries like this one go on a line, for the whole row of them. 0 for one that is

@@ -16,7 +16,7 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 - **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
 - **Run it your way.** FPS limit, graphics and FastFlags. Each flag says whether Roblox still listens to it.
 - **See what's going on.** An overlay with FPS, ping and your server's city, plus a speed report for each game.
-- **Find a server.** Compare players and ping, then join the one you want.
+- **Find a server.** Open **Activity** to compare servers by player count and ping, see games you played, or check speed reports. You can also search for each tool by name.
 - **Start in style.** Seven launch screens, and it works with Play on roblox.com.
 
 ## Safe with your account
