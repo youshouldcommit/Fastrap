@@ -5589,3 +5589,19 @@ msgstr "{n} から {n} までの整数を入力してください。"
 #. FastFlags
 msgid "Fastrap has no description for this flag yet."
 msgstr "このフラグの説明はまだ Fastrap にありません。"
+
+#. CPU core test
+msgid "CPU core test"
+msgstr "CPU コアのテスト"
+
+#. CPU core test
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr "約 1 分間、高性能コアごとに 1 スレッドを試します。FPS または滑らかさが 2 回とも改善した場合のみ続けます。高性能コアが 6 個以上と FPS の計測権限が必要です。"
+
+#. CPU core test
+msgid "Last CPU test kept fast cores"
+msgstr "前回の CPU テストでは高性能コアを選択"
+
+#. CPU core test
+msgid "Last CPU test kept Windows scheduling"
+msgstr "前回の CPU テストでは Windows におまかせ"

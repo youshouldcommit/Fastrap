@@ -67,6 +67,30 @@ impl Pressure {
     }
 }
 
+pub(super) fn verify_launch(paths: &Paths, session: &Session) -> Result<Started> {
+    if session.pid == 0 || !deploy::is_guid(&session.guid) {
+        return Err("Could not verify the Roblox launch for CPU scheduling".into());
+    }
+    let expected = deploy::version_dir(paths, &session.guid).join(deploy::PLAYER);
+    verify(session, &expected)
+}
+
+fn verify(session: &Session, expected: &std::path::Path) -> Result<Started> {
+    // SAFETY: query access only. The owned handle is released before returning.
+    let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, session.pid) };
+    if raw.is_null() {
+        return Err(std::io::Error::last_os_error()).context("Windows could not verify the Roblox process");
+    }
+    let player = Started { pid: session.pid, created: created(Handle(raw).0) };
+    let actual = program_of(&player).ok_or("Could not verify the Roblox program for CPU scheduling")?;
+    if since_1970(player.created).is_none_or(|start| start.abs_diff(session.started) > 2000)
+        || actual.canonicalize()? != expected.canonicalize()?
+    {
+        return Err("The running program does not match this Roblox launch. CPU scheduling was left alone".into());
+    }
+    Ok(player)
+}
+
 /// Only for the player started by this launch. No open process handle between changes.
 pub struct Adaptive {
     player: Started,
@@ -78,27 +102,11 @@ pub struct Adaptive {
 
 impl Adaptive {
     pub fn new(paths: &Paths, session: &Session) -> Result<Self> {
-        if session.pid == 0 || !deploy::is_guid(&session.guid) {
-            return Err("Could not verify the Roblox launch for adaptive priority".into());
-        }
-        let expected = deploy::version_dir(paths, &session.guid).join(deploy::PLAYER);
-        Self::verify(session, &expected)
+        Ok(Self::for_player(verify_launch(paths, session)?))
     }
 
-    fn verify(session: &Session, expected: &std::path::Path) -> Result<Self> {
-        // SAFETY: query access only. The owned handle is released before returning.
-        let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, session.pid) };
-        if raw.is_null() {
-            return Err(std::io::Error::last_os_error()).context("Windows could not verify the Roblox process");
-        }
-        let player = Started { pid: session.pid, created: created(Handle(raw).0) };
-        let actual = program_of(&player).ok_or("Could not verify the Roblox program for adaptive priority")?;
-        if since_1970(player.created).is_none_or(|start| start.abs_diff(session.started) > 2000)
-            || actual.canonicalize()? != expected.canonicalize()?
-        {
-            return Err("The running program does not match this Roblox launch. Priority was left alone".into());
-        }
-        Ok(Self { player, cpu: Busy::default(), pressure: Pressure::default(), next: Instant::now(), raised: false })
+    fn for_player(player: Started) -> Self {
+        Self { player, cpu: Busy::default(), pressure: Pressure::default(), next: Instant::now(), raised: false }
     }
 
     /// A clock gate keeps extra tray messages and the faster loading loop from

@@ -110,7 +110,7 @@ fn pump() {
 
 /// Whether the log has to be followed.
 fn follows(config: &Config) -> bool {
-    config.follow_games && (config.keep_history || config.remember_servers || config.count_time || config.hud_on || config.show_server_location || config.tray_icon || config.discord || cover::wanted(&config.setup))
+    config.follow_games && (config.keep_history || config.remember_servers || config.count_time || hud::wanted(config) || config.show_server_location || config.tray_icon || config.discord || cover::wanted(&config.setup))
 }
 
 fn cleans(config: &Config) -> bool {
@@ -252,7 +252,14 @@ impl Companion {
         let helpers = Helpers::new(&config.setup.apps, &session.apps, handover.helpers);
         let follow = follows(&config).then(|| Follow::new(session.started));
         let discord = (follow.is_some() && config.discord).then(|| Discord::new(config.discord_app(), pipe, timing));
-        let live = (follow.is_some() && hud::wanted(&config)).then(|| Live::start(&config, &home(&paths)));
+        let live = (follow.is_some() && hud::wanted(&config)).then(|| {
+            let cores = if config.setup.cpu_trial {
+                system::CorePreference::new(&paths, session).map_err(log::line).ok()
+            } else {
+                None
+            };
+            Live::start(&config, &home(&paths), cores)
+        });
         let fonts = deploy::version_dir(&paths, &session.guid).join("content/fonts");
         let cover = (follow.is_some() && cover::wanted(&config.setup)).then(|| Cover::start(&config.setup, Some(fonts)));
         let tray = (follow.is_some() && config.tray_icon).then(|| Tray::new(window, "Fastrap"));
@@ -587,6 +594,8 @@ impl Companion {
         (self.config.hud, self.config.hud_on) = (new.hud, new.hud_on);
         (self.config.hud_key, self.config.hud_private) = (new.hud_key, new.hud_private);
         (self.config.measure_speed, self.config.speed_note) = (new.measure_speed, new.speed_note);
+        // Opting out releases our CPU preference now. Opting in waits for a verified launch.
+        self.config.setup.cpu_trial &= new.setup.cpu_trial && new.follow_games;
         if (&self.config.setup.loading, &self.config.setup.wash) != (&new.setup.loading, &new.setup.wash) {
             (self.config.setup.loading, self.config.setup.wash) = (new.setup.loading, new.setup.wash);
             if let Some(cover) = &self.cover {

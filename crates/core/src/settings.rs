@@ -873,6 +873,8 @@ fn build() -> Vec<Item> {
     page = Page::Quality;
     section = "FPS and quality";
     roblox!("FramerateCap", "FPS limit", "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat.", "fps unlocker limit framerate 144 240", leave(30.0, 1000.0, 1.0, Unit::Fps));
+    field!("cpu_trial", "CPU core test", "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access.", "cpu processor performance cores fps stutter scheduling smt", Kind::Switch, setup.cpu_trial);
+    shown!(ON_WHEN_FOLLOWING);
     roblox!("SavedQualityLevel", "Graphics level", "The slider from Roblox's own menu. Lower levels run faster.", "quality performance", Kind::Choice(&[("", "Auto"), ("0", "Roblox's automatic mode"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")]));
     roblox!("GraphicsOptimizationMode", "When your PC is slow, keep", "What Roblox protects when your PC cannot keep up.", "optimization performance quality balanced", Kind::Choice(&[("", "Auto"), ("0", "Frames"), ("1", "Balance"), ("2", "Looks")]));
     flag!("frm", FRM, "Force a quality level", "Fixes the detail level from 1 to 21, whatever the graphics level says. This lets you see far with low effects, or the other way round.", "frm render distance override", leave(1.0, 21.0, 1.0, Unit::None));

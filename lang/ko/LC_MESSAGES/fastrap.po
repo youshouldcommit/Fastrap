@@ -5589,3 +5589,19 @@ msgstr "{n}에서 {n} 사이의 정수를 입력하세요."
 #. FastFlags
 msgid "Fastrap has no description for this flag yet."
 msgstr "Fastrap에 이 플래그의 설명이 아직 없습니다."
+
+#. CPU core test
+msgid "CPU core test"
+msgstr "CPU 코어 테스트"
+
+#. CPU core test
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr "약 1분간 고성능 코어당 스레드 하나를 사용해 봅니다. FPS나 프레임 안정성이 두 번 모두 개선될 때만 유지합니다. 고성능 코어 6개와 FPS 측정 권한이 필요합니다."
+
+#. CPU core test
+msgid "Last CPU test kept fast cores"
+msgstr "지난 CPU 테스트에서 고성능 코어를 선택함"
+
+#. CPU core test
+msgid "Last CPU test kept Windows scheduling"
+msgstr "지난 CPU 테스트에서 Windows 스케줄링을 유지함"

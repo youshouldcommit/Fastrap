@@ -5606,3 +5606,19 @@ msgstr "Digite um número inteiro de {n} a {n}."
 #. FastFlags
 msgid "Fastrap has no description for this flag yet."
 msgstr "O Fastrap ainda não tem uma descrição para esta flag."
+
+#. CPU core test
+msgid "CPU core test"
+msgstr "Teste de núcleos da CPU"
+
+#. CPU core test
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr "Testa uma thread por núcleo rápido por um minuto. Só mantém a mudança se o FPS ou a fluidez melhorar duas vezes. Requer seis núcleos rápidos e permissão para medir FPS."
+
+#. CPU core test
+msgid "Last CPU test kept fast cores"
+msgstr "O último teste da CPU escolheu os núcleos rápidos"
+
+#. CPU core test
+msgid "Last CPU test kept Windows scheduling"
+msgstr "O último teste da CPU deixou a escolha com o Windows"

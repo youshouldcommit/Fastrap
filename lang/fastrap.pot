@@ -1187,6 +1187,14 @@ msgid "The most frames Roblox draws each second. Above your screen's refresh rat
 msgstr ""
 
 #. Name of a setting: page "Quality", section "FPS and quality"
+msgid "CPU core test"
+msgstr ""
+
+#. Explains "CPU core test": page "Quality", section "FPS and quality"
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr ""
+
+#. Name of a setting: page "Quality", section "FPS and quality"
 msgid "Graphics level"
 msgstr ""
 
@@ -4491,6 +4499,14 @@ msgstr ""
 
 #. The page "Speed reports"
 msgid "Held at your FPS limit"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Last CPU test kept fast cores"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Last CPU test kept Windows scheduling"
 msgstr ""
 
 #. A label in the overlay in the game. It has to be short

@@ -211,6 +211,11 @@ fn needed_only_when_something_is_on() {
     assert!(needed(&Config { remember_servers: true, ..following.clone() }));
     assert!(needed(&Config { hud_on: true, ..following.clone() }));
     assert!(!needed(&following));
+    let mut trial = following.clone();
+    trial.setup.cpu_trial = true;
+    assert!(needed(&trial), "a core test needs neither overlay nor saved reports");
+    trial.follow_games = false;
+    assert!(!needed(&trial), "a core test must respect the tracking switch");
     assert!(needed(&Config { discord: true, ..following.clone() }));
     assert!(needed(&Config { show_server_location: true, ..following }));
     assert!(needed(&Config { clean_after: 7, ..off.clone() }));

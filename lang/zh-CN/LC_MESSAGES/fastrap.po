@@ -5589,3 +5589,19 @@ msgstr "请输入 {n} 到 {n} 之间的整数。"
 #. FastFlags
 msgid "Fastrap has no description for this flag yet."
 msgstr "Fastrap 暂时没有此标志的说明。"
+
+#. CPU core test
+msgid "CPU core test"
+msgstr "CPU 核心测试"
+
+#. CPU core test
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr "用约一分钟测试每个高性能核心只用一个线程。仅当帧率或流畅度连续两次改善时才保留。需要至少六个高性能核心及帧率测量权限。"
+
+#. CPU core test
+msgid "Last CPU test kept fast cores"
+msgstr "上次 CPU 测试选择了高性能核心"
+
+#. CPU core test
+msgid "Last CPU test kept Windows scheduling"
+msgstr "上次 CPU 测试保留了 Windows 调度"

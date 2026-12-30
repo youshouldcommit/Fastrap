@@ -58,6 +58,9 @@ pub struct Setup {
     pub no_fullscreen_optimizations: bool,
     /// Empty, `adaptive`, `above` or `high`.
     pub priority: String,
+    /// Compare Windows scheduling with one logical processor per fast core during play.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub cpu_trial: bool,
     /// Uses the language of the launch link even where Roblox does not support it.
     pub force_language: bool,
 
@@ -110,6 +113,7 @@ impl Default for Setup {
             gpu: String::new(),
             no_fullscreen_optimizations: false,
             priority: String::new(),
+            cpu_trial: false,
             force_language: false,
             window_title: String::new(),
             window_icon: None,

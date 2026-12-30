@@ -331,6 +331,8 @@ FPS at the slowest moments. On average {n} before and {n} now
 At the slowest moments {n} before and {n} now
 {t} measured, last played {t}
 Held at your FPS limit
+Last CPU test kept fast cores
+Last CPU test kept Windows scheduling
 
 # A label in the overlay in the game. It has to be short
 1% low

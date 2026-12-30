@@ -400,49 +400,54 @@ component FindingCard inherits Card {
 
 component SpeedLine inherits Rectangle {
     in property <SpeedRow> speed;
-    height: Theme.s(62px);
+    height: Theme.s(speed.cores == "" ? 62px : 82px);
     accessible-role: list-item;
-    accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping);
+    accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping) + " " + speed.cores;
     background: Theme.box;
     border-radius: Theme.round(12px, 20px);
-    HorizontalLayout {
+    VerticalLayout {
         padding-left: Theme.s(14px);
         padding-right: Theme.s(10px);
-        spacing: Theme.s(16px);
-        VerticalLayout {
-            alignment: center;
-            spacing: Theme.s(2px);
-            horizontal-stretch: 1;
+        spacing: Theme.s(2px);
+        alignment: center;
+        HorizontalLayout {
+            spacing: Theme.s(16px);
             Label {
                 text: speed.name;
                 font-weight: 650;
                 overflow: elide;
                 min-width: 0px;
                 preferred-width: 0px;
+                horizontal-stretch: 1;
             }
-            Quiet {
-                text: speed.detail;
-                min-width: 0px;
-                preferred-width: 0px;
+            Label {
+                width: Theme.s(64px);
+                text: speed.fps;
+                font-size: Theme.s(20px);
+                font-weight: 700;
+                horizontal-alignment: right;
+            }
+            Label {
+                width: Theme.s(72px);
+                text: speed.low;
+                color: speed.share < 0.4 ? Theme.warn : Theme.text;
+                horizontal-alignment: right;
+            }
+            Label {
+                width: Theme.s(72px);
+                text: speed.ping;
+                horizontal-alignment: right;
             }
         }
-        Label {
-            width: Theme.s(64px);
-            text: speed.fps;
-            font-size: Theme.s(20px);
-            font-weight: 700;
-            horizontal-alignment: right;
+        Quiet {
+            text: speed.detail;
+            min-width: 0px;
+            preferred-width: 0px;
         }
-        Label {
-            width: Theme.s(72px);
-            text: speed.low;
-            color: speed.share < 0.4 ? Theme.warn : Theme.text;
-            horizontal-alignment: right;
-        }
-        Label {
-            width: Theme.s(72px);
-            text: speed.ping;
-            horizontal-alignment: right;
+        if speed.cores != "": Quiet {
+            text: speed.cores;
+            min-width: 0px;
+            preferred-width: 0px;
         }
     }
 }

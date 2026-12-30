@@ -78,7 +78,7 @@ fn contended_cpu() {
         .env(WORKER, "1").creation_flags(CREATE_NO_WINDOW | NORMAL_PRIORITY_CLASS)
         .stdout(Stdio::null()).spawn().unwrap());
     let (player, other) = (worker(), worker());
-    let mut adaptive = Adaptive::verify(&player.session(), &file).unwrap();
+    let mut adaptive = Adaptive::for_player(verify(&player.session(), &file).unwrap());
     std::thread::sleep(Duration::from_millis(300));
     for raised in [false, true, true, false, false, true] {
         if raised {
@@ -109,9 +109,9 @@ fn only_a_verified_child_is_changed_and_its_priority_is_restored() {
     let session = child.session();
     let dir = tempfile::tempdir().unwrap();
     assert!(Adaptive::new(&Paths::at(dir.path()), &session).is_err());
-    assert!(Adaptive::verify(&session, &std::env::current_exe().unwrap()).is_err());
-    assert!(Adaptive::verify(&Session { started: 1, ..session.clone() }, &file).is_err());
-    let mut adaptive = Adaptive::verify(&session, &file).unwrap();
+    assert!(verify(&session, &std::env::current_exe().unwrap()).is_err());
+    assert!(verify(&Session { started: 1, ..session.clone() }, &file).is_err());
+    let mut adaptive = Adaptive::for_player(verify(&session, &file).unwrap());
     adaptive.sample(Some(0.90)).unwrap();
     assert_eq!(child.class(), NORMAL_PRIORITY_CLASS);
     adaptive.sample(Some(0.90)).unwrap();
@@ -122,11 +122,11 @@ fn only_a_verified_child_is_changed_and_its_priority_is_restored() {
     drop(adaptive);
     assert_eq!(child.class(), NORMAL_PRIORITY_CLASS);
 
-    let mut reused = Adaptive::verify(&session, &file).unwrap();
+    let mut reused = Adaptive::for_player(verify(&session, &file).unwrap());
     reused.player.created += 1;
     assert!(reused.set(true).is_err());
     assert_eq!(child.class(), NORMAL_PRIORITY_CLASS);
-    let mut adaptive = Adaptive::verify(&session, &file).unwrap();
+    let mut adaptive = Adaptive::for_player(verify(&session, &file).unwrap());
     adaptive.set(true).unwrap();
     // SAFETY: simulate an explicit choice on our child only.
     assert_ne!(unsafe { SetPriorityClass(child.0.as_raw_handle(), BELOW_NORMAL_PRIORITY_CLASS) }, 0);

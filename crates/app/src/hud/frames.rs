@@ -194,6 +194,7 @@ pub struct Pace {
     slowest: Vec<f32>,
     /// Most overlays only need the last second. Reports use their own running tally.
     short: bool,
+    skip_history: bool,
     skip_graph: bool,
 }
 
@@ -211,8 +212,12 @@ pub fn timestamp() -> i64 {
 }
 
 impl Pace {
-    pub fn display(&mut self, low: bool, graph: bool) {
+    pub fn display(&mut self, fps: bool, low: bool, graph: bool) {
         self.short = !low;
+        self.skip_history = !fps && !low;
+        if self.skip_history {
+            self.recent.clear();
+        }
         self.skip_graph = !graph;
         if !graph {
             self.line.clear();
@@ -247,7 +252,9 @@ impl Pace {
             }
             let ms = ticks as f32 / 10_000.0;
             self.intervals.push(ms);
-            self.recent.push_back((time, ms));
+            if !self.skip_history {
+                self.recent.push_back((time, ms));
+            }
             if self.skip_graph {
                 continue;
             }
@@ -423,7 +430,7 @@ mod tests {
     fn short_history_keeps_the_same_fps_and_every_interval_for_reports() {
         let mut full = Pace::default();
         let mut simple = Pace::default();
-        simple.display(false, false);
+        simple.display(true, false, false);
         let mut time = SECOND;
         for batch in 0..160 {
             let times: Vec<_> = (0..90).map(|n| {
@@ -437,6 +444,21 @@ mod tests {
         assert!(simple.recent.len() <= 501);
         assert!(full.recent.len() > 5000);
         assert!(!full.line().is_empty());
+    }
+
+    #[test]
+    fn hidden_reports_skip_both_display_buffers_and_resume_with_fresh_frames() {
+        let mut pace = Pace::default();
+        let times: Vec<_> = (1..=12_000).map(|i| i * 20_000).collect();
+        pace.feed(&times[..2000]);
+        assert!(pace.low().is_some() && !pace.line().is_empty());
+        pace.display(false, false, false);
+        assert_eq!(pace.feed(&times[2000..]), vec![2.0; 10_000]);
+        assert!(pace.recent.is_empty() && pace.line().is_empty());
+        assert_eq!(pace.fps(), None);
+        pace.display(true, false, false);
+        assert_eq!(pace.feed(&[times[11_999] + 100_000]), [10.0]);
+        assert_eq!(pace.fps(), Some(100.0));
     }
 
     #[test]

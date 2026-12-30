@@ -7,6 +7,7 @@ mod allow;
 pub mod frames;
 pub mod paint;
 mod ping;
+mod trial;
 
 pub use allow::{ask as ask_to_count, join as allow};
 
@@ -14,7 +15,8 @@ use crate::canvas::Canvas;
 use crate::pictures::Fonts;
 use fastrap_core::config::Config;
 use fastrap_core::log;
-use fastrap_core::system::{Busy, yield_to_game};
+use fastrap_core::system::{Busy, CorePreference, yield_to_game};
+use trial::Trial;
 use fastrap_core::speed::{self, Speed, Tally};
 use frames::{Frames, Pace, Problem};
 use paint::Reading;
@@ -62,6 +64,7 @@ pub struct Game {
 #[derive(Default)]
 struct Measured {
     tally: Tally,
+    fast_cores: Option<bool>,
     pings: (u64, u32),
     loss: (f32, u32),
 }
@@ -91,7 +94,7 @@ impl Shared {
 
 /// Whether there is anything for it to do.
 pub fn wanted(config: &Config) -> bool {
-    config.follow_games && (config.hud_on || measures(config))
+    config.follow_games && (config.hud_on || measures(config) || config.setup.cpu_trial)
 }
 
 fn measures(config: &Config) -> bool {
@@ -106,11 +109,11 @@ pub struct Live {
 
 impl Live {
     /// `name` keeps the frame counters of two copies of Fastrap apart.
-    pub fn start(config: &Config, name: &str) -> Live {
+    pub fn start(config: &Config, name: &str, cores: Option<CorePreference>) -> Live {
         let shared = Arc::new(Shared { state: Mutex::default(), stop: AtomicBool::new(false), thread: Default::default() });
         let (theirs, config, name) = (shared.clone(), config.clone(), format!("Fastrap frames {name}"));
         let setup = speed::setup(&config);
-        let runner = std::thread::spawn(move || Runner::new(theirs, config, name).run());
+        let runner = std::thread::spawn(move || Runner::new(theirs, config, name, cores).run());
         Live { shared, runner: Some(runner), setup }
     }
 
@@ -151,6 +154,7 @@ impl Live {
             seconds: tally.seconds(),
             fps: tally.fps()?,
             low: tally.low()?,
+            fast_cores: measured.fast_cores,
             ping: (measured.pings.1 > 0).then(|| (measured.pings.0 / u64::from(measured.pings.1)) as u32),
             loss: if measured.loss.1 > 0 { measured.loss.0 / measured.loss.1 as f32 } else { 0.0 },
             setup: self.setup.clone(),
@@ -299,6 +303,7 @@ struct Runner {
     /// Counting did not work for this Roblox, so it is not tried again.
     failed: u32,
     pace: Pace,
+    trial: Option<Trial>,
     ping: Option<Ping>,
     aimed: Option<String>,
     busy: Busy,
@@ -313,7 +318,7 @@ struct Runner {
 }
 
 impl Runner {
-    fn new(shared: Arc<Shared>, config: Config, name: String) -> Runner {
+    fn new(shared: Arc<Shared>, config: Config, name: String, cores: Option<CorePreference>) -> Runner {
         let mut runner = Runner {
             glass: None,
             fonts: Fonts::for_overlay(),
@@ -321,6 +326,7 @@ impl Runner {
             times: Vec::new(),
             failed: 0,
             pace: Pace::default(),
+            trial: cores.map(Trial::new),
             ping: None,
             aimed: None,
             busy: Busy::default(),
@@ -339,6 +345,9 @@ impl Runner {
     }
 
     fn adopt(&mut self, config: Config) {
+        if !config.setup.cpu_trial || !config.follow_games {
+            self.trial = None;
+        }
         self.listen(false);
         self.key = hotkey(&config.hud_key).filter(|_| config.hud_on);
         // Made anew, because Windows only keeps a window out of recordings from its start.
@@ -419,7 +428,8 @@ impl Runner {
             GetWindowThreadProcessId(window, &mut owner);
             window
         };
-        let playing = game.is_some() && pid != 0 && owner == pid && !front.is_null();
+        // SAFETY: IsIconic only queries the same foreground window.
+        let playing = game.is_some() && pid != 0 && owner == pid && !front.is_null() && unsafe { IsIconic(front) } == 0;
         self.listen(playing);
         let visible = playing && self.config.hud_on && !self.hidden;
         let reporting = measures(&self.config);
@@ -431,7 +441,20 @@ impl Runner {
             }
             self.drawn = None;
         }
-        self.count(pid, game.is_some() && (reporting || (visible && self.config.hud.counts())));
+        let visit = game.as_ref().map(|game| (game.joined, boundary));
+        let testing = if let Some(trial) = &mut self.trial {
+            match trial.follow(pid, visit, playing, Instant::now()) {
+                Ok(active) => active,
+                Err(error) => {
+                    log::line(error);
+                    self.trial = None;
+                    false
+                }
+            }
+        } else {
+            false
+        };
+        self.count(pid, game.is_some() && (testing || reporting || (visible && self.config.hud.counts())));
         if let Some(ping) = &self.ping {
             let ip = game.as_ref().filter(|_| playing && (visible || reporting)).map(|g| g.ip.as_str());
             if self.aimed.as_deref() != ip {
@@ -439,7 +462,7 @@ impl Runner {
                 self.aimed = ip.map(str::to_owned);
             }
         }
-        self.measure(playing, boundary);
+        self.measure(playing, visible, boundary);
         if let Some(game) = game.filter(|_| visible) {
             self.show(front, pid, &game);
         }
@@ -462,6 +485,7 @@ impl Runner {
             Ok(frames) => self.frames = Some(frames),
             Err(problem) => {
                 self.failed = pid;
+                self.trial = None;
                 log::line(match problem {
                     Problem::NotAllowed => "Windows does not let this account count frames, so there is no FPS. Overlay in the settings has a button that allows it".into(),
                     Problem::Windows(code) => format!("Counting frames did not start (Windows error {code}), so there is no FPS"),
@@ -470,7 +494,7 @@ impl Runner {
         }
     }
 
-    fn measure(&mut self, playing: bool, boundary: i64) {
+    fn measure(&mut self, playing: bool, visible: bool, boundary: i64) {
         let Some(frames) = &self.frames else { return };
         frames.drain_into(&mut self.times);
         if !playing {
@@ -478,8 +502,23 @@ impl Runner {
             return;
         }
         let hud = &self.config.hud;
-        self.pace.display(self.config.hud_on && hud.low, self.config.hud_on && hud.graph);
+        self.pace.display(visible && (hud.fps || hud.frame_time), visible && hud.low, visible && hud.graph);
         let took = self.pace.playing(&self.times, boundary);
+        if let Some(trial) = &mut self.trial {
+            match trial.feed(Instant::now(), took) {
+                Ok(Some(fast)) => {
+                    let mut state = self.shared.state();
+                    if state.boundary == boundary {
+                        state.measured.fast_cores = Some(fast);
+                    }
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    log::line(error);
+                    self.trial = None;
+                }
+            }
+        }
         if took.is_empty() || !measures(&self.config) {
             return;
         }
@@ -611,7 +650,7 @@ mod tests {
 
     #[test]
     fn it_starts_and_ends_without_a_game() {
-        let live = Live::start(&Config::default(), "test");
+        let live = Live::start(&Config::default(), "test", None);
         live.show(0, Some(Game::default()));
         live.show(std::process::id(), None);
         assert_eq!(live.take(), None);

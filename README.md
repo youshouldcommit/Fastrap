@@ -47,6 +47,21 @@ Turn on **Measure how games run** in **Speed reports**. Compare the same game at
 </details>
 
 <details>
+<summary>Let Fastrap test CPU cores while you play</summary>
+
+Turn on **CPU core test** in **Graphics → Quality** before launching Roblox. It starts off. Keep **Know which game is running** on and allow Windows to count FPS. You can leave the overlay and saved reports off.
+
+For about the first minute of each game, Fastrap compares Windows scheduling with a preference for one hardware thread per fast core. It uses [Windows CPU Sets](https://learn.microsoft.com/en-us/windows/win32/procthread/cpu-sets) on just the player process it verified. It leaves graphics, frame limits, FastFlags and other programs alone.
+
+- It needs six or more cores in the fastest class and an alternative to the default, such as extra hardware threads or efficiency cores. It only chooses processors Roblox already allows. It skips preselected CPU sets, reserved CPUs and systems spanning multiple processor groups or NUMA nodes.
+- After a warm-up, Fastrap measures ten seconds per choice. If the first comparison shows a benefit, it repeats in reverse order. Both comparisons must show at least 5% higher FPS with no more than a 5% drop in the 1% low, or at least a 10% better 1% low with no more than a 1% drop in FPS. If the game slows down sharply or frame readings stop during the test, it returns to Windows scheduling.
+- Switching away clears the preference and discards a partial test. A completed choice applies only while that game is in front. Leaving the game or turning off the switch clears the preference. If another program chooses CPU sets, Fastrap respects its choice.
+
+To see the result, turn on play history and **Measure how games run**, then check **Activity → Speed reports** after playing for at least a minute. The CPU result describes your last measured visit. The FPS figures summarize all measured visits. Results depend on the game, scene and hardware.
+
+</details>
+
+<details>
 <summary>When other programs compete with Roblox for CPU time</summary>
 
 Search for **Priority** in Fastrap, select **Adaptive**, then launch Roblox. This works independently of the Home profiles. Your graphics quality, FastFlags and FPS limit stay the same.

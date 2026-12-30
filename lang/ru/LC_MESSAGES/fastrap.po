@@ -5623,3 +5623,19 @@ msgstr "Введите целое число от {n} до {n}."
 #. FastFlags
 msgid "Fastrap has no description for this flag yet."
 msgstr "В Fastrap пока нет описания этого флага."
+
+#. CPU core test
+msgid "CPU core test"
+msgstr "Тест ядер процессора"
+
+#. CPU core test
+msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgstr "Около минуты проверяет один поток на каждое быстрое ядро. Сохраняет выбор, если FPS или плавность вырастут дважды. Нужны шесть быстрых ядер и доступ к замеру FPS."
+
+#. CPU core test
+msgid "Last CPU test kept fast cores"
+msgstr "Последний тест ЦП выбрал быстрые ядра"
+
+#. CPU core test
+msgid "Last CPU test kept Windows scheduling"
+msgstr "Последний тест ЦП оставил выбор за Windows"

@@ -27,6 +27,9 @@ pub struct Speed {
     pub ping: Option<u32>,
     /// Share of pings that never came back.
     pub loss: f32,
+    /// The completed in-game CPU comparison. None for interrupted or untested visits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fast_cores: Option<bool>,
     /// Settings that can change the speed and were not at their default, by id.
     pub setup: BTreeMap<String, String>,
 }
@@ -158,6 +161,8 @@ pub struct GameSpeed {
     pub seconds: u64,
     /// Each measured visit held the same recorded FPS limit.
     pub at_limit: bool,
+    /// Only the latest visit's decision, never inferred from the averaged FPS.
+    pub fast_cores: Option<bool>,
     /// Milliseconds since 1970.
     pub last: u64,
 }
@@ -186,6 +191,7 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             ping: (!pinged.is_empty()).then(|| average(&pinged, |s| s.ping.unwrap_or_default() as f32).round() as u32),
             seconds,
             at_limit,
+            fast_cores: newest.fast_cores,
             last: session.left,
         });
     }
@@ -306,6 +312,17 @@ mod tests {
         let found = games(&[played(1, 200.0, 100, &[]), played(2, 60.0, 20, &[]), far, Session::default()]);
         assert_eq!(found.len(), 1, "20 seconds are too few: {found:?}");
         assert_eq!((found[0].fps, found[0].low, found[0].seconds, found[0].ping), (125.0, 62.5, 400, Some(200)));
+    }
+
+    #[test]
+    fn an_old_core_test_does_not_describe_a_new_visit() {
+        let mut first = played(1, 92.0, 80, &[]);
+        first.speed.as_mut().unwrap().fast_cores = Some(true);
+        let mut next = played(1, 98.0, 80, &[]);
+        assert_eq!(games(&[next.clone(), first.clone()])[0].fast_cores, None);
+        next.speed.as_mut().unwrap().fast_cores = Some(false);
+        assert_eq!(games(&[next, first])[0].fast_cores, Some(false));
+        assert_eq!(serde_json::from_str::<Speed>(r#"{"fps":60}"#).unwrap().fast_cores, None);
     }
 
     #[test]
