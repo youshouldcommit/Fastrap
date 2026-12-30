@@ -1304,12 +1304,16 @@ msgid "Priority"
 msgstr "우선순위"
 
 #. Explains "Priority": page "Quality", section "Graphics card"
-msgid "Lets Roblox go first when the processor is busy."
-msgstr "프로세서가 바쁠 때 Roblox를 먼저 처리하게 해요."
+msgid "Adaptive raises Roblox to Above normal when the processor stays busy. It returns to Normal when the load drops or you switch away."
+msgstr "CPU 사용량이 계속 높으면 Roblox 우선순위를 보통 이상으로 높입니다. 사용량이 줄거나 다른 창으로 전환하면 보통으로 돌아갑니다."
 
 #. Choice of "Priority": page "Quality", section "Graphics card"
 msgid "Normal"
 msgstr "보통"
+
+#. Choice of "Priority": page "Quality", section "Graphics card"
+msgid "Adaptive"
+msgstr "자동 조절"
 
 #. Choice of "Priority": page "Quality", section "Graphics card"
 msgid "Above normal"

@@ -110,6 +110,7 @@ impl Ping {
         let shared = reading.clone();
         // Not joined: it ends by itself when nobody asks any more.
         std::thread::spawn(move || {
+            fastrap_core::system::yield_to_game();
             let put = |value| *shared.lock().unwrap_or_else(PoisonError::into_inner) = value;
             let mut server = None;
             let mut way = None;

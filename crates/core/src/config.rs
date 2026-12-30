@@ -56,7 +56,7 @@ pub struct Setup {
     /// Empty, `saving` or `fast`.
     pub gpu: String,
     pub no_fullscreen_optimizations: bool,
-    /// Empty, `above` or `high`.
+    /// Empty, `adaptive`, `above` or `high`.
     pub priority: String,
     /// Uses the language of the launch link even where Roblox does not support it.
     pub force_language: bool,

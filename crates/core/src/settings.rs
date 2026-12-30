@@ -895,7 +895,7 @@ fn build() -> Vec<Item> {
         |c| RENDERERS.iter().find(|(_, f)| flag(c, f).eq_ignore_ascii_case("true")).map(|(v, _)| v.to_string()).unwrap_or_default(),
         set_renderer);
     field!("gpu", "Which graphics card", "On laptops with two graphics cards, picks the one Windows gives Roblox.", "gpu nvidia integrated laptop", Kind::Choice(&[("", "Windows decides"), ("saving", "Power saving"), ("fast", "Fastest")]), setup.gpu);
-    field!("priority", "Priority", "Lets Roblox go first when the processor is busy.", "cpu process fps", Kind::Choice(&[("", "Normal"), ("above", "Above normal"), ("high", "High")]), setup.priority);
+    field!("priority", "Priority", "Adaptive raises Roblox to Above normal when the processor stays busy. It returns to Normal when the load drops or you switch away.", "cpu process fps adaptive", Kind::Choice(&[("", "Normal"), ("adaptive", "Adaptive"), ("above", "Above normal"), ("high", "High")]), setup.priority);
 
     section = "Grass and lighting";
     add!("grass", "Grass distance", "How far away terrain grass is drawn. 0 removes it.", "terrain", leave(0.0, 1000.0, 10.0, Unit::Studs), |c| flag(c, GRASS_MAX), |c, v| {

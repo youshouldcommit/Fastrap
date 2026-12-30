@@ -1,7 +1,7 @@
 //! Runs beside Roblox: window changes, helper programs, history, notifications and Discord.
 //!
-//! One thread waits for messages or the next second, and nothing it does can reach into
-//! Roblox: it only looks at the process list, the log and the window.
+//! One thread waits for messages or the next second. Adaptive priority asks Windows
+//! to schedule the verified player. Nothing reads or writes the game's memory.
 
 mod discord;
 mod follow;
@@ -18,7 +18,7 @@ use fastrap_core::loading::Stage;
 use fastrap_core::paths::Paths;
 use fastrap_core::recent::{self, Recent, Visit};
 use fastrap_core::session::{self, Session};
-use fastrap_core::system::{self, Only};
+use fastrap_core::system::{self, Adaptive, Only};
 use fastrap_core::speed::{self, Speed};
 use fastrap_core::{Result, cleaner, deploy, history, link::Link, log};
 use serde::{Deserialize, Serialize};
@@ -120,7 +120,14 @@ fn cleans(config: &Config) -> bool {
 /// Whether anything is switched on that needs a process beside Roblox. When not, a launch
 /// leaves nothing running.
 pub fn needed(config: &Config) -> bool {
-    window::wanted(&config.setup) || helpers::wanted(&config.setup.apps) || follows(config) || cleans(config)
+    config.setup.priority == "adaptive" || window::wanted(&config.setup) || helpers::wanted(&config.setup.apps) || follows(config) || cleans(config)
+}
+
+fn priority(paths: &Paths, config: &Config, session: &Session) -> Option<Adaptive> {
+    if config.setup.priority != "adaptive" {
+        return None;
+    }
+    Adaptive::new(paths, session).map_err(log::line).ok()
 }
 
 /// A short stable fingerprint of Fastrap's folder, so companions of different folders
@@ -191,6 +198,7 @@ struct Companion {
     /// The last one is followed.
     games: Vec<Game>,
     keeper: Keeper,
+    priority: Option<Adaptive>,
     helpers: Helpers,
     follow: Option<Follow>,
     lookups: Lookups,
@@ -250,6 +258,7 @@ impl Companion {
         let tray = (follow.is_some() && config.tray_icon).then(|| Tray::new(window, "Fastrap"));
         let mut new = Self {
             keeper: Keeper::new(config.setup.clone(), session.pid),
+            priority: priority(&paths, &config, session),
             lookups: Lookups::new(source, cover.is_some()),
             saved: saved(&paths),
             paths,
@@ -307,6 +316,10 @@ impl Companion {
             return false;
         }
         self.keeper.tick(now);
+        if let Some(priority) = &mut self.priority && let Err(error) = priority.tick(now) {
+            log::line(error);
+            self.priority = None;
+        }
         if self.keeper.window().is_some() || now.duration_since(self.started) >= WINDOW_WAIT {
             self.helpers.begin(now);
         }
@@ -329,7 +342,7 @@ impl Companion {
             // SAFETY: applies to this process only; the pages come back when they are used.
             unsafe { SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX) };
         }
-        self.follow.is_some() || self.helpers.busy() || cleans(&self.config) || !self.keeper.finished(now)
+        self.priority.is_some() || self.follow.is_some() || self.helpers.busy() || cleans(&self.config) || !self.keeper.finished(now)
     }
 
     /// Fetch the next Roblox version while the player is back in the menus.
@@ -339,7 +352,10 @@ impl Companion {
         if due && self.config.update_roblox && self.config.update_ahead && self.games.len() == 1 {
             let (paths, channel, stop) = (self.paths.clone(), self.config.channel.clone(), Arc::new(AtomicBool::new(false)));
             self.fetching = Some(stop.clone());
-            std::thread::spawn(move || crate::launch::fetch_ahead(&paths, &channel, &stop));
+            std::thread::spawn(move || {
+                system::yield_to_game();
+                crate::launch::fetch_ahead(&paths, &channel, &stop);
+            });
         }
     }
 
@@ -353,6 +369,7 @@ impl Companion {
 
     /// The followed Roblox has ended. True while another one is still running.
     fn game_over(&mut self) -> bool {
+        self.priority = None;
         // Its last lines say when the game was left.
         self.read_log(Instant::now());
         for answer in self.lookups.answers() {

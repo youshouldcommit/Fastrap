@@ -278,7 +278,7 @@ impl Keeper {
         // SAFETY: only reads.
         let Some(screen) = screen_at(unsafe { MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) }) else { return };
         system::make_borderless(window as isize);
-        self.bare = Area { height: screen.whole.height + 1, ..screen.whole };
+        self.bare = screen.whole;
     }
 
     /// Moves to the chosen screen and gives the chosen size.
@@ -505,6 +505,9 @@ pub mod tests {
         super::super::pump();
         assert!(!has_title_bar(own.0) && keeper.placed.is_none());
         assert_eq!(area(own.0), keeper.bare);
+        // SAFETY: queries the test window on this thread.
+        let monitor = unsafe { MonitorFromWindow(own.0, MONITOR_DEFAULTTONEAREST) };
+        assert_eq!(keeper.bare, screen_at(monitor).unwrap().whole);
 
         own.frame_again();
         keeper.keep(start + SETTLING + CHECK);

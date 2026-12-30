@@ -107,6 +107,7 @@ impl Lookups {
         if with_cover {
             let (source, send) = (source.clone(), send.clone());
             std::thread::spawn(move || {
+                fastrap_core::system::yield_to_game();
                 while let Ok(first) = artwork.recv() {
                     let universe = artwork.try_iter().last().unwrap_or(first);
                     if let Some(file) = source.cover(universe)
@@ -119,6 +120,7 @@ impl Lookups {
         }
         // Not joined: a request still under way must not hold up the end of the companion.
         std::thread::spawn(move || {
+            fastrap_core::system::yield_to_game();
             for question in questions {
                 let answer = match question {
                     Ask::Game { mut universe, place, icon } => {

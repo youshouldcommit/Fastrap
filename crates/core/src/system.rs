@@ -25,6 +25,9 @@ use windows_sys::Win32::UI::Shell::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::core::{BOOL, GUID, HRESULT, PCWSTR};
 
+mod priority;
+pub use priority::{Adaptive, Busy, yield_to_game};
+
 pub const PROTOCOLS: [&str; 2] = ["roblox", "roblox-player"];
 
 const CLASSES: &str = "Software\\Classes";
@@ -708,7 +711,7 @@ pub fn png_to_ico(from: &Path, to: &Path) -> Result<()> {
 }
 
 /// Starts Roblox and returns its process id. Keeps no handle open.
-/// `priority` is empty, `above` or `high`.
+/// Adaptive priority starts at normal. The companion handles changes during play.
 pub fn start_roblox(version_dir: &Path, link: &Link, priority: &str) -> Result<u32> {
     let program = version_dir.join(crate::deploy::PLAYER);
     if !program.is_file() {
@@ -1212,14 +1215,15 @@ pub fn make_borderless(window: isize) {
         let bare = style & !(WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
         SetWindowLongW(window, GWL_STYLE, bare as i32);
         let area = monitor.rcMonitor;
-        // One pixel taller than the screen, so Windows does not treat it as exclusive fullscreen.
+        // Match the display exactly so a flip-model game can use DirectFlip.
+        // Changing a window's frame does not request exclusive DXGI fullscreen.
         SetWindowPos(
             window,
             null_mut(),
             area.left,
             area.top,
             area.right - area.left,
-            area.bottom - area.top + 1,
+            area.bottom - area.top,
             SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS,
         );
     }
@@ -1611,6 +1615,7 @@ mod tests {
     #[test]
     fn priority_and_missing_programs() {
         assert_eq!(priority_flags(""), 0);
+        assert_eq!(priority_flags("adaptive"), 0);
         assert_eq!(priority_flags("above"), ABOVE_NORMAL_PRIORITY_CLASS);
         assert_eq!(priority_flags("high"), HIGH_PRIORITY_CLASS);
         assert_eq!(priority_flags("realtime"), 0);
