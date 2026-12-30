@@ -12,7 +12,7 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 
 - **Pick a performance profile on Home.** Balanced, High FPS and Quality leave the frame rate to Roblox. Only Power saving sets a limit of 60 FPS. **Restore my settings** brings back the values you had before your first switch.
 - **Go back in one press.** Rejoin your last server, choose any available server in the same game, or copy a link for a friend. Server history and play time are optional.
-- **Dress up Roblox.** Fold pairs black-and-white game artwork with monochrome icons, including the selected page, chat and voice controls. Pick **Monochrome** under **Icon colors** to use the same treatment with other looks.
+- **Dress up Roblox.** Fold pairs black-and-white game artwork with solid monochrome icons, including the selected page, chat and voice controls. Pick **Monochrome** under **Icon colors** to use the same treatment with other looks.
 - **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
 - **Run it your way.** FPS limit, graphics and FastFlags. Each flag says whether Roblox still listens to it.
 - **See what's going on.** An overlay with FPS, ping and your server's city, plus a speed report for each game.

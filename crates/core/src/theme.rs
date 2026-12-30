@@ -54,7 +54,7 @@ pub(crate) fn renew(setup: &mut Setup) {
 
 fn fold_icons() -> Icons {
     Icons {
-        set: Set::Solar, style: Style::TwoTone, paint: Paint::Monochrome,
+        set: Set::Solar, style: Style::Solid, paint: Paint::Monochrome,
         color: "#DADADA".into(), second: "#909090".into(), selected: "#FFFFFF".into(), selects: false,
     }
 }
@@ -115,6 +115,20 @@ pub fn apply(setup: &mut Setup, name: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fold_defaults_to_solid_icons_and_keeps_explicit_style_changes() {
+        let mut setup = Setup::default();
+        apply(&mut setup, "Fold");
+        assert_eq!((setup.icons.style, setup.icons.paint), (Style::Solid, Paint::Monochrome));
+        for style in [Style::TwoTone, Style::Outlined, Style::Roblox] {
+            setup.icons.style = style;
+            renew(&mut setup);
+            assert_eq!(setup.icons.style, style);
+        }
+        apply(&mut setup, "Night glass");
+        assert_eq!(setup.icons.style, Style::TwoTone);
+    }
 
     #[test]
     fn old_fold_changes_once_and_leaves_custom_screens_alone() {
