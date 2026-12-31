@@ -5657,3 +5657,27 @@ msgstr "渲染器测试已停止"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "渲染器测试进行中"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "上限为 {} FPS"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "接近帧率上限"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "提高帧率上限"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "画质不变，耗电量可能增加。"
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "恢复为 {}"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "试用 {} FPS"

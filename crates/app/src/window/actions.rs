@@ -116,6 +116,7 @@ pub fn applied(current: &Config, shared: &Shared) -> Config {
         setup.avatar_place = current.setup.avatar_place.clone();
         new.setup = setup;
         new.before_profile = None;
+        new.before_fps = None;
     }
     if let Some(look) = &shared.look {
         new.look = look.clone();

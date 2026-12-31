@@ -276,6 +276,9 @@ pub struct Config {
     /// Local restore point for the graphics settings controlled by Home. Never shared.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before_profile: Option<crate::performance::Restore>,
+    /// Local undo for the higher FPS limit. An empty value returns control to Roblox.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub before_fps: Option<String>,
     /// Keep a custom loading screen while trying app looks on this PC.
     pub keep_loading: bool,
     pub look: Look,
@@ -350,6 +353,7 @@ impl Default for Config {
             language: String::new(),
             setup: Setup::default(),
             before_profile: None,
+            before_fps: None,
             keep_loading: false,
             look: Look::default(),
             hud: Hud::default(),

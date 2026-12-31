@@ -873,7 +873,11 @@ fn build() -> Vec<Item> {
     // ---- Graphics
     page = Page::Quality;
     section = "FPS and quality";
-    roblox!("FramerateCap", "FPS limit", "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat.", "fps unlocker limit framerate 144 240", leave(30.0, 1000.0, 1.0, Unit::Fps));
+    add!("roblox.FramerateCap", "FPS limit", "The most frames Roblox draws each second. Above your screen's refresh rate the mouse can still feel smoother, at the cost of heat.", "fps unlocker limit framerate 144 240 320 600 boost", leave(30.0, 1000.0, 1.0, Unit::Fps),
+        |c| c.setup.roblox.get("FramerateCap").cloned().unwrap_or_default(), |c, v| {
+            c.before_fps = None;
+            put(&mut c.setup.roblox, "FramerateCap", v);
+        });
     field!("cpu_trial", "CPU core test", "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access.", "cpu processor performance cores fps stutter scheduling smt", Kind::Switch, setup.cpu_trial);
     shown!(ON_WHEN_FOLLOWING);
     roblox!("SavedQualityLevel", "Graphics level", "The slider from Roblox's own menu. Lower levels run faster.", "quality performance", Kind::Choice(&[("", "Auto"), ("0", "Roblox's automatic mode"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")]));
@@ -1414,6 +1418,7 @@ pub fn changes(config: &Config) -> Vec<&'static Item> {
 /// Puts every listed setting back. Favorites, saved styles and link ownership stay.
 pub fn reset_all(config: &mut Config) {
     config.before_profile = None;
+    config.before_fps = None;
     for item in changes(config) {
         // Giving links back is a change to Windows, so it only happens through its own switch.
         if item.id != "handle_links" {

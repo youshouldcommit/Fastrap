@@ -11,6 +11,7 @@ A fast, light settings app for Roblox. Pick something, see it in the live previe
 ![Choosing a sky, with a live preview](assets/readme/settings.webp)
 
 - **Pick a performance profile on Home.** Balanced, High FPS and Quality leave the frame rate to Roblox. Only Power saving sets a limit of 60 FPS. **Restore my settings** brings back the values you had before your first switch.
+- **Try 600 FPS at your current graphics quality.** Use the separate button on Home to raise just the frame limit. You can bring your old limit back with one click.
 - **Go back in one press.** Rejoin your last server, choose any available server in the same game, or copy a link for a friend. Server history and play time are optional.
 - **Dress up Roblox.** Fold pairs black-and-white game artwork with solid monochrome icons, including the selected page, chat and voice controls. Pick **Monochrome** under **Icon colors** to use the same treatment with other looks.
 - **Make it yours.** Crosshairs, cursors, skies, fonts, emoji, sounds and mod packs.
@@ -36,6 +37,17 @@ Starting with 1.3.1, Fastrap checks for new stable versions while the settings w
 Dismiss the notice to skip that version. Under **General**, you can turn off **Fastrap update notices** or use **Check for Fastrap updates** at any time, even for a version you dismissed. Roblox updates have their own settings.
 
 To build it yourself, install [Rust](https://rustup.rs) and run `powershell -File tools\release.ps1`. Keep the version in the Windows download's filename when publishing. Older launchers automatically install release assets named exactly `Fastrap.exe`.
+
+<details>
+<summary>Raise the FPS limit without lowering graphics quality</summary>
+
+On **Home**, choose **Try 600 FPS**, then relaunch Roblox. The button changes the same FPS limit you can edit under Graphics. It leaves resolution, graphics level, anti-aliasing, textures and the renderer alone. The **High FPS** profile also changes the graphics level, so leave your profile as it is if you want to keep your current picture.
+
+- **Near your FPS limit** appears when the last game averaged within 3% of the current Fastrap limit for at least a minute of measured play. A higher limit can help when the PC has room to draw more frames. It can also use more power and generate heat.
+- **Restore** returns to your previous limit or Auto, even after you close and reopen Fastrap. Editing the limit yourself or switching profiles replaces the shortcut's choice. The shortcut stays hidden in Power saving and when you already have a limit of 600 FPS or higher.
+- Compare the same game and scene. Check both average FPS and **1% low**. If the average goes up but slow frames feel worse, restore the previous limit. A higher FPS limit cannot increase the refresh rate of your display.
+
+</details>
 
 <details>
 <summary>How to compare profiles</summary>

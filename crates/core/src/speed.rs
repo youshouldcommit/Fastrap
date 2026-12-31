@@ -51,6 +51,15 @@ pub struct Speed {
     pub setup: BTreeMap<String, String>,
 }
 
+impl Speed {
+    /// Only a recorded limit can explain a particular visit. The slider may
+    /// already have changed by the time the player opens Home.
+    pub fn held_limit(&self) -> Option<u32> {
+        let cap = self.setup.get("roblox.FramerateCap")?.parse::<u32>().ok()?;
+        (cap > 0 && (self.fps - cap as f32).abs() < cap as f32 * 0.03).then_some(cap)
+    }
+}
+
 /// Counts frames by how long they took, so an hour takes no more room than a minute.
 #[derive(Clone)]
 pub struct Tally {
@@ -198,10 +207,7 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             continue;
         }
         let pinged: Vec<&Speed> = all.iter().copied().filter(|s| s.ping.is_some()).collect();
-        let limit = |s: &Speed| s.setup.get("roblox.FramerateCap")?.parse::<u32>().ok().filter(|v| *v > 0);
-        let at_limit = limit(newest).is_some_and(|cap| {
-            all.iter().all(|s| limit(s) == Some(cap) && (s.fps - cap as f32).abs() < cap as f32 * 0.03)
-        });
+        let at_limit = newest.held_limit().is_some_and(|cap| all.iter().all(|s| s.held_limit() == Some(cap)));
         out.push(GameSpeed {
             name: of_game.iter().map(|(s, _)| &s.name).find(|n| !n.is_empty()).cloned().unwrap_or_default(),
             place: session.server.place,

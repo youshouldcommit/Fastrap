@@ -2996,6 +2996,30 @@ msgid "How your last game ran"
 msgstr ""
 
 #. In the window (home.slint)
+msgid "{} FPS limit"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Near your FPS limit"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Higher FPS limit"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Same graphics. May use more power."
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Restore {}"
+msgstr ""
+
+#. In the window (home.slint)
+msgid "Try {} FPS"
+msgstr ""
+
+#. In the window (home.slint)
 msgid "Details"
 msgstr ""
 

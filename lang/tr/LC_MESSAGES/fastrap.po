@@ -5674,3 +5674,27 @@ msgstr "Grafik testi durduruldu"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "Grafik testi sürüyor"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "{} FPS sınırı"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "FPS sınırına yakın"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "Daha yüksek FPS sınırı"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "Grafikler aynı kalır. Güç tüketimi artabilir."
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "{} ayarına dön"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "{} FPS dene"

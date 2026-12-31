@@ -5674,3 +5674,27 @@ msgstr "Test de rendu arrêté"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "Test de rendu en cours"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "Limite de {} FPS"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "Limite de FPS presque atteinte"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "Limite de FPS plus élevée"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "Graphismes identiques. La consommation peut augmenter."
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "Rétablir {}"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "Essayer {} FPS"

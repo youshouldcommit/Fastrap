@@ -356,6 +356,42 @@ fn player(paths: &Paths, guid: &str, pid: u32, born: u64, stage: Stage) -> Playe
 }
 
 #[test]
+fn home_limit_reaches_roblox_and_restores_custom_or_native_fps_after_restart() {
+    use fastrap_core::{flags, performance, settings};
+    for saved in ["", "320"] {
+        let (_dir, paths) = temp();
+        let guid = "version-a1";
+        let fake = Arc::new(Fake::new(guid));
+        let mut c = Config::default();
+        for (id, value) in [("roblox.FramerateCap", saved), ("texture", "3"), ("msaa", "2"), ("renderer", "d3d11")] {
+            (settings::find(id).unwrap().set)(&mut c, value);
+        }
+        let original = c.clone();
+        let file = paths.roblox_settings();
+        let xml = r#"<Item class="UserGameSettings"><int name="FramerateCap">144</int><token name="SavedQualityLevel">4</token><bool name="Fullscreen">true</bool></Item>"#;
+        std::fs::create_dir_all(&paths.roblox).unwrap();
+        std::fs::write(&file, xml).unwrap();
+        let launch = |config: &Config| {
+            config.save(&paths.config()).unwrap();
+            let restored = Config::load(&paths.config()).unwrap();
+            assert!(go(&paths, &restored, Link::game(7), &fake, Heard::default(), &AtomicBool::new(false)).outcome.unwrap());
+            let flags_file = deploy::version_dir(&paths, guid).join(flags::FILE);
+            assert_eq!(flags::parse_pasted(&std::fs::read_to_string(flags_file).unwrap()).unwrap(), original.setup.flags);
+            restored
+        };
+        launch(&c);
+        let baseline = std::fs::read_to_string(&file).unwrap();
+        performance::toggle_limit(&mut c, &baseline);
+        c = launch(&c);
+        let raised = std::fs::read_to_string(&file).unwrap();
+        assert_eq!(raised, xml.replace(">144<", ">600<"));
+        performance::toggle_limit(&mut c, &raised);
+        assert_eq!(launch(&c), original);
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), baseline);
+    }
+}
+
+#[test]
 fn renderer_test_reaches_the_player_and_preserves_the_saved_graphics() {
     use fastrap_core::{flags, history, renderer::Graphics, settings, speed};
     let (_dir, paths) = temp();

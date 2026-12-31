@@ -5674,3 +5674,27 @@ msgstr "Grafiktest beendet"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "Grafiktest läuft"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "Limit bei {} FPS"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "Fast am FPS-Limit"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "Höheres FPS-Limit"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "Gleiche Grafik, eventuell höherer Stromverbrauch."
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "Zurück zu {}"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "{} FPS testen"

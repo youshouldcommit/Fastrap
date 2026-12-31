@@ -33,6 +33,10 @@ export global Home {
     in property <string> fps;
     in property <string> low;
     in property <string> ping;
+    in property <bool> can-raise;
+    in property <bool> near-limit;
+    in property <string> high-limit;
+    in property <string> previous-limit;
     // The room of the page, for what is drawn in Rust at its exact size.
     in property <length> hero-height: 290px;
 }
@@ -553,7 +557,7 @@ component Figure inherits VerticalLayout {
     Text { text: root.label; color: Theme.muted; font-size: Theme.s(12.5px); }
 }
 
-component Ran inherits Card {
+component Ran inherits Rectangle {
     in property <bool> narrow;
     height: Theme.s(76px);
     HorizontalLayout {
@@ -577,6 +581,56 @@ component Ran inherits Card {
                 name: @tr("Speed reports");
                 size: Theme.s(34px);
                 clicked => { Ui.act("nav", "Speed", ""); }
+            }
+        }
+    }
+}
+
+component FrameRate inherits Card {
+    in property <bool> narrow;
+    property <bool> raised: Home.previous-limit != "";
+    property <bool> show-limit: Home.can-raise || root.raised;
+    height: content.preferred-height;
+    content := VerticalLayout {
+        if Home.ran != "": Ran { narrow: root.narrow; }
+        if Home.ran != "" && root.show-limit: HorizontalLayout {
+            height: 1px;
+            padding-left: Theme.s(16px);
+            padding-right: Theme.s(16px);
+            Rectangle { background: Theme.line; }
+        }
+        if root.show-limit: HorizontalLayout {
+            padding-left: Theme.s(16px);
+            padding-right: Theme.s(14px);
+            padding-top: Theme.s(12px);
+            padding-bottom: Theme.s(12px);
+            spacing: Theme.s(12px);
+            VerticalLayout {
+                alignment: center;
+                spacing: Theme.s(2px);
+                horizontal-stretch: 1;
+                Name {
+                    text: root.raised ? @tr("{} FPS limit", Home.high-limit)
+                        : Home.near-limit ? @tr("Near your FPS limit") : @tr("Higher FPS limit");
+                    font-size: Theme.s(15.5px);
+                }
+                Text {
+                    text: @tr("Same graphics. May use more power.");
+                    font-size: Theme.s(13px);
+                    color: Theme.muted;
+                    min-width: 0px;
+                    preferred-width: 0px;
+                    wrap: word-wrap;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Button {
+                    text: root.raised ? @tr("Restore {}", Home.previous-limit) : @tr("Try {} FPS", Home.high-limit);
+                    icon: root.raised ? "undo" : "launch";
+                    primary: Home.near-limit && !root.raised;
+                    clicked => { Ui.act("home-limit", "", ""); }
+                }
             }
         }
     }
@@ -615,7 +669,7 @@ export component HomeView inherits VerticalLayout {
     if Home.ready && Home.last.name != "": Hero { server: Home.last; }
     if Home.ready && Home.last.name == "": Empty { }
     if root.inline-profiles: Profiles { inline: true; }
-    if Home.ran != "": Ran { narrow: root.narrow; }
+    if Home.ran != "" || Home.can-raise || Home.previous-limit != "": FrameRate { narrow: root.narrow; }
     if Home.others.length > 0: Rectangle {
         property <length> each: Theme.s(80px);
         property <bool> alone: Home.others.length == 1;

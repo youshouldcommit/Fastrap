@@ -5691,3 +5691,27 @@ msgstr "Тест рендеринга остановлен"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "Идёт тест рендеринга"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "Лимит в {} FPS"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "Почти у лимита FPS"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "Повысить лимит FPS"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "Графика та же. Расход энергии может вырасти."
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "Вернуть {}"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "Попробовать {} FPS"

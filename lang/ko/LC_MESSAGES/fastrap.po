@@ -5657,3 +5657,27 @@ msgstr "렌더러 테스트 중단됨"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "렌더러 테스트 진행 중"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "{} FPS 제한"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "FPS 제한에 근접함"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "FPS 제한 높이기"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "화질은 유지되며 전력 소모가 늘 수 있습니다."
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "{} 복원"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "{} FPS로 시도"

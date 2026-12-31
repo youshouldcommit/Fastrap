@@ -354,6 +354,20 @@ impl App {
         self.games(&home, games);
 
         let measured = visits.first().filter(|_| self.config.measure_speed).and_then(|v| v.speed.as_ref().filter(|s| s.seconds > 0).map(|s| (v, s)));
+        let action = performance::limit_action(&self.config, &self.xml);
+        let near_limit = measured.is_some_and(|(_, speed)| {
+            speed.seconds >= fastrap_core::speed::ENOUGH && speed.held_limit().is_some_and(|cap| {
+                self.config.setup.roblox.get("FramerateCap") == Some(&cap.to_string())
+            })
+        });
+        home.set_near_limit(near_limit);
+        home.set_high_limit(performance::HIGH_LIMIT.to_string().into());
+        home.set_can_raise(action == Some(performance::LimitAction::Raise));
+        home.set_previous_limit(match action {
+            Some(performance::LimitAction::Restore(Some(limit))) => tr(&format!("{limit} FPS")).into(),
+            Some(performance::LimitAction::Restore(None)) => tr("Auto").into(),
+            _ => Default::default(),
+        });
         let ran = measured.map(|(v, s)| match &v.renderer {
             Some(test) if self.config.renderer_test => tr(test.status()),
             _ => tr(&format!("{}, {} measured", name_of(&v.name, v.server.place), lasted(s.seconds.into()))),
@@ -404,6 +418,10 @@ impl App {
         match verb {
             "home-profile" => {
                 self.edit("home-profile", "Performance profile", false, |config| performance::choose(config, id));
+            }
+            "home-limit" => {
+                let xml = self.xml.clone();
+                self.edit("roblox.FramerateCap", "FPS limit", false, |config| performance::toggle_limit(config, &xml));
             }
             "home-status" if !self.read_only => system::open(STATUS_PAGE),
             "home-screenshots" => match system::screenshots() {

@@ -5657,3 +5657,27 @@ msgstr "レンダラーのテストを中止"
 #. Renderer test
 msgid "Renderer test in progress"
 msgstr "レンダラーのテスト中"
+
+#. Home FPS limit
+msgid "{} FPS limit"
+msgstr "上限 {} FPS"
+
+#. Home FPS limit
+msgid "Near your FPS limit"
+msgstr "FPS 上限に近い状態です"
+
+#. Home FPS limit
+msgid "Higher FPS limit"
+msgstr "FPS 上限を上げる"
+
+#. Home FPS limit
+msgid "Same graphics. May use more power."
+msgstr "画質は同じです。消費電力が増える場合があります。"
+
+#. Home FPS limit
+msgid "Restore {}"
+msgstr "{} に戻す"
+
+#. Home FPS limit
+msgid "Try {} FPS"
+msgstr "{} FPS を試す"
