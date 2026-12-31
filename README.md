@@ -85,6 +85,7 @@ For about the first minute of each game, Fastrap compares Windows scheduling wit
 
 - It needs six or more cores in the fastest class and an alternative to the default, such as extra hardware threads or efficiency cores. It only chooses processors Roblox already allows. It skips preselected CPU sets, reserved CPUs and systems spanning multiple processor groups or NUMA nodes.
 - After a warm-up, Fastrap measures ten seconds per choice. If the first comparison shows a benefit, it repeats in reverse order. Both comparisons must show at least 5% higher FPS with no more than a 5% drop in the 1% low, or at least a 10% better 1% low with no more than a 1% drop in FPS. If the game slows down sharply or frame readings stop during the test, it returns to Windows scheduling.
+- One pause can distort a short test. Fastrap repeats the calculation without the longest frame in each sample and only keeps a benefit that passes both checks. Speed reports still include every measured frame.
 - Switching away clears the preference and discards a partial test. A completed choice applies only while that game is in front. Leaving the game or turning off the switch clears the preference. If another program chooses CPU sets, Fastrap respects its choice.
 
 To see the result, turn on play history and **Measure how games run**, then check **Activity → Speed reports** after playing for at least a minute. The CPU result describes your last measured visit. The FPS figures summarize all measured visits. Results depend on the game, scene and hardware.

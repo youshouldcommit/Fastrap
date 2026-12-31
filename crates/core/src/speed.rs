@@ -69,11 +69,12 @@ pub struct Tally {
     buckets: Vec<(u64, f64)>,
     frames: u64,
     time: f64,
+    longest: f32,
 }
 
 impl Default for Tally {
     fn default() -> Self {
-        Self { buckets: vec![(0, 0.0); PLACES], frames: 0, time: 0.0 }
+        Self { buckets: vec![(0, 0.0); PLACES], frames: 0, time: 0.0, longest: 0.0 }
     }
 }
 
@@ -90,6 +91,7 @@ impl Tally {
         }
         self.frames += 1;
         self.time += f64::from(ms);
+        self.longest = self.longest.max(ms);
     }
 
     pub fn seconds(&self) -> u32 {
@@ -115,6 +117,22 @@ impl Tally {
             }
         }
         (time > 0.0).then(|| (taken as f64 * 1000.0 / time) as f32)
+    }
+
+    /// Consume a finished test window. A single stall can dominate the 1% low.
+    /// Keep the actual reading and check the result again without that one frame.
+    pub fn trial_readings(mut self, minimum_frames: u64) -> Option<(Reading, Reading)> {
+        if self.frames < minimum_frames.max(2) {
+            return None;
+        }
+        let read = |t: &Self| Some(Reading { fps: t.fps()?, low: t.low()? });
+        let full = read(&self)?;
+        let (count, time) = self.buckets.iter_mut().rev().find(|(count, _)| *count > 0)?;
+        *count -= 1;
+        *time -= f64::from(self.longest);
+        self.frames -= 1;
+        self.time -= f64::from(self.longest);
+        Some((full, read(&self)?))
     }
 }
 
@@ -330,6 +348,31 @@ mod tests {
         tally.add(300.0);
         tally.add(700.0);
         assert_eq!(tally.low(), Some(2.0), "two frames in one second");
+    }
+
+    #[test]
+    fn the_second_reading_removes_one_actual_stall_even_in_the_overflow_bucket() {
+        let mut tally = Tally::default();
+        (0..199).for_each(|_| tally.add(5.0));
+        tally.add(2400.0);
+        tally.add(1200.0);
+        let (full, checked) = tally.clone().trial_readings(200).unwrap();
+        assert_eq!((Some(full.fps), Some(full.low)), (tally.fps(), tally.low()));
+        assert!((checked.fps - 200_000.0 / 2195.0).abs() < 0.001);
+        assert!((checked.low - 2000.0 / 1205.0).abs() < 0.001, "200 frames still include the slower two");
+    }
+
+    #[test]
+    fn trial_minimum_counts_only_valid_frames() {
+        let mut tally = Tally::default();
+        for ms in [0.0, f32::NAN, 8.0, f32::INFINITY, -1.0] {
+            tally.add(ms);
+        }
+        assert_eq!(tally.clone().trial_readings(0), None);
+        tally.add(8.0);
+        assert_eq!(tally.clone().trial_readings(3), None);
+        let (full, checked) = tally.trial_readings(2).unwrap();
+        assert_eq!(full, checked, "identical frames must not invent a difference");
     }
 
     fn played(universe: u64, fps: f32, seconds: u32, setup: &[(&str, &str)]) -> Session {

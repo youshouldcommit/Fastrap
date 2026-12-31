@@ -49,6 +49,33 @@ fn both_orders_get_full_windows_even_when_the_hud_is_hidden() {
 }
 
 #[test]
+fn one_long_pause_cannot_pick_the_cpu_setting_in_either_order() {
+    let now = Instant::now();
+    let mut stall = vec![10.0; 940];
+    stall.push(600.0);
+    let ordinary = vec![10.0; 1000];
+    let fast = vec![8.0; 1250];
+    for reverse in [false, true] {
+        let mut samples = Samples::new(now);
+        samples.after = now;
+        let mut window = |s: u64, frames: &[f32]| samples.feed(now + Duration::from_secs(s), frames);
+        if reverse {
+            assert!(matches!(window(0, &ordinary), Step::Check(true)));
+            assert!(matches!(window(2, &fast), Step::Check(true)));
+            assert!(matches!(window(3, &ordinary), Step::Check(false)));
+            assert!(matches!(window(5, &stall), Step::Finish(false)));
+        } else {
+            assert!(matches!(window(0, &stall), Step::Check(true)));
+            assert!(matches!(window(2, &ordinary), Step::Finish(false)));
+        }
+        let reads = &samples.readings;
+        let (a, b) = if reverse { (reads[3], reads[2]) } else { (reads[0], reads[1]) };
+        assert!(better(&[(a.full, b.full)]), "the pause alone looked like a win");
+        assert_eq!(a.without_longest, b.without_longest);
+    }
+}
+
+#[test]
 fn missing_frames_low_sample_counts_and_a_sustained_slowdown_cancel_the_trial() {
     let now = Instant::now();
     let mut samples = Samples::new(now);
@@ -60,7 +87,8 @@ fn missing_frames_low_sample_counts_and_a_sustained_slowdown_cancel_the_trial() 
     }
     assert!(matches!(slow.feed(now + Duration::from_secs(10), &[100.0; 10]), Step::Skip));
     samples.after = now;
-    samples.readings.push(Reading { fps: 100.0, low: 80.0 });
+    let full = Reading { fps: 100.0, low: 80.0 };
+    samples.readings.push(Sample { full, without_longest: full });
     for n in 1..=2 {
         assert!(matches!(samples.feed(now + Duration::from_secs(n), &[20.0; 50]), Step::Wait));
     }

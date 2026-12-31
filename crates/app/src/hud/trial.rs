@@ -7,12 +7,17 @@ const WARM_UP: Duration = Duration::from_secs(8);
 const SETTLE: Duration = Duration::from_secs(2);
 const WINDOW: u32 = 10;
 
+#[derive(Clone, Copy)]
+struct Sample {
+    full: Reading,
+    without_longest: Reading,
+}
+
 struct Samples {
     after: Instant,
     last: Instant,
-    count: usize,
     tally: Tally,
-    readings: Vec<Reading>,
+    readings: Vec<Sample>,
 }
 
 enum Step {
@@ -24,7 +29,7 @@ enum Step {
 
 impl Samples {
     fn new(now: Instant) -> Self {
-        Self { after: now + WARM_UP, last: now, count: 0, tally: Tally::default(), readings: Vec::with_capacity(4) }
+        Self { after: now + WARM_UP, last: now, tally: Tally::default(), readings: Vec::with_capacity(4) }
     }
 
     fn feed(&mut self, now: Instant, frames: &[f32]) -> Step {
@@ -40,32 +45,34 @@ impl Samples {
         for &ms in frames {
             self.tally.add(ms);
         }
-        self.count += frames.len();
         let seconds = self.tally.seconds();
         if seconds < 3 {
             return Step::Wait;
         }
         let Some(fps) = self.tally.fps() else { return Step::Skip };
-        if let [baseline, ..] = self.readings.as_slice() && self.readings.len() <= 2 && fps < baseline.fps * 0.8 {
+        if let [baseline, ..] = self.readings.as_slice() && self.readings.len() <= 2 && fps < baseline.full.fps * 0.8 {
             return Step::Finish(false);
         }
         if seconds < WINDOW {
             return Step::Wait;
         }
-        let Some(low) = self.tally.low().filter(|_| self.count >= 200) else { return Step::Skip };
-        self.readings.push(Reading { fps, low });
+        let Some((full, without_longest)) = std::mem::take(&mut self.tally).trial_readings(200) else {
+            return Step::Skip;
+        };
+        self.readings.push(Sample { full, without_longest });
         let fast = matches!(self.readings.len(), 2 | 3);
-        log::line(format!("CPU core test, {}. {fps:.1} FPS, 1% low {low:.1}", if fast { "fast cores" } else { "Windows" }));
-        self.tally = Tally::default();
-        self.count = 0;
+        log::line(format!("CPU core test, {}. {fps:.1} FPS, 1% low {:.1}", if fast { "fast cores" } else { "Windows" }, full.low));
         // A pair in each order, with two seconds for the scheduler and the
         // queued ETW events to settle after each switch.
         match self.readings.as_slice() {
             [_] => { self.after = now + SETTLE; Step::Check(true) }
-            &[a, b] if !better(&[(a, b)]) => Step::Finish(false),
+            &[a, b] if !better(&[(a.full, b.full), (a.without_longest, b.without_longest)]) => Step::Finish(false),
             [_, _] => { self.after = now; Step::Check(true) }
             [_, _, _] => { self.after = now + SETTLE; Step::Check(false) }
-            &[a, b, c, d] => Step::Finish(better(&[(a, b), (d, c)])),
+            &[a, b, c, d] => Step::Finish(better(&[
+                (a.full, b.full), (d.full, c.full),
+                (a.without_longest, b.without_longest), (d.without_longest, c.without_longest),
+            ])),
             _ => Step::Skip,
         }
     }
