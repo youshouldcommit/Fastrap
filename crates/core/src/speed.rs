@@ -2,6 +2,7 @@
 
 use crate::config::Config;
 use crate::history::Session;
+use crate::paths::Paths;
 use crate::settings::{ITEMS, Kind, Page, find};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
@@ -14,6 +15,7 @@ const PLACES: usize = 1901;
 pub const CLEAR: f32 = 0.10;
 /// The slowest moments vary more from one visit to the next.
 const CLEAR_LOW: f32 = 0.20;
+const FPS_LIMIT: &str = "roblox.FramerateCap";
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Reading {
@@ -55,7 +57,7 @@ impl Speed {
     /// Only a recorded limit can explain a particular visit. The slider may
     /// already have changed by the time the player opens Home.
     pub fn held_limit(&self) -> Option<u32> {
-        let cap = self.setup.get("roblox.FramerateCap")?.parse::<u32>().ok()?;
+        let cap = self.setup.get(FPS_LIMIT)?.parse::<u32>().ok()?;
         (cap > 0 && (self.fps - cap as f32).abs() < cap as f32 * 0.03).then_some(cap)
     }
 }
@@ -139,6 +141,27 @@ pub fn setup(config: &Config) -> BTreeMap<String, String> {
         .collect()
 }
 
+/// When Fastrap leaves the limit to Roblox, keep the value from this launch.
+/// Reading it when showing a report would apply today's limit to older visits.
+pub fn setup_at_launch(config: &Config, paths: &Paths) -> BTreeMap<String, String> {
+    let mut values = setup(config);
+    if !values.contains_key(FPS_LIMIT) {
+        let xml = match std::fs::read_to_string(paths.roblox_settings()) {
+            Ok(xml) => xml,
+            Err(e) => {
+                if e.kind() != std::io::ErrorKind::NotFound {
+                    crate::log::line(format!("Could not read the Roblox FPS limit for this visit. {e}"));
+                }
+                return values;
+            }
+        };
+        if let Some(cap) = crate::gbs::read(&xml, "FramerateCap").and_then(|s| s.parse::<u32>().ok()) {
+            values.insert(FPS_LIMIT.into(), cap.to_string());
+        }
+    }
+    values
+}
+
 /// What a change of settings did to one game.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Finding {
@@ -149,7 +172,9 @@ pub struct Finding {
     pub after: f32,
     pub low_before: f32,
     pub low_after: f32,
-    /// Whether the difference is larger than chance.
+    /// Different limits can explain the readings by themselves.
+    pub limit_changed: bool,
+    /// Whether comparable readings differ by enough to report a direction.
     pub clear: bool,
 }
 
@@ -261,6 +286,7 @@ pub fn findings(sessions: &[Session]) -> Vec<Finding> {
         let (was, is) = (average(&before, |s| s.fps), average(&after, |s| s.fps));
         let (low_before, low_after) = (average(&before, |s| s.low), average(&after, |s| s.low));
         let differs = |a: f32, b: f32, by: f32| a > 0.0 && (b - a).abs() / a >= by;
+        let limit_changed = old.setup.get(FPS_LIMIT) != speed.setup.get(FPS_LIMIT);
         out.push(Finding {
             game: session.name.clone(),
             changes,
@@ -268,7 +294,8 @@ pub fn findings(sessions: &[Session]) -> Vec<Finding> {
             after: is,
             low_before,
             low_after,
-            clear: differs(was, is, CLEAR) || differs(low_before, low_after, CLEAR_LOW),
+            limit_changed,
+            clear: !limit_changed && (differs(was, is, CLEAR) || differs(low_before, low_after, CLEAR_LOW)),
         });
     }
     out
@@ -360,6 +387,40 @@ mod tests {
             assert!(!games(&[first.clone(), other])[0].at_limit);
         }
         assert!(!games(&[at(100.0, "120"), at(140.0, "120")])[0].at_limit, "an average can be misleading");
+    }
+
+    #[test]
+    fn changing_the_limit_keeps_both_readings_without_a_verdict() {
+        let low = played(1, 311.0, 90, &[(FPS_LIMIT, "320")]);
+        let high = played(1, 514.0, 90, &[(FPS_LIMIT, "600")]);
+        let both = played(1, 560.0, 90, &[(FPS_LIMIT, "9999"), ("msaa", "2")]);
+        for visits in [[high.clone(), low.clone()], [low, high.clone()], [both.clone(), high], [both.clone(), played(1, 60.0, 90, &[])]] {
+            let results = findings(&visits);
+            assert_eq!(results.len(), 1);
+            assert!(results[0].limit_changed && !results[0].clear);
+            assert_eq!(results[0].before, visits[1].speed.as_ref().unwrap().fps);
+            assert_eq!(results[0].after, visits[0].speed.as_ref().unwrap().fps);
+        }
+        let same_limit = findings(&[both, played(1, 450.0, 90, &[(FPS_LIMIT, "9999"), ("msaa", "4")])]);
+        assert!(same_limit[0].clear && !same_limit[0].limit_changed);
+    }
+
+    #[test]
+    fn a_visit_remembers_the_inherited_limit_without_changing_it() {
+        let temp = tempfile::tempdir().unwrap();
+        let paths = Paths::at(temp.path());
+        let file = paths.roblox_settings();
+        let mut config = Config::default();
+        assert!(!setup_at_launch(&config, &paths).contains_key(FPS_LIMIT));
+        for cap in ["invalid", "320", "9999"] {
+            let xml = format!(r#"<Item class="UserGameSettings"><int name="FramerateCap">{cap}</int></Item>"#);
+            crate::paths::write_atomic(&file, xml.as_bytes()).unwrap();
+            let snapshot = setup_at_launch(&config, &paths);
+            assert_eq!(snapshot.get(FPS_LIMIT).map(String::as_str), (cap != "invalid").then_some(cap));
+            assert_eq!(std::fs::read_to_string(&file).unwrap(), xml);
+        }
+        config.setup.roblox.insert("FramerateCap".into(), "600".into());
+        assert_eq!(setup_at_launch(&config, &paths)[FPS_LIMIT], "600");
     }
 
     #[test]

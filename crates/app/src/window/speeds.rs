@@ -30,6 +30,9 @@ pub fn lasted(seconds: u64) -> String {
 
 /// What a change did, in words.
 fn verdict(f: &Finding) -> &'static str {
+    if f.limit_changed {
+        return "FPS limit changed";
+    }
     if !f.clear {
         return "About the same";
     }
@@ -136,13 +139,22 @@ mod tests {
     #[test]
     fn words_for_a_change() {
         let of = |before, after, low_before, low_after, clear| {
-            verdict(&Finding { game: String::new(), changes: Vec::new(), before, after, low_before, low_after, clear })
+            verdict(&Finding { game: String::new(), changes: Vec::new(), before, after, low_before, low_after, limit_changed: false, clear })
         };
         assert_eq!(of(150.0, 195.0, 70.0, 60.0, true), "faster");
         assert_eq!(of(200.0, 150.0, 70.0, 80.0, true), "slower");
         assert_eq!(of(118.0, 121.0, 37.0, 42.0, true), "Fewer stutters");
         assert_eq!(of(118.0, 121.0, 42.0, 37.0, true), "More stutters");
         assert_eq!(of(100.0, 103.0, 50.0, 51.0, false), "About the same");
+    }
+
+    #[test]
+    fn a_different_limit_is_not_a_speedup() {
+        let change = Finding {
+            game: String::new(), changes: Vec::new(), before: 311.0, after: 514.0,
+            low_before: 180.0, low_after: 220.0, limit_changed: true, clear: false,
+        };
+        assert_eq!(verdict(&change), "FPS limit changed");
     }
 
     #[test]

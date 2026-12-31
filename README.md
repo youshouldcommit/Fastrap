@@ -56,6 +56,10 @@ Choose a profile before starting Roblox. Each profile sets the graphics level an
 
 Turn on **Measure how games run** in **Speed reports**. Compare the same game at the same window size, camera angle and server when possible. Play for at least a minute with Roblox in front. Check both average FPS and the 1% low for slow frames.
 
+Keep the FPS limit the same for both runs. When the recorded limits differ, the report shows both readings with **FPS limit changed** and skips the speed verdict.
+
+For a separate maximum-throughput benchmark, request 9,999 FPS in an isolated player for both the baseline and the change. Keep graphics quality fixed, repeat in reverse order and discard samples that lose focus. Check the recorded settings and frame times for any lower ceiling. Restore the original settings afterward. Fastrap’s in-game tests leave your everyday limit alone.
+
 </details>
 
 <details>

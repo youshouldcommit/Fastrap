@@ -16,6 +16,7 @@ use crate::pictures::Fonts;
 use fastrap_core::config::Config;
 use fastrap_core::hud::Mode;
 use fastrap_core::log;
+use fastrap_core::paths::Paths;
 use fastrap_core::system::{Busy, CorePreference, yield_to_game};
 use trial::Trial;
 use fastrap_core::speed::{self, Speed, Tally};
@@ -111,10 +112,10 @@ pub struct Live {
 
 impl Live {
     /// `name` keeps the frame counters of two copies of Fastrap apart.
-    pub fn start(config: &Config, name: &str, cores: Option<CorePreference>) -> Live {
+    pub fn start(config: &Config, name: &str, cores: Option<CorePreference>, paths: &Paths) -> Live {
         let shared = Arc::new(Shared { state: Mutex::default(), stop: AtomicBool::new(false), thread: Default::default() });
         let (theirs, config, name) = (shared.clone(), config.clone(), format!("Fastrap frames {name}"));
-        let setup = speed::setup(&config);
+        let setup = speed::setup_at_launch(&config, paths);
         let runner = std::thread::spawn(move || Runner::new(theirs, config, name, cores).run());
         Live { shared, runner: Some(runner), setup }
     }
@@ -823,7 +824,8 @@ mod tests {
 
     #[test]
     fn it_starts_and_ends_without_a_game() {
-        let live = Live::start(&Config::default(), "test", None);
+        let temp = tempfile::tempdir().unwrap();
+        let live = Live::start(&Config::default(), "test", None, &Paths::at(temp.path()));
         live.show(0, Some(Game::default()));
         live.show(std::process::id(), None);
         assert_eq!(live.take(), None);

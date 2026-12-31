@@ -266,7 +266,7 @@ impl Companion {
             } else {
                 None
             };
-            Live::start(&config, &home(&paths), cores)
+            Live::start(&config, &home(&paths), cores, &paths)
         });
         let fonts = deploy::version_dir(&paths, &session.guid).join("content/fonts");
         let cover = (follow.is_some() && cover::wanted(&config.setup)).then(|| Cover::start(&config.setup, Some(fonts)));
