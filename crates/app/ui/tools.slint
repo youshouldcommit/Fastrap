@@ -400,9 +400,9 @@ component FindingCard inherits Card {
 
 component SpeedLine inherits Rectangle {
     in property <SpeedRow> speed;
-    height: Theme.s(speed.cores == "" ? 62px : 82px);
+    height: Theme.s(62px + (speed.cores == "" ? 0px : 20px) + (speed.renderer == "" ? 0px : 20px));
     accessible-role: list-item;
-    accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping) + " " + speed.cores;
+    accessible-label: speed.name + ", " + @tr("{} FPS, slowest {}, ping {}", speed.fps, speed.low, speed.ping) + " " + speed.cores + " " + speed.renderer;
     background: Theme.box;
     border-radius: Theme.round(12px, 20px);
     VerticalLayout {
@@ -446,6 +446,11 @@ component SpeedLine inherits Rectangle {
         }
         if speed.cores != "": Quiet {
             text: speed.cores;
+            min-width: 0px;
+            preferred-width: 0px;
+        }
+        if speed.renderer != "": Quiet {
+            text: speed.renderer;
             min-width: 0px;
             preferred-width: 0px;
         }

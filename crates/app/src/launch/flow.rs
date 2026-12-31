@@ -2,13 +2,13 @@
 //! program goes through `World`, so tests can stand in for it.
 
 use crate::companion;
-use fastrap_core::config::{Config, HelperApp, load_json};
+use fastrap_core::config::{Config, HelperApp, Setup, load_json};
 use fastrap_core::deploy::{self, Installed, Latest};
 use fastrap_core::link::Link;
 use fastrap_core::paths::Paths;
 use fastrap_core::session::{self, Session};
 use fastrap_core::system::{self, Player, Stage, Started};
-use fastrap_core::{Error, Result, activity, exe_options, log, prepare, storage, web};
+use fastrap_core::{Error, Result, activity, exe_options, log, prepare, renderer, storage, web};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
@@ -151,7 +151,6 @@ pub fn launch(launch: &Launch, world: &Arc<dyn World>, report: &Arc<dyn Report>,
 
 fn steps(launch: &Launch, world: &Arc<dyn World>, report: &Arc<dyn Report>, cancel: &AtomicBool) -> Result<bool> {
     let Launch { paths, config, link } = launch;
-    let setup = &config.setup;
     fetch_game_name(launch, world, report);
 
     let mut asked = false;
@@ -199,16 +198,34 @@ fn steps(launch: &Launch, world: &Arc<dyn World>, report: &Arc<dyn Report>, canc
     let version_dir = deploy::version_dir(paths, &guid);
     let last = session::load(paths);
     let players = world.players();
-    // With a sign-in from the website, Roblox always starts over by itself.
     let signs_in = field(link.argument(), "gameinfo").is_some();
-    let kept = reusable(&players, &last, &version_dir, || prepare::fingerprint(paths, &guid, setup).ok()).filter(|_| !signs_in);
+    let can_test = signs_in || players.iter().all(|player| player.stage == Stage::Hidden);
+    let mut renderer = if can_test {
+        renderer::plan(paths, config, &guid, link.place, &last).unwrap_or_else(|error| {
+            log::line(error);
+            None
+        })
+    } else {
+        None
+    };
+    // Sending a link to an open window must not restart Roblox just to change API.
+    // Still check that all other launch settings match the process on screen.
+    let in_use = last.renderer.as_ref().filter(|_| !can_test && config.renderer_test && renderer::available(config));
+    let tuned = renderer.as_ref().or(in_use).map(|test| {
+        let mut setup = config.setup.clone();
+        test.apply(&mut setup);
+        setup
+    });
+    let candidate = tuned.as_ref().unwrap_or(&config.setup);
+    let kept = reusable(&players, &last, &version_dir, || prepare::fingerprint(paths, &guid, candidate).ok()).filter(|_| !signs_in);
+    let setup = if kept.is_none() && in_use.is_some() { &config.setup } else { candidate };
     let mut applied = last.setup;
     if kept.is_none() {
         // Roblox writes its settings when it closes, which would undo what comes next.
         if !players.is_empty() && !world.close_players() {
             problems.push("The Roblox that was open did not close, so changes may not show yet".into());
         }
-        applied = apply(launch, world, &guid, &version_dir, &mut problems);
+        applied = apply(paths, setup, world, &guid, &version_dir, &mut problems);
     }
 
     let apps = match kept.filter(|player| player.process.pid == last.pid) {
@@ -243,7 +260,15 @@ fn steps(launch: &Launch, world: &Arc<dyn World>, report: &Arc<dyn Report>, canc
     log::line(if kept.is_some() { "The running Roblox was given the link" } else { "Roblox was started" });
 
     // Roblox is running from here on, so nothing below may fail the launch.
-    if let Err(e) = session::save(paths, &Session { pid, started, guid, setup: applied, place: link.place, apps }) {
+    let forwarded = kept.is_some() && !can_test;
+    if applied.is_empty() {
+        renderer = None;
+    } else if forwarded {
+        renderer = in_use.cloned();
+    } else if let Some(test) = &mut renderer {
+        test.begin(started);
+    }
+    if let Err(e) = session::save(paths, &Session { pid, started, guid, setup: applied, place: link.place, apps, forwarded, renderer }) {
         log::line(format!("Could not save what the companion needs: {e}"));
     }
     if companion::needed(config)
@@ -276,9 +301,7 @@ fn reusable<'a>(players: &'a [Player], last: &Session, version_dir: &Path, setup
 }
 
 /// Puts the setup in place. Returns its name for next time, or nothing when some of it failed.
-fn apply(launch: &Launch, world: &Arc<dyn World>, guid: &str, version_dir: &Path, problems: &mut Vec<String>) -> String {
-    let Launch { paths, config, .. } = launch;
-    let setup = &config.setup;
+fn apply(paths: &Paths, setup: &Setup, world: &Arc<dyn World>, guid: &str, version_dir: &Path, problems: &mut Vec<String>) -> String {
     match prepare::run(paths, guid, setup) {
         Ok(done) => problems.extend(done.problems),
         Err(e) => problems.push(e.0),

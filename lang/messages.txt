@@ -333,6 +333,10 @@ At the slowest moments {n} before and {n} now
 Held at your FPS limit
 Last CPU test kept fast cores
 Last CPU test kept Windows scheduling
+Renderer test kept Direct3D 11
+Renderer test kept Vulkan
+Renderer test stopped
+Renderer test in progress
 
 # A label in the overlay in the game. It has to be short
 1% low

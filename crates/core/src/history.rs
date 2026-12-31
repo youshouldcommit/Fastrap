@@ -21,6 +21,9 @@ pub struct Session {
     /// How it ran, when that was measured.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub speed: Option<Speed>,
+    /// State for the next direct launch of this place. Clearing history also resets the test.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub renderer: Option<crate::renderer::Trial>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]

@@ -26,6 +26,7 @@ pub mod paths;
 pub mod performance;
 pub mod prepare;
 pub mod recent;
+pub mod renderer;
 pub mod screen;
 pub mod session;
 pub mod settings;

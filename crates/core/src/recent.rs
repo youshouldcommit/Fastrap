@@ -28,6 +28,8 @@ pub struct Visit {
     /// How it ran, when that was measured.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub speed: Option<Speed>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub renderer: Option<crate::renderer::Trial>,
 }
 
 impl Visit {
@@ -92,7 +94,7 @@ impl Recent {
         let next = match known.or_else(instead) {
             Some(at) => {
                 let mut old = self.servers.remove(at);
-                (old.left, old.speed) = (0, None);
+                (old.left, old.speed, old.renderer) = (0, None, None);
                 if old.server.job == new.job {
                     old.server = visit.server;
                 }
@@ -121,8 +123,15 @@ impl Recent {
     }
 
     pub fn leave(&mut self, server: &Server, left: u64, speed: Option<Speed>) {
+        self.finish(server, left, speed, None);
+    }
+
+    pub fn finish(&mut self, server: &Server, left: u64, speed: Option<Speed>, renderer: Option<crate::renderer::Trial>) {
         if let Some(visit) = self.visit(server).filter(|v| v.left == 0) {
             (visit.left, visit.speed) = (left, speed);
+            if visit.server.place == server.place {
+                visit.renderer = renderer;
+            }
         }
     }
 
@@ -265,7 +274,7 @@ fn from_before(paths: &Paths) -> Recent {
     for s in all {
         recent.count(&s.server, &s.name, s.left);
         recent.enter(Visit { server: s.server.clone(), name: s.name, location: s.location, ..Default::default() });
-        recent.leave(&s.server, s.left, s.speed);
+        recent.finish(&s.server, s.left, s.speed, s.renderer);
     }
     recent
 }

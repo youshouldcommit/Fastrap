@@ -293,6 +293,9 @@ pub struct Config {
     pub count_time: bool,
     /// Keeps how fast each game ran with the played games.
     pub measure_speed: bool,
+    /// Compare rendering backends across launches without editing the saved flags.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub renderer_test: bool,
     /// Sums a game up in a notification when it is left.
     pub speed_note: bool,
     /// Ids from `settings.rs`, in the order the player added them.
@@ -357,6 +360,7 @@ impl Default for Config {
             remember_servers: true,
             count_time: true,
             measure_speed: true,
+            renderer_test: false,
             speed_note: false,
             favorites: Vec::new(),
             saved_looks: Vec::new(),

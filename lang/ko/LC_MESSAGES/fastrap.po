@@ -5633,3 +5633,27 @@ msgstr "필요할 때만"
 #. Overlay mode
 msgid "Press {} for a stats snapshot."
 msgstr "{} 키로 직전 측정값을 확인하세요."
+
+#. Renderer test
+msgid "Renderer test"
+msgstr "렌더러 테스트"
+
+#. Renderer test
+msgid "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality."
+msgstr "같은 게임을 직접 실행하고 매번 1분 이상 플레이하세요. 그래픽 품질을 바꾸지 않고 Direct3D 11과 Vulkan을 각각 최대 두 번 테스트해 비교합니다."
+
+#. Renderer test
+msgid "Renderer test kept Direct3D 11"
+msgstr "테스트 결과 Direct3D 11 선택"
+
+#. Renderer test
+msgid "Renderer test kept Vulkan"
+msgstr "테스트 결과 Vulkan 선택"
+
+#. Renderer test
+msgid "Renderer test stopped"
+msgstr "렌더러 테스트 중단됨"
+
+#. Renderer test
+msgid "Renderer test in progress"
+msgstr "렌더러 테스트 진행 중"

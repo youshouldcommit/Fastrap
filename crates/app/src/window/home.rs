@@ -354,7 +354,10 @@ impl App {
         self.games(&home, games);
 
         let measured = visits.first().filter(|_| self.config.measure_speed).and_then(|v| v.speed.as_ref().filter(|s| s.seconds > 0).map(|s| (v, s)));
-        let ran = measured.map(|(v, s)| tr(&format!("{}, {} measured", name_of(&v.name, v.server.place), lasted(s.seconds.into()))));
+        let ran = measured.map(|(v, s)| match &v.renderer {
+            Some(test) if self.config.renderer_test => tr(test.status()),
+            _ => tr(&format!("{}, {} measured", name_of(&v.name, v.server.place), lasted(s.seconds.into()))),
+        });
         home.set_ran(ran.unwrap_or_default().into());
         if let Some((_, speed)) = measured {
             home.set_fps(format!("{:.0}", speed.fps).into());
@@ -430,7 +433,7 @@ mod tests {
 
     fn visit(private: bool) -> Visit {
         let server = Server { universe: 1, place: 10, job: "ab-1".into(), joined: 5 * MINUTE, private, ..Default::default() };
-        Visit { server, name: "DOORS".into(), location: "Ashburn, US".into(), left: 20 * MINUTE, speed: None }
+        Visit { server, name: "DOORS".into(), location: "Ashburn, US".into(), left: 20 * MINUTE, ..Default::default() }
     }
 
     #[test]

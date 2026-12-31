@@ -5667,3 +5667,27 @@ msgstr "По запросу"
 #. Overlay mode
 msgid "Press {} for a stats snapshot."
 msgstr "Нажмите {}, чтобы увидеть последние замеры."
+
+#. Renderer test
+msgid "Renderer test"
+msgstr "Тест рендеринга"
+
+#. Renderer test
+msgid "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality."
+msgstr "Запускайте одну и ту же игру напрямую и играйте не менее минуты каждый раз. Тест сравнит Direct3D 11 и Vulkan до двух раз для каждого, сохранив качество графики."
+
+#. Renderer test
+msgid "Renderer test kept Direct3D 11"
+msgstr "Тест выбрал Direct3D 11"
+
+#. Renderer test
+msgid "Renderer test kept Vulkan"
+msgstr "Тест выбрал Vulkan"
+
+#. Renderer test
+msgid "Renderer test stopped"
+msgstr "Тест рендеринга остановлен"
+
+#. Renderer test
+msgid "Renderer test in progress"
+msgstr "Идёт тест рендеринга"

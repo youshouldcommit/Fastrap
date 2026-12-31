@@ -11,6 +11,10 @@ pub struct Follow {
 }
 
 impl Follow {
+    pub fn graphics(&self) -> &fastrap_core::renderer::Graphics {
+        self.follower.graphics()
+    }
+
     /// Follows the Roblox started at `born`, in milliseconds since 1970.
     pub fn new(born: u64) -> Self {
         Self { born, tail: None, follower: Follower::default(), read_failed: false }

@@ -48,6 +48,7 @@ const RESERVED_JOINS: [u32; 2] = [4, 6];
 /// Pure state machine over log lines.
 #[derive(Debug, Default)]
 pub struct Follower {
+    graphics: crate::renderer::Graphics,
     current: Option<Server>,
     pending: Option<Server>,
     reserved_next: bool,
@@ -69,7 +70,10 @@ impl Follower {
         // still rejecting continuations without a timestamp before changing state.
         let stamp = || millis(head.split(',').next()?);
 
-        if let Some(rest) = text.strip_prefix("[FLog::Output] ! Joining game '") {
+        if let Some(rest) = text.strip_prefix("[FLog::Graphics] ") {
+            stamp()?;
+            self.graphics.observe(rest, self.current.is_some());
+        } else if let Some(rest) = text.strip_prefix("[FLog::Output] ! Joining game '") {
             let now = stamp()?;
             let too_soon = self.last_join.is_some_and(|last| now < last.saturating_add(JOIN_APART));
             if too_soon || now > clock.saturating_add(CLOCK_SLACK) {
@@ -144,6 +148,10 @@ impl Follower {
 
     pub fn current(&self) -> Option<&Server> {
         self.current.as_ref()
+    }
+
+    pub fn graphics(&self) -> &crate::renderer::Graphics {
+        &self.graphics
     }
 
     fn message(&mut self, json: &str, now: u64) -> Option<Event> {

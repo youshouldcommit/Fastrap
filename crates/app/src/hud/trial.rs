@@ -1,24 +1,11 @@
 //! Compare scheduling in the game itself, using the same foreground frames as the HUD.
 
-use fastrap_core::{Result, log, speed::Tally, system::CorePreference};
+use fastrap_core::{Result, log, speed::{Reading, Tally, better}, system::CorePreference};
 use std::time::{Duration, Instant};
 
 const WARM_UP: Duration = Duration::from_secs(8);
 const SETTLE: Duration = Duration::from_secs(2);
 const WINDOW: u32 = 10;
-
-#[derive(Clone, Copy, Debug)]
-struct Reading {
-    fps: f32,
-    low: f32,
-}
-
-/// Both pairs must improve the same measurement without sacrificing the other.
-/// The second pair runs in reverse order to guard against a changing scene.
-fn better(pairs: &[(Reading, Reading)]) -> bool {
-    pairs.iter().all(|(normal, fast)| fast.fps >= normal.fps * 1.05 && fast.low >= normal.low * 0.95)
-        || pairs.iter().all(|(normal, fast)| fast.low >= normal.low * 1.10 && fast.fps >= normal.fps * 0.99)
-}
 
 struct Samples {
     after: Instant,

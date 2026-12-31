@@ -5650,3 +5650,27 @@ msgstr "Bei Bedarf"
 #. Overlay mode
 msgid "Press {} for a stats snapshot."
 msgstr "{} zeigt die letzten Messwerte."
+
+#. Renderer test
+msgid "Renderer test"
+msgstr "Grafiktest"
+
+#. Renderer test
+msgid "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality."
+msgstr "Starte dasselbe Spiel direkt und spiele jedes Mal mindestens eine Minute. Vergleicht Direct3D 11 und Vulkan je bis zu zweimal bei gleicher Grafikqualität."
+
+#. Renderer test
+msgid "Renderer test kept Direct3D 11"
+msgstr "Grafiktest behält Direct3D 11 bei"
+
+#. Renderer test
+msgid "Renderer test kept Vulkan"
+msgstr "Grafiktest behält Vulkan bei"
+
+#. Renderer test
+msgid "Renderer test stopped"
+msgstr "Grafiktest beendet"
+
+#. Renderer test
+msgid "Renderer test in progress"
+msgstr "Grafiktest läuft"

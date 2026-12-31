@@ -110,6 +110,7 @@ impl App {
                 ui::SpeedRow {
                     name: if g.name.is_empty() { tr(&format!("Place {}", g.place)) } else { g.name.clone() }.into(),
                     detail: tr(&detail).into(),
+                    renderer: g.renderer.map(tr).unwrap_or_default().into(),
                     cores: g.fast_cores.map_or_else(Default::default, |fast| {
                         tr(if fast { "Last CPU test kept fast cores" } else { "Last CPU test kept Windows scheduling" }).into()
                     }),

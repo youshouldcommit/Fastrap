@@ -228,6 +228,7 @@ struct Companion {
     started: Instant,
     /// The overlay, and measuring how the game runs.
     live: Option<Live>,
+    renderer: Option<(u64, fastrap_core::renderer::Trial)>,
     /// The screen while a game loads, and the color over the menus.
     cover: Option<Cover>,
     /// The place that is being joined.
@@ -247,7 +248,12 @@ struct Companion {
 
 impl Companion {
     #[allow(clippy::too_many_arguments)]
-    fn new(paths: Paths, config: Config, session: &Session, handover: Handover, window: HWND, source: Box<dyn web::Source>, pipe: &str, timing: Timing) -> Self {
+    fn new(paths: Paths, mut config: Config, session: &Session, handover: Handover, window: HWND, source: Box<dyn web::Source>, pipe: &str, timing: Timing) -> Self {
+        let trial = session.renderer.as_ref().filter(|_| config.renderer_test && fastrap_core::renderer::available(&config));
+        if let Some(trial) = trial {
+            trial.apply(&mut config.setup);
+        }
+        let renderer = session.place.filter(|_| !session.forwarded).zip(trial.cloned());
         let mut games = handover.games;
         games.retain(|g| g.pid != session.pid && system::is_running_since(g.pid, g.started));
         games.push(Game { pid: session.pid, started: session.started });
@@ -292,6 +298,7 @@ impl Companion {
             asked: false,
             started: Instant::now(),
             live,
+            renderer,
             trim: Some(Instant::now() + SETTLE),
             fetch_at: None,
             fetching: None,
@@ -385,6 +392,7 @@ impl Companion {
             self.answer(answer);
         }
         self.leave();
+        self.renderer = None;
         self.stay_out();
         self.stop_fetching();
         self.publish(Instant::now());
@@ -592,6 +600,9 @@ impl Companion {
         }
         self.saved = saved;
         let Ok(new) = Config::load(&self.paths.config()) else { return };
+        if !new.renderer_test || !fastrap_core::renderer::available(&new) {
+            self.renderer = None;
+        }
         lang::set(&new.language);
         // Resolve the profile from the new settings without applying other launch changes.
         self.config.hud_mode = new.overlay_mode();
@@ -620,7 +631,7 @@ impl Companion {
         }
     }
 
-    fn record(&mut self, mut server: Server, speed: Option<Speed>) {
+    fn record(&mut self, mut server: Server, mut speed: Option<Speed>) {
         // A newer Roblox's games are for its own companion to record, when they end.
         let newest = session::load(&self.paths);
         if newest.pid != 0 && !self.games.iter().any(|g| g.pid == newest.pid) && server.joined >= newest.started && system::is_running_since(newest.pid, newest.started) {
@@ -635,13 +646,17 @@ impl Companion {
             server.universe = universe;
         }
         let location = playing.map(|p| p.location.clone()).unwrap_or_default();
-        let session = history::Session { server, name, location, left: now_ms(), speed };
+        let renderer = self.renderer.take_if(|(place, _)| *place == server.place).and_then(|(_, mut test)| {
+            test.finish(self.follow.as_ref()?.graphics(), speed.as_mut());
+            Some(test)
+        });
+        let session = history::Session { server, name, location, left: now_ms(), speed, renderer };
         let (visits, counts) = (self.config.remember_servers, self.config.count_time);
         if visits || counts {
             self.remember(|r| {
                 if visits {
                     r.describe(&session.server, &session.name, &session.location);
-                    r.leave(&session.server, session.left, session.speed.clone());
+                    r.finish(&session.server, session.left, session.speed.clone(), session.renderer.clone());
                 }
                 if counts {
                     r.count(&session.server, &session.name, session.left);

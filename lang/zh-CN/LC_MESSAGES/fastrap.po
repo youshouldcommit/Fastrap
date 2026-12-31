@@ -5633,3 +5633,27 @@ msgstr "按需显示"
 #. Overlay mode
 msgid "Press {} for a stats snapshot."
 msgstr "按 {} 查看最近一次测量结果。"
+
+#. Renderer test
+msgid "Renderer test"
+msgstr "渲染器测试"
+
+#. Renderer test
+msgid "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality."
+msgstr "直接启动同一款游戏，每次至少玩一分钟。保持画质不变，分别测试 Direct3D 11 和 Vulkan，各最多两次。"
+
+#. Renderer test
+msgid "Renderer test kept Direct3D 11"
+msgstr "测试后选用了 Direct3D 11"
+
+#. Renderer test
+msgid "Renderer test kept Vulkan"
+msgstr "测试后选用了 Vulkan"
+
+#. Renderer test
+msgid "Renderer test stopped"
+msgstr "渲染器测试已停止"
+
+#. Renderer test
+msgid "Renderer test in progress"
+msgstr "渲染器测试进行中"

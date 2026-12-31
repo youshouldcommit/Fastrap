@@ -47,6 +47,20 @@ Turn on **Measure how games run** in **Speed reports**. Compare the same game at
 </details>
 
 <details>
+<summary>Compare Direct3D 11 and Vulkan at the same graphics quality</summary>
+
+Turn on **Renderer test** on Home or under **Graphics → Quality**. Use a direct game link, Play on the Roblox website, or a recent server in Fastrap. Opening just the Roblox app keeps your normal renderer because the next game isn't known yet. Close the game between visits. Fastrap never starts another test session by itself.
+
+Play the same game in the foreground for at least a minute per visit. Keep the scene and other apps similar. Fastrap tries your preferred renderer first (Direct3D 11 for Auto), then the other one. If the first comparison looks promising, it repeats in reverse order. It changes only the renderer preference for that launch. Your resolution, FPS limit, anti-aliasing, texture choices and graphics level stay as you set them.
+
+- Both comparisons must show at least 5% higher average FPS with no more than a 5% drop in the 1% low, or at least 10% higher 1% lows with no more than a 1% drop in average FPS.
+- The test checks which renderer Roblox loaded. A fallback, missing readings or a different GPU, render size or CPU test result stops the comparison. Check the last run on Home or in **Activity → Speed reports**. Graphics drivers, scene changes and background work can still affect the result.
+- The test needs **Use FastFlags**, **Know which game is running**, **Measure how games run** and either recent servers or play history. It respects an explicit OpenGL choice. With only recent servers enabled, the result lasts while the visit is remembered.
+- Turn off **Renderer test** to use your saved renderer on the next launch. A different game, Roblox version or launch setup gets its own comparison.
+
+</details>
+
+<details>
 <summary>Let Fastrap test CPU cores while you play</summary>
 
 Turn on **CPU core test** in **Graphics → Quality** before launching Roblox. It starts off. Keep **Know which game is running** on and allow Windows to count FPS. You can leave the overlay and saved reports off.

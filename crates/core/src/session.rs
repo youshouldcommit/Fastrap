@@ -15,6 +15,10 @@ pub struct Session {
     /// What `prepare` called the setup it was started with. Empty when some of it failed.
     pub setup: String,
     pub place: Option<u64>,
+    /// An open window took the link. Its renderer carries over without another vote.
+    pub forwarded: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub renderer: Option<crate::renderer::Trial>,
     /// Helper programs the launch already started.
     pub apps: Vec<Started>,
 }

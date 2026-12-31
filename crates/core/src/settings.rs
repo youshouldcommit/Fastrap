@@ -893,6 +893,8 @@ fn build() -> Vec<Item> {
         });
 
     section = "Graphics card";
+    field!("renderer_test", "Renderer test", "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality.", "gpu rendering benchmark dx11 d3d11 vulkan graphics fps performance compare", Kind::Switch, renderer_test);
+    shown!(|c| c.renderer_test || crate::renderer::available(c));
     add!("renderer", "Renderer", "How Roblox talks to your graphics card. Try another one if you see glitches or stutter.", "vulkan directx d3d11 opengl rendering mode",
         Kind::Choice(&[("", "Auto"), ("d3d11", "Direct3D 11"), ("vulkan", "Vulkan"), ("opengl", "OpenGL")]),
         |c| RENDERERS.iter().find(|(_, f)| flag(c, f).eq_ignore_ascii_case("true")).map(|(v, _)| v.to_string()).unwrap_or_default(),

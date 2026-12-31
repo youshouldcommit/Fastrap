@@ -356,6 +356,60 @@ fn player(paths: &Paths, guid: &str, pid: u32, born: u64, stage: Stage) -> Playe
 }
 
 #[test]
+fn renderer_test_reaches_the_player_and_preserves_the_saved_graphics() {
+    use fastrap_core::{flags, history, renderer::Graphics, settings, speed};
+    let (_dir, paths) = temp();
+    let guid = "version-abcd";
+    let fake = Arc::new(Fake::new(guid));
+    let mut c = Config { renderer_test: true, ..Config::default() };
+    for (id, value) in [("renderer", "d3d11"), ("msaa", "2"), ("texture", "3"), ("grass", "0"), ("roblox.SavedQualityLevel", "4"), ("roblox.FramerateCap", "320")] {
+        (settings::find(id).unwrap().set)(&mut c, value);
+    }
+    c.save(&paths.config()).unwrap();
+    let xml = r#"<Item class="UserGameSettings"><int name="FramerateCap">320</int><token name="SavedQualityLevel">4</token></Item>"#;
+    std::fs::create_dir_all(&paths.roblox).unwrap();
+    std::fs::write(paths.roblox_settings(), xml).unwrap();
+    let launch_game = |c: &Config| go(&paths, c, Link::game(7), &fake, Heard::default(), &AtomicBool::new(false)).outcome.unwrap();
+    let file = deploy::version_dir(&paths, guid).join(flags::FILE);
+    let read_flags = || flags::parse_pasted(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    assert!(launch_game(&c));
+    assert_eq!(read_flags(), c.setup.flags);
+    let mut trial = session::load(&paths).renderer.unwrap();
+    let mut graphics = Graphics::default();
+    graphics.observe("D3D11 Adapter: Vendor 1002 Device 7550 VRAM 16191 RAM 16283", false);
+    graphics.observe("SceneManager: resizing main targets to 2316x1440", false);
+    let mut speed = speed::Speed { seconds: 65, fps: 250.0, low: 130.0, ..Default::default() };
+    trial.finish(&graphics, Some(&mut speed));
+    history::add(&paths, &history::Session {
+        server: activity::Server { place: 7, ..Default::default() },
+        speed: Some(speed), renderer: Some(trial), ..Default::default()
+    }).unwrap();
+    assert!(launch_game(&c));
+    let mut vk = c.clone();
+    (settings::find("renderer").unwrap().set)(&mut vk, "vulkan");
+    assert_eq!(read_flags(), vk.setup.flags);
+    assert_eq!(Config::load(&paths.config()).unwrap(), c);
+    assert_eq!(std::fs::read_to_string(paths.roblox_settings()).unwrap(), xml);
+
+    let last = session::load(&paths);
+    assert!(!last.forwarded);
+    *fake.players.lock().unwrap() = vec![player(&paths, guid, last.pid, last.started, Stage::Open)];
+    for place in [7, 8, 7] {
+        assert!(go(&paths, &c, Link::game(place), &fake, Heard::default(), &AtomicBool::new(false)).outcome.unwrap());
+        assert!(!fake.told_to_close.load(Relaxed));
+        let handed = session::load(&paths);
+        assert!(handed.forwarded);
+        assert_eq!(handed.renderer, last.renderer);
+        assert_eq!(read_flags(), vk.setup.flags);
+    }
+    fake.players.lock().unwrap().clear();
+    c.renderer_test = false;
+    assert!(launch_game(&c));
+    assert_eq!(read_flags(), c.setup.flags);
+    assert!(session::load(&paths).renderer.is_none());
+}
+
+#[test]
 fn a_running_roblox_takes_the_link_only_with_the_same_setup() {
     let (_dir, paths) = temp();
     let fake = Arc::new(Fake::new("version-f7"));

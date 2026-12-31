@@ -137,7 +137,7 @@ fn page(config: &Config, page: Page) -> Vec<Card> {
 }
 
 /// Shown on the first page until the player gives settings of their own a star.
-const QUICK: [&str; 4] = ["hud_on", "discord", "roblox.FramerateCap", "roblox.SavedQualityLevel"];
+const QUICK: [&str; 6] = ["hud_on", "discord", "roblox.FramerateCap", "roblox.SavedQualityLevel", "renderer_test", "cpu_trial"];
 /// More of them would make the first page a list again.
 const QUICK_AT_MOST: usize = 8;
 

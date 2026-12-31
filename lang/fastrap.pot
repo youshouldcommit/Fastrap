@@ -1285,6 +1285,14 @@ msgid "Graphics card"
 msgstr ""
 
 #. Name of a setting: page "Quality", section "Graphics card"
+msgid "Renderer test"
+msgstr ""
+
+#. Explains "Renderer test": page "Quality", section "Graphics card"
+msgid "Launch the same game directly and play for at least a minute each time. Compares Direct3D 11 and Vulkan up to twice each without changing graphics quality."
+msgstr ""
+
+#. Name of a setting: page "Quality", section "Graphics card"
 msgid "Renderer"
 msgstr ""
 
@@ -4535,6 +4543,22 @@ msgstr ""
 
 #. The page "Speed reports"
 msgid "Last CPU test kept Windows scheduling"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Renderer test kept Direct3D 11"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Renderer test kept Vulkan"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Renderer test stopped"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Renderer test in progress"
 msgstr ""
 
 #. A label in the overlay in the game. It has to be short

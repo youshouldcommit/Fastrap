@@ -15,6 +15,23 @@ pub const CLEAR: f32 = 0.10;
 /// The slowest moments vary more from one visit to the next.
 const CLEAR_LOW: f32 = 0.20;
 
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Reading {
+    pub fps: f32,
+    pub low: f32,
+}
+
+/// Both pairs must improve the same measurement without sacrificing the other.
+/// The second pair runs in reverse order to guard against a changing scene.
+pub fn better(pairs: &[(Reading, Reading)]) -> bool {
+    let valid = |r: &Reading| r.fps.is_finite() && r.low.is_finite() && r.fps > 0.0 && r.low > 0.0;
+    if pairs.is_empty() || pairs.iter().any(|(a, b)| !valid(a) || !valid(b)) {
+        return false;
+    }
+    pairs.iter().all(|(normal, fast)| fast.fps >= normal.fps * 1.05 && fast.low >= normal.low * 0.95)
+        || pairs.iter().all(|(normal, fast)| fast.low >= normal.low * 1.10 && fast.fps >= normal.fps * 0.99)
+}
+
 /// How one stay on a server ran.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -164,6 +181,7 @@ pub struct GameSpeed {
     pub at_limit: bool,
     /// Only the latest visit's decision, never inferred from the averaged FPS.
     pub fast_cores: Option<bool>,
+    pub renderer: Option<&'static str>,
     /// Milliseconds since 1970.
     pub last: u64,
 }
@@ -193,6 +211,7 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             seconds,
             at_limit,
             fast_cores: newest.fast_cores,
+            renderer: session.renderer.as_ref().map(crate::renderer::Trial::status),
             last: session.left,
         });
     }
