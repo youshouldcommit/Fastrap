@@ -75,6 +75,18 @@ fn tests_in_both_orders_and_changes_only_the_renderer_even_without_full_history(
 }
 
 #[test]
+fn two_different_winning_cpu_layouts_cannot_decide_a_renderer() {
+    use crate::system::CoreLayout;
+    let dir = tempfile::tempdir().unwrap();
+    let mut test = run(&Paths::at(dir.path()), &config(), 7);
+    let mut first = Speed { fast_cores: Some(true), cpu_layout: Some(CoreLayout::AllFastThreads), ..measured(100.0, 60.0) };
+    test.finish(observed(Api::Direct3D).graphics(), Some(&mut first));
+    let mut second = Speed { fast_cores: Some(true), cpu_layout: Some(CoreLayout::OnePerFastCore), ..measured(160.0, 100.0) };
+    test.finish(observed(Api::Vulkan).graphics(), Some(&mut second));
+    assert_eq!(test.step, Step::Stop);
+}
+
+#[test]
 fn the_crossroads_readings_do_not_justify_overriding_direct3d() {
     let dir = tempfile::tempdir().unwrap();
     let mut test = run(&Paths::at(dir.path()), &config(), 1818);

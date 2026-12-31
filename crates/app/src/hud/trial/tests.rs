@@ -31,10 +31,15 @@ fn both_orders_get_full_windows_even_when_the_hud_is_hidden() {
             match samples.feed(instant, &batch) {
                 Step::Wait => {}
                 Step::Check(fast) => changes.push((second, fast)),
+                Step::NoGain => {
+                    assert!(!expected);
+                    assert_eq!((second, samples.readings.len()), (28, 2));
+                    break;
+                }
                 Step::Finish(fast) => {
-                    assert_eq!(second, if expected { 49 } else { 28 });
+                    assert_eq!(second, 49);
                     assert_eq!(fast, expected);
-                    assert_eq!(samples.readings.len(), if expected { 4 } else { 2 });
+                    assert_eq!(samples.readings.len(), 4);
                     break;
                 }
                 Step::Skip => panic!("continuous foreground samples should finish"),
@@ -66,7 +71,7 @@ fn one_long_pause_cannot_pick_the_cpu_setting_in_either_order() {
             assert!(matches!(window(5, &stall), Step::Finish(false)));
         } else {
             assert!(matches!(window(0, &stall), Step::Check(true)));
-            assert!(matches!(window(2, &ordinary), Step::Finish(false)));
+            assert!(matches!(window(2, &ordinary), Step::NoGain));
         }
         let reads = &samples.readings;
         let (a, b) = if reverse { (reads[3], reads[2]) } else { (reads[0], reads[1]) };
@@ -83,9 +88,9 @@ fn missing_frames_low_sample_counts_and_a_sustained_slowdown_cancel_the_trial() 
     let mut slow = Samples::new(now);
     slow.after = now;
     for n in 1..=9 {
-        assert!(matches!(slow.feed(now + Duration::from_secs(n), &[100.0; 10]), Step::Wait));
+        assert!(matches!(slow.feed(now + Duration::from_secs(n), &[125.0; 8]), Step::Wait));
     }
-    assert!(matches!(slow.feed(now + Duration::from_secs(10), &[100.0; 10]), Step::Skip));
+    assert!(matches!(slow.feed(now + Duration::from_secs(10), &[125.0; 8]), Step::Skip));
     samples.after = now;
     let full = Reading { fps: 100.0, low: 80.0 };
     samples.readings.push(Sample { full, without_longest: full });
@@ -96,7 +101,25 @@ fn missing_frames_low_sample_counts_and_a_sustained_slowdown_cancel_the_trial() 
 }
 
 #[test]
-#[ignore = "needs six fast cores and extra CPU sets"]
+fn a_slow_baseline_extends_every_window_even_when_the_candidate_is_faster() {
+    let now = Instant::now();
+    let mut samples = Samples::new(now);
+    let mut changes = Vec::new();
+    for second in 1..=89 {
+        let batch: &[f32] = if matches!(samples.readings.len(), 1 | 2) { &[50.0; 20] } else { &[100.0; 10] };
+        match samples.feed(now + Duration::from_secs(second), batch) {
+            Step::Wait => {}
+            Step::Check(fast) => changes.push((second, fast)),
+            Step::Finish(true) => assert_eq!(second, 89),
+            _ => panic!("stable 10 FPS and 20 FPS samples should remain comparable"),
+        }
+    }
+    assert_eq!(changes, [(27, true), (48, true), (68, false)]);
+    assert_eq!(samples.readings.len(), 4);
+}
+
+#[test]
+#[ignore = "needs four available cores and extra CPU sets"]
 fn interrupted_trials_and_confirmed_choices_follow_only_the_verified_game() {
     use fastrap_core::{deploy, paths::Paths, session::Session};
     use std::os::windows::{io::AsRawHandle, process::CommandExt};
@@ -148,11 +171,35 @@ fn interrupted_trials_and_confirmed_choices_follow_only_the_verified_game() {
         assert_eq!(trial.feed(at(19 + second), batch).unwrap(), (second == 49).then_some(true));
     }
     assert!(selected());
+    assert!(trial.layout().is_some());
     assert!(!trial.follow(pid, visit, false, at(69)).unwrap());
     assert!(!selected());
     assert!(!trial.follow(pid, visit, true, at(70)).unwrap());
     assert!(selected());
     assert!(trial.follow(pid, Some((started, 2)), true, at(71)).unwrap());
     assert!(!selected(), "a new server starts on Windows scheduling");
+    assert_eq!(trial.layout(), None);
+    // A hybrid may try a second choice, but only with a fresh Windows baseline.
+    let first = trial.cores.layout();
+    for s in 1..=28 {
+        let outcome = trial.feed(at(71 + s), &[10.0; 100]).unwrap();
+        if s < 28 {
+            assert_eq!(outcome, None);
+        }
+    }
+    assert!(!selected());
+    if trial.cores.layout() != first {
+        assert!(matches!(trial.state, State::Testing(_)));
+        for s in 1..=43 {
+            let batch: &[f32] = if (12..=32).contains(&s) { &[8.0; 125] } else { &[10.0; 100] };
+            assert_eq!(trial.feed(at(99 + s), batch).unwrap(), (s == 43).then_some(true));
+        }
+        assert!(selected());
+        assert_eq!(trial.layout(), trial.cores.layout());
+        assert!(!trial.follow(pid, Some((started, 2)), false, at(143)).unwrap());
+        assert!(!selected());
+    } else {
+        assert!(matches!(trial.state, State::Decided(false)));
+    }
     assert!(trial.follow(pid + 1, visit, true, at(72)).is_err());
 }

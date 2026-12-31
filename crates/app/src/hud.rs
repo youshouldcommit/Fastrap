@@ -17,7 +17,7 @@ use fastrap_core::config::Config;
 use fastrap_core::hud::Mode;
 use fastrap_core::log;
 use fastrap_core::paths::Paths;
-use fastrap_core::system::{Busy, CorePreference, yield_to_game};
+use fastrap_core::system::{Busy, CoreLayout, CorePreference, yield_to_game};
 use trial::Trial;
 use fastrap_core::speed::{self, Speed, Tally};
 use frames::{Frames, Pace, Problem};
@@ -68,6 +68,7 @@ pub struct Game {
 struct Measured {
     tally: Tally,
     fast_cores: Option<bool>,
+    cpu_layout: Option<CoreLayout>,
     pings: (u64, u32),
     loss: (f32, u32),
 }
@@ -158,6 +159,7 @@ impl Live {
             fps: tally.fps()?,
             low: tally.low()?,
             fast_cores: measured.fast_cores,
+            cpu_layout: measured.cpu_layout,
             ping: (measured.pings.1 > 0).then(|| (measured.pings.0 / u64::from(measured.pings.1)) as u32),
             loss: if measured.loss.1 > 0 { measured.loss.0 / measured.loss.1 as f32 } else { 0.0 },
             setup: self.setup.clone(),
@@ -589,6 +591,7 @@ impl Runner {
                     let mut state = self.shared.state();
                     if state.boundary == boundary {
                         state.measured.fast_cores = Some(fast);
+                        state.measured.cpu_layout = trial.layout();
                     }
                 }
                 Ok(None) => {}

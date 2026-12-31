@@ -5595,12 +5595,20 @@ msgid "CPU core test"
 msgstr "CPU 核心测试"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "用约一分钟测试每个高性能核心只用一个线程。仅当帧率或流畅度连续两次改善时才保留。需要至少六个高性能核心及帧率测量权限。"
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "在此电脑上测试不同的核心组合。只有帧率或流畅度提升两次才会保留更改。需要帧率测量权限和至少四个可选择不同线程组合的核心。"
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "上次 CPU 测试选择了高性能核心"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "上次 CPU 测试保留了每个核心一个线程的设置"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "上次 CPU 测试保留了高性能核心的所有线程"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

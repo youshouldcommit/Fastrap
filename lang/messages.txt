@@ -332,6 +332,8 @@ At the slowest moments {n} before and {n} now
 {t} measured, last played {t}
 Held at your FPS limit
 Last CPU test kept fast cores
+Last CPU test kept one thread per core
+Last CPU test kept all threads on fast cores
 Last CPU test kept Windows scheduling
 Renderer test kept Direct3D 11
 Renderer test kept Vulkan

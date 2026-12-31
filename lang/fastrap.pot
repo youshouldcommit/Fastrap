@@ -1191,7 +1191,7 @@ msgid "CPU core test"
 msgstr ""
 
 #. Explains "CPU core test": page "Quality", section "FPS and quality"
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
 msgstr ""
 
 #. Name of a setting: page "Quality", section "FPS and quality"
@@ -4563,6 +4563,14 @@ msgstr ""
 
 #. The page "Speed reports"
 msgid "Last CPU test kept fast cores"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Last CPU test kept one thread per core"
+msgstr ""
+
+#. The page "Speed reports"
+msgid "Last CPU test kept all threads on fast cores"
 msgstr ""
 
 #. The page "Speed reports"

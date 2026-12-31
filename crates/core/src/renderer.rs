@@ -35,6 +35,8 @@ struct Target {
     adapter: (u32, u32),
     size: (u32, u32),
     fast_cores: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    cpu_layout: Option<crate::system::CoreLayout>,
 }
 
 /// Only numeric device and target information from the player's own graphics log.
@@ -141,7 +143,7 @@ impl Trial {
             return;
         };
         speed.setup.insert("renderer".into(), api.id().into());
-        let target = Target { adapter, size, fast_cores: speed.fast_cores };
+        let target = Target { adapter, size, fast_cores: speed.fast_cores, cpu_layout: speed.cpu_layout };
         if graphics.changed || self.requested() != api || self.target.is_some_and(|before| before != target) {
             self.step = Step::Stop;
             return;

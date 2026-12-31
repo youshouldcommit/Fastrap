@@ -5595,12 +5595,20 @@ msgid "CPU core test"
 msgstr "CPU コアのテスト"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "約 1 分間、高性能コアごとに 1 スレッドを試します。FPS または滑らかさが 2 回とも改善した場合のみ続けます。高性能コアが 6 個以上と FPS の計測権限が必要です。"
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "このPCでコアの選び方を試し、FPSまたは滑らかさが2回向上した場合だけ変更を維持します。FPSの測定権限と、スレッドの組み合わせを変更できる4個以上のコアが必要です。"
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "前回の CPU テストでは高性能コアを選択"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "前回のCPUテストでは各コアで1スレッドを使用"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "前回のCPUテストでは高速コアの全スレッドを使用"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

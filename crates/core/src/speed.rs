@@ -4,6 +4,7 @@ use crate::config::Config;
 use crate::history::Session;
 use crate::paths::Paths;
 use crate::settings::{ITEMS, Kind, Page, find};
+use crate::system::CoreLayout;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 
@@ -49,6 +50,9 @@ pub struct Speed {
     /// The completed in-game CPU comparison. None for interrupted or untested visits.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fast_cores: Option<bool>,
+    /// Older reports recorded only whether a custom selection won.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cpu_layout: Option<CoreLayout>,
     /// Settings that can change the speed and were not at their default, by id.
     pub setup: BTreeMap<String, String>,
 }
@@ -96,6 +100,10 @@ impl Tally {
 
     pub fn seconds(&self) -> u32 {
         (self.time / 1000.0) as u32
+    }
+
+    pub fn frames(&self) -> u64 {
+        self.frames
     }
 
     pub fn fps(&self) -> Option<f32> {
@@ -233,6 +241,7 @@ pub struct GameSpeed {
     pub at_limit: bool,
     /// Only the latest visit's decision, never inferred from the averaged FPS.
     pub fast_cores: Option<bool>,
+    pub cpu_layout: Option<CoreLayout>,
     pub renderer: Option<&'static str>,
     /// Milliseconds since 1970.
     pub last: u64,
@@ -260,6 +269,7 @@ pub fn games(sessions: &[Session]) -> Vec<GameSpeed> {
             seconds,
             at_limit,
             fast_cores: newest.fast_cores,
+            cpu_layout: newest.cpu_layout,
             renderer: session.renderer.as_ref().map(crate::renderer::Trial::status),
             last: session.left,
         });

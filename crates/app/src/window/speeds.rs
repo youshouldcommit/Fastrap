@@ -6,6 +6,7 @@ use crate::ui;
 use fastrap_core::lang::tr;
 use fastrap_core::settings::Page;
 use fastrap_core::speed::{self, Finding, GameSpeed};
+use fastrap_core::system::CoreLayout;
 use fastrap_core::history;
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::rc::Rc;
@@ -115,7 +116,12 @@ impl App {
                     detail: tr(&detail).into(),
                     renderer: g.renderer.map(tr).unwrap_or_default().into(),
                     cores: g.fast_cores.map_or_else(Default::default, |fast| {
-                        tr(if fast { "Last CPU test kept fast cores" } else { "Last CPU test kept Windows scheduling" }).into()
+                        tr(match (fast, g.cpu_layout) {
+                            (false, _) => "Last CPU test kept Windows scheduling",
+                            (true, Some(CoreLayout::OnePerCore)) => "Last CPU test kept one thread per core",
+                            (true, Some(CoreLayout::AllFastThreads)) => "Last CPU test kept all threads on fast cores",
+                            (true, _) => "Last CPU test kept fast cores",
+                        }).into()
                     }),
                     fps: format!("{:.0}", g.fps).into(),
                     low: format!("{:.0}", g.low).into(),

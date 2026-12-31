@@ -878,7 +878,7 @@ fn build() -> Vec<Item> {
             c.before_fps = None;
             put(&mut c.setup.roblox, "FramerateCap", v);
         });
-    field!("cpu_trial", "CPU core test", "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access.", "cpu processor performance cores fps stutter scheduling smt", Kind::Switch, setup.cpu_trial);
+    field!("cpu_trial", "CPU core test", "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice.", "cpu processor performance cores fps stutter scheduling smt hybrid quad laptop ryzen intel", Kind::Switch, setup.cpu_trial);
     shown!(ON_WHEN_FOLLOWING);
     roblox!("SavedQualityLevel", "Graphics level", "The slider from Roblox's own menu. Lower levels run faster.", "quality performance", Kind::Choice(&[("", "Auto"), ("0", "Roblox's automatic mode"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")]));
     roblox!("GraphicsOptimizationMode", "When your PC is slow, keep", "What Roblox protects when your PC cannot keep up.", "optimization performance quality balanced", Kind::Choice(&[("", "Auto"), ("0", "Frames"), ("1", "Balance"), ("2", "Looks")]));

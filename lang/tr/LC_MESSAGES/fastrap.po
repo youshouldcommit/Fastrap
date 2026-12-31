@@ -5612,12 +5612,20 @@ msgid "CPU core test"
 msgstr "İşlemci çekirdeği testi"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "Yaklaşık bir dakika boyunca her hızlı çekirdekte bir iş parçacığı dener. Yalnızca FPS veya akıcılık iki kez iyileşirse bu seçimi korur. Altı hızlı çekirdek ve FPS ölçüm izni gerekir."
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "Bu bilgisayarda çekirdek seçeneklerini dener. Yalnızca FPS veya akıcılık iki kez artarsa değişikliği korur. FPS ölçüm izni ve farklı iş parçacığı seçimine izin veren en az dört çekirdek gerekir."
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "Son işlemci testi hızlı çekirdekleri seçti"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "Son işlemci testi çekirdek başına bir iş parçacığını korudu"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "Son işlemci testi hızlı çekirdeklerin tüm iş parçacıklarını korudu"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

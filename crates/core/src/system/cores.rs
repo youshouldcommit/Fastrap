@@ -53,36 +53,86 @@ fn topology() -> Result<Vec<Cpu>> {
     Ok(cpus)
 }
 
-/// Higher EfficiencyClass means faster. CoreIndex, not an even/odd bit mask,
-/// identifies siblings. Leave small machines and more complex topologies alone.
-fn candidates(cpus: &[Cpu], allowed: usize) -> Option<Vec<u32>> {
-    let fastest = cpus.iter().map(|c| c.EfficiencyClass).max()?;
+/// Which Windows CPU sets won the in-game comparison. Only the strategy is
+/// recorded. The actual CPU set IDs belong to one Windows session.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum CoreLayout {
+    OnePerFastCore,
+    AllFastThreads,
+    OnePerCore,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Choice {
+    layout: CoreLayout,
+    ids: Vec<u32>,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Choices {
+    first: Choice,
+    second: Option<Choice>,
+}
+
+/// Confine every choice to the player's actual mask. CoreIndex identifies
+/// siblings even on CPUs where they are not numbered next to each other.
+fn candidates(cpus: &[Cpu], allowed: usize) -> Option<Choices> {
+    let mut available = Vec::new();
     let mut cores = BTreeMap::new();
     let mut seen = 0;
     for c in cpus {
-        // SAFETY: AllFlags is the byte containing the Windows CPU Set flags.
-        let flags = u32::from(unsafe { c.Anonymous1.AllFlags });
-        if c.Group != 0 || c.NumaNodeIndex != 0 || flags & (SYSTEM_CPU_SET_INFORMATION_ALLOCATED | SYSTEM_CPU_SET_INFORMATION_REALTIME) != 0 {
+        if c.Group != 0 || c.NumaNodeIndex != 0 {
             return None;
         }
         let bit = 1usize.checked_shl(c.LogicalProcessorIndex.into())?;
         if bit & allowed == 0 {
             continue;
         }
+        // SAFETY: AllFlags is the byte containing the Windows CPU Set flags.
+        let flags = u32::from(unsafe { c.Anonymous1.AllFlags });
+        if flags & (SYSTEM_CPU_SET_INFORMATION_ALLOCATED | SYSTEM_CPU_SET_INFORMATION_REALTIME) != 0 || seen & bit != 0 {
+            return None;
+        }
         seen |= bit;
-        if c.EfficiencyClass == fastest {
-            let entry = cores.entry(c.CoreIndex).or_insert(c);
-            if c.LogicalProcessorIndex < entry.LogicalProcessorIndex {
-                *entry = c;
-            }
+        available.push(c);
+        let entry = cores.entry(c.CoreIndex).or_insert(c);
+        if entry.EfficiencyClass != c.EfficiencyClass {
+            return None;
+        }
+        if c.LogicalProcessorIndex < entry.LogicalProcessorIndex {
+            *entry = c;
         }
     }
-    if seen != allowed || cores.len() < 6 || cores.len() == allowed.count_ones() as usize {
+    if seen != allowed || cores.len() < 4 {
         return None;
     }
-    let mut ids: Vec<_> = cores.values().map(|c| c.Id).collect();
-    ids.sort_unstable();
-    Some(ids)
+    available.sort_unstable_by_key(|c| c.Id);
+    if available.windows(2).any(|pair| pair[0].Id == pair[1].Id) {
+        return None;
+    }
+    let fastest = available.iter().map(|c| c.EfficiencyClass).max()?;
+    let fast = cores.values().filter(|c| c.EfficiencyClass == fastest);
+    let fast_count = fast.clone().count();
+    let choice = |layout, mut ids: Vec<u32>| {
+        ids.sort_unstable();
+        (ids.len() < available.len()).then_some(Choice { layout, ids })
+    };
+    // A small hybrid laptop may have just two performance cores. Leave
+    // its other physical cores available and only separate SMT siblings.
+    if fast_count < 4 {
+        let first = choice(CoreLayout::OnePerCore, cores.values().map(|c| c.Id).collect())?;
+        return Some(Choices { first, second: None });
+    }
+
+    let single = choice(CoreLayout::OnePerFastCore, fast.map(|c| c.Id).collect())?;
+    let threaded = choice(CoreLayout::AllFastThreads, available.iter().filter(|c| c.EfficiencyClass == fastest).map(|c| c.Id).collect())
+        .filter(|other| other.ids != single.ids);
+    // On smaller hybrids try keeping both threads on the fast cores first.
+    // Larger CPUs keep the original one-thread-per-fast-core baseline.
+    if fast_count < 6 && let Some(first) = threaded {
+        return Some(Choices { first, second: Some(single) });
+    }
+    Some(Choices { first: single, second: threaded })
 }
 
 fn current(process: &Handle) -> Result<Vec<u32>> {
@@ -100,7 +150,8 @@ fn current(process: &Handle) -> Result<Vec<u32>> {
 
 pub struct CorePreference {
     player: Started,
-    ids: Vec<u32>,
+    choices: Option<Choices>,
+    alternate: bool,
     allowed: usize,
     active: bool,
 }
@@ -110,11 +161,38 @@ impl CorePreference {
         let player = verify_launch(paths, session)?;
         // Roblox may narrow its affinity during startup. Pick from the processors
         // it actually allows when the game first comes into focus.
-        Ok(Self { player, ids: Vec::new(), allowed: 0, active: false })
+        Ok(Self { player, choices: None, alternate: false, allowed: 0, active: false })
     }
 
     pub fn pid(&self) -> u32 {
         self.player.pid
+    }
+
+    /// Present once the first foreground check has verified the topology.
+    pub fn layout(&self) -> Option<CoreLayout> {
+        self.selected().map(|c| c.layout)
+    }
+
+    fn selected(&self) -> Option<&Choice> {
+        let choices = self.choices.as_ref()?;
+        if self.alternate { choices.second.as_ref() } else { Some(&choices.first) }
+    }
+
+    /// Always release the current selection before changing its identity.
+    /// Restarting after a focus change must begin with the primary choice.
+    pub fn restart(&mut self) -> Result<()> {
+        self.check(false)?;
+        self.alternate = false;
+        Ok(())
+    }
+
+    pub fn try_alternate(&mut self) -> Result<bool> {
+        if self.alternate || !self.choices.as_ref().is_some_and(|p| p.second.is_some()) {
+            return Ok(false);
+        }
+        self.check(false)?;
+        self.alternate = true;
+        Ok(true)
     }
 
     /// Call only at a sample boundary or a switch. If another program has chosen
@@ -136,7 +214,7 @@ impl CorePreference {
             self.active = false;
             return Err("The Roblox process changed. CPU scheduling was left alone".into());
         }
-        let expected = if self.active { self.ids.as_slice() } else { &[] };
+        let expected = if self.active { self.selected().ok_or("No verified CPU selection")?.ids.as_slice() } else { &[] };
         if current(&process)? != expected {
             self.active = false;
             return Err("Another program chose CPU sets for Roblox. Fastrap left them alone".into());
@@ -150,8 +228,8 @@ impl CorePreference {
                 return Err(Error::last_os_error()).context("Windows could not check CPU affinity");
             }
             if self.allowed == 0 {
-                self.ids = candidates(&topology()?, allowed)
-                    .ok_or("The CPU core test needs six available fast cores and an alternative CPU selection")?;
+                self.choices = Some(candidates(&topology()?, allowed)
+                    .ok_or("The CPU core test needs four available cores and a different thread selection")?);
                 self.allowed = allowed;
             } else if allowed != self.allowed {
                 return Err("Roblox CPU affinity changed. The CPU core test stopped".into());
@@ -160,14 +238,15 @@ impl CorePreference {
         if !change {
             return Ok(());
         }
-        let ids = if enable { self.ids.as_slice() } else { &[] };
+        let ids = if enable { self.selected().ok_or("No verified CPU selection")?.ids.as_slice() } else { &[] };
         let data = if enable { ids.as_ptr() } else { null() };
         // SAFETY: a null pointer with zero length restores the original empty selection.
         if unsafe { SetProcessDefaultCpuSets(process.0, data, ids.len() as u32) } == 0 {
             return Err(Error::last_os_error()).context("Windows could not change the Roblox CPU selection");
         }
+        let confirmed = current(&process).map(|applied| applied == ids);
         self.active = enable;
-        if current(&process)? != ids {
+        if !confirmed? {
             self.active = false;
             return Err("Windows did not keep the requested CPU selection".into());
         }

@@ -5629,12 +5629,20 @@ msgid "CPU core test"
 msgstr "Тест ядер процессора"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "Около минуты проверяет один поток на каждое быстрое ядро. Сохраняет выбор, если FPS или плавность вырастут дважды. Нужны шесть быстрых ядер и доступ к замеру FPS."
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "Проверяет варианты выбора ядер на этом ПК. Сохраняет изменения, только если FPS или плавность улучшаются дважды. Нужен доступ к замеру FPS и хотя бы четыре ядра с возможностью выбора потоков."
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "Последний тест ЦП выбрал быстрые ядра"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "Последний тест ЦП оставил по одному потоку на ядро"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "Последний тест ЦП оставил все потоки быстрых ядер"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

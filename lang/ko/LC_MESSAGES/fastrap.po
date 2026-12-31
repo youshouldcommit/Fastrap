@@ -5595,12 +5595,20 @@ msgid "CPU core test"
 msgstr "CPU 코어 테스트"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "약 1분간 고성능 코어당 스레드 하나를 사용해 봅니다. FPS나 프레임 안정성이 두 번 모두 개선될 때만 유지합니다. 고성능 코어 6개와 FPS 측정 권한이 필요합니다."
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "이 PC에 맞는 코어 조합을 테스트합니다. FPS나 부드러움이 두 번 개선될 때만 변경 사항을 유지합니다. FPS 측정 권한과 다른 스레드 조합을 선택할 수 있는 코어 4개 이상이 필요합니다."
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "지난 CPU 테스트에서 고성능 코어를 선택함"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "지난 CPU 테스트에서 코어당 스레드 하나를 유지했습니다"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "지난 CPU 테스트에서 고성능 코어의 모든 스레드를 유지했습니다"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

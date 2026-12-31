@@ -5612,12 +5612,20 @@ msgid "CPU core test"
 msgstr "CPU-Kerntest"
 
 #. CPU core test
-msgid "Tries one thread per fast core for about a minute. Keeps it only if FPS or frame consistency improves twice. Needs six fast cores and FPS access."
-msgstr "Testet etwa eine Minute lang einen Thread pro schnellem Kern. Bleibt nur aktiv, wenn zweimal die FPS steigen oder das Bild flüssiger wird. Braucht sechs schnelle Kerne und Zugriff auf die FPS."
+msgid "Tests core choices for this PC. Keeps a change only if FPS or smoothness improves twice. Needs FPS access and at least four cores with a different thread choice."
+msgstr "Testet die Kernauswahl auf diesem PC. Eine Änderung bleibt nur bei zweimal höherer FPS oder flüssigerem Bild aktiv. Benötigt FPS-Zugriff und mindestens vier Kerne mit alternativer Thread-Auswahl."
 
 #. CPU core test
 msgid "Last CPU test kept fast cores"
 msgstr "Letzter CPU-Test bevorzugte schnelle Kerne"
+
+#. CPU core test
+msgid "Last CPU test kept one thread per core"
+msgstr "Letzter CPU-Test behielt einen Thread pro Kern"
+
+#. CPU core test
+msgid "Last CPU test kept all threads on fast cores"
+msgstr "Letzter CPU-Test behielt alle Threads der schnellen Kerne"
 
 #. CPU core test
 msgid "Last CPU test kept Windows scheduling"

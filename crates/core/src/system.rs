@@ -26,7 +26,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::*;
 use windows_sys::core::{BOOL, GUID, HRESULT, PCWSTR};
 
 mod cores;
-pub use cores::CorePreference;
+pub use cores::{CoreLayout, CorePreference};
 mod priority;
 pub use priority::{Adaptive, Busy, yield_to_game};
 
